@@ -1,0 +1,233 @@
+[[factions]]
+id = "england"
+name = "Kingdom of England"
+adjective = "English"
+government_type = "constitutional_monarchy"
+capital = "london"
+treasury = 800.0
+debt = 200.0
+stability = 0.75
+prestige = 0.80
+manpower = 50000
+naval_manpower = 40000
+
+[[factions]]
+id = "france"
+name = "Kingdom of France"
+adjective = "French"
+government_type = "absolute_monarchy"
+capital = "paris"
+treasury = 1200.0
+debt = 400.0
+stability = 0.70
+prestige = 0.85
+manpower = 120000
+naval_manpower = 50000
+
+[[factions]]
+id = "spain"
+name = "Kingdom of Spain"
+adjective = "Spanish"
+government_type = "absolute_monarchy"
+capital = "madrid"
+treasury = 900.0
+debt = 600.0
+stability = 0.65
+prestige = 0.75
+manpower = 80000
+naval_manpower = 35000
+
+[[factions]]
+id = "netherlands"
+name = "Dutch Republic"
+adjective = "Dutch"
+government_type = "merchant_republic"
+capital = "amsterdam"
+treasury = 1500.0
+debt = 100.0
+stability = 0.80
+prestige = 0.75
+manpower = 20000
+naval_manpower = 45000
+
+[[factions]]
+id = "portugal"
+name = "Kingdom of Portugal"
+adjective = "Portuguese"
+government_type = "absolute_monarchy"
+capital = "lisbon"
+treasury = 600.0
+debt = 150.0
+stability = 0.70
+prestige = 0.65
+manpower = 25000
+naval_manpower = 20000
+
+[[factions]]
+id = "sweden"
+name = "Kingdom of Sweden"
+adjective = "Swedish"
+government_type = "absolute_monarchy"
+capital = "stockholm"
+treasury = 400.0
+debt = 50.0
+stability = 0.75
+prestige = 0.70
+manpower = 30000
+naval_manpower = 15000
+
+[[factions]]
+id = "denmark"
+name = "Kingdom of Denmark-Norway"
+adjective = "Danish"
+government_type = "absolute_monarchy"
+capital = "copenhagen"
+treasury = 300.0
+debt = 80.0
+stability = 0.72
+prestige = 0.60
+manpower = 20000
+naval_manpower = 12000
+
+[[factions]]
+id = "prussia"
+name = "Brandenburg-Prussia"
+adjective = "Prussian"
+government_type = "absolute_monarchy"
+capital = "berlin"
+treasury = 350.0
+debt = 30.0
+stability = 0.78
+prestige = 0.55
+manpower = 40000
+naval_manpower = 2000
+
+[[factions]]
+id = "habsburg"
+name = "Habsburg Austria"
+adjective = "Austrian"
+government_type = "absolute_monarchy"
+capital = "vienna"
+treasury = 700.0
+debt = 300.0
+stability = 0.65
+prestige = 0.80
+manpower = 90000
+naval_manpower = 5000
+
+[[factions]]
+id = "russia"
+name = "Tsardom of Russia"
+adjective = "Russian"
+government_type = "absolute_monarchy"
+capital = "moscow"
+treasury = 500.0
+debt = 100.0
+stability = 0.60
+prestige = 0.60
+manpower = 100000
+naval_manpower = 5000
+
+[[factions]]
+id = "ottoman"
+name = "Ottoman Empire"
+adjective = "Ottoman"
+government_type = "absolute_monarchy"
+capital = "constantinople"
+treasury = 1100.0
+debt = 200.0
+stability = 0.68
+prestige = 0.85
+manpower = 130000
+naval_manpower = 30000
+
+[[factions]]
+id = "mughal"
+name = "Mughal Empire"
+adjective = "Mughal"
+government_type = "absolute_monarchy"
+capital = "delhi"
+treasury = 1800.0
+debt = 0.0
+stability = 0.65
+prestige = 0.80
+manpower = 150000
+naval_manpower = 10000
+
+[[factions]]
+id = "qing"
+name = "Qing Dynasty"
+adjective = "Chinese"
+government_type = "absolute_monarchy"
+capital = "beijing"
+treasury = 2500.0
+debt = 0.0
+stability = 0.80
+prestige = 0.90
+manpower = 300000
+naval_manpower = 20000
+
+[[factions]]
+id = "safavid"
+name = "Safavid Persia"
+adjective = "Persian"
+government_type = "absolute_monarchy"
+capital = "isfahan"
+treasury = 800.0
+debt = 100.0
+stability = 0.65
+prestige = 0.75
+manpower = 70000
+naval_manpower = 5000
+
+[[factions]]
+id = "tokugawa"
+name = "Tokugawa Shogunate"
+adjective = "Japanese"
+government_type = "military_junta"
+capital = "edo"
+treasury = 1200.0
+debt = 0.0
+stability = 0.85
+prestige = 0.80
+manpower = 80000
+naval_manpower = 8000
+
+[[factions]]
+id = "iroquois"
+name = "Haudenosaunee Confederacy"
+adjective = "Haudenosaunee"
+government_type = "tribal_confederacy"
+capital = "onondaga"
+treasury = 50.0
+debt = 0.0
+stability = 0.80
+prestige = 0.65
+manpower = 8000
+naval_manpower = 0
+
+[[factions]]
+id = "ashanti"
+name = "Ashanti Confederacy"
+adjective = "Ashanti"
+government_type = "tribal_confederacy"
+capital = "kumasi"
+treasury = 200.0
+debt = 0.0
+stability = 0.75
+prestige = 0.70
+manpower = 25000
+naval_manpower = 0
+
+[[factions]]
+id = "voc"
+name = "Dutch East India Company (VOC)"
+adjective = "Company"
+government_type = "charter_company"
+capital = "batavia"
+treasury = 2000.0
+debt = 500.0
+stability = 0.70
+prestige = 0.70
+manpower = 15000
+naval_manpower = 20000

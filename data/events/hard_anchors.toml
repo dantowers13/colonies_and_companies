@@ -1,0 +1,103 @@
+# Hard-anchored events: structural events on roughly historical schedules.
+# These represent systemic changes that should happen in every playthrough,
+# though timing can shift ±5 turns (±1.25 years) based on conditions.
+
+[[events]]
+id = "spanish_succession_crisis"
+title = "The Spanish Succession Crisis"
+description = "King Carlos II of Spain dies without an heir. Europe's powers vie for the throne."
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 80    # 1700
+max_tick = 104   # 1706
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "spain"
+delta = -0.20
+
+[[events.effect]]
+type = "log_message"
+message = "Carlos II has died. The question of the Spanish succession threatens to engulf Europe in war."
+
+[[events]]
+id = "war_spanish_succession_end"
+title = "Treaty of Utrecht"
+description = "The War of the Spanish Succession ends. Europe is reshuffled."
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 128   # 1712
+max_tick = 144   # 1716
+
+[[events.effect]]
+type = "log_message"
+message = "The Treaty of Utrecht is signed. France yields colonial territories; England gains Gibraltar and Nova Scotia."
+
+[[events]]
+id = "seven_years_war_trigger"
+title = "Seven Years' War Begins"
+description = "The first truly global conflict erupts across Europe, America, India, and Africa."
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 304   # 1756
+max_tick = 320   # 1760
+
+[[events.effect]]
+type = "log_message"
+message = "The Seven Years' War has begun. Theatres of conflict span five continents."
+
+[[events]]
+id = "american_revolution_window"
+title = "Colonial Unrest in British North America"
+description = "The colonists begin organising against taxation without representation."
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 352   # 1768
+max_tick = 380   # 1775
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "massachusetts"
+delta = 0.20
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "virginia"
+delta = 0.15
+
+[[events.effect]]
+type = "log_message"
+message = "Colonial pamphlets spread Enlightenment ideas: 'No Taxation Without Representation!'"
+
+[[events]]
+id = "french_revolution_window"
+title = "France in Crisis"
+description = "Royal bankruptcy, failed harvests, and Enlightenment ideas bring France to the brink."
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 428   # 1787
+max_tick = 436   # 1789
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "france"
+delta = -0.30
+
+[[events.effect]]
+type = "modify_treasury"
+faction_id = "france"
+delta = -500.0
+
+[[events.effect]]
+type = "log_message"
+message = "France teeters. The Estates-General is convened for the first time since 1614."

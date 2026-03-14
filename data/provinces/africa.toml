@@ -1,0 +1,177 @@
+[[provinces]]
+id = "cape_colony"
+name = "Cape Colony"
+subregion = "Southern Africa"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_africa_cape", "indian_ocean_west"]
+controller = "netherlands"
+governance = "company_territory"
+population = 1
+development = 2
+loyalty = 0.65
+grievance = 0.20
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Cape Republic"
+transformation_type = "company_breakaway"
+key_triggers = ["voc_bankruptcy", "settler_autonomy > 0.6"]
+
+[[provinces]]
+id = "gold_coast"
+name = "Gold Coast"
+subregion = "West Africa"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["gulf_of_guinea"]
+controller = "ashanti"
+governance = "core_territory"
+population = 3
+development = 2
+loyalty = 0.85
+grievance = 0.10
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 3
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ashanti Empire"
+transformation_type = "frontier_consolidation"
+key_triggers = ["ashanti_expansion", "turn > 20"]
+
+[[provinces]]
+id = "slave_coast"
+name = "Slave Coast (Dahomey)"
+subregion = "West Africa"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = false
+sea_zone_access = ["gulf_of_guinea"]
+controller = "ashanti"
+governance = "vassal_tributary"
+population = 2
+development = 1
+loyalty = 0.55
+grievance = 0.45
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 5
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Dahomey"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["ashanti_weakened", "grievance > 0.65"]
+
+[[provinces]]
+id = "senegal"
+name = "Senegambia"
+subregion = "West Africa"
+terrain = "plains"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast"]
+controller = "france"
+governance = "trading_post"
+population = 2
+development = 1
+loyalty = 0.55
+grievance = 0.35
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 1
+
+[[provinces]]
+id = "angola"
+name = "Angola (Luanda)"
+subregion = "West Africa"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_atlantic"]
+controller = "portugal"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.50
+grievance = 0.45
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 5
+
+[[provinces]]
+id = "cairo"
+name = "Egypt (Cairo)"
+subregion = "North Africa"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["eastern_mediterranean"]
+controller = "ottoman"
+governance = "vassal_tributary"
+population = 4
+development = 3
+loyalty = 0.70
+grievance = 0.20
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 4
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces]]
+id = "mombasa"
+name = "Mombasa"
+subregion = "East Africa"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_africa_coast", "indian_ocean_west"]
+controller = "portugal"
+governance = "trading_post"
+population = 2
+development = 2
+loyalty = 0.55
+grievance = 0.35
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 2
+
+[[provinces.resources]]
+good = "spices"
+output = 1

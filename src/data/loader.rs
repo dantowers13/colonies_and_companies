@@ -1,0 +1,301 @@
+use crate::model::diplomacy::DiplomacyState;
+use crate::model::economy::{TradeGood, TradeGoodDef};
+use crate::model::faction::{
+    DomesticFactions, Faction, FactionId, GovernmentType,
+};
+use crate::model::province::{
+    EmergingNation, GovernanceType, Province, ProvinceId, ProvinceState, ResourceProduction,
+    Terrain, Tier, TransformationType,
+};
+use crate::model::religion::Faith;
+use crate::model::sea_zone::{SeaZone, SeaZoneId};
+use anyhow::{Context, Result};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::path::Path;
+
+// ── TOML-shaped intermediaries ────────────────────────────────────────────────
+// These mirror the TOML file layouts. They're converted to proper model types
+// after loading.
+
+#[derive(Debug, Deserialize)]
+struct ProvinceFile {
+    provinces: Vec<ProvinceRaw>,
+}
+
+#[derive(Debug, Deserialize)]
+struct ProvinceRaw {
+    id: String,
+    name: String,
+    subregion: String,
+    terrain: Terrain,
+    climate: crate::model::province::Climate,
+    resources: Vec<ResourceRaw>,
+    has_coastline: bool,
+    has_port: bool,
+    #[serde(default)]
+    sea_zone_access: Vec<String>,
+    #[serde(default)]
+    emerging_nations: Vec<EmergingNationRaw>,
+    // Initial state
+    controller: Option<String>,
+    governance: GovernanceType,
+    population: u8,
+    development: u8,
+    loyalty: f32,
+    grievance: f32,
+    #[serde(default)]
+    enlightenment: f32,
+    #[serde(default)]
+    garrison: u32,
+    #[serde(default)]
+    fortification_level: u8,
+    dominant_faith: Faith,
+}
+
+#[derive(Debug, Deserialize)]
+struct ResourceRaw {
+    good: TradeGood,
+    output: u8,
+}
+
+#[derive(Debug, Deserialize)]
+struct EmergingNationRaw {
+    name: String,
+    transformation_type: TransformationType,
+    key_triggers: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct GoodsFile {
+    goods: Vec<TradeGoodDefRaw>,
+}
+
+#[derive(Debug, Deserialize)]
+struct TradeGoodDefRaw {
+    good: TradeGood,
+    base_price: f32,
+    description: String,
+    #[serde(default)]
+    is_luxury: bool,
+    #[serde(default)]
+    is_strategic: bool,
+}
+
+#[derive(Debug, Deserialize)]
+struct SeaZoneFile {
+    sea_zones: Vec<SeaZoneRaw>,
+}
+
+#[derive(Debug, Deserialize)]
+struct SeaZoneRaw {
+    id: String,
+    name: String,
+    #[serde(default)]
+    adjacent_zones: Vec<String>,
+    #[serde(default = "default_strategic")]
+    strategic_value: f32,
+    #[serde(default)]
+    has_strait: bool,
+    #[serde(default)]
+    strait_name: Option<String>,
+}
+
+fn default_strategic() -> f32 { 0.5 }
+
+#[derive(Debug, Deserialize)]
+struct FactionFile {
+    factions: Vec<FactionRaw>,
+}
+
+#[derive(Debug, Deserialize)]
+struct FactionRaw {
+    id: String,
+    name: String,
+    adjective: String,
+    government_type: GovernmentType,
+    capital: String,
+    treasury: f32,
+    #[serde(default)]
+    debt: f32,
+    #[serde(default = "default_stability")]
+    stability: f32,
+    #[serde(default = "default_stability")]
+    prestige: f32,
+    #[serde(default)]
+    manpower: u32,
+    #[serde(default)]
+    naval_manpower: u32,
+}
+
+fn default_stability() -> f32 { 0.7 }
+
+// ── World data container ──────────────────────────────────────────────────────
+
+/// All loaded world data before it's merged into a GameState.
+pub struct WorldData {
+    pub provinces: BTreeMap<ProvinceId, Province>,
+    pub factions: BTreeMap<FactionId, Faction>,
+    pub sea_zones: BTreeMap<SeaZoneId, SeaZone>,
+    pub goods: BTreeMap<TradeGood, TradeGoodDef>,
+}
+
+// ── Public loader entry point ─────────────────────────────────────────────────
+
+pub fn load_world(data_dir: &Path) -> Result<WorldData> {
+    let goods = load_goods(data_dir)?;
+    let sea_zones = load_sea_zones(data_dir)?;
+    let provinces = load_provinces(data_dir)?;
+    let factions = load_factions(data_dir)?;
+    Ok(WorldData { provinces, factions, sea_zones, goods })
+}
+
+// ── Goods ─────────────────────────────────────────────────────────────────────
+
+fn load_goods(data_dir: &Path) -> Result<BTreeMap<TradeGood, TradeGoodDef>> {
+    let path = data_dir.join("goods.toml");
+    let raw: String = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: GoodsFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(file
+        .goods
+        .into_iter()
+        .map(|g| {
+            (
+                g.good,
+                TradeGoodDef {
+                    good: g.good,
+                    base_price: g.base_price,
+                    description: g.description,
+                    is_luxury: g.is_luxury,
+                    is_strategic: g.is_strategic,
+                },
+            )
+        })
+        .collect())
+}
+
+// ── Sea zones ─────────────────────────────────────────────────────────────────
+
+fn load_sea_zones(data_dir: &Path) -> Result<BTreeMap<SeaZoneId, SeaZone>> {
+    let path = data_dir.join("sea_zones.toml");
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: SeaZoneFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(file
+        .sea_zones
+        .into_iter()
+        .map(|z| {
+            let id = SeaZoneId(z.id.clone());
+            let zone = SeaZone {
+                id: id.clone(),
+                name: z.name,
+                adjacent_zones: z.adjacent_zones.into_iter().map(SeaZoneId).collect(),
+                strategic_value: z.strategic_value,
+                has_strait: z.has_strait,
+                strait_name: z.strait_name,
+                blockaded_by: None,
+            };
+            (id, zone)
+        })
+        .collect())
+}
+
+// ── Provinces ─────────────────────────────────────────────────────────────────
+
+fn load_provinces(data_dir: &Path) -> Result<BTreeMap<ProvinceId, Province>> {
+    let province_dir = data_dir.join("provinces");
+    let mut map = BTreeMap::new();
+    for entry in std::fs::read_dir(&province_dir)
+        .with_context(|| format!("Reading directory {}", province_dir.display()))?
+    {
+        let entry = entry?;
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) != Some("toml") {
+            continue;
+        }
+        let raw = std::fs::read_to_string(&path)
+            .with_context(|| format!("Reading {}", path.display()))?;
+        let file: ProvinceFile =
+            toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+        for p in file.provinces {
+            let id = ProvinceId(p.id.clone());
+            let province = Province {
+                id: id.clone(),
+                name: p.name,
+                subregion: p.subregion,
+                terrain: p.terrain,
+                climate: p.climate,
+                resources: p
+                    .resources
+                    .into_iter()
+                    .map(|r| ResourceProduction { good: r.good, output: Tier::new(r.output) })
+                    .collect(),
+                has_coastline: p.has_coastline,
+                has_port: p.has_port,
+                sea_zone_access: p.sea_zone_access.into_iter().map(SeaZoneId).collect(),
+                emerging_nations: p
+                    .emerging_nations
+                    .into_iter()
+                    .map(|e| EmergingNation {
+                        name: e.name,
+                        transformation_type: e.transformation_type,
+                        key_triggers: e.key_triggers,
+                    })
+                    .collect(),
+                state: ProvinceState {
+                    controller: p.controller.map(FactionId),
+                    governance: p.governance,
+                    population: Tier::new(p.population),
+                    development: Tier::new(p.development),
+                    loyalty: p.loyalty,
+                    grievance: p.grievance,
+                    enlightenment: p.enlightenment,
+                    garrison: p.garrison,
+                    fortification_level: p.fortification_level,
+                    dominant_faith: p.dominant_faith,
+                    religious_tension: 0.0,
+                },
+            };
+            map.insert(id, province);
+        }
+    }
+    Ok(map)
+}
+
+// ── Factions ──────────────────────────────────────────────────────────────────
+
+fn load_factions(data_dir: &Path) -> Result<BTreeMap<FactionId, Faction>> {
+    let path = data_dir.join("factions.toml");
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: FactionFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(file
+        .factions
+        .into_iter()
+        .map(|f| {
+            let id = FactionId(f.id.clone());
+            let faction = Faction {
+                id: id.clone(),
+                name: f.name,
+                adjective: f.adjective,
+                government_type: f.government_type,
+                capital: ProvinceId(f.capital),
+                treasury: f.treasury,
+                debt: f.debt,
+                stability: f.stability,
+                prestige: f.prestige,
+                domestic_factions: DomesticFactions::default(),
+                trade_policies: BTreeMap::new(),
+                manpower: f.manpower,
+                naval_manpower: f.naval_manpower,
+                is_bankrupt: false,
+                reputation: 0.5,
+            };
+            (id, faction)
+        })
+        .collect())
+}

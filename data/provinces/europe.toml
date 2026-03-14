@@ -1,0 +1,371 @@
+[[provinces]]
+id = "london"
+name = "London"
+subregion = "British Isles"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel"]
+controller = "england"
+governance = "core_territory"
+population = 4
+development = 5
+loyalty = 0.90
+grievance = 0.05
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "textiles"
+output = 4
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces]]
+id = "bristol"
+name = "Bristol"
+subregion = "British Isles"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["english_channel", "north_atlantic"]
+controller = "england"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.85
+grievance = 0.05
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces]]
+id = "edinburgh"
+name = "Edinburgh"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea"]
+controller = "england"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.70
+grievance = 0.20
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces]]
+id = "paris"
+name = "Paris"
+subregion = "Northern France"
+terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 5
+development = 5
+loyalty = 0.88
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces]]
+id = "bordeaux"
+name = "Bordeaux"
+subregion = "Southern France"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay"]
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.82
+grievance = 0.10
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces]]
+id = "amsterdam"
+name = "Amsterdam"
+subregion = "Low Countries"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea"]
+controller = "netherlands"
+governance = "core_territory"
+population = 4
+development = 5
+loyalty = 0.90
+grievance = 0.05
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "textiles"
+output = 4
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces]]
+id = "madrid"
+name = "Madrid"
+subregion = "Castile"
+terrain = "plains"
+climate = "mediterranean"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.82
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces]]
+id = "cadiz"
+name = "Cádiz"
+subregion = "Andalusia"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "north_atlantic"]
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.85
+grievance = 0.06
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces]]
+id = "lisbon"
+name = "Lisbon"
+subregion = "Portugal"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "north_atlantic"]
+controller = "portugal"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.85
+grievance = 0.07
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces]]
+id = "stockholm"
+name = "Stockholm"
+subregion = "Sweden"
+terrain = "coast"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["baltic_sea"]
+controller = "sweden"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.85
+grievance = 0.07
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 4
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces]]
+id = "copenhagen"
+name = "Copenhagen"
+subregion = "Denmark"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea"]
+controller = "denmark"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.85
+grievance = 0.05
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces]]
+id = "berlin"
+name = "Berlin"
+subregion = "Prussia"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "prussia"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.88
+grievance = 0.05
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces]]
+id = "vienna"
+name = "Vienna"
+subregion = "Austria"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.82
+grievance = 0.10
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces]]
+id = "moscow"
+name = "Moscow"
+subregion = "Russia"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.80
+grievance = 0.10
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "furs"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces]]
+id = "st_petersburg"
+name = "St. Petersburg"
+subregion = "Russia"
+terrain = "coast"
+climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["baltic_sea"]
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.75
+grievance = 0.05
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces]]
+id = "constantinople"
+name = "Constantinople"
+subregion = "Ottoman Heartland"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["eastern_mediterranean", "black_sea"]
+controller = "ottoman"
+governance = "core_territory"
+population = 4
+development = 5
+loyalty = 0.85
+grievance = 0.06
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2

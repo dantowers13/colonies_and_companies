@@ -1,0 +1,97 @@
+[[goods]]
+good = "sugar"
+base_price = 12.0
+description = "Produced mainly in the Caribbean and Brazil; the primary driver of Atlantic slavery."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "tobacco"
+base_price = 8.0
+description = "Grown in Virginia, Maryland, and parts of the Caribbean."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "cotton"
+base_price = 6.0
+description = "Raw cotton for European textile mills; production will surge after 1750."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "silk"
+base_price = 18.0
+description = "Chinese and Persian silk; reaches Europe via overland and sea routes."
+is_luxury = true
+is_strategic = false
+
+[[goods]]
+good = "spices"
+base_price = 20.0
+description = "Nutmeg, cloves, and pepper from the East Indies; fought over by all great powers."
+is_luxury = true
+is_strategic = false
+
+[[goods]]
+good = "tea_and_coffee"
+base_price = 14.0
+description = "Chinese tea and Yemeni/Ethiopian coffee; demand explodes across Europe after 1700."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "precious_metals"
+base_price = 30.0
+description = "Silver from Peru and Mexico, gold from West Africa and Brazil."
+is_luxury = true
+is_strategic = true
+
+[[goods]]
+good = "textiles"
+base_price = 10.0
+description = "Manufactured cloth from England and the Low Countries; displaces Indian production."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "grain"
+base_price = 4.0
+description = "The basic foodstuff; Baltic grain feeds much of Western Europe."
+is_luxury = false
+is_strategic = true
+
+[[goods]]
+good = "timber_and_naval_stores"
+base_price = 7.0
+description = "Masts, tar, and hemp for navies; from Scandinavia, the Baltic, and North America."
+is_luxury = false
+is_strategic = true
+
+[[goods]]
+good = "furs"
+base_price = 9.0
+description = "Beaver and other pelts from North America and Siberia; drives colonial exploration."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "enslaved_people"
+base_price = 25.0
+description = "Human beings traded as a commodity across the Atlantic. Causes severe stability penalties in destination provinces."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "iron_and_armaments"
+base_price = 11.0
+description = "Swedish iron, English cannon, muskets; essential for maintaining military power."
+is_luxury = false
+is_strategic = true
+
+[[goods]]
+good = "porcelain_and_luxury_goods"
+base_price = 22.0
+description = "Chinese porcelain, Indian fine cloth, and other luxuries; marker of elite consumption."
+is_luxury = true
+is_strategic = false

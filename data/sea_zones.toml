@@ -1,0 +1,203 @@
+[[sea_zones]]
+id = "north_sea"
+name = "North Sea"
+adjacent_zones = ["english_channel", "baltic_sea", "north_atlantic"]
+strategic_value = 0.9
+has_strait = false
+
+[[sea_zones]]
+id = "baltic_sea"
+name = "Baltic Sea"
+adjacent_zones = ["north_sea"]
+strategic_value = 0.8
+has_strait = true
+strait_name = "Sound (Øresund)"
+
+[[sea_zones]]
+id = "english_channel"
+name = "English Channel"
+adjacent_zones = ["north_sea", "bay_of_biscay", "north_atlantic"]
+strategic_value = 1.0
+has_strait = true
+strait_name = "Strait of Dover"
+
+[[sea_zones]]
+id = "bay_of_biscay"
+name = "Bay of Biscay"
+adjacent_zones = ["english_channel", "western_mediterranean", "north_atlantic"]
+strategic_value = 0.7
+has_strait = false
+
+[[sea_zones]]
+id = "western_mediterranean"
+name = "Western Mediterranean"
+adjacent_zones = ["bay_of_biscay", "eastern_mediterranean"]
+strategic_value = 0.9
+has_strait = true
+strait_name = "Strait of Gibraltar"
+
+[[sea_zones]]
+id = "eastern_mediterranean"
+name = "Eastern Mediterranean"
+adjacent_zones = ["western_mediterranean", "black_sea", "red_sea"]
+strategic_value = 0.9
+has_strait = false
+
+[[sea_zones]]
+id = "black_sea"
+name = "Black Sea"
+adjacent_zones = ["eastern_mediterranean"]
+strategic_value = 0.8
+has_strait = true
+strait_name = "Bosphorus"
+
+[[sea_zones]]
+id = "red_sea"
+name = "Red Sea"
+adjacent_zones = ["eastern_mediterranean", "arabian_sea"]
+strategic_value = 0.8
+has_strait = true
+strait_name = "Bab-el-Mandeb"
+
+[[sea_zones]]
+id = "arabian_sea"
+name = "Arabian Sea"
+adjacent_zones = ["red_sea", "persian_gulf", "indian_ocean_west", "bay_of_bengal"]
+strategic_value = 0.85
+has_strait = true
+strait_name = "Strait of Hormuz"
+
+[[sea_zones]]
+id = "persian_gulf"
+name = "Persian Gulf"
+adjacent_zones = ["arabian_sea"]
+strategic_value = 0.7
+has_strait = true
+strait_name = "Strait of Hormuz"
+
+[[sea_zones]]
+id = "indian_ocean_west"
+name = "Western Indian Ocean"
+adjacent_zones = ["arabian_sea", "indian_ocean_east", "east_africa_coast", "south_africa_cape"]
+strategic_value = 0.85
+has_strait = false
+
+[[sea_zones]]
+id = "indian_ocean_east"
+name = "Eastern Indian Ocean"
+adjacent_zones = ["indian_ocean_west", "bay_of_bengal", "south_china_sea", "south_africa_cape"]
+strategic_value = 0.8
+has_strait = false
+
+[[sea_zones]]
+id = "bay_of_bengal"
+name = "Bay of Bengal"
+adjacent_zones = ["arabian_sea", "indian_ocean_east", "south_china_sea"]
+strategic_value = 0.8
+has_strait = false
+
+[[sea_zones]]
+id = "south_china_sea"
+name = "South China Sea"
+adjacent_zones = ["bay_of_bengal", "indian_ocean_east", "east_china_sea", "philippine_sea"]
+strategic_value = 0.9
+has_strait = true
+strait_name = "Strait of Malacca"
+
+[[sea_zones]]
+id = "east_china_sea"
+name = "East China Sea"
+adjacent_zones = ["south_china_sea", "philippine_sea"]
+strategic_value = 0.75
+has_strait = false
+
+[[sea_zones]]
+id = "philippine_sea"
+name = "Philippine Sea"
+adjacent_zones = ["south_china_sea", "east_china_sea", "north_pacific"]
+strategic_value = 0.75
+has_strait = false
+
+[[sea_zones]]
+id = "west_africa_coast"
+name = "West Africa Coast"
+adjacent_zones = ["north_atlantic", "gulf_of_guinea", "south_atlantic"]
+strategic_value = 0.8
+has_strait = false
+
+[[sea_zones]]
+id = "gulf_of_guinea"
+name = "Gulf of Guinea"
+adjacent_zones = ["west_africa_coast", "south_atlantic"]
+strategic_value = 0.85
+has_strait = false
+
+[[sea_zones]]
+id = "south_africa_cape"
+name = "Cape of Good Hope"
+adjacent_zones = ["south_atlantic", "indian_ocean_west", "east_africa_coast"]
+strategic_value = 1.0
+has_strait = false
+
+[[sea_zones]]
+id = "east_africa_coast"
+name = "East Africa Coast"
+adjacent_zones = ["indian_ocean_west", "south_africa_cape"]
+strategic_value = 0.7
+has_strait = false
+
+[[sea_zones]]
+id = "caribbean_sea"
+name = "Caribbean Sea"
+adjacent_zones = ["gulf_of_mexico", "north_atlantic", "south_atlantic"]
+strategic_value = 1.0
+has_strait = false
+
+[[sea_zones]]
+id = "gulf_of_mexico"
+name = "Gulf of Mexico"
+adjacent_zones = ["caribbean_sea", "north_atlantic"]
+strategic_value = 0.8
+has_strait = false
+
+[[sea_zones]]
+id = "north_atlantic"
+name = "North Atlantic"
+adjacent_zones = ["english_channel", "north_sea", "bay_of_biscay", "caribbean_sea", "gulf_of_mexico", "west_africa_coast", "south_atlantic", "hudson_bay"]
+strategic_value = 1.0
+has_strait = false
+
+[[sea_zones]]
+id = "south_atlantic"
+name = "South Atlantic"
+adjacent_zones = ["north_atlantic", "caribbean_sea", "west_africa_coast", "gulf_of_guinea", "south_africa_cape"]
+strategic_value = 0.9
+has_strait = false
+
+[[sea_zones]]
+id = "north_pacific"
+name = "North Pacific"
+adjacent_zones = ["philippine_sea", "south_pacific"]
+strategic_value = 0.5
+has_strait = false
+
+[[sea_zones]]
+id = "south_pacific"
+name = "South Pacific"
+adjacent_zones = ["north_pacific"]
+strategic_value = 0.4
+has_strait = false
+
+[[sea_zones]]
+id = "hudson_bay"
+name = "Hudson Bay"
+adjacent_zones = ["north_atlantic"]
+strategic_value = 0.6
+has_strait = false
+
+[[sea_zones]]
+id = "arctic_ocean"
+name = "Arctic Ocean"
+adjacent_zones = ["north_atlantic", "north_sea", "hudson_bay"]
+strategic_value = 0.2
+has_strait = false

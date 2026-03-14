@@ -1,0 +1,323 @@
+[[provinces]]
+id = "barbados"
+name = "Barbados"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.60
+grievance = 0.35
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "sugar"
+output = 4
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Free Colony of Barbados"
+transformation_type = "colonial_independence"
+key_triggers = ["grievance > 0.7", "enlightenment > 0.4", "england_distracted"]
+
+[[provinces]]
+id = "jamaica"
+name = "Jamaica"
+subregion = "Caribbean"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.55
+grievance = 0.40
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "sugar"
+output = 5
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Jamaica"
+transformation_type = "colonial_independence"
+key_triggers = ["grievance > 0.75", "slave_revolt"]
+
+[[provinces]]
+id = "saint_domingue"
+name = "Saint-Domingue"
+subregion = "Caribbean"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea"]
+controller = "france"
+governance = "crown_colony"
+population = 3
+development = 3
+loyalty = 0.45
+grievance = 0.55
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "sugar"
+output = 5
+
+[[provinces.resources]]
+good = "coffee"
+output = 3
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Republic of Haiti"
+transformation_type = "republican_revolution"
+key_triggers = ["slave_revolt", "enlightenment > 0.3", "france_weakened"]
+
+[[provinces]]
+id = "cuba"
+name = "Cuba"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "gulf_of_mexico"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.65
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "sugar"
+output = 3
+
+[[provinces.resources]]
+good = "tobacco"
+output = 3
+
+[[provinces]]
+id = "virginia"
+name = "Virginia"
+subregion = "North America"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "england"
+governance = "charter_colony"
+population = 2
+development = 2
+loyalty = 0.70
+grievance = 0.25
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "tobacco"
+output = 4
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Commonwealth of Virginia"
+transformation_type = "colonial_independence"
+key_triggers = ["taxation_without_representation", "enlightenment > 0.5", "grievance > 0.65"]
+
+[[provinces]]
+id = "massachusetts"
+name = "Massachusetts"
+subregion = "North America"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "england"
+governance = "charter_colony"
+population = 2
+development = 3
+loyalty = 0.65
+grievance = 0.30
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of New England"
+transformation_type = "colonial_independence"
+key_triggers = ["stamp_act_crisis", "enlightenment > 0.55", "grievance > 0.60"]
+
+[[provinces]]
+id = "new_france"
+name = "New France (Québec)"
+subregion = "North America"
+terrain = "forest"
+climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "france"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.75
+grievance = 0.18
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "furs"
+output = 5
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Nation of Québec"
+transformation_type = "colonial_independence"
+key_triggers = ["france_loses_war", "grievance > 0.70"]
+
+[[provinces]]
+id = "mexico_city"
+name = "New Spain (Mexico)"
+subregion = "Central America"
+terrain = "hills"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["gulf_of_mexico"]
+controller = "spain"
+governance = "crown_colony"
+population = 4
+development = 4
+loyalty = 0.65
+grievance = 0.30
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 5
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Mexican Empire"
+transformation_type = "colonial_independence"
+key_triggers = ["spain_weakened", "creole_grievance > 0.6", "enlightenment > 0.45"]
+
+[[provinces]]
+id = "lima"
+name = "Peru (Lima)"
+subregion = "South America"
+terrain = "mountains"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "spain"
+governance = "crown_colony"
+population = 3
+development = 4
+loyalty = 0.62
+grievance = 0.35
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 5
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Peru"
+transformation_type = "colonial_independence"
+key_triggers = ["spain_weakened", "grievance > 0.65"]
+
+[[provinces]]
+id = "rio_de_janeiro"
+name = "Brazil (Rio)"
+subregion = "South America"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_atlantic"]
+controller = "portugal"
+governance = "crown_colony"
+population = 3
+development = 3
+loyalty = 0.68
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "sugar"
+output = 4
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 3
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 4
+
+[[provinces.emerging_nations]]
+name = "Empire of Brazil"
+transformation_type = "colonial_independence"
+key_triggers = ["portugal_weakened", "grievance > 0.60"]
+
+[[provinces]]
+id = "onondaga"
+name = "Haudenosaunee Heartland"
+subregion = "North America"
+terrain = "forest"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "iroquois"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.90
+grievance = 0.10
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "furs"
+output = 3

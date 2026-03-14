@@ -1,0 +1,122 @@
+# Conditional events: fire when systemic conditions are met.
+# These produce emergent history — the American Revolution at grievance > 0.7,
+# not in 1776.
+
+[[events]]
+id = "colonial_tax_revolt"
+title = "Colonial Tax Revolt"
+description = "Colonists in a heavily taxed province refuse to pay and take up arms."
+repeatable = true
+
+[events.trigger]
+type = "and"
+conditions = [
+    { type = "province_grievance_above", province_id = "virginia", threshold = 0.65 },
+    { type = "province_enlightenment_above", province_id = "virginia", threshold = 0.40 },
+]
+
+[[events.effect]]
+type = "modify_loyalty"
+province_id = "virginia"
+delta = -0.15
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "virginia"
+delta = 0.10
+
+[[events.effect]]
+type = "log_message"
+message = "Tax revolt in Virginia: colonial militia harasses royal tax collectors."
+
+[[events]]
+id = "slave_revolt_saint_domingue"
+title = "Slave Uprising in Saint-Domingue"
+description = "Enslaved people in Saint-Domingue rise against their masters."
+repeatable = false
+
+[events.trigger]
+type = "and"
+conditions = [
+    { type = "province_grievance_above", province_id = "saint_domingue", threshold = 0.70 },
+    { type = "province_enlightenment_above", province_id = "saint_domingue", threshold = 0.25 },
+]
+
+[[events.effect]]
+type = "modify_loyalty"
+province_id = "saint_domingue"
+delta = -0.30
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "france"
+delta = -0.10
+
+[[events.effect]]
+type = "log_message"
+message = "The enslaved population of Saint-Domingue has risen in the largest slave revolt in history."
+
+[[events]]
+id = "voc_financial_crisis"
+title = "VOC Financial Crisis"
+description = "The Dutch East India Company's debts mount and corruption undermines its foundations."
+repeatable = false
+
+[events.trigger]
+type = "faction_treasury_below"
+faction_id = "voc"
+threshold = 200.0
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "voc"
+delta = -0.20
+
+[[events.effect]]
+type = "log_message"
+message = "The VOC is in financial crisis. Shareholders demand reform; the Company's monopoly is questioned."
+
+[[events]]
+id = "enlightenment_breakthrough"
+title = "Age of Reason Takes Hold"
+description = "Enlightenment ideas have spread far enough to begin reshaping political discourse."
+repeatable = false
+
+[events.trigger]
+type = "province_enlightenment_above"
+province_id = "paris"
+threshold = 0.50
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "france"
+delta = -0.05
+
+[[events.effect]]
+type = "log_message"
+message = "The philosophes of Paris dominate intellectual life. Voltaire, Rousseau, and Montesquieu reshape how Europeans think about power and rights."
+
+[[events]]
+id = "mughal_fragmentation"
+title = "Mughal Imperial Fragmentation"
+description = "The death of Aurangzeb triggers a succession struggle and provincial breakaway."
+repeatable = false
+
+[events.trigger]
+type = "faction_stability_below"
+faction_id = "mughal"
+threshold = 0.40
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "calcutta"
+delta = 0.20
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "madras"
+delta = 0.15
+
+[[events.effect]]
+type = "log_message"
+message = "The Mughal empire fractures. Regional governors declare de facto independence; European companies eye the chaos."

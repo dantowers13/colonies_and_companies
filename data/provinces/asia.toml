@@ -1,0 +1,305 @@
+[[provinces]]
+id = "delhi"
+name = "Delhi"
+subregion = "North India"
+terrain = "plains"
+climate = "monsoon"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 5
+development = 5
+loyalty = 0.78
+grievance = 0.15
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "cotton"
+output = 4
+
+[[provinces.resources]]
+good = "textiles"
+output = 5
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces]]
+id = "surat"
+name = "Surat"
+subregion = "Gujarat"
+terrain = "coast"
+climate = "monsoon"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea"]
+controller = "mughal"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.72
+grievance = 0.18
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "cotton"
+output = 4
+
+[[provinces.resources]]
+good = "textiles"
+output = 4
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces]]
+id = "madras"
+name = "Madras (Coromandel)"
+subregion = "South India"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_bengal"]
+controller = "england"
+governance = "trading_post"
+population = 3
+development = 3
+loyalty = 0.60
+grievance = 0.30
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "textiles"
+output = 4
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Mysore"
+transformation_type = "national_liberation"
+key_triggers = ["mughal_collapse", "grievance > 0.60", "local_military_strength"]
+
+[[provinces]]
+id = "calcutta"
+name = "Bengal (Calcutta)"
+subregion = "Bengal"
+terrain = "plains"
+climate = "monsoon"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_bengal"]
+controller = "mughal"
+governance = "vassal_tributary"
+population = 4
+development = 4
+loyalty = 0.65
+grievance = 0.28
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "cotton"
+output = 4
+
+[[provinces.resources]]
+good = "textiles"
+output = 4
+
+[[provinces.resources]]
+good = "silk"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Nawabate of Bengal"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["mughal_collapse", "turn > 40"]
+
+[[provinces]]
+id = "batavia"
+name = "Batavia (Java)"
+subregion = "East Indies"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "indian_ocean_east"]
+controller = "voc"
+governance = "company_territory"
+population = 3
+development = 3
+loyalty = 0.55
+grievance = 0.42
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "spices"
+output = 5
+
+[[provinces.resources]]
+good = "sugar"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Java"
+transformation_type = "company_breakaway"
+key_triggers = ["voc_bankruptcy", "grievance > 0.70"]
+
+[[provinces]]
+id = "malacca"
+name = "Malacca"
+subregion = "Southeast Asia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "bay_of_bengal"]
+controller = "netherlands"
+governance = "trading_post"
+population = 2
+development = 3
+loyalty = 0.60
+grievance = 0.30
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "spices"
+output = 4
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces]]
+id = "canton"
+name = "Canton (Guangzhou)"
+subregion = "South China"
+terrain = "coast"
+climate = "monsoon"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "qing"
+governance = "core_territory"
+population = 5
+development = 4
+loyalty = 0.88
+grievance = 0.05
+dominant_faith = "confucian"
+
+[[provinces.resources]]
+good = "silk"
+output = 4
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 5
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 4
+
+[[provinces]]
+id = "beijing"
+name = "Beijing"
+subregion = "North China"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 5
+development = 5
+loyalty = 0.90
+grievance = 0.05
+dominant_faith = "confucian"
+
+[[provinces.resources]]
+good = "grain"
+output = 4
+
+[[provinces.resources]]
+good = "silk"
+output = 3
+
+[[provinces]]
+id = "edo"
+name = "Edo (Tokyo)"
+subregion = "Japan"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_china_sea"]
+controller = "tokugawa"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.92
+grievance = 0.03
+dominant_faith = "confucian"
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces]]
+id = "isfahan"
+name = "Isfahan"
+subregion = "Persia"
+terrain = "plains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.82
+grievance = 0.12
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "silk"
+output = 4
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces]]
+id = "hormuz"
+name = "Hormuz"
+subregion = "Persian Gulf"
+terrain = "coast"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["persian_gulf", "arabian_sea"]
+controller = "safavid"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.75
+grievance = 0.15
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "spices"
+output = 3
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3

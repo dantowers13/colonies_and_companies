@@ -1,0 +1,123 @@
+# Flavour events: semi-random, weighted by conditions, add texture and narrative.
+# chance = probability per tick when trigger conditions are met.
+
+[[events]]
+id = "pirate_raid_caribbean"
+title = "Pirates Raid the Spanish Main"
+description = "Buccaneers based in Tortuga strike a Spanish treasure fleet."
+chance = 0.08
+repeatable = true
+
+[events.trigger]
+type = "turn_range"
+min_tick = 0
+max_tick = 160
+
+[[events.effect]]
+type = "modify_treasury"
+faction_id = "spain"
+delta = -80.0
+
+[[events.effect]]
+type = "log_message"
+message = "Pirates have seized a Spanish treasure galleon in the Caribbean. Gold lost."
+
+[[events]]
+id = "good_harvest"
+title = "Exceptional Harvest"
+description = "Favourable weather produces a bumper grain crop."
+chance = 0.10
+repeatable = true
+
+[events.trigger]
+type = "turn_range"
+min_tick = 0
+max_tick = 9999
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "france"
+delta = 0.03
+
+[[events.effect]]
+type = "log_message"
+message = "An excellent harvest has boosted granary stocks and popular contentment."
+
+[[events]]
+id = "enlightenment_pamphlet"
+title = "Seditious Pamphlet Published"
+description = "A radical pamphlet challenges the divine right of kings."
+chance = 0.05
+repeatable = true
+
+[events.trigger]
+type = "province_enlightenment_above"
+province_id = "london"
+threshold = 0.30
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "london"
+delta = 0.03
+
+[[events.effect]]
+type = "log_message"
+message = "A pamphlet decrying royal tyranny circulates in coffee houses. Authorities are alarmed."
+
+[[events]]
+id = "missionary_conversion"
+title = "Successful Mission Established"
+description = "Catholic missionaries convert a significant population in a colonial province."
+chance = 0.06
+repeatable = true
+
+[events.trigger]
+type = "province_grievance_above"
+province_id = "mexico_city"
+threshold = 0.10
+
+[[events.effect]]
+type = "modify_loyalty"
+province_id = "mexico_city"
+delta = 0.04
+
+[[events.effect]]
+type = "log_message"
+message = "A new mission has been established, winning converts and extending colonial influence."
+
+[[events]]
+id = "trade_wind_discovery"
+title = "Improved Navigation Technique"
+description = "Ship captains chart new routes, reducing voyage times."
+chance = 0.03
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 40
+max_tick = 200
+
+[[events.effect]]
+type = "log_message"
+message = "New charts and navigation techniques have cut voyage times across major sea lanes."
+
+[[events]]
+id = "bank_of_england_founding"
+title = "National Bank Founded"
+description = "England establishes a national bank, transforming its ability to fund wars."
+chance = 0.80
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 52    # ~1693
+max_tick = 68    # ~1697
+
+[[events.effect]]
+type = "modify_treasury"
+faction_id = "england"
+delta = 400.0
+
+[[events.effect]]
+type = "log_message"
+message = "The Bank of England is founded. England can now fund wars with unprecedented efficiency."
