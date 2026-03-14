@@ -63,7 +63,7 @@ impl GovernmentType {
 // ── Domestic factions ─────────────────────────────────────────────────────────
 
 /// The internal power blocs within a government.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum DomesticGroup {
     Aristocracy,

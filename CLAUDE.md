@@ -1,0 +1,205 @@
+# 18th Century Grand Strategy Game — Claude Code Context
+
+## Project Overview
+
+An 18th century grand strategy game (1680–1820) — a spiritual successor to Empire: Total War with far deeper simulation. The player governs any nation on Earth, from the great European empires to indigenous confederacies, colonial breakaways, and pirate factions. The game models the rise and fall of colonial empires through interconnected economic, political, and cultural systems.
+
+**Architecture:** Rust simulation engine + Godot 4 frontend via GDExtension. The Rust engine is a library with a clean API that can run headless (CLI/tests) or be called from Godot.
+
+**Current Phase:** Phase 1 — building the simulation kernel in pure Rust. No visuals yet. The goal is a headless simulation that produces plausible alternate histories when run for 280+ turns.
+
+## Core Design Pillars
+
+1. **The Colonial Century** — mercantilism drives colonisation, colonisation generates wealth and grievance, Enlightenment ideas arm grievance with philosophy, revolution breaks empires apart
+2. **Historical Honesty** — slavery, exploitation, and resistance modelled as systemic forces, never sanitised
+3. **Emergent History** — events triggered by conditions, not scripted dates (American Revolution happens when colonial grievance + Enlightenment + trigger align, not in 1776)
+4. **Every Perspective** — playable factions from every continent; same systems model British expansion and Cherokee survival
+5. **Deep Simulation, Accessible Interface** — complex systems beneath clean presentation
+
+## Design Data Files
+
+All design data lives in the `design/` directory as Excel spreadsheets:
+
+### master_provinces_1680.xlsx
+- **282 provinces** across all continents
+- Columns: ID, Name, Subregion, Owner (1680), Governance Type, Capital, Terrain, Climate, Coastline, Port, Key Resources, Religion, Population Tier (1-5), Development Tier (1-5), Notes, Emerging Nation(s), Transformation Type, Key Triggers
+- Tabs: "All Provinces — Master", "Global Summary", "By Owner"
+- 111 unique political entities, 19 "Frontier" provinces (ungoverned), 1 pirate base (Tortuga)
+- Governance types: Core territory, Crown colony, Charter colony, Trading post, Company territory, Vassal/tributary
+
+### adjacency_graph_1680.xlsx
+- **28 sea zones** with inter-zone connections and strategic significance
+- **156 coastal access entries** mapping provinces to sea zones (some provinces access multiple zones)
+- **457 land borders** with terrain types: Open, Mountain, River, Desert, Jungle, Fortified
+- **39 river connections** (Rhine, Danube, Ganges, Yangtze, Mississippi, Nile, Volga, etc.)
+- **12 straits** (Bosphorus, Sound, Dover, Gibraltar, Malacca, Hormuz, etc.) — blockade-able chokepoints
+- Sea zones: any two ports in the same zone can trade/move between each other; zones connect to adjacent zones for longer voyages
+
+### economic_simulation_1680.xlsx
+- **14 trade goods**: Sugar, Tobacco, Cotton, Silk, Spices, Tea & Coffee, Precious Metals, Textiles (Manufactured), Grain, Timber & Naval Stores, Furs, Enslaved People, Iron & Armaments, Porcelain & Luxury Goods
+- **101 production entries** mapping provinces to goods with output levels (1-5)
+- **45 demand centre entries** by region and good
+- **Market mechanics sheet** describing: automatic price-driven trade flow, policy levers (tariffs, navigation acts, manufacturing bans, monopoly charters, embargoes), smuggling, the mercantilist-to-free-trade spectrum
+- **15 historical trade patterns** that should emerge from the simulation (triangular trade, Baltic grain, Canton trade, Manila galleon, etc.)
+
+### game_design_document.docx
+- Vision and pillars, campaign structure, all 8 core systems described at high level
+- Slightly out of date — the spreadsheets contain more recent and detailed design work
+
+## Campaign Structure
+
+- **Timeframe:** 1680–1820 (140 years)
+- **Two speeds:** Standard (6-month turns, ~280 total) or Detailed (seasonal/3-month turns, ~560 total)
+- **Internally always seasonal ticks** — Standard mode bundles two ticks per player turn
+- **Factions:** ~30-40 playable, from major European powers to indigenous nations to pirates
+- **Battles:** Abstract/auto-resolved with strategic choices (aggressive assault, cautious, flanking, defensive, siege, avoid battle). Narrative reports describe outcomes.
+
+## Key Systems to Implement
+
+### 1. Province & Map Model
+- Province struct with static geography (terrain, climate, resources, adjacency) and dynamic state (population, development, loyalty, grievance, Enlightenment penetration, religious composition)
+- Two-layer model: geographic province (immutable) + political control (mutable)
+- Governance types affect tax efficiency, autonomy, loyalty dynamics
+
+### 2. Economic Simulation
+- Goods produced per province based on resources, population, development, labour
+- Automatic market flow: goods seek highest-price markets along cheapest routes
+- Distance penalty increases cost (sea cheaper than land; rivers reduce penalty; mountains/desert increase it)
+- Player policy levers redirect trade flows (tariffs, navigation acts, monopolies, embargoes)
+- Smuggling is automatic when tariffs are high
+- State finance: revenue (taxes, customs, colonial remittances) vs expenditure (military, navy, administration, debt servicing)
+- Bankruptcy is a legitimate game state with severe consequences
+
+### 3. Colonial Dynamics
+- Colonies progress: exploration → exploitation → maturation → crisis → resolution
+- Loyalty and grievance tracked per province
+- Chartered companies form organically, grow autonomous, can break away
+- Slavery as an economic/demographic system with resistance, abolition, and revolt mechanics
+- Enslaved People as a trade good with unique stability consequences in destination provinces
+
+### 4. The Enlightenment
+- Ideas spread via contagion model along trade routes, through universities, diplomatic contacts
+- Player can encourage (universities, free press) or suppress (censorship) but can't fully control
+- High Enlightenment = more productive but harder to govern autocratically
+- Non-European intellectual traditions interact with European Enlightenment ideas
+
+### 5. Military
+- Army composition (line infantry, cavalry, artillery, militia, irregulars) recruited from provinces
+- Logistics and attrition: supply state determines army health; scorched earth emerges from supply model
+- Fortifications (Vauban star forts) make provinces very hard to capture
+- Battle resolution considers: strength, composition, general, terrain, supply, morale, weather + randomness
+- Narrative battle reports
+
+### 6. Diplomacy
+- Balance of power: AI coalitions form against dominant powers
+- Congress system for ending major wars
+- Actions: alliance, subsidy treaty, trade agreement, guarantee, royal marriage, colonial treaty, casus belli
+- Diplomatic reputation tracks treaty-keeping behaviour
+
+### 7. Internal Politics
+- Government types (absolute monarchy, constitutional monarchy, republic, tribal confederacy, etc.)
+- Domestic factions (aristocracy, bourgeoisie, clergy, military, colonial interest, reformers, radicals)
+- Policy decisions shift faction balance; unhappy factions cause obstruction or revolution
+
+### 8. Religion
+- Religious demographics per province
+- Tolerance policies interact with Enlightenment
+- Missionary activity in colonies
+- Religious casus belli become less common as Enlightenment progresses
+
+### 9. Events
+- Hard anchors: structural events on roughly historical schedules (Spanish Habsburg extinction)
+- Conditional triggers: events fire when conditions met (colonial independence crisis, revolution)
+- Flavour events: semi-random, weighted by conditions, add texture
+
+## Emerging Nation / Revolt System
+
+Every province has:
+- **Emerging Nation(s):** what it could become (e.g., "Republic of Haiti", "Kingdom of Greece", "Ashanti Empire")
+- **Transformation Type:** Colonial independence, National liberation, Republican revolution, Frontier consolidation, Separatist fragmentation, Company breakaway, Conquest, Succession crisis, etc.
+- **Key Triggers:** conditions that produce the transformation
+
+The same loyalty/autonomy mechanics drive colonial revolt, company breakaway, and national liberation — different flavours of subordinate entities outgrowing their masters.
+
+## Technical Priorities
+
+1. **Data model:** Rust structs for Province, Faction, Army, TradeGood, SeaZone, etc.
+2. **Data loading:** Parse the Excel design data into Rust structs (or convert to JSON/TOML first)
+3. **Turn loop:** Seasonal tick advancing the simulation
+4. **Economic engine:** Production → trade flow → prices → state revenue
+5. **Basic diplomacy:** Alliances, wars, peace
+6. **Military:** Army movement, supply, battle resolution
+7. **Colonial dynamics:** Loyalty/grievance, independence triggers
+8. **Enlightenment:** Idea spread model
+9. **Events:** Conditional trigger system
+10. **CLI interface:** Text-based interaction for testing
+
+## Data Format Recommendation
+
+Convert the Excel design data to **TOML or JSON** data files that the Rust engine loads at startup. This makes the game data-driven and moddable from day one. Suggested structure:
+
+```
+data/
+  provinces/
+    europe.toml
+    africa.toml
+    americas.toml
+    ...
+  goods.toml
+  sea_zones.toml
+  adjacency.toml
+  factions.toml
+  events/
+    hard_anchors.toml
+    conditional_triggers.toml
+    flavour.toml
+```
+
+## Rust Crate Structure (suggested)
+
+```
+src/
+  lib.rs              — public API for Godot integration
+  main.rs             — CLI runner for headless simulation
+  model/
+    province.rs       — Province, Terrain, Climate, Resources
+    faction.rs        — Faction, Government, DomesticFactions
+    economy.rs        — TradeGood, Market, TradeRoute, Production
+    military.rs       — Army, Unit, Battle, Supply
+    diplomacy.rs      — Treaty, Alliance, War, Congress
+    religion.rs       — Faith, ReligiousDemographics
+    enlightenment.rs  — Idea, IdeaSpread, EnlightenmentLevel
+    population.rs     — Demographics, SocialClass, Migration
+  simulation/
+    turn.rs           — Turn loop, seasonal tick
+    trade.rs          — Market flow algorithm
+    combat.rs         — Battle resolution
+    events.rs         — Event trigger evaluation
+    colonial.rs       — Loyalty/grievance, independence
+    ai.rs             — AI decision-making
+  data/
+    loader.rs         — Parse TOML/JSON data files
+    validation.rs     — Validate loaded data integrity
+```
+
+## What to Build First
+
+**Minimum viable simulation (Phase 1 target):**
+1. Load province data, adjacency graph, and trade goods from data files
+2. Implement turn loop with seasonal ticks
+3. Economic engine: production → automatic trade flow → prices → state revenue/expenditure
+4. Basic military: army stacks, movement along adjacency graph, simple battle resolution
+5. Basic diplomacy: war/peace, alliances
+6. Colonial loyalty/grievance accumulation
+7. Simple Enlightenment spread (contagion along trade routes)
+8. Conditional event triggers (at least: colonial independence crisis, revolution)
+9. CLI interface to issue commands and view state
+10. Run a full 280-turn campaign headless and evaluate whether the output is historically plausible
+
+## Style Notes
+
+- Prioritise correctness and clean APIs over premature optimisation
+- Use Rust's type system to prevent invalid states (e.g., a landlocked province can't have a port)
+- Serialise game state for save/load from the start
+- Write tests against historical expectations (e.g., "if no player intervention, Ashanti should usually dominate the Gold Coast by ~1710")
+- The simulation should be deterministic given the same random seed, for reproducibility

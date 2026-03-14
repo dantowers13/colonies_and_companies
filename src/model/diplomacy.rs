@@ -123,10 +123,11 @@ impl DiplomacyState {
         if a <= b { (a.clone(), b.clone()) } else { (b.clone(), a.clone()) }
     }
 
-    pub fn relation(&self, a: &FactionId, b: &FactionId) -> &Relation {
+    pub fn relation(&self, a: &FactionId, b: &FactionId) -> Relation {
         self.relations
             .get(&Self::relation_key(a, b))
-            .unwrap_or(&Relation { opinion: 0, status: RelationStatus::Neutral, active_treaties: vec![] })
+            .cloned()
+            .unwrap_or_default()
     }
 
     pub fn are_at_war(&self, a: &FactionId, b: &FactionId) -> bool {

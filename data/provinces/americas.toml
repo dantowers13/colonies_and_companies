@@ -80,7 +80,7 @@ good = "sugar"
 output = 5
 
 [[provinces.resources]]
-good = "coffee"
+good = "tea_and_coffee"
 output = 3
 
 [[provinces.resources]]

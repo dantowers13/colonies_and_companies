@@ -291,3 +291,33 @@ output = 1
 name = "Ethiopian Empire (Unified)"
 transformation_type = "frontier_consolidation"
 key_triggers = ["zemene_mesafint_ends", "strong_emperor"]
+
+[[provinces]]
+id = "kumasi"
+name = "Kumasi"
+subregion = "West Africa"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ashanti"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.90
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Ashanti Empire"
+transformation_type = "frontier_consolidation"
+key_triggers = ["ashanti_expansion", "turn > 20"]
