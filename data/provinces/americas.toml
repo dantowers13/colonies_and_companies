@@ -321,3 +321,150 @@ dominant_faith = "animist"
 [[provinces.resources]]
 good = "furs"
 output = 3
+
+# ── Tobago (Courland colony) ──────────────────────────────────────────────────
+
+[[provinces]]
+id = "tobago"
+name = "Tobago"
+subregion = "Caribbean"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea"]
+controller = "courland"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.60
+grievance = 0.25
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Free Colony of Tobago"
+transformation_type = "colonial_independence"
+key_triggers = ["courland_collapses", "grievance > 0.60"]
+
+# ── Araucania (Mapuche) ───────────────────────────────────────────────────────
+
+[[provinces]]
+id = "araucania"
+name = "Araucania"
+subregion = "South America"
+terrain = "forest"
+climate = "temperate"
+has_coastline = true
+has_port = false
+sea_zone_access = ["south_pacific"]
+controller = "mapuche"
+governance = "core_territory"
+population = 2
+development = 1
+loyalty = 0.92
+grievance = 0.05
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Nation of Araucania"
+transformation_type = "frontier_consolidation"
+key_triggers = ["spanish_expelled", "mapuche_expansion"]
+
+# ── Cherokee heartland ────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "chota"
+name = "Overhill Cherokee (Chota)"
+subregion = "North America"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "cherokee"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.88
+grievance = 0.10
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "furs"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Cherokee Nation (Sovereign)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["european_retreat", "cherokee_confederation"]
+
+# ── Muscogee (Creek) Confederacy ──────────────────────────────────────────────
+
+[[provinces]]
+id = "coweta"
+name = "Coweta (Creek Heartland)"
+subregion = "North America"
+terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "creek"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.85
+grievance = 0.12
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "furs"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Muscogee Nation (Sovereign)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["european_retreat", "creek_unification"]
+
+# ── Tortuga (Pirate Republic) ─────────────────────────────────────────────────
+
+[[provinces]]
+id = "tortuga"
+name = "Tortuga"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea"]
+controller = "pirate_republic"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.70
+grievance = 0.10
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "tobacco"
+output = 1

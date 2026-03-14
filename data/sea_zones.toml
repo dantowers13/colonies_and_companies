@@ -201,3 +201,17 @@ name = "Arctic Ocean"
 adjacent_zones = ["north_atlantic", "north_sea", "hudson_bay"]
 strategic_value = 0.2
 has_strait = false
+
+[[sea_zones]]
+id = "irish_sea"
+name = "Irish Sea"
+adjacent_zones = ["north_atlantic", "english_channel", "north_sea"]
+strategic_value = 0.7
+has_strait = false
+
+[[sea_zones]]
+id = "adriatic_sea"
+name = "Adriatic Sea"
+adjacent_zones = ["eastern_mediterranean", "western_mediterranean"]
+strategic_value = 0.75
+has_strait = false

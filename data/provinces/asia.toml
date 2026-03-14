@@ -303,3 +303,121 @@ output = 3
 [[provinces.resources]]
 good = "porcelain_and_luxury_goods"
 output = 3
+
+# ── Sultanate of Oman ─────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "muscat"
+name = "Muscat"
+subregion = "Arabian Peninsula"
+terrain = "coast"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "persian_gulf"]
+controller = "oman"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.82
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 1
+
+[[provinces]]
+id = "zanzibar"
+name = "Zanzibar"
+subregion = "East Africa"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_africa_coast", "indian_ocean_west"]
+controller = "oman"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.65
+grievance = 0.28
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "spices"
+output = 4
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Zanzibar Sultanate"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["oman_weakened", "turn > 200"]
+
+# ── Maratha Confederacy ───────────────────────────────────────────────────────
+
+[[provinces]]
+id = "poona"
+name = "Poona (Pune)"
+subregion = "West India"
+terrain = "hills"
+climate = "monsoon"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "maratha"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.85
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Maratha Empire"
+transformation_type = "frontier_consolidation"
+key_triggers = ["mughal_weakened", "maratha_expansion", "turn > 40"]
+
+[[provinces]]
+id = "raigad"
+name = "Raigad Fort (Konkan)"
+subregion = "West India"
+terrain = "coast"
+climate = "monsoon"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea"]
+controller = "maratha"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.88
+grievance = 0.06
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "cotton"
+output = 3
+
+[[provinces.resources]]
+good = "spices"
+output = 1

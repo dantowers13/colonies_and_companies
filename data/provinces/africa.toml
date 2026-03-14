@@ -175,3 +175,119 @@ output = 2
 [[provinces.resources]]
 good = "spices"
 output = 1
+
+# ── Morocco ───────────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "meknes"
+name = "Meknes"
+subregion = "North Africa"
+terrain = "plains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean"]
+controller = "morocco"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.80
+grievance = 0.10
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 1
+
+[[provinces]]
+id = "sallee"
+name = "Sale (Barbary Coast)"
+subregion = "North Africa"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "north_atlantic"]
+controller = "morocco"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.70
+grievance = 0.15
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 2
+
+# ── Kingdom of Kongo ──────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "mbanza_kongo"
+name = "Mbanza Kongo (Sao Salvador)"
+subregion = "Central Africa"
+terrain = "hills"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kongo"
+governance = "core_territory"
+population = 3
+development = 2
+loyalty = 0.72
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Kongo (Restored)"
+transformation_type = "national_liberation"
+key_triggers = ["portuguese_expelled", "kongolese_unity"]
+
+# ── Abyssinia (Ethiopia) ──────────────────────────────────────────────────────
+
+[[provinces]]
+id = "gondar"
+name = "Gondar"
+subregion = "East Africa"
+terrain = "hills"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ethiopia"
+governance = "core_territory"
+population = 3
+development = 2
+loyalty = 0.78
+grievance = 0.12
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Ethiopian Empire (Unified)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["zemene_mesafint_ends", "strong_emperor"]

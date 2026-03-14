@@ -231,3 +231,328 @@ stability = 0.70
 prestige = 0.70
 manpower = 15000
 naval_manpower = 20000
+
+[[factions]]
+id = "scotland"
+name = "Kingdom of Scotland"
+adjective = "Scottish"
+government_type = "constitutional_monarchy"
+capital = "edinburgh"
+treasury = 120.0
+debt = 40.0
+stability = 0.65
+prestige = 0.55
+manpower = 15000
+naval_manpower = 3000
+
+[[factions]]
+id = "ireland"
+name = "Kingdom of Ireland"
+adjective = "Irish"
+government_type = "tribal_confederacy"
+capital = "dublin"
+treasury = 60.0
+debt = 0.0
+stability = 0.50
+prestige = 0.40
+manpower = 12000
+naval_manpower = 500
+
+[[factions]]
+id = "isle_of_man"
+name = "Lordship of Man"
+adjective = "Manx"
+government_type = "constitutional_monarchy"
+capital = "castletown"
+treasury = 35.0
+debt = 0.0
+stability = 0.80
+prestige = 0.35
+manpower = 1200
+naval_manpower = 800
+
+[[factions]]
+id = "andorra"
+name = "Principality of Andorra"
+adjective = "Andorran"
+government_type = "tribal_confederacy"
+capital = "andorra_la_vella"
+treasury = 15.0
+debt = 0.0
+stability = 0.88
+prestige = 0.30
+manpower = 500
+naval_manpower = 0
+
+[[factions]]
+id = "malta"
+name = "Order of Saint John (Malta)"
+adjective = "Maltese"
+government_type = "theocratic_state"
+capital = "valletta"
+treasury = 350.0
+debt = 0.0
+stability = 0.85
+prestige = 0.75
+manpower = 8000
+naval_manpower = 6000
+
+[[factions]]
+id = "ragusa"
+name = "Republic of Ragusa"
+adjective = "Ragusan"
+government_type = "merchant_republic"
+capital = "ragusa"
+treasury = 400.0
+debt = 30.0
+stability = 0.82
+prestige = 0.65
+manpower = 4000
+naval_manpower = 5000
+
+[[factions]]
+id = "venice"
+name = "Republic of Venice"
+adjective = "Venetian"
+government_type = "merchant_republic"
+capital = "venice"
+treasury = 700.0
+debt = 200.0
+stability = 0.70
+prestige = 0.75
+manpower = 18000
+naval_manpower = 20000
+
+[[factions]]
+id = "genoa"
+name = "Republic of Genoa"
+adjective = "Genoese"
+government_type = "merchant_republic"
+capital = "genoa"
+treasury = 500.0
+debt = 150.0
+stability = 0.68
+prestige = 0.60
+manpower = 10000
+naval_manpower = 12000
+
+[[factions]]
+id = "papal_states"
+name = "Papal States"
+adjective = "Papal"
+government_type = "theocratic_state"
+capital = "rome"
+treasury = 450.0
+debt = 80.0
+stability = 0.72
+prestige = 0.90
+manpower = 12000
+naval_manpower = 2000
+
+[[factions]]
+id = "savoy"
+name = "Duchy of Savoy"
+adjective = "Savoyard"
+government_type = "absolute_monarchy"
+capital = "turin"
+treasury = 200.0
+debt = 50.0
+stability = 0.72
+prestige = 0.55
+manpower = 14000
+naval_manpower = 2000
+
+[[factions]]
+id = "monaco"
+name = "Principality of Monaco"
+adjective = "Monégasque"
+government_type = "absolute_monarchy"
+capital = "monaco"
+treasury = 80.0
+debt = 0.0
+stability = 0.85
+prestige = 0.40
+manpower = 400
+naval_manpower = 200
+
+[[factions]]
+id = "san_marino"
+name = "Most Serene Republic of San Marino"
+adjective = "Sammarinese"
+government_type = "republic"
+capital = "san_marino"
+treasury = 25.0
+debt = 0.0
+stability = 0.92
+prestige = 0.45
+manpower = 900
+naval_manpower = 0
+
+[[factions]]
+id = "courland"
+name = "Duchy of Courland and Semigallia"
+adjective = "Courlandic"
+government_type = "absolute_monarchy"
+capital = "mitau"
+treasury = 110.0
+debt = 20.0
+stability = 0.70
+prestige = 0.50
+manpower = 5000
+naval_manpower = 2500
+
+[[factions]]
+id = "poland"
+name = "Polish-Lithuanian Commonwealth"
+adjective = "Polish"
+government_type = "constitutional_monarchy"
+capital = "warsaw"
+treasury = 650.0
+debt = 100.0
+stability = 0.55
+prestige = 0.70
+manpower = 80000
+naval_manpower = 4000
+
+[[factions]]
+id = "cossacks"
+name = "Zaporozhian Host"
+adjective = "Cossack"
+government_type = "tribal_confederacy"
+capital = "sich"
+treasury = 80.0
+debt = 0.0
+stability = 0.65
+prestige = 0.55
+manpower = 20000
+naval_manpower = 0
+
+[[factions]]
+id = "crimea"
+name = "Crimean Khanate"
+adjective = "Crimean"
+government_type = "absolute_monarchy"
+capital = "bakhchisarai"
+treasury = 250.0
+debt = 0.0
+stability = 0.68
+prestige = 0.60
+manpower = 30000
+naval_manpower = 3000
+
+[[factions]]
+id = "morocco"
+name = "Sultanate of Morocco"
+adjective = "Moroccan"
+government_type = "absolute_monarchy"
+capital = "meknes"
+treasury = 320.0
+debt = 0.0
+stability = 0.65
+prestige = 0.65
+manpower = 35000
+naval_manpower = 5000
+
+[[factions]]
+id = "kongo"
+name = "Kingdom of Kongo"
+adjective = "Kongolese"
+government_type = "absolute_monarchy"
+capital = "mbanza_kongo"
+treasury = 150.0
+debt = 0.0
+stability = 0.60
+prestige = 0.55
+manpower = 20000
+naval_manpower = 0
+
+[[factions]]
+id = "ethiopia"
+name = "Empire of Abyssinia"
+adjective = "Abyssinian"
+government_type = "absolute_monarchy"
+capital = "gondar"
+treasury = 200.0
+debt = 0.0
+stability = 0.65
+prestige = 0.65
+manpower = 40000
+naval_manpower = 0
+
+[[factions]]
+id = "oman"
+name = "Sultanate of Oman"
+adjective = "Omani"
+government_type = "absolute_monarchy"
+capital = "muscat"
+treasury = 300.0
+debt = 0.0
+stability = 0.72
+prestige = 0.65
+manpower = 15000
+naval_manpower = 12000
+
+[[factions]]
+id = "maratha"
+name = "Maratha Confederacy"
+adjective = "Maratha"
+government_type = "tribal_confederacy"
+capital = "poona"
+treasury = 250.0
+debt = 0.0
+stability = 0.62
+prestige = 0.60
+manpower = 50000
+naval_manpower = 2000
+
+[[factions]]
+id = "mapuche"
+name = "Mapuche Confederacy"
+adjective = "Mapuche"
+government_type = "tribal_confederacy"
+capital = "araucania"
+treasury = 20.0
+debt = 0.0
+stability = 0.82
+prestige = 0.55
+manpower = 10000
+naval_manpower = 0
+
+[[factions]]
+id = "pirate_republic"
+name = "Pirate Republic of Tortuga"
+adjective = "Buccaneer"
+government_type = "pirate_haven"
+capital = "tortuga"
+treasury = 180.0
+debt = 0.0
+stability = 0.45
+prestige = 0.30
+manpower = 3000
+naval_manpower = 4000
+
+[[factions]]
+id = "cherokee"
+name = "Cherokee Nation"
+adjective = "Cherokee"
+government_type = "tribal_confederacy"
+capital = "chota"
+treasury = 30.0
+debt = 0.0
+stability = 0.80
+prestige = 0.55
+manpower = 6000
+naval_manpower = 0
+
+[[factions]]
+id = "creek"
+name = "Muscogee (Creek) Confederacy"
+adjective = "Muscogee"
+government_type = "tribal_confederacy"
+capital = "coweta"
+treasury = 25.0
+debt = 0.0
+stability = 0.78
+prestige = 0.50
+manpower = 5000
+naval_manpower = 0

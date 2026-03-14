@@ -53,7 +53,7 @@ climate = "temperate"
 has_coastline = true
 has_port = true
 sea_zone_access = ["north_sea"]
-controller = "england"
+controller = "scotland"
 governance = "core_territory"
 population = 2
 development = 3
@@ -364,6 +364,539 @@ dominant_faith = "sunni"
 
 [[provinces.resources]]
 good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+# ── Isle of Man ────────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "castletown"
+name = "Isle of Man"
+subregion = "British Isles"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["irish_sea"]
+controller = "isle_of_man"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.88
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+[[provinces.resources]]
+good = "textiles"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Free State of Mann"
+transformation_type = "colonial_independence"
+key_triggers = ["england_distracted", "grievance > 0.6", "tynwald_asserts_independence"]
+
+# ── Ireland ───────────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "dublin"
+name = "Dublin"
+subregion = "British Isles"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["irish_sea", "north_atlantic"]
+controller = "ireland"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.55
+grievance = 0.40
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Irish Republic"
+transformation_type = "national_liberation"
+key_triggers = ["england_weakened", "grievance > 0.75", "enlightenment > 0.40"]
+
+[[provinces]]
+id = "connacht"
+name = "Connacht"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = false
+sea_zone_access = ["north_atlantic"]
+controller = "ireland"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.65
+grievance = 0.30
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+# ── Scotland (Highland territories beyond Edinburgh) ───────────────────────────
+
+[[provinces]]
+id = "highlands"
+name = "Scottish Highlands"
+subregion = "British Isles"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = true
+has_port = false
+sea_zone_access = ["north_sea", "north_atlantic"]
+controller = "scotland"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.70
+grievance = 0.22
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "furs"
+output = 1
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Highland Confederacy"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["scotland_destabilised", "clan_unity"]
+
+# ── Andorra ───────────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "andorra_la_vella"
+name = "Andorra"
+subregion = "Iberia"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "andorra"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.95
+grievance = 0.03
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+# ── Malta (Order of Saint John) ───────────────────────────────────────────────
+
+[[provinces]]
+id = "valletta"
+name = "Malta"
+subregion = "Mediterranean"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "eastern_mediterranean"]
+controller = "malta"
+governance = "core_territory"
+population = 1
+development = 3
+loyalty = 0.88
+grievance = 0.05
+dominant_faith = "catholic"
+fortification_level = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Maltese Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["order_collapsed", "enlightenment > 0.5"]
+
+# ── Republic of Ragusa (Dubrovnik) ────────────────────────────────────────────
+
+[[provinces]]
+id = "ragusa"
+name = "Ragusa (Dubrovnik)"
+subregion = "Balkans"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean"]
+controller = "ragusa"
+governance = "core_territory"
+population = 2
+development = 4
+loyalty = 0.90
+grievance = 0.05
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+# ── Republic of Venice ────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "venice"
+name = "Venice"
+subregion = "Italy"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["adriatic_sea", "western_mediterranean"]
+controller = "venice"
+governance = "core_territory"
+population = 3
+development = 5
+loyalty = 0.85
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 4
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+# ── Republic of Genoa ─────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "genoa"
+name = "Genoa"
+subregion = "Italy"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean"]
+controller = "genoa"
+governance = "core_territory"
+population = 2
+development = 4
+loyalty = 0.80
+grievance = 0.10
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces]]
+id = "corsica"
+name = "Corsica"
+subregion = "Mediterranean"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean"]
+controller = "genoa"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.45
+grievance = 0.52
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Corsican Republic"
+transformation_type = "colonial_independence"
+key_triggers = ["grievance > 0.70", "genoa_weakened"]
+
+# ── Papal States ──────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "rome"
+name = "Rome"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "papal_states"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.85
+grievance = 0.07
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+# ── Duchy of Savoy ────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "turin"
+name = "Turin (Savoy)"
+subregion = "Italy"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean"]
+controller = "savoy"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.80
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Sardinia"
+transformation_type = "succession_crisis"
+key_triggers = ["war_of_spanish_succession", "turn > 120"]
+
+# ── Monaco ────────────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "monaco"
+name = "Monaco"
+subregion = "Mediterranean"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean"]
+controller = "monaco"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.90
+grievance = 0.04
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 1
+
+# ── San Marino ────────────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "san_marino"
+name = "San Marino"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "san_marino"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.95
+grievance = 0.02
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 1
+
+# ── Duchy of Courland ─────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "mitau"
+name = "Mitau (Jelgava)"
+subregion = "Baltic"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["baltic_sea"]
+controller = "courland"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.12
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+# ── Poland-Lithuania ──────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "warsaw"
+name = "Warsaw"
+subregion = "Eastern Europe"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "poland"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.72
+grievance = 0.18
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 4
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Poland"
+transformation_type = "republican_revolution"
+key_triggers = ["constitution_of_1791", "enlightenment > 0.5"]
+
+[[provinces]]
+id = "vilnius"
+name = "Vilnius (Lithuania)"
+subregion = "Eastern Europe"
+terrain = "forest"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "poland"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.68
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Grand Duchy of Lithuania"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["poland_weakened", "grievance > 0.65"]
+
+# ── Zaporozhian Cossacks ──────────────────────────────────────────────────────
+
+[[provinces]]
+id = "sich"
+name = "Zaporizhzhian Sich"
+subregion = "Eastern Europe"
+terrain = "steppe"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "cossacks"
+governance = "core_territory"
+population = 2
+development = 1
+loyalty = 0.78
+grievance = 0.20
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 1
+
+[[provinces.emerging_nations]]
+name = "Hetmanate of Ukraine"
+transformation_type = "national_liberation"
+key_triggers = ["russia_weakened", "poland_weakened", "cossack_unity"]
+
+# ── Crimean Khanate ───────────────────────────────────────────────────────────
+
+[[provinces]]
+id = "bakhchisarai"
+name = "Bakhchisarai (Crimea)"
+subregion = "Eastern Europe"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["black_sea"]
+controller = "crimea"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.80
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
 output = 3
 
 [[provinces.resources]]
