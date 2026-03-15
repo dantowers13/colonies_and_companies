@@ -10,6 +10,9 @@ stability = 0.75
 prestige = 0.80
 manpower = 50000
 naval_manpower = 40000
+aggression = 0.70
+primary_faith = "anglican"
+rivals = ["france", "netherlands", "spain"]
 
 [[factions]]
 id = "france"
@@ -23,6 +26,9 @@ stability = 0.70
 prestige = 0.85
 manpower = 120000
 naval_manpower = 50000
+aggression = 0.75
+primary_faith = "catholic"
+rivals = ["england", "habsburg", "netherlands"]
 
 [[factions]]
 id = "spain"
@@ -36,6 +42,9 @@ stability = 0.65
 prestige = 0.75
 manpower = 80000
 naval_manpower = 35000
+aggression = 0.60
+primary_faith = "catholic"
+rivals = ["england", "france", "netherlands", "portugal"]
 
 [[factions]]
 id = "netherlands"
@@ -49,6 +58,9 @@ stability = 0.80
 prestige = 0.75
 manpower = 20000
 naval_manpower = 45000
+aggression = 0.55
+primary_faith = "calvinist"
+rivals = ["england", "spain", "france"]
 
 [[factions]]
 id = "portugal"
@@ -62,6 +74,9 @@ stability = 0.70
 prestige = 0.65
 manpower = 25000
 naval_manpower = 20000
+aggression = 0.55
+primary_faith = "catholic"
+rivals = ["spain"]
 
 [[factions]]
 id = "sweden"
@@ -75,6 +90,9 @@ stability = 0.75
 prestige = 0.70
 manpower = 30000
 naval_manpower = 15000
+aggression = 0.75
+primary_faith = "protestant"
+rivals = ["russia", "denmark", "poland"]
 
 [[factions]]
 id = "denmark"
@@ -88,6 +106,9 @@ stability = 0.72
 prestige = 0.60
 manpower = 20000
 naval_manpower = 12000
+aggression = 0.55
+primary_faith = "protestant"
+rivals = ["sweden"]
 
 [[factions]]
 id = "prussia"
@@ -101,6 +122,9 @@ stability = 0.78
 prestige = 0.55
 manpower = 40000
 naval_manpower = 2000
+aggression = 0.75
+primary_faith = "calvinist"
+rivals = ["habsburg", "france", "sweden"]
 
 [[factions]]
 id = "habsburg"
@@ -114,6 +138,9 @@ stability = 0.65
 prestige = 0.80
 manpower = 90000
 naval_manpower = 5000
+aggression = 0.60
+primary_faith = "catholic"
+rivals = ["france", "ottoman", "prussia"]
 
 [[factions]]
 id = "russia"
@@ -127,6 +154,9 @@ stability = 0.60
 prestige = 0.60
 manpower = 100000
 naval_manpower = 5000
+aggression = 0.80
+primary_faith = "orthodox"
+rivals = ["ottoman", "sweden", "poland"]
 
 [[factions]]
 id = "ottoman"
@@ -140,6 +170,9 @@ stability = 0.68
 prestige = 0.85
 manpower = 130000
 naval_manpower = 30000
+aggression = 0.80
+primary_faith = "sunni"
+rivals = ["habsburg", "safavid", "russia"]
 
 [[factions]]
 id = "mughal"
@@ -153,6 +186,9 @@ stability = 0.65
 prestige = 0.80
 manpower = 150000
 naval_manpower = 10000
+aggression = 0.65
+primary_faith = "sunni"
+rivals = ["maratha", "safavid"]
 
 [[factions]]
 id = "qing"
@@ -166,6 +202,9 @@ stability = 0.80
 prestige = 0.90
 manpower = 300000
 naval_manpower = 20000
+aggression = 0.55
+primary_faith = "confucian"
+rivals = []
 
 [[factions]]
 id = "safavid"
@@ -179,6 +218,9 @@ stability = 0.65
 prestige = 0.75
 manpower = 70000
 naval_manpower = 5000
+aggression = 0.60
+primary_faith = "shia"
+rivals = ["ottoman", "mughal"]
 
 [[factions]]
 id = "tokugawa"
@@ -192,6 +234,9 @@ stability = 0.85
 prestige = 0.80
 manpower = 80000
 naval_manpower = 8000
+aggression = 0.30
+primary_faith = "buddhist"
+rivals = []
 
 [[factions]]
 id = "iroquois"
@@ -205,6 +250,9 @@ stability = 0.80
 prestige = 0.65
 manpower = 8000
 naval_manpower = 0
+aggression = 0.60
+primary_faith = "animist"
+rivals = []
 
 [[factions]]
 id = "ashanti"
@@ -218,6 +266,9 @@ stability = 0.75
 prestige = 0.70
 manpower = 25000
 naval_manpower = 0
+aggression = 0.70
+primary_faith = "animist"
+rivals = []
 
 [[factions]]
 id = "voc"
@@ -231,6 +282,9 @@ stability = 0.70
 prestige = 0.70
 manpower = 15000
 naval_manpower = 20000
+aggression = 0.65
+primary_faith = "calvinist"
+rivals = ["england", "portugal"]
 
 [[factions]]
 id = "scotland"
@@ -244,6 +298,9 @@ stability = 0.65
 prestige = 0.55
 manpower = 15000
 naval_manpower = 3000
+aggression = 0.45
+primary_faith = "calvinist"
+rivals = ["england"]
 
 [[factions]]
 id = "ireland"
@@ -257,6 +314,9 @@ stability = 0.50
 prestige = 0.40
 manpower = 12000
 naval_manpower = 500
+aggression = 0.40
+primary_faith = "catholic"
+rivals = ["england"]
 
 [[factions]]
 id = "isle_of_man"
@@ -270,6 +330,9 @@ stability = 0.80
 prestige = 0.35
 manpower = 1200
 naval_manpower = 800
+aggression = 0.20
+primary_faith = "anglican"
+rivals = []
 
 [[factions]]
 id = "andorra"
@@ -283,6 +346,9 @@ stability = 0.88
 prestige = 0.30
 manpower = 500
 naval_manpower = 0
+aggression = 0.10
+primary_faith = "catholic"
+rivals = []
 
 [[factions]]
 id = "malta"
@@ -296,6 +362,9 @@ stability = 0.85
 prestige = 0.75
 manpower = 8000
 naval_manpower = 6000
+aggression = 0.50
+primary_faith = "catholic"
+rivals = ["ottoman"]
 
 [[factions]]
 id = "ragusa"
@@ -309,6 +378,9 @@ stability = 0.82
 prestige = 0.65
 manpower = 4000
 naval_manpower = 5000
+aggression = 0.30
+primary_faith = "catholic"
+rivals = []
 
 [[factions]]
 id = "venice"
@@ -322,6 +394,9 @@ stability = 0.70
 prestige = 0.75
 manpower = 18000
 naval_manpower = 20000
+aggression = 0.45
+primary_faith = "catholic"
+rivals = ["ottoman", "genoa"]
 
 [[factions]]
 id = "genoa"
@@ -335,6 +410,9 @@ stability = 0.68
 prestige = 0.60
 manpower = 10000
 naval_manpower = 12000
+aggression = 0.40
+primary_faith = "catholic"
+rivals = ["venice"]
 
 [[factions]]
 id = "papal_states"
@@ -348,6 +426,9 @@ stability = 0.72
 prestige = 0.90
 manpower = 12000
 naval_manpower = 2000
+aggression = 0.30
+primary_faith = "catholic"
+rivals = []
 
 [[factions]]
 id = "savoy"
@@ -361,6 +442,9 @@ stability = 0.72
 prestige = 0.55
 manpower = 14000
 naval_manpower = 2000
+aggression = 0.50
+primary_faith = "catholic"
+rivals = ["france"]
 
 [[factions]]
 id = "monaco"
@@ -374,6 +458,9 @@ stability = 0.85
 prestige = 0.40
 manpower = 400
 naval_manpower = 200
+aggression = 0.15
+primary_faith = "catholic"
+rivals = []
 
 [[factions]]
 id = "san_marino"
@@ -387,6 +474,9 @@ stability = 0.92
 prestige = 0.45
 manpower = 900
 naval_manpower = 0
+aggression = 0.10
+primary_faith = "catholic"
+rivals = []
 
 [[factions]]
 id = "courland"
@@ -400,6 +490,9 @@ stability = 0.70
 prestige = 0.50
 manpower = 5000
 naval_manpower = 2500
+aggression = 0.40
+primary_faith = "protestant"
+rivals = ["poland", "russia"]
 
 [[factions]]
 id = "poland"
@@ -413,6 +506,9 @@ stability = 0.55
 prestige = 0.70
 manpower = 80000
 naval_manpower = 4000
+aggression = 0.55
+primary_faith = "catholic"
+rivals = ["russia", "sweden", "ottoman"]
 
 [[factions]]
 id = "cossacks"
@@ -426,6 +522,9 @@ stability = 0.65
 prestige = 0.55
 manpower = 20000
 naval_manpower = 0
+aggression = 0.70
+primary_faith = "orthodox"
+rivals = ["ottoman", "crimea", "poland"]
 
 [[factions]]
 id = "crimea"
@@ -439,6 +538,9 @@ stability = 0.68
 prestige = 0.60
 manpower = 30000
 naval_manpower = 3000
+aggression = 0.75
+primary_faith = "sunni"
+rivals = ["russia", "cossacks"]
 
 [[factions]]
 id = "morocco"
@@ -452,6 +554,9 @@ stability = 0.65
 prestige = 0.65
 manpower = 35000
 naval_manpower = 5000
+aggression = 0.60
+primary_faith = "sunni"
+rivals = ["spain", "portugal"]
 
 [[factions]]
 id = "kongo"
@@ -465,6 +570,9 @@ stability = 0.60
 prestige = 0.55
 manpower = 20000
 naval_manpower = 0
+aggression = 0.50
+primary_faith = "catholic"
+rivals = []
 
 [[factions]]
 id = "ethiopia"
@@ -478,6 +586,9 @@ stability = 0.65
 prestige = 0.65
 manpower = 40000
 naval_manpower = 0
+aggression = 0.60
+primary_faith = "orthodox"
+rivals = []
 
 [[factions]]
 id = "oman"
@@ -491,6 +602,9 @@ stability = 0.72
 prestige = 0.65
 manpower = 15000
 naval_manpower = 12000
+aggression = 0.65
+primary_faith = "sunni"
+rivals = ["portugal", "mughal"]
 
 [[factions]]
 id = "maratha"
@@ -504,6 +618,9 @@ stability = 0.62
 prestige = 0.60
 manpower = 50000
 naval_manpower = 2000
+aggression = 0.70
+primary_faith = "hindu"
+rivals = ["mughal"]
 
 [[factions]]
 id = "mapuche"
@@ -517,6 +634,9 @@ stability = 0.82
 prestige = 0.55
 manpower = 10000
 naval_manpower = 0
+aggression = 0.75
+primary_faith = "animist"
+rivals = ["spain"]
 
 [[factions]]
 id = "pirate_republic"
@@ -530,6 +650,9 @@ stability = 0.45
 prestige = 0.30
 manpower = 3000
 naval_manpower = 4000
+aggression = 0.90
+primary_faith = "syncretic"
+rivals = ["spain", "england"]
 
 [[factions]]
 id = "cherokee"
@@ -543,6 +666,9 @@ stability = 0.80
 prestige = 0.55
 manpower = 6000
 naval_manpower = 0
+aggression = 0.55
+primary_faith = "animist"
+rivals = []
 
 [[factions]]
 id = "creek"
@@ -556,3 +682,6 @@ stability = 0.78
 prestige = 0.50
 manpower = 5000
 naval_manpower = 0
+aggression = 0.55
+primary_faith = "animist"
+rivals = ["cherokee"]

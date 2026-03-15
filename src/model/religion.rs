@@ -55,6 +55,33 @@ impl Faith {
         )
     }
 
+    /// Broad tradition grouping — used to assess inter-faith war motivation.
+    pub fn tradition(self) -> &'static str {
+        match self {
+            Faith::Catholic | Faith::Protestant | Faith::Anglican | Faith::Calvinist => "christian_western",
+            Faith::Orthodox => "christian_eastern",
+            Faith::Sunni | Faith::Shia => "islam",
+            Faith::Hindu => "hindu",
+            Faith::Buddhist => "buddhist",
+            Faith::Confucian => "confucian",
+            Faith::Animist | Faith::Syncretic => "folk",
+            Faith::Jewish => "jewish",
+            Faith::Sikh => "sikh",
+        }
+    }
+
+    /// War motivation multiplier when one faith fights another.
+    pub fn war_tension(self, other: Faith) -> f32 {
+        if self == other { return 0.8; } // same faith: slightly less motivated
+        if self.tradition() == other.tradition() { return 1.0; } // same family: normal
+        // Islam vs Christianity: historically high crusade/jihad tension
+        let cross = matches!(
+            (self.tradition(), other.tradition()),
+            ("christian_western" | "christian_eastern", "islam") | ("islam", "christian_western" | "christian_eastern")
+        );
+        if cross { 1.6 } else { 1.2 }
+    }
+
     /// Base tension when this faith governs a province of another faith.
     pub fn minority_tension(self, dominant: Faith) -> f32 {
         if self == dominant {

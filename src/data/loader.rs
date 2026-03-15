@@ -1,16 +1,14 @@
-use crate::model::diplomacy::DiplomacyState;
 use crate::model::economy::{TradeGood, TradeGoodDef};
-use crate::model::faction::{
-    DomesticFactions, Faction, FactionId, GovernmentType,
-};
+use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
 use crate::model::province::{
     EmergingNation, GovernanceType, Province, ProvinceId, ProvinceState, ResourceProduction,
     Terrain, Tier, TransformationType,
 };
 use crate::model::religion::Faith;
 use crate::model::sea_zone::{SeaZone, SeaZoneId};
+use crate::simulation::events::EventDef;
 use anyhow::{Context, Result};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -126,7 +124,14 @@ struct FactionRaw {
     manpower: u32,
     #[serde(default)]
     naval_manpower: u32,
+    #[serde(default = "default_aggression")]
+    aggression: f32,
+    primary_faith: Faith,
+    #[serde(default)]
+    rivals: Vec<String>,
 }
+
+fn default_aggression() -> f32 { 0.45 }
 
 fn default_stability() -> f32 { 0.7 }
 
@@ -293,9 +298,43 @@ fn load_factions(data_dir: &Path) -> Result<BTreeMap<FactionId, Faction>> {
                 manpower: f.manpower,
                 naval_manpower: f.naval_manpower,
                 is_bankrupt: false,
+                bankruptcy_ticks: 0,
                 reputation: 0.5,
+                aggression: f.aggression,
+                primary_faith: f.primary_faith,
+                rivals: f.rivals.into_iter().map(FactionId).collect(),
             };
             (id, faction)
         })
         .collect())
+}
+
+// ── Events ────────────────────────────────────────────────────────────────────
+
+#[derive(Deserialize)]
+struct EventFile {
+    events: Vec<EventDef>,
+}
+
+/// Load all event definitions from data/events/*.toml
+pub fn load_events(data_dir: &Path) -> Result<Vec<EventDef>> {
+    let events_dir = data_dir.join("events");
+    let mut all = Vec::new();
+
+    for entry in std::fs::read_dir(&events_dir)
+        .with_context(|| format!("Reading {}", events_dir.display()))?
+    {
+        let entry = entry?;
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) != Some("toml") {
+            continue;
+        }
+        let raw = std::fs::read_to_string(&path)
+            .with_context(|| format!("Reading {}", path.display()))?;
+        let file: EventFile = toml::from_str(&raw)
+            .with_context(|| format!("Parsing {}", path.display()))?;
+        all.extend(file.events);
+    }
+
+    Ok(all)
 }
