@@ -1,3 +1,4 @@
+use crate::data::adjacency::SubregionAdjacency;
 use crate::model::economy::{TradeGood, TradeGoodDef};
 use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
 use crate::model::province::{
@@ -315,6 +316,32 @@ fn load_factions(data_dir: &Path) -> Result<BTreeMap<FactionId, Faction>> {
 struct EventFile {
     events: Vec<EventDef>,
 }
+
+// ── Adjacency ─────────────────────────────────────────────────────────────────
+
+#[derive(Deserialize)]
+struct AdjacencyFile {
+    land_borders: Vec<BorderPair>,
+}
+
+#[derive(Deserialize)]
+struct BorderPair {
+    a: String,
+    b: String,
+}
+
+pub fn load_adjacency(data_dir: &Path) -> Result<SubregionAdjacency> {
+    let path = data_dir.join("adjacency.toml");
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: AdjacencyFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(SubregionAdjacency::from_pairs(
+        file.land_borders.into_iter().map(|p| (p.a, p.b)),
+    ))
+}
+
+// ── Events ────────────────────────────────────────────────────────────────────
 
 /// Load all event definitions from data/events/*.toml
 pub fn load_events(data_dir: &Path) -> Result<Vec<EventDef>> {

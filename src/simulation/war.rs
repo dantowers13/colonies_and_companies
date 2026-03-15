@@ -1,5 +1,8 @@
+use crate::data::adjacency::SubregionAdjacency;
 use crate::model::diplomacy::{CasusBelli, DiplomacyState, RelationStatus, War};
 use crate::model::faction::{Faction, FactionId};
+use crate::model::province::Province;
+use crate::model::sea_zone::SeaZoneId;
 use rand::rngs::SmallRng;
 use rand::Rng;
 use std::collections::BTreeMap;
@@ -20,6 +23,8 @@ pub fn consider_declaring_war(
     attacker_id: &FactionId,
     factions: &BTreeMap<FactionId, Faction>,
     diplomacy: &DiplomacyState,
+    provinces: &BTreeMap<crate::model::province::ProvinceId, Province>,
+    adjacency: &SubregionAdjacency,
     rng: &mut SmallRng,
 ) -> Option<(FactionId, FactionId, WarMotivation)> {
     let attacker = factions.get(attacker_id)?;
@@ -59,6 +64,11 @@ pub fn consider_declaring_war(
             continue;
         }
 
+        // Geographic filter: only fight neighbours (land adjacency or shared sea zone)
+        if !are_geographic_neighbors(attacker_id, target_id, provinces, adjacency) {
+            continue;
+        }
+
         let (prob, motivation) = war_probability(attacker, attacker_id, target, target_id, diplomacy);
 
         if best.as_ref().map(|(_, p, _)| prob > *p).unwrap_or(true) {
@@ -73,6 +83,59 @@ pub fn consider_declaring_war(
     }
 
     Some((attacker_id.clone(), target_id, motivation))
+}
+
+// ── Geographic adjacency ──────────────────────────────────────────────────────
+
+/// Returns true if `a` and `b` are geographic neighbours — either:
+/// - any of a's provinces shares a subregion (or a land-adjacent subregion)
+///   with any of b's provinces, OR
+/// - any of a's port provinces shares a sea zone with any of b's port provinces.
+///
+/// This prevents wars between factions with no plausible way to fight each other
+/// (e.g. Poland vs. Cherokee).
+fn are_geographic_neighbors(
+    a_id: &FactionId,
+    b_id: &FactionId,
+    provinces: &BTreeMap<crate::model::province::ProvinceId, Province>,
+    adjacency: &SubregionAdjacency,
+) -> bool {
+    let a_provs: Vec<&Province> = provinces
+        .values()
+        .filter(|p| p.state.controller.as_ref() == Some(a_id))
+        .collect();
+    let b_provs: Vec<&Province> = provinces
+        .values()
+        .filter(|p| p.state.controller.as_ref() == Some(b_id))
+        .collect();
+
+    // Collect sea zones for each side (only ports matter for naval reach)
+    let a_sea: Vec<&SeaZoneId> = a_provs
+        .iter()
+        .flat_map(|p| p.sea_zone_access.iter())
+        .collect();
+    let b_sea: Vec<&SeaZoneId> = b_provs
+        .iter()
+        .flat_map(|p| p.sea_zone_access.iter())
+        .collect();
+
+    // Sea adjacency: share any sea zone
+    for az in &a_sea {
+        if b_sea.contains(az) {
+            return true;
+        }
+    }
+
+    // Land adjacency: any province pair in adjacent subregions
+    for ap in &a_provs {
+        for bp in &b_provs {
+            if adjacency.are_adjacent(&ap.subregion, &bp.subregion) {
+                return true;
+            }
+        }
+    }
+
+    false
 }
 
 /// Compute the per-tick probability of `attacker` declaring war on `target`,

@@ -1,0 +1,270 @@
+# Subregion land border adjacency (1680)
+#
+# Two factions are also considered adjacent if any of their provinces share a
+# sea zone (derived automatically from sea_zone_access on province data).
+# This file covers only LAND borders.
+
+# ── Iberian Peninsula ─────────────────────────────────────────────────────────
+[[land_borders]]
+a = "Portugal"
+b = "Castile"
+
+[[land_borders]]
+a = "Portugal"
+b = "Iberia"
+
+[[land_borders]]
+a = "Castile"
+b = "Andalusia"
+
+[[land_borders]]
+a = "Castile"
+b = "Iberia"
+
+[[land_borders]]
+a = "Iberia"
+b = "Andalusia"
+
+[[land_borders]]
+a = "Iberia"
+b = "Southern France"
+
+# ── France ────────────────────────────────────────────────────────────────────
+[[land_borders]]
+a = "Northern France"
+b = "Low Countries"
+
+[[land_borders]]
+a = "Northern France"
+b = "Southern France"
+
+[[land_borders]]
+a = "Northern France"
+b = "Prussia"   # Rhine/Palatinate
+
+[[land_borders]]
+a = "Southern France"
+b = "Italy"     # Alps / Riviera
+
+# ── Low Countries / Germany / Central Europe ──────────────────────────────────
+[[land_borders]]
+a = "Low Countries"
+b = "Prussia"   # Rhine / Lower Rhineland
+
+[[land_borders]]
+a = "Prussia"
+b = "Baltic"    # East Prussia on the Baltic coast
+
+[[land_borders]]
+a = "Prussia"
+b = "Eastern Europe"
+
+[[land_borders]]
+a = "Prussia"
+b = "Austria"
+
+# ── Scandinavia / Baltic ──────────────────────────────────────────────────────
+[[land_borders]]
+a = "Baltic"
+b = "Sweden"    # Swedish Baltic provinces (Pomerania, Finland)
+
+[[land_borders]]
+a = "Baltic"
+b = "Denmark"
+
+[[land_borders]]
+a = "Baltic"
+b = "Eastern Europe"
+
+[[land_borders]]
+a = "Baltic"
+b = "Russia"    # Baltic coastline meets Russian territory
+
+[[land_borders]]
+a = "Sweden"
+b = "Denmark"   # Scania / Øresund (reunified 1658, still contested)
+
+[[land_borders]]
+a = "Sweden"
+b = "Russia"    # Finland / Karelia
+
+[[land_borders]]
+a = "Denmark"
+b = "Prussia"   # Holstein / Schleswig
+
+# ── Central / Eastern Europe ──────────────────────────────────────────────────
+[[land_borders]]
+a = "Eastern Europe"
+b = "Russia"
+
+[[land_borders]]
+a = "Eastern Europe"
+b = "Balkans"
+
+[[land_borders]]
+a = "Eastern Europe"
+b = "Ottoman Heartland"
+
+[[land_borders]]
+a = "Eastern Europe"
+b = "Austria"
+
+# ── Austria / Italy / Balkans ─────────────────────────────────────────────────
+[[land_borders]]
+a = "Austria"
+b = "Italy"     # Alps passes
+
+[[land_borders]]
+a = "Austria"
+b = "Balkans"   # Danube / Hungary
+
+[[land_borders]]
+a = "Italy"
+b = "Balkans"   # Dalmatian coast (Venice)
+
+[[land_borders]]
+a = "Italy"
+b = "Mediterranean"  # Sicily, Sardinia adjacent
+
+# ── Mediterranean (islands) / North Africa ───────────────────────────────────
+[[land_borders]]
+a = "Mediterranean"
+b = "North Africa"
+
+[[land_borders]]
+a = "Mediterranean"
+b = "Southern France"
+
+[[land_borders]]
+a = "Mediterranean"
+b = "Balkans"   # Greek islands / Ionian
+
+[[land_borders]]
+a = "Mediterranean"
+b = "Ottoman Heartland"
+
+# ── North Africa / Middle East ────────────────────────────────────────────────
+[[land_borders]]
+a = "Andalusia"
+b = "North Africa"  # Strait of Gibraltar / Ceuta
+
+[[land_borders]]
+a = "North Africa"
+b = "West Africa"   # Saharan fringe / Sahel
+
+[[land_borders]]
+a = "North Africa"
+b = "Ottoman Heartland"  # Libya / Egypt
+
+[[land_borders]]
+a = "Ottoman Heartland"
+b = "Balkans"
+
+[[land_borders]]
+a = "Ottoman Heartland"
+b = "Arabian Peninsula"
+
+[[land_borders]]
+a = "Ottoman Heartland"
+b = "Persia"    # Eastern Anatolia / Mesopotamia
+
+[[land_borders]]
+a = "Arabian Peninsula"
+b = "Persia"
+
+[[land_borders]]
+a = "Arabian Peninsula"
+b = "Persian Gulf"
+
+[[land_borders]]
+a = "Arabian Peninsula"
+b = "East Africa"  # Yemen / Somalia (Red Sea coast)
+
+[[land_borders]]
+a = "Persia"
+b = "Persian Gulf"
+
+[[land_borders]]
+a = "Persia"
+b = "North India"  # Khyber Pass / Kandahar
+
+[[land_borders]]
+a = "Persia"
+b = "Russia"    # Caucasus / Caspian
+
+# ── Russia ────────────────────────────────────────────────────────────────────
+[[land_borders]]
+a = "Russia"
+b = "Ottoman Heartland"  # Crimea / Caucasus
+
+# ── South Asia ────────────────────────────────────────────────────────────────
+[[land_borders]]
+a = "North India"
+b = "South India"
+
+[[land_borders]]
+a = "North India"
+b = "Bengal"
+
+[[land_borders]]
+a = "North India"
+b = "West India"
+
+[[land_borders]]
+a = "North India"
+b = "Gujarat"
+
+[[land_borders]]
+a = "South India"
+b = "West India"
+
+[[land_borders]]
+a = "South India"
+b = "Gujarat"
+
+[[land_borders]]
+a = "West India"
+b = "Gujarat"
+
+[[land_borders]]
+a = "Bengal"
+b = "Southeast Asia"  # Burma / Arakan
+
+# ── East / Southeast Asia ─────────────────────────────────────────────────────
+[[land_borders]]
+a = "Southeast Asia"
+b = "South China"
+
+[[land_borders]]
+a = "Southeast Asia"
+b = "East Indies"   # Malay Peninsula
+
+[[land_borders]]
+a = "South China"
+b = "North China"
+
+# ── Africa ────────────────────────────────────────────────────────────────────
+[[land_borders]]
+a = "West Africa"
+b = "Central Africa"
+
+[[land_borders]]
+a = "Central Africa"
+b = "East Africa"
+
+[[land_borders]]
+a = "Central Africa"
+b = "Southern Africa"
+
+[[land_borders]]
+a = "East Africa"
+b = "Southern Africa"
+
+# ── Americas ──────────────────────────────────────────────────────────────────
+[[land_borders]]
+a = "North America"
+b = "Central America"
+
+[[land_borders]]
+a = "Central America"
+b = "South America"   # Darien / Colombia

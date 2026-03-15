@@ -15,6 +15,8 @@ pub fn decide(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng
             fid,
             &state.factions,
             &state.diplomacy,
+            &state.provinces,
+            &state.adjacency,
             rng,
         ) {
             let tick = state.date.absolute_tick();

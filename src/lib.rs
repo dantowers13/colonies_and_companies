@@ -10,6 +10,8 @@ pub use model::sea_zone::{SeaZone, SeaZoneId};
 pub use simulation::events::EventDef;
 pub use simulation::turn::{GameDate, Season, TickResult};
 
+pub use data::adjacency::SubregionAdjacency;
+
 use anyhow::Result;
 use rand::{rngs::SmallRng, SeedableRng};
 use serde::{Deserialize, Serialize};
@@ -32,6 +34,9 @@ pub struct GameState {
     pub event_defs: Vec<EventDef>,
     /// IDs of non-repeatable events that have already fired.
     pub fired_event_ids: BTreeSet<String>,
+    /// Subregion land-border pairs — used to restrict war declarations to
+    /// geographically plausible opponents.
+    pub adjacency: SubregionAdjacency,
     pub rng_seed: u64,
 }
 
@@ -42,10 +47,12 @@ impl GameState {
 
         let market = model::economy::GlobalMarket::from_world(&world);
         let event_defs = data::loader::load_events(data_dir)?;
+        let adjacency = data::loader::load_adjacency(data_dir)?;
 
         log::info!(
-            "Loaded {} event definitions.",
-            event_defs.len()
+            "Loaded {} event definitions, {} subregion borders.",
+            event_defs.len(),
+            adjacency.len()
         );
 
         Ok(GameState {
@@ -59,6 +66,7 @@ impl GameState {
             diplomacy: model::diplomacy::DiplomacyState::default(),
             event_defs,
             fired_event_ids: BTreeSet::new(),
+            adjacency,
             rng_seed,
         })
     }
