@@ -1,3 +1,4 @@
+use crate::simulation::events::EventDef;
 use crate::GameState;
 use anyhow::Result;
 use rand::rngs::SmallRng;
@@ -32,7 +33,6 @@ impl Season {
         }
     }
 
-    /// Seasonal production modifier (e.g., winter reduces grain output).
     pub fn production_modifier(self) -> f32 {
         match self {
             Season::Spring => 1.0,
@@ -50,7 +50,6 @@ pub struct GameDate {
 }
 
 impl GameDate {
-    /// Total ticks elapsed since the campaign start (1680, Spring = tick 0).
     pub fn absolute_tick(self) -> u32 {
         let years_elapsed = self.year as u32 - 1680;
         let season_offset = match self.season {
@@ -76,14 +75,10 @@ impl GameDate {
 
 // ── Tick result ───────────────────────────────────────────────────────────────
 
-/// Summary of everything that happened in one tick — for display and AI reasoning.
 #[derive(Debug, Default, Serialize, Deserialize)]
 pub struct TickResult {
     pub date: Option<GameDate>,
-    pub economic_reports: Vec<crate::model::economy::FinancialReport>,
-    pub battles: Vec<crate::model::military::BattleResult>,
     pub events_fired: Vec<String>,
-    pub independence_crises: Vec<String>,
     pub log: Vec<String>,
 }
 
@@ -93,70 +88,64 @@ impl TickResult {
     }
 }
 
-// ── Main tick orchestration ───────────────────────────────────────────────────
+// ── Main tick ─────────────────────────────────────────────────────────────────
 
-/// Advance the game state by one seasonal tick. All sub-systems are called here.
 pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> {
     let mut result = TickResult::default();
     result.date = Some(state.date);
 
-    result.log(format!("=== {} ===", state.date.display()));
+    let tick = state.date.absolute_tick();
 
-    // 1. Economic tick: production → trade flow → state revenue
+    // 1. Economic: production → trade flow → prices → revenue
     super::trade::tick(state, &mut result, rng);
 
-    // 2. Military attrition and supply
+    // 2. Military attrition
     super::combat::supply_tick(state, &mut result);
 
-    // 3. Colonial dynamics: loyalty/grievance accumulation
+    // 3. Colonial: loyalty/grievance
     super::colonial::tick(state, &mut result);
 
-    // 4. Enlightenment spread along trade routes
-    enlightenment_tick(state, &mut result);
+    // 4. Enlightenment spread
+    enlightenment_tick(state);
 
-    // 5. Event evaluation (conditional triggers)
-    super::events::evaluate(state, &mut result, rng);
+    // 5. TOML-driven events (loaded at campaign start)
+    let event_defs: Vec<EventDef> = state.event_defs.clone();
+    super::events::evaluate(
+        &mut state.provinces,
+        &mut state.factions,
+        &event_defs,
+        &mut state.fired_event_ids,
+        tick,
+        &mut result.events_fired,
+        &mut result.log,
+        rng,
+    );
 
-    // 6. AI decisions
+    // 6a. Regional uprisings (core territory revolts, capital revolutions)
+    super::uprisings::tick(state, &mut result, rng);
+
+    // 6b. Built-in structural checks
+    super::events::check_independence_crises(
+        &mut state.provinces,
+        &mut result.events_fired,
+        &mut result.log,
+        rng,
+    );
+    super::events::check_bankruptcy(&mut state.factions, &mut result.log);
+
+    // 7. AI decisions (including war)
     super::ai::decide(state, &mut result, rng);
 
-    // 7. Advance the calendar
+    // 8. Advance calendar
     state.date.advance();
 
     Ok(result)
 }
 
-fn enlightenment_tick(state: &mut GameState, result: &mut TickResult) {
-    use crate::model::province::ProvinceId;
-    use std::collections::BTreeMap;
-
-    // Collect neighbour enlightenment levels (naive diffusion — proper graph walk in trade.rs)
-    let snapshot: BTreeMap<ProvinceId, f32> = state
-        .provinces
-        .iter()
-        .map(|(id, p)| (id.clone(), p.state.enlightenment))
-        .collect();
-
+fn enlightenment_tick(state: &mut GameState) {
     let season_mod = state.date.season.production_modifier();
-
     for province in state.provinces.values_mut() {
-        // Base spread from own development
-        let base = 0.001 * province.state.development.as_f32() * season_mod;
-        // Suppression by autocratic governors
-        let suppression = if province.state.governance
-            == crate::model::province::GovernanceType::CoreTerritory
-        {
-            // Checked via owning faction's government type — simplified here
-            0.0f32
-        } else {
-            0.0
-        };
-        let delta = (base - suppression).max(0.0);
-        province.state.enlightenment = (province.state.enlightenment + delta).clamp(0.0, 1.0);
-    }
-
-    let mean = snapshot.values().sum::<f32>() / snapshot.len().max(1) as f32;
-    if mean > 0.3 {
-        result.log(format!("  Global Enlightenment mean: {:.2}", mean));
+        let base = 0.0015 * province.state.development.as_f32() * season_mod;
+        province.state.enlightenment = (province.state.enlightenment + base).clamp(0.0, 1.0);
     }
 }

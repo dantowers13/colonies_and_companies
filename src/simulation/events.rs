@@ -1,24 +1,28 @@
-use crate::simulation::turn::TickResult;
-use crate::GameState;
+use crate::model::economy::FinancialReport;
+use crate::model::faction::FactionId;
+use crate::model::province::{Province, ProvinceId};
 use rand::rngs::SmallRng;
 use rand::Rng;
 use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
 
 // ── Event definitions ─────────────────────────────────────────────────────────
 
-/// An event trigger loaded from data files.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EventDef {
     pub id: String,
     pub title: String,
     pub description: String,
     pub trigger: TriggerCondition,
-    pub effect: Vec<EventEffect>,
-    /// For flavour events: probability per tick when conditions met (0.0–1.0).
+    #[serde(rename = "effect")]
+    pub effects: Vec<EventEffect>,
+    /// For flavour events: probability per tick when conditions met.
     pub chance: Option<f32>,
-    /// Whether this event can fire multiple times.
+    #[serde(default)]
     pub repeatable: bool,
 }
+
+// ── Trigger conditions ────────────────────────────────────────────────────────
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -33,6 +37,49 @@ pub enum TriggerCondition {
     Or { conditions: Vec<TriggerCondition> },
 }
 
+impl TriggerCondition {
+    pub fn evaluate(
+        &self,
+        provinces: &BTreeMap<ProvinceId, crate::model::province::Province>,
+        factions: &BTreeMap<FactionId, crate::model::faction::Faction>,
+        current_tick: u32,
+    ) -> bool {
+        use TriggerCondition::*;
+        match self {
+            ProvinceGrievanceAbove { province_id, threshold } => provinces
+                .get(&ProvinceId(province_id.clone()))
+                .map(|p| p.state.grievance > *threshold)
+                .unwrap_or(false),
+
+            ProvinceEnlightenmentAbove { province_id, threshold } => provinces
+                .get(&ProvinceId(province_id.clone()))
+                .map(|p| p.state.enlightenment > *threshold)
+                .unwrap_or(false),
+
+            FactionTreasuryBelow { faction_id, threshold } => factions
+                .get(&FactionId(faction_id.clone()))
+                .map(|f| f.treasury < *threshold)
+                .unwrap_or(false),
+
+            FactionStabilityBelow { faction_id, threshold } => factions
+                .get(&FactionId(faction_id.clone()))
+                .map(|f| f.stability < *threshold)
+                .unwrap_or(false),
+
+            TurnAbsolute { tick } => current_tick == *tick,
+
+            TurnRange { min_tick, max_tick } => {
+                current_tick >= *min_tick && current_tick <= *max_tick
+            }
+
+            And { conditions } => conditions.iter().all(|c| c.evaluate(provinces, factions, current_tick)),
+            Or { conditions } => conditions.iter().any(|c| c.evaluate(provinces, factions, current_tick)),
+        }
+    }
+}
+
+// ── Event effects ─────────────────────────────────────────────────────────────
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum EventEffect {
@@ -45,9 +92,8 @@ pub enum EventEffect {
     LogMessage { message: String },
 }
 
-// ── Pending events ────────────────────────────────────────────────────────────
+// ── Pending / fired events ────────────────────────────────────────────────────
 
-/// An event that has been queued but not yet applied.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PendingEvent {
     pub def_id: String,
@@ -55,110 +101,193 @@ pub struct PendingEvent {
     pub effects: Vec<EventEffect>,
 }
 
-// ── Evaluation ────────────────────────────────────────────────────────────────
+// ── Main evaluation ───────────────────────────────────────────────────────────
 
-/// Evaluate all conditional triggers and fire any that match.
-pub fn evaluate(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) {
-    // Drain pending events and apply them
-    let pending = std::mem::take(&mut state.pending_events);
-    for event in pending {
-        apply_effects(state, &event.effects, result);
-        result.events_fired.push(event.title.clone());
-        result.log(format!("  EVENT: {}", event.title));
-    }
-
-    // Built-in conditional checks (supplement TOML-driven events)
-    check_colonial_independence(state, result, rng);
-    check_bankruptcy(state, result);
-}
-
-fn check_colonial_independence(
-    state: &mut GameState,
-    result: &mut TickResult,
+/// Evaluate all loaded event definitions and apply any that trigger.
+pub fn evaluate(
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+    factions: &mut BTreeMap<FactionId, crate::model::faction::Faction>,
+    event_defs: &[EventDef],
+    fired_ids: &mut BTreeSet<String>,
+    current_tick: u32,
+    fired_titles: &mut Vec<String>,
+    log: &mut Vec<String>,
     rng: &mut SmallRng,
 ) {
-    use crate::model::province::ProvinceId;
+    // Snapshot for condition evaluation (before applying effects this tick)
+    let prov_snap: BTreeMap<ProvinceId, Province> = provinces.clone();
+    let fact_snap: BTreeMap<FactionId, crate::model::faction::Faction> = factions.clone();
 
-    let crises: Vec<ProvinceId> = state
-        .provinces
-        .iter()
-        .filter(|(_, p)| p.is_colonial() && p.independence_risk() > 0.85)
-        .map(|(id, _)| id.clone())
-        .collect();
+    for def in event_defs {
+        // Skip non-repeatable events that already fired
+        if !def.repeatable && fired_ids.contains(&def.id) {
+            continue;
+        }
 
-    for pid in crises {
-        // 5% chance per tick of actual independence declaration at high risk
-        if rng.gen::<f32>() < 0.05 {
-            if let Some(province) = state.provinces.get_mut(&pid) {
-                if let Some(emerging) = province.emerging_nations.first().cloned() {
-                    result.events_fired.push(format!(
-                        "Independence: {} declared as {}",
-                        province.name, emerging.name
-                    ));
-                    result.log(format!(
-                        "  *** {} has declared independence as the {}! ***",
-                        province.name, emerging.name
-                    ));
-                    // Reset loyalty/grievance; controller change handled by diplomacy
-                    province.state.grievance = 0.3;
-                    province.state.loyalty = 0.8;
+        // Check trigger condition
+        if !def.trigger.evaluate(&prov_snap, &fact_snap, current_tick) {
+            continue;
+        }
+
+        // For flavour events, roll chance
+        if let Some(chance) = def.chance {
+            if rng.gen::<f32>() > chance {
+                continue;
+            }
+        }
+
+        // Apply effects
+        apply_effects(provinces, factions, &def.effects, log);
+
+        fired_titles.push(def.title.clone());
+        log.push(format!("  [EVENT] {}", def.title));
+        log.push(format!("    {}", def.description));
+
+        if !def.repeatable {
+            fired_ids.insert(def.id.clone());
+        }
+    }
+}
+
+pub fn apply_effects(
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+    factions: &mut BTreeMap<FactionId, crate::model::faction::Faction>,
+    effects: &[EventEffect],
+    log: &mut Vec<String>,
+) {
+    for effect in effects {
+        match effect {
+            EventEffect::ModifyGrievance { province_id, delta } => {
+                if let Some(p) = provinces.get_mut(&ProvinceId(province_id.clone())) {
+                    p.state.grievance = (p.state.grievance + delta).clamp(0.0, 1.0);
                 }
+            }
+            EventEffect::ModifyLoyalty { province_id, delta } => {
+                if let Some(p) = provinces.get_mut(&ProvinceId(province_id.clone())) {
+                    p.state.loyalty = (p.state.loyalty + delta).clamp(0.0, 1.0);
+                }
+            }
+            EventEffect::ModifyTreasury { faction_id, delta } => {
+                if let Some(f) = factions.get_mut(&FactionId(faction_id.clone())) {
+                    f.treasury += delta;
+                }
+            }
+            EventEffect::ModifyStability { faction_id, delta } => {
+                if let Some(f) = factions.get_mut(&FactionId(faction_id.clone())) {
+                    f.stability = (f.stability + delta).clamp(0.0, 1.0);
+                }
+            }
+            EventEffect::LogMessage { message } => {
+                log.push(format!("    {}", message));
+            }
+            EventEffect::TriggerIndependenceVote { province_id } => {
+                log.push(format!("    Independence vote triggered in {}", province_id));
+            }
+            EventEffect::SpawnArmy { faction_id, province_id, name, size } => {
+                log.push(format!(
+                    "    {} spawns army '{}' ({} regts) at {}",
+                    faction_id, name, size, province_id
+                ));
             }
         }
     }
 }
 
-fn check_bankruptcy(state: &mut GameState, result: &mut TickResult) {
-    for faction in state.factions.values_mut() {
-        if faction.is_bankrupt {
-            faction.stability = (faction.stability - 0.05).max(0.0);
-            faction.prestige = (faction.prestige - 0.02).max(0.0);
-            result.log(format!(
-                "  {} is bankrupt — stability deteriorating.",
-                faction.name
+// ── Built-in checks (always run, regardless of TOML events) ───────────────────
+
+pub fn check_independence_crises(
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+    fired_titles: &mut Vec<String>,
+    log: &mut Vec<String>,
+    rng: &mut SmallRng,
+) {
+    let crises: Vec<(ProvinceId, f32, String)> = provinces
+        .iter()
+        .filter(|(_, p)| p.is_colonial() && p.independence_risk() > 0.72)
+        .map(|(id, p)| (id.clone(), p.independence_risk(), p.name.clone()))
+        .collect();
+
+    for (pid, risk, name) in crises {
+        if rng.gen::<f32>() < 0.05 {
+            if let Some(province) = provinces.get_mut(&pid) {
+                if let Some(emerging) = province.emerging_nations.first().cloned() {
+                    let msg = format!(
+                        "  *** {} has declared independence as the {}! ***",
+                        name, emerging.name
+                    );
+                    fired_titles.push(format!("Independence: {}", emerging.name));
+                    log.push(msg);
+                    province.state.grievance = 0.3;
+                    province.state.loyalty = 0.8;
+                    province.state.controller = None;
+                }
+            }
+        } else {
+            log.push(format!(
+                "  [CRISIS] {} — independence risk {:.0}%",
+                name,
+                risk * 100.0
             ));
         }
     }
 }
 
-fn apply_effects(state: &mut GameState, effects: &[EventEffect], result: &mut TickResult) {
-    use crate::model::province::ProvinceId;
-    use crate::model::faction::FactionId;
+pub fn check_bankruptcy(
+    factions: &mut BTreeMap<FactionId, crate::model::faction::Faction>,
+    log: &mut Vec<String>,
+) {
+    for faction in factions.values_mut() {
+        // Declare bankruptcy when treasury falls below -500
+        if !faction.is_bankrupt && faction.treasury < -500.0 {
+            faction.is_bankrupt = true;
+            faction.bankruptcy_ticks = 0;
+            // Immediate shock: creditors seize assets, military goes unpaid
+            faction.stability = (faction.stability - 0.15).max(0.0);
+            faction.prestige = (faction.prestige - 0.20).max(0.0);
+            log.push(format!(
+                "  *** [BANKRUPTCY] {} has gone bankrupt! Treasury: {:.0}g — creditors unpaid, army wages in arrears. ***",
+                faction.name, faction.treasury
+            ));
+        }
 
-    for effect in effects {
-        match effect {
-            EventEffect::ModifyGrievance { province_id, delta } => {
-                if let Some(p) = state.provinces.get_mut(&ProvinceId(province_id.clone())) {
-                    p.state.grievance = (p.state.grievance + delta).clamp(0.0, 1.0);
-                }
-            }
-            EventEffect::ModifyLoyalty { province_id, delta } => {
-                if let Some(p) = state.provinces.get_mut(&ProvinceId(province_id.clone())) {
-                    p.state.loyalty = (p.state.loyalty + delta).clamp(0.0, 1.0);
-                }
-            }
-            EventEffect::ModifyTreasury { faction_id, delta } => {
-                if let Some(f) = state.factions.get_mut(&FactionId(faction_id.clone())) {
-                    f.treasury += delta;
-                }
-            }
-            EventEffect::ModifyStability { faction_id, delta } => {
-                if let Some(f) = state.factions.get_mut(&FactionId(faction_id.clone())) {
-                    f.stability = (f.stability + delta).clamp(0.0, 1.0);
-                }
-            }
-            EventEffect::LogMessage { message } => {
-                result.log(format!("  {}", message));
-            }
-            EventEffect::TriggerIndependenceVote { province_id } => {
-                result.log(format!("  Independence vote triggered in {}", province_id));
-            }
-            EventEffect::SpawnArmy { faction_id, province_id, name, size } => {
-                result.log(format!(
-                    "  Spawning army '{}' ({} regiments) for {} in {}",
-                    name, size, faction_id, province_id
+        if faction.is_bankrupt {
+            faction.bankruptcy_ticks += 1;
+            let t = faction.bankruptcy_ticks;
+
+            // Exponential stability drain: negligible at first, severe after years.
+            // drain = 0.001 * (1 + t/30)^2
+            // t=1 (1 season):  ~0.001  — barely felt
+            // t=40 (10 years): ~0.007  — serious unrest
+            // t=80 (20 years): ~0.019  — near-collapse
+            let exponent = (1.0 + t as f32 / 30.0).powi(2);
+            let drain = 0.001 * exponent;
+            faction.stability = (faction.stability - drain).max(0.0);
+
+            // Narrative messages at escalating thresholds
+            if t == 8 {
+                log.push(format!(
+                    "  [{}] Two years without pay — soldiers desert, tax collectors flee. Unrest spreads.",
+                    faction.name
+                ));
+            } else if t == 20 {
+                log.push(format!(
+                    "  [{}] Five years of insolvency. Regional governors withhold taxes. Peasant revolts reported.",
+                    faction.name
+                ));
+            } else if t == 40 {
+                log.push(format!(
+                    "  [{}] A DECADE of bankruptcy. The lower classes have risen. Provincial militias refuse orders.",
+                    faction.name
+                ));
+            } else if t == 80 {
+                log.push(format!(
+                    "  [{}] TWENTY YEARS of ruin. The regime teeters. Revolution is imminent.",
+                    faction.name
                 ));
             }
+
+            // Forced austerity crawl toward solvency
+            faction.treasury += 15.0;
         }
     }
 }

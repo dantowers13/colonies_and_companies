@@ -176,4 +176,37 @@ impl Province {
                 | GovernanceType::CompanyTerritory
         )
     }
+
+    /// Risk of an uprising in a core or vassal province this tick (0.0–1.0).
+    ///
+    /// `bankruptcy_ticks` is the number of ticks the controlling faction has been
+    /// bankrupt — this exponentially amplifies unrest as unpaid soldiers and empty
+    /// treasuries radicalise the population.
+    pub fn uprising_risk(&self, bankruptcy_ticks: Option<u32>) -> f32 {
+        if !matches!(
+            self.state.governance,
+            GovernanceType::CoreTerritory | GovernanceType::VassalTributary
+        ) {
+            return 0.0;
+        }
+
+        // Base risk: high grievance + low loyalty = combustible combination
+        let base = self.state.grievance * (1.0 - self.state.loyalty);
+
+        // Enlightenment gives the population vocabulary, organisation, and
+        // historical examples — they know a revolution is possible
+        let enlightenment_factor = 1.0 + self.state.enlightenment * 0.6;
+
+        // Garrison suppresses active unrest
+        let suppression = (self.state.garrison as f32 * 0.04).min(0.5);
+
+        // Bankruptcy of the controlling faction exponentially amplifies unrest:
+        // unpaid garrison, absent administrators, seized grain stores
+        let bankruptcy_factor = match bankruptcy_ticks {
+            None => 1.0,
+            Some(t) => (1.0 + t as f32 / 25.0).powi(2).min(5.0),
+        };
+
+        ((base * enlightenment_factor * bankruptcy_factor) - suppression).clamp(0.0, 1.0)
+    }
 }
