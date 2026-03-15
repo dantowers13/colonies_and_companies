@@ -97,6 +97,42 @@ impl Faith {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn same_faith_reduces_war_tension() {
+        assert_eq!(Faith::Catholic.war_tension(Faith::Catholic), 0.8);
+        assert_eq!(Faith::Sunni.war_tension(Faith::Sunni), 0.8);
+    }
+
+    #[test]
+    fn same_tradition_neutral_tension() {
+        // Protestant and Catholic share the christian_western tradition
+        assert_eq!(Faith::Catholic.war_tension(Faith::Protestant), 1.0);
+        assert_eq!(Faith::Sunni.war_tension(Faith::Shia), 1.0);
+    }
+
+    #[test]
+    fn christian_islam_cross_tension() {
+        assert_eq!(Faith::Catholic.war_tension(Faith::Sunni), 1.6);
+        assert_eq!(Faith::Sunni.war_tension(Faith::Orthodox), 1.6);
+        assert_eq!(Faith::Shia.war_tension(Faith::Anglican), 1.6);
+    }
+
+    #[test]
+    fn other_cross_tradition_moderate_tension() {
+        assert_eq!(Faith::Hindu.war_tension(Faith::Buddhist), 1.2);
+        assert_eq!(Faith::Confucian.war_tension(Faith::Animist), 1.2);
+    }
+
+    #[test]
+    fn minority_tension_same_faith_is_zero() {
+        assert_eq!(Faith::Catholic.minority_tension(Faith::Catholic), 0.0);
+    }
+}
+
 /// Proportion of population following each faith in a province.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ReligiousDemographics {

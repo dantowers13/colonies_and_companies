@@ -151,6 +151,95 @@ pub struct Province {
     pub state: ProvinceState,
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::religion::Faith;
+
+    fn make_province(loyalty: f32, grievance: f32, garrison: u32) -> Province {
+        Province {
+            id: ProvinceId("test".into()),
+            name: "Test Province".into(),
+            subregion: "Test".into(),
+            terrain: Terrain::Plains,
+            climate: Climate::Temperate,
+            resources: vec![],
+            has_coastline: false,
+            has_port: false,
+            sea_zone_access: vec![],
+            emerging_nations: vec![],
+            state: ProvinceState {
+                controller: None,
+                governance: GovernanceType::CoreTerritory,
+                population: Tier::new(3),
+                development: Tier::new(3),
+                loyalty,
+                grievance,
+                enlightenment: 0.0,
+                garrison,
+                fortification_level: 0,
+                dominant_faith: Faith::Catholic,
+                religious_tension: 0.0,
+            },
+        }
+    }
+
+    #[test]
+    fn no_risk_when_loyal_and_content() {
+        let p = make_province(0.9, 0.05, 0);
+        assert!(p.uprising_risk(None) < 0.01);
+    }
+
+    #[test]
+    fn high_risk_when_aggrieved_and_disloyal() {
+        let p = make_province(0.1, 0.9, 0);
+        let risk = p.uprising_risk(None);
+        assert!(risk > 0.5, "expected high risk, got {}", risk);
+    }
+
+    #[test]
+    fn garrison_suppresses_risk() {
+        let no_garrison = make_province(0.2, 0.8, 0);
+        let garrisoned = make_province(0.2, 0.8, 12);
+        assert!(garrisoned.uprising_risk(None) < no_garrison.uprising_risk(None));
+    }
+
+    #[test]
+    fn bankruptcy_amplifies_risk() {
+        let solvent = make_province(0.3, 0.5, 0);
+        let risk_solvent = solvent.uprising_risk(None);
+        let risk_bankrupt = solvent.uprising_risk(Some(40)); // 10 years bankrupt
+        assert!(risk_bankrupt > risk_solvent, "bankruptcy should amplify risk");
+    }
+
+    #[test]
+    fn colonies_return_zero_risk() {
+        let mut p = make_province(0.1, 0.9, 0);
+        p.state.governance = GovernanceType::CrownColony;
+        assert_eq!(p.uprising_risk(None), 0.0);
+    }
+
+    #[test]
+    fn risk_clamped_to_one() {
+        // Extreme conditions — risk must not exceed 1.0
+        let p = make_province(0.0, 1.0, 0);
+        assert!(p.uprising_risk(Some(200)) <= 1.0);
+    }
+
+    #[test]
+    fn enlightenment_raises_risk() {
+        let mut low = make_province(0.2, 0.6, 0);
+        let mut high = make_province(0.2, 0.6, 0);
+        high.state.enlightenment = 0.8;
+        assert!(
+            high.uprising_risk(None) > low.uprising_risk(None),
+            "enlightenment should raise uprising risk"
+        );
+        // suppress the unused-mut warning in test
+        low.state.enlightenment = 0.0;
+    }
+}
+
 impl Province {
     /// Base tax income in gold per season (before modifiers).
     pub fn base_tax(&self) -> f32 {

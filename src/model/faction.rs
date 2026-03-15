@@ -228,6 +228,96 @@ pub struct Faction {
     pub rivals: Vec<FactionId>,
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn revolution_absolute_to_constitutional_with_enlightenment() {
+        assert_eq!(
+            GovernmentType::AbsoluteMonarchy.after_revolution(0.6),
+            GovernmentType::ConstitutionalMonarchy
+        );
+    }
+
+    #[test]
+    fn revolution_absolute_stays_absolute_without_enlightenment() {
+        assert_eq!(
+            GovernmentType::AbsoluteMonarchy.after_revolution(0.3),
+            GovernmentType::AbsoluteMonarchy
+        );
+    }
+
+    #[test]
+    fn revolution_constitutional_to_republic_with_high_enlightenment() {
+        assert_eq!(
+            GovernmentType::ConstitutionalMonarchy.after_revolution(0.7),
+            GovernmentType::Republic
+        );
+    }
+
+    #[test]
+    fn revolution_constitutional_reactionary_coup_without_enlightenment() {
+        assert_eq!(
+            GovernmentType::ConstitutionalMonarchy.after_revolution(0.3),
+            GovernmentType::AbsoluteMonarchy
+        );
+    }
+
+    #[test]
+    fn revolution_republic_falls_to_junta_without_civic_culture() {
+        assert_eq!(
+            GovernmentType::Republic.after_revolution(0.2),
+            GovernmentType::MilitaryJunta
+        );
+    }
+
+    #[test]
+    fn revolution_charter_company_always_becomes_republic() {
+        assert_eq!(
+            GovernmentType::CharterCompany.after_revolution(0.0),
+            GovernmentType::Republic
+        );
+        assert_eq!(
+            GovernmentType::CharterCompany.after_revolution(1.0),
+            GovernmentType::Republic
+        );
+    }
+
+    #[test]
+    fn revolution_tribal_stays_tribal() {
+        assert_eq!(
+            GovernmentType::TribalConfederacy.after_revolution(0.9),
+            GovernmentType::TribalConfederacy
+        );
+        assert_eq!(
+            GovernmentType::IndigenousChiefdom.after_revolution(0.9),
+            GovernmentType::IndigenousChiefdom
+        );
+    }
+
+    #[test]
+    fn war_aggression_ordering() {
+        // Junta should be more aggressive than merchant republic
+        assert!(
+            GovernmentType::MilitaryJunta.war_aggression_modifier()
+                > GovernmentType::MerchantRepublic.war_aggression_modifier()
+        );
+    }
+
+    #[test]
+    fn republics_dont_escalate_against_each_other() {
+        let tension = GovernmentType::Republic.ideological_tension(GovernmentType::MerchantRepublic);
+        assert!(tension < 1.0, "republics should not escalate vs each other");
+    }
+
+    #[test]
+    fn autocracy_escalates_against_republics() {
+        let tension = GovernmentType::AbsoluteMonarchy.ideological_tension(GovernmentType::Republic);
+        assert!(tension > 1.0, "autocracy should escalate vs republics");
+    }
+}
+
 impl Faction {
     /// Annual interest on debt as a fraction of treasury.
     pub fn debt_interest_rate(&self) -> f32 {
