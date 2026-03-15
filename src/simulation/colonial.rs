@@ -1,31 +1,9 @@
-use crate::model::faction::FactionId;
 use crate::model::province::{GovernanceType, Province, ProvinceId};
 use crate::simulation::turn::TickResult;
 use crate::GameState;
 
 /// Accumulate colonial loyalty and grievance each tick.
 pub fn tick(state: &mut GameState, result: &mut TickResult) {
-    let independence_risks: Vec<(ProvinceId, f32, String)> = state
-        .provinces
-        .iter()
-        .filter(|(_, p)| p.is_colonial())
-        .map(|(id, p)| {
-            let risk = p.independence_risk();
-            let name = p.name.clone();
-            (id.clone(), risk, name)
-        })
-        .collect();
-
-    for (id, risk, name) in &independence_risks {
-        if *risk > 0.7 {
-            result.independence_crises.push(format!(
-                "{} ({}): independence risk {:.0}%",
-                name, id, risk * 100.0
-            ));
-        }
-    }
-
-    // Update grievance and loyalty
     for province in state.provinces.values_mut() {
         if !province.is_colonial() && province.state.governance != GovernanceType::VassalTributary {
             continue;
@@ -34,23 +12,29 @@ pub fn tick(state: &mut GameState, result: &mut TickResult) {
         let grievance_delta = compute_grievance_delta(province);
         let loyalty_delta = compute_loyalty_delta(province);
 
-        province.state.grievance =
-            (province.state.grievance + grievance_delta).clamp(0.0, 1.0);
-        province.state.loyalty =
-            (province.state.loyalty + loyalty_delta).clamp(0.0, 1.0);
+        province.state.grievance = (province.state.grievance + grievance_delta).clamp(0.0, 1.0);
+        province.state.loyalty = (province.state.loyalty + loyalty_delta).clamp(0.0, 1.0);
     }
 
-    // Fire independence events for critical provinces
-    for (id, risk, name) in independence_risks {
-        if risk > 0.9 {
-            if let Some(province) = state.provinces.get(&id) {
-                if let Some(emerging) = province.emerging_nations.first() {
-                    result.log(format!(
-                        "  CRISIS: {} is on the brink of independence as the {}!",
-                        name, emerging.name
-                    ));
-                }
-            }
+    // Report notable colonial situations
+    let notable: Vec<(String, f32, String)> = state
+        .provinces
+        .iter()
+        .filter(|(_, p)| p.is_colonial() && p.independence_risk() > 0.4)
+        .map(|(_, p)| {
+            let nation = p.emerging_nations.first().map(|n| n.name.clone()).unwrap_or_default();
+            (p.name.clone(), p.independence_risk(), nation)
+        })
+        .collect();
+
+    for (name, risk, nation) in notable {
+        if risk > 0.75 {
+            result.log(format!(
+                "  [CRISIS] {} — independence risk {:.0}% (potential: {})",
+                name,
+                risk * 100.0,
+                nation
+            ));
         }
     }
 }
@@ -58,43 +42,44 @@ pub fn tick(state: &mut GameState, result: &mut TickResult) {
 fn compute_grievance_delta(province: &Province) -> f32 {
     let mut delta = 0.0f32;
 
-    // Colonial governance always generates some grievance
     match province.state.governance {
-        GovernanceType::CrownColony => delta += 0.002,
-        GovernanceType::CharterColony => delta += 0.001,
-        GovernanceType::CompanyTerritory => delta += 0.004, // Company rule is harsh
-        GovernanceType::VassalTributary => delta += 0.003,
+        GovernanceType::CrownColony => delta += 0.004,
+        GovernanceType::CharterColony => delta += 0.002,
+        GovernanceType::CompanyTerritory => delta += 0.007,
+        GovernanceType::VassalTributary => delta += 0.005,
         _ => {}
     }
 
-    // Enlightenment increases grievance as ideas spread
-    delta += province.state.enlightenment * 0.002;
+    // Enlightenment radicalises the population
+    delta += province.state.enlightenment * 0.003;
 
-    // High development = more organised resistance
-    delta += (province.state.development.as_f32() - 1.0) * 0.001;
+    // Higher development = more organised dissent
+    delta += (province.state.development.as_f32() - 1.0) * 0.0015;
 
-    // Low loyalty amplifies grievance growth
+    // Garrison suppresses grievance growth
+    let suppression = (province.state.garrison as f32 * 0.001).min(0.003);
+    delta -= suppression;
+
+    // Low loyalty amplifies grievance accumulation
     delta *= 1.0 + (1.0 - province.state.loyalty) * 0.5;
 
-    delta
+    delta.max(0.0)
 }
 
 fn compute_loyalty_delta(province: &Province) -> f32 {
     let mut delta = 0.0f32;
 
-    // High development provinces are harder to keep loyal
-    delta -= (province.state.development.as_f32() - 1.0) * 0.001;
+    // Higher development means population has more to gain from autonomy
+    delta -= (province.state.development.as_f32() - 1.0) * 0.002;
 
-    // Garrison provides stability
-    let garrison_effect = (province.state.garrison as f32 * 0.005).min(0.01);
-    delta += garrison_effect;
+    // Garrison stabilises
+    delta += (province.state.garrison as f32 * 0.006).min(0.015);
 
-    // Grievance erodes loyalty
-    delta -= province.state.grievance * 0.005;
+    // Grievance steadily erodes loyalty
+    delta -= province.state.grievance * 0.006;
 
-    // Natural mean reversion toward moderate loyalty (0.6)
-    let loyalty_target = 0.6f32;
-    delta += (loyalty_target - province.state.loyalty) * 0.002;
+    // Slow mean-reversion toward 0.55 — keeps it from drifting to extremes
+    delta += (0.55 - province.state.loyalty) * 0.002;
 
     delta
 }

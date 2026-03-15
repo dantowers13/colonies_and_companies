@@ -5,7 +5,7 @@
 id = "pirate_raid_caribbean"
 title = "Pirates Raid the Spanish Main"
 description = "Buccaneers based in Tortuga strike a Spanish treasure fleet."
-chance = 0.08
+chance = 0.03
 repeatable = true
 
 [events.trigger]
@@ -26,7 +26,7 @@ message = "Pirates have seized a Spanish treasure galleon in the Caribbean. Gold
 id = "good_harvest"
 title = "Exceptional Harvest"
 description = "Favourable weather produces a bumper grain crop."
-chance = 0.10
+chance = 0.05
 repeatable = true
 
 [events.trigger]

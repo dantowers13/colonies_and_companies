@@ -1,134 +1,520 @@
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use colonies_and_companies::GameState;
+use colonies_and_companies::{FactionId, GameState, ProvinceId, TradeGood};
+use std::io::{self, BufRead, Write};
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
 #[command(name = "colonies", about = "Colonies & Companies — headless simulation CLI")]
 struct Cli {
-    /// Path to the data directory (defaults to ./data)
     #[arg(short, long, default_value = "data")]
     data: PathBuf,
-
-    /// Random seed for reproducible runs
     #[arg(short, long, default_value_t = 42)]
     seed: u64,
-
     #[command(subcommand)]
     command: Commands,
 }
 
 #[derive(Subcommand, Debug)]
 enum Commands {
-    /// Run the simulation headlessly for N ticks and print a summary
+    /// Run simulation headlessly for N ticks and print a summary
     Run {
-        /// Number of seasonal ticks to simulate (4 per year; 280 ticks = 70 years)
         #[arg(short, long, default_value_t = 280)]
         ticks: u32,
-        /// Print detailed log every N ticks
+        /// Print full log every N ticks (0 = only events)
         #[arg(short = 'v', long, default_value_t = 40)]
         verbose_every: u32,
     },
-    /// Print the starting world state
+    /// Interactive campaign — play as a chosen faction
+    Play {
+        /// Faction ID to play as (e.g. england, france, maratha)
+        #[arg(short, long)]
+        faction: Option<String>,
+    },
+    /// Print world state at 1680
     Info,
-    /// Print all trade goods and their base prices
+    /// Print trade goods and current prices
     Goods,
 }
 
 fn main() -> Result<()> {
-    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn")).init();
 
     let cli = Cli::parse();
     let mut state = GameState::new_campaign(&cli.data, cli.seed)?;
 
     match cli.command {
         Commands::Run { ticks, verbose_every } => run(&mut state, ticks, verbose_every),
+        Commands::Play { faction } => play(&mut state, faction),
         Commands::Info => info(&state),
         Commands::Goods => goods(&state),
     }
 }
 
+// ── Headless run ──────────────────────────────────────────────────────────────
+
 fn run(state: &mut GameState, ticks: u32, verbose_every: u32) -> Result<()> {
     println!(
-        "Starting campaign: {} (seed {})",
+        "Starting campaign: {} — {} provinces, {} factions",
         state.date.display(),
-        // seed is private, just print a note
-        "deterministic"
-    );
-    println!(
-        "  {} provinces | {} factions | {} sea zones",
         state.provinces.len(),
-        state.factions.len(),
-        state.sea_zones.len()
+        state.factions.len()
     );
-    println!();
 
     for tick in 0..ticks {
         let result = state.advance_tick()?;
+        let has_events = !result.events_fired.is_empty();
+        let verbose = verbose_every > 0 && tick % verbose_every == 0;
 
-        let verbose = tick % verbose_every == 0 || !result.events_fired.is_empty();
-        if verbose {
-            println!("{}", result.date.map(|d| d.display()).unwrap_or_default());
+        if verbose || has_events {
+            if let Some(date) = result.date {
+                println!("\n{}", date.display());
+            }
             for line in &result.log {
                 println!("{}", line);
-            }
-            for event in &result.events_fired {
-                println!("  [EVENT] {}", event);
-            }
-            for crisis in &result.independence_crises {
-                println!("  [CRISIS] {}", crisis);
             }
         }
     }
 
-    println!();
-    println!("=== Simulation complete: {} ===", state.date.display());
+    println!("\n══════════════════════════════════════════");
+    println!("  Simulation complete: {}", state.date.display());
+    println!("  Active wars: {}", state.active_war_count());
+    println!("══════════════════════════════════════════");
     print_faction_summary(state);
     Ok(())
 }
 
 fn print_faction_summary(state: &GameState) {
-    println!("\nFaction summary:");
-    for (id, faction) in &state.factions {
-        let provinces_owned = state
-            .provinces
-            .values()
-            .filter(|p| p.state.controller.as_ref() == Some(id))
-            .count();
+    println!("\n{:<32} {:>10}  {:>10}  {:>8}  {}", "Faction", "Treasury", "Provinces", "Stability", "Status");
+    println!("{}", "─".repeat(75));
+
+    let mut factions: Vec<_> = state.factions.values().collect();
+    factions.sort_by(|a, b| b.treasury.partial_cmp(&a.treasury).unwrap_or(std::cmp::Ordering::Equal));
+
+    for faction in factions {
+        let provinces = state.province_count(&faction.id);
+
+        // Find wars this faction is involved in and name the opponents
+        let war_opponents: Vec<String> = state.diplomacy.wars.values()
+            .filter_map(|w| {
+                let is_attacker = w.attackers.contains(&faction.id);
+                let is_defender = w.defenders.contains(&faction.id);
+                if !is_attacker && !is_defender { return None; }
+                let opponent_ids = if is_attacker { &w.defenders } else { &w.attackers };
+                let names: Vec<&str> = opponent_ids.iter()
+                    .filter_map(|id| state.factions.get(id).map(|f| f.name.as_str()))
+                    .collect();
+                Some(names.join(", "))
+            })
+            .collect();
+
+        let status = if faction.is_bankrupt {
+            "BANKRUPT".to_string()
+        } else if !war_opponents.is_empty() {
+            format!("AT WAR vs. {}", war_opponents.join("; "))
+        } else {
+            String::new()
+        };
+
         println!(
-            "  {:30} | treasury: {:8.0}g | stability: {:.0}% | provinces: {} | {}",
+            "{:<32} {:>10.0}g  {:>10}  {:>7.0}%  {}",
             faction.name,
             faction.treasury,
+            provinces,
             faction.stability * 100.0,
-            provinces_owned,
-            if faction.is_bankrupt { "BANKRUPT" } else { "" }
+            status
         );
     }
 }
 
-fn info(state: &GameState) -> Result<()> {
-    println!("World state at {}", state.date.display());
-    println!("  {} provinces loaded", state.provinces.len());
-    println!("  {} factions loaded", state.factions.len());
-    println!("  {} sea zones loaded", state.sea_zones.len());
+// ── Interactive play mode ─────────────────────────────────────────────────────
 
-    println!("\nProvinces by region:");
-    let mut by_region: std::collections::BTreeMap<&str, Vec<&str>> = Default::default();
-    for p in state.provinces.values() {
-        by_region.entry(p.subregion.as_str()).or_default().push(p.name.as_str());
-    }
-    for (region, names) in &by_region {
-        println!("  {}: {} provinces", region, names.len());
+fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
+    // Faction selection
+    let player_fid = match faction_arg {
+        Some(id) => {
+            let fid = FactionId(id.clone());
+            if !state.factions.contains_key(&fid) {
+                eprintln!("Unknown faction '{}'. Available factions:", id);
+                for f in state.factions.values() {
+                    eprintln!("  {} — {}", f.id.0, f.name);
+                }
+                return Ok(());
+            }
+            fid
+        }
+        None => {
+            println!("Choose a faction to play:");
+            let mut factions: Vec<_> = state.factions.values().collect();
+            factions.sort_by_key(|f| &f.name);
+            for f in &factions {
+                let provinces = state.province_count(&f.id);
+                println!("  {:20} ({}) — {} provinces", f.id.0, f.name, provinces);
+            }
+            print!("\nFaction ID: ");
+            io::stdout().flush()?;
+            let mut input = String::new();
+            io::stdin().lock().read_line(&mut input)?;
+            FactionId(input.trim().to_string())
+        }
+    };
+
+    println!("\nStarting campaign as {}.\n", state.factions[&player_fid].name);
+    println!("Commands: (n)ext [N]  (p)rovince <id>  (f)action <id>  (m)arket");
+    println!("          (tariff) <good> <rate>  (garrison) <province> <n>  (q)uit\n");
+
+    let stdin = io::stdin();
+    let mut last_result_log: Vec<String> = Vec::new();
+
+    loop {
+        print_hud(state, &player_fid, &last_result_log);
+        last_result_log.clear();
+
+        print!("> ");
+        io::stdout().flush()?;
+
+        let mut input = String::new();
+        stdin.lock().read_line(&mut input)?;
+        let input = input.trim();
+
+        if input.is_empty() {
+            continue;
+        }
+
+        let parts: Vec<&str> = input.splitn(3, ' ').collect();
+        let cmd = parts[0].to_lowercase();
+
+        match cmd.as_str() {
+            "q" | "quit" | "exit" => {
+                println!("Farewell.");
+                break;
+            }
+
+            "n" | "next" => {
+                let count: u32 = parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1);
+                for _ in 0..count {
+                    let result = state.advance_tick()?;
+                    last_result_log.extend(result.log);
+                }
+            }
+
+            "p" | "province" => {
+                if let Some(id) = parts.get(1) {
+                    print_province(state, id);
+                } else {
+                    println!("Usage: province <id>");
+                    println!("Your provinces:");
+                    for (id, p) in &state.provinces {
+                        if p.state.controller.as_ref() == Some(&player_fid) {
+                            println!("  {} — {}", id.0, p.name);
+                        }
+                    }
+                }
+            }
+
+            "f" | "faction" => {
+                let id_str = parts.get(1).copied().unwrap_or(parts[0]);
+                print_faction_detail(state, id_str);
+            }
+
+            "m" | "market" => {
+                print_market(state);
+            }
+
+            "tariff" => {
+                if parts.len() < 3 {
+                    println!("Usage: tariff <good> <rate 0.0-1.0>");
+                    println!("Goods: sugar tobacco cotton silk spices tea_and_coffee");
+                    println!("       precious_metals textiles grain timber_and_naval_stores");
+                    println!("       furs enslaved_people iron_and_armaments porcelain_and_luxury_goods");
+                } else {
+                    cmd_set_tariff(state, &player_fid, parts[1], parts[2]);
+                }
+            }
+
+            "garrison" => {
+                if parts.len() < 3 {
+                    println!("Usage: garrison <province_id> <count>");
+                } else if let Ok(n) = parts[2].parse::<u32>() {
+                    cmd_garrison(state, &player_fid, parts[1], n, &mut last_result_log);
+                }
+            }
+
+            "wars" => {
+                print_wars(state);
+            }
+
+            "help" | "?" => {
+                println!("  n [N]              — advance N turns (default 1)");
+                println!("  province <id>      — show province details");
+                println!("  faction <id>       — show faction details");
+                println!("  market             — show all trade good prices");
+                println!("  tariff <good> <r>  — set import tariff (0.0 – 1.0)");
+                println!("  garrison <prov> <n>— add N garrison to a province");
+                println!("  wars               — list active wars");
+                println!("  q                  — quit");
+            }
+
+            _ => println!("Unknown command '{}'. Type 'help' for commands.", cmd),
+        }
     }
 
     Ok(())
 }
 
-fn goods(state: &GameState) -> Result<()> {
-    println!("Trade goods (current market prices):");
-    for good in colonies_and_companies::TradeGood::all() {
-        let price = state.market.price_of(*good);
-        println!("  {:35} {:6.1}g", good.display_name(), price);
+fn print_hud(state: &GameState, fid: &FactionId, recent_log: &[String]) {
+    let faction = match state.factions.get(fid) {
+        Some(f) => f,
+        None => return,
+    };
+
+    let provinces = state.province_count(fid);
+    let at_war: Vec<_> = state
+        .diplomacy
+        .wars
+        .values()
+        .filter(|w| w.attackers.contains(fid) || w.defenders.contains(fid))
+        .map(|w| w.name.as_str())
+        .collect();
+
+    println!();
+    println!("╔══════════════════════════════════════════════════════════════╗");
+    println!(
+        "║  {}  ·  {}",
+        state.date.display(),
+        faction.name
+    );
+    println!("╠══════════════════════════════════════════════════════════════╣");
+    println!(
+        "║  Treasury: {:>8.0}g   Debt: {:>6.0}g   Stability: {:.0}%",
+        faction.treasury,
+        faction.debt,
+        faction.stability * 100.0
+    );
+    println!(
+        "║  Provinces: {:>3}          Prestige: {:.0}%{}",
+        provinces,
+        faction.prestige * 100.0,
+        if faction.is_bankrupt { "   *** BANKRUPT ***" } else { "" }
+    );
+
+    if !at_war.is_empty() {
+        println!("║  AT WAR: {}", at_war.join(", "));
     }
+
+    // Show notable colonial situations
+    let crises: Vec<_> = state
+        .provinces
+        .values()
+        .filter(|p| p.state.controller.as_ref() == Some(fid) && p.independence_risk() > 0.35)
+        .collect();
+
+    if !crises.is_empty() {
+        println!("╠──────────────────────────────────────────────────────────────╣");
+        for p in crises.iter().take(3) {
+            println!(
+                "║  ⚠  {} — grievance {:.0}%, risk {:.0}%",
+                p.name,
+                p.state.grievance * 100.0,
+                p.independence_risk() * 100.0
+            );
+        }
+    }
+
+    if !recent_log.is_empty() {
+        println!("╠──────────────────────────────────────────────────────────────╣");
+        for line in recent_log.iter().filter(|l| !l.trim().is_empty()).take(8) {
+            println!("║ {}", line);
+        }
+    }
+
+    println!("╚══════════════════════════════════════════════════════════════╝");
+}
+
+fn print_province(state: &GameState, id: &str) {
+    let pid = ProvinceId(id.to_string());
+    match state.provinces.get(&pid) {
+        None => println!("Unknown province '{}'.", id),
+        Some(p) => {
+            println!("\n── {} ──────────────────────────────────", p.name);
+            println!("  Region:      {}", p.subregion);
+            println!("  Terrain:     {:?}  Climate: {:?}", p.terrain, p.climate);
+            println!("  Controller:  {}", p.state.controller.as_ref().map(|f| f.0.as_str()).unwrap_or("Frontier"));
+            println!("  Governance:  {:?}", p.state.governance);
+            println!("  Population:  {}  Development: {}", p.state.population.0, p.state.development.0);
+            println!("  Loyalty:     {:.0}%  Grievance: {:.0}%  Enlightenment: {:.0}%",
+                p.state.loyalty * 100.0, p.state.grievance * 100.0, p.state.enlightenment * 100.0);
+            println!("  Garrison:    {}  Fortification: {}", p.state.garrison, p.state.fortification_level);
+            println!("  Indep. Risk: {:.0}%", p.independence_risk() * 100.0);
+            println!("  Resources:");
+            for r in &p.resources {
+                println!("    {:35} output {} (price {:.1}g)",
+                    r.good.display_name(), r.output.0, state.market.price_of(r.good));
+            }
+            if !p.emerging_nations.is_empty() {
+                println!("  Emerging nations:");
+                for n in &p.emerging_nations {
+                    println!("    → {} ({:?})", n.name, n.transformation_type);
+                }
+            }
+        }
+    }
+    println!();
+}
+
+fn print_faction_detail(state: &GameState, id: &str) {
+    let fid = FactionId(id.to_string());
+    match state.factions.get(&fid) {
+        None => println!("Unknown faction '{}'.", id),
+        Some(f) => {
+            println!("\n── {} ──────────────────────────────────", f.name);
+            println!("  Government:  {:?}", f.government_type);
+            println!("  Capital:     {}", f.capital);
+            println!("  Treasury:    {:.0}g   Debt: {:.0}g", f.treasury, f.debt);
+            println!("  Stability:   {:.0}%   Prestige: {:.0}%", f.stability * 100.0, f.prestige * 100.0);
+            println!("  Manpower:    {}   Naval: {}", f.manpower, f.naval_manpower);
+            println!("  Provinces ({}):", state.province_count(&fid));
+            for p in state.provinces.values().filter(|p| p.state.controller.as_ref() == Some(&fid)) {
+                println!("    {} — {:?} (loyalty {:.0}%, grievance {:.0}%)",
+                    p.name, p.state.governance, p.state.loyalty * 100.0, p.state.grievance * 100.0);
+            }
+            let at_war: Vec<_> = state.diplomacy.wars.values()
+                .filter(|w| w.attackers.contains(&fid) || w.defenders.contains(&fid))
+                .map(|w| format!("{} (score {})", w.name, w.war_score))
+                .collect();
+            if !at_war.is_empty() {
+                println!("  At war:");
+                for w in &at_war { println!("    {}", w); }
+            }
+        }
+    }
+    println!();
+}
+
+fn print_market(state: &GameState) {
+    println!("\n── Market Prices ──────────────────────────────────");
+    for good in TradeGood::all() {
+        let price = state.market.price_of(*good);
+        let entry = state.market.prices.get(good);
+        let base = entry.map(|e| e.base_price).unwrap_or(price);
+        let arrow = if price > base * 1.05 { "▲" } else if price < base * 0.95 { "▼" } else { "─" };
+        println!("  {:35} {:6.1}g  {} (base {:.1}g)", good.display_name(), price, arrow, base);
+    }
+    println!();
+}
+
+fn print_wars(state: &GameState) {
+    if state.diplomacy.wars.is_empty() {
+        println!("No active wars.");
+        return;
+    }
+    println!("\n── Active Wars ────────────────────────────────────");
+    for w in state.diplomacy.wars.values() {
+        let attacker_names: Vec<&str> = w.attackers.iter()
+            .filter_map(|id| state.factions.get(id).map(|f| f.name.as_str()))
+            .collect();
+        let defender_names: Vec<&str> = w.defenders.iter()
+            .filter_map(|id| state.factions.get(id).map(|f| f.name.as_str()))
+            .collect();
+        let score_desc = if w.war_score > 0 {
+            format!("{} (attackers winning)", w.war_score)
+        } else if w.war_score < 0 {
+            format!("{} (defenders winning)", w.war_score)
+        } else {
+            "0 (stalemate)".to_string()
+        };
+        println!("  {}", w.name);
+        println!("    Attackers: {}", attacker_names.join(", "));
+        println!("    Defenders: {}", defender_names.join(", "));
+        println!("    War score: {}", score_desc);
+    }
+    println!();
+}
+
+// ── Player commands ───────────────────────────────────────────────────────────
+
+fn cmd_set_tariff(state: &mut GameState, fid: &FactionId, good_str: &str, rate_str: &str) {
+    let good = match parse_good(good_str) {
+        Some(g) => g,
+        None => { println!("Unknown good '{}'.", good_str); return; }
+    };
+    let rate: f32 = match rate_str.parse::<f32>() {
+        Ok(r) => r.clamp(0.0, 1.0),
+        Err(_) => { println!("Rate must be 0.0 – 1.0."); return; }
+    };
+
+    if let Some(f) = state.factions.get_mut(fid) {
+        f.trade_policies.entry(good).or_default().import_tariff = rate;
+        println!(
+            "Set {} tariff to {:.0}% for {}.",
+            good.display_name(),
+            rate * 100.0,
+            f.name
+        );
+    }
+}
+
+fn cmd_garrison(
+    state: &mut GameState,
+    fid: &FactionId,
+    province_str: &str,
+    count: u32,
+    log: &mut Vec<String>,
+) {
+    let pid = ProvinceId(province_str.to_string());
+    match state.provinces.get_mut(&pid) {
+        None => println!("Unknown province '{}'.", province_str),
+        Some(p) => {
+            if p.state.controller.as_ref() != Some(fid) {
+                println!("You don't control {}.", p.name);
+                return;
+            }
+            p.state.garrison += count;
+            log.push(format!("Garrisoned {} troops in {}.", count, p.name));
+        }
+    }
+}
+
+fn parse_good(s: &str) -> Option<TradeGood> {
+    use TradeGood::*;
+    match s.to_lowercase().replace('-', "_").as_str() {
+        "sugar" => Some(Sugar),
+        "tobacco" => Some(Tobacco),
+        "cotton" => Some(Cotton),
+        "silk" => Some(Silk),
+        "spices" => Some(Spices),
+        "tea_and_coffee" | "tea" | "coffee" => Some(TeaAndCoffee),
+        "precious_metals" | "gold" | "silver" => Some(PreciousMetals),
+        "textiles" | "cloth" => Some(Textiles),
+        "grain" | "food" => Some(Grain),
+        "timber_and_naval_stores" | "timber" | "naval_stores" => Some(TimberAndNavalStores),
+        "furs" => Some(Furs),
+        "enslaved_people" | "slaves" => Some(EnslavedPeople),
+        "iron_and_armaments" | "iron" | "armaments" => Some(IronAndArmaments),
+        "porcelain_and_luxury_goods" | "porcelain" | "luxury" => Some(PorcelainAndLuxuryGoods),
+        _ => None,
+    }
+}
+
+// ── Info / Goods (unchanged) ──────────────────────────────────────────────────
+
+fn info(state: &GameState) -> Result<()> {
+    println!("World state at {}", state.date.display());
+    println!("  {} provinces, {} factions, {} sea zones, {} event defs",
+        state.provinces.len(), state.factions.len(), state.sea_zones.len(), state.event_defs.len());
+
+    let mut by_region: std::collections::BTreeMap<&str, u32> = Default::default();
+    for p in state.provinces.values() {
+        *by_region.entry(p.subregion.as_str()).or_default() += 1;
+    }
+    println!("\nProvinces by region:");
+    for (region, count) in &by_region {
+        println!("  {:30} {}", region, count);
+    }
+    Ok(())
+}
+
+fn goods(state: &GameState) -> Result<()> {
+    print_market(state);
     Ok(())
 }

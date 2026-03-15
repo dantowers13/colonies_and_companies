@@ -1,8 +1,3 @@
-//! Colonies & Companies — 18th Century Grand Strategy Simulation Engine
-//!
-//! This crate is the pure-Rust simulation kernel. It can be driven headlessly
-//! via the CLI binary (`colonies`) or called from Godot 4 via GDExtension.
-
 pub mod data;
 pub mod model;
 pub mod simulation;
@@ -12,17 +7,17 @@ pub use model::faction::{Faction, FactionId, GovernmentType};
 pub use model::military::{Army, Fleet};
 pub use model::province::{Province, ProvinceId};
 pub use model::sea_zone::{SeaZone, SeaZoneId};
-pub use simulation::turn::{GameDate, Season};
+pub use simulation::events::EventDef;
+pub use simulation::turn::{GameDate, Season, TickResult};
 
 use anyhow::Result;
 use rand::{rngs::SmallRng, SeedableRng};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 // ── Central game state ────────────────────────────────────────────────────────
 
-/// The complete, serialisable state of a running campaign.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GameState {
     pub date: GameDate,
@@ -33,19 +28,25 @@ pub struct GameState {
     pub fleets: Vec<Fleet>,
     pub market: model::economy::GlobalMarket,
     pub diplomacy: model::diplomacy::DiplomacyState,
-    pub pending_events: Vec<simulation::events::PendingEvent>,
-    /// Deterministic seed; recreate RNG from this when randomness is needed.
+    /// All event definitions loaded from data/events/*.toml
+    pub event_defs: Vec<EventDef>,
+    /// IDs of non-repeatable events that have already fired.
+    pub fired_event_ids: BTreeSet<String>,
     pub rng_seed: u64,
 }
 
 impl GameState {
-    /// Load a new campaign from the data directory.
     pub fn new_campaign(data_dir: &Path, rng_seed: u64) -> Result<Self> {
         let world = data::loader::load_world(data_dir)?;
         data::validation::validate(&world)?;
 
         let market = model::economy::GlobalMarket::from_world(&world);
-        let diplomacy = model::diplomacy::DiplomacyState::default();
+        let event_defs = data::loader::load_events(data_dir)?;
+
+        log::info!(
+            "Loaded {} event definitions.",
+            event_defs.len()
+        );
 
         Ok(GameState {
             date: GameDate { year: 1680, season: Season::Spring },
@@ -55,20 +56,32 @@ impl GameState {
             armies: Vec::new(),
             fleets: Vec::new(),
             market,
-            diplomacy,
-            pending_events: Vec::new(),
+            diplomacy: model::diplomacy::DiplomacyState::default(),
+            event_defs,
+            fired_event_ids: BTreeSet::new(),
             rng_seed,
         })
     }
 
-    /// Advance the simulation by one seasonal tick.
-    pub fn advance_tick(&mut self) -> Result<simulation::turn::TickResult> {
-        let mut rng = SmallRng::seed_from_u64(self.rng_seed ^ self.date.absolute_tick() as u64);
+    pub fn advance_tick(&mut self) -> Result<TickResult> {
+        let mut rng = self.rng_for_tick();
         simulation::turn::advance(self, &mut rng)
     }
 
-    /// Return an RNG seeded deterministically for this tick.
     pub fn rng_for_tick(&self) -> SmallRng {
         SmallRng::seed_from_u64(self.rng_seed ^ self.date.absolute_tick() as u64)
+    }
+
+    /// Number of provinces controlled by a faction.
+    pub fn province_count(&self, fid: &FactionId) -> usize {
+        self.provinces
+            .values()
+            .filter(|p| p.state.controller.as_ref() == Some(fid))
+            .count()
+    }
+
+    /// Current number of active wars.
+    pub fn active_war_count(&self) -> usize {
+        self.diplomacy.wars.len()
     }
 }

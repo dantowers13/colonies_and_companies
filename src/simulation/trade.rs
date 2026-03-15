@@ -28,7 +28,6 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, _rng: &mut SmallRng)
     // 6. Store flows for display.
     state.market.last_tick_flows = flows;
 
-    result.economic_reports = reports;
     result.log(format!("  Trade tick complete. {} goods produced.", production.len()));
 }
 
