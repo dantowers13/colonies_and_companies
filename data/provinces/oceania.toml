@@ -1,0 +1,334 @@
+[[provinces]]
+id = "tonga"
+name = "Tonga"
+subregion = "Polynesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "tonga"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "United Tongan Kingdom (Tupou dynasty)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["George Tupou I unifies Tonga (1845); constitution (1875); maintains sovereignty through colonial era — unique in the Pacific; European missionaries convert from 1820s; resilience and adaptation"]
+
+[[provinces.emerging_nations]]
+name = "Christian conversion"
+transformation_type = "national_liberation"
+key_triggers = ["George Tupou I unifies Tonga (1845); constitution (1875); maintains sovereignty through colonial era — unique in the Pacific; European missionaries convert from 1820s; resilience and adaptation"]
+
+[[provinces]]
+id = "samoa"
+name = "Samoa"
+subregion = "Polynesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "samoa"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Samoan civil wars"
+transformation_type = "national_liberation"
+key_triggers = ["Competing chiefly factions invite European intervention; Germany, Britain, US divide Samoa (1899); Western Samoa independent 1962; fa'a Samoa governance endures throughout"]
+
+[[provinces.emerging_nations]]
+name = "European rivalry (Germany, Britain, US)"
+transformation_type = "colonial_independence"
+key_triggers = ["Competing chiefly factions invite European intervention; Germany, Britain, US divide Samoa (1899); Western Samoa independent 1962; fa'a Samoa governance endures throughout"]
+
+[[provinces]]
+id = "fiji"
+name = "Fiji"
+subregion = "Polynesia / Melanesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "fiji"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Fiji under Cakobau"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Cakobau unifies eastern Fiji (1850s-70s); cedes to Britain to manage debts and inter-tribal conflict; Indian indentured workers imported for sugar plantations (1879-1916) — creates dual society"]
+
+[[provinces.emerging_nations]]
+name = "cession to Britain (1874)"
+transformation_type = "colonial_independence"
+key_triggers = ["Cakobau unifies eastern Fiji (1850s-70s); cedes to Britain to manage debts and inter-tribal conflict; Indian indentured workers imported for sugar plantations (1879-1916) — creates dual society"]
+
+[[provinces]]
+id = "hawai_i"
+name = "Hawai'i"
+subregion = "Polynesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "hawaii"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Hawai'i under Kamehameha (unified 1795-1810)"
+transformation_type = "national_liberation"
+key_triggers = ["Kamehameha unifies islands using European weapons (1795-1810); Western diseases devastate population (90% decline); kapu system abolished 1819; missionaries arrive 1820; constitutional monarchy; US-ba"]
+
+[[provinces.emerging_nations]]
+name = "constitutional monarchy"
+transformation_type = "colonial_independence"
+key_triggers = ["Kamehameha unifies islands using European weapons (1795-1810); Western diseases devastate population (90% decline); kapu system abolished 1819; missionaries arrive 1820; constitutional monarchy; US-ba"]
+
+[[provinces]]
+id = "aotearoa_new_zealand"
+name = "Aotearoa / New Zealand"
+subregion = "Polynesia"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "maori"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Musket Wars transform Māori society"
+transformation_type = "national_liberation"
+key_triggers = ["European contact (Cook 1769) brings trade goods then devastating disease; Musket Wars (1807-1842) as iwi with musket access devastate those without; Treaty of Waitangi 1840 — disputed sovereignty; New"]
+
+[[provinces.emerging_nations]]
+name = "Treaty of Waitangi (1840)"
+transformation_type = "colonial_independence"
+key_triggers = ["European contact (Cook 1769) brings trade goods then devastating disease; Musket Wars (1807-1842) as iwi with musket access devastate those without; Treaty of Waitangi 1840 — disputed sovereignty; New"]
+
+[[provinces]]
+id = "eora_eastern_nations"
+name = "Eora & Eastern Nations"
+subregion = "Australasia"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = false
+sea_zone_access = ["south_pacific", "indian_ocean_east"]
+controller = "aboriginal_eastern"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "British colonisation (1788)"
+transformation_type = "colonial_independence"
+key_triggers = ["No European settlement during game period (1680-1820) EXCEPT the very end — First Fleet arrives 1788. Smallpox epidemic devastates Sydney region Aboriginal people 1789. Frontier wars begin immediately"]
+
+[[provinces.emerging_nations]]
+name = "frontier wars"
+transformation_type = "national_liberation"
+key_triggers = ["No European settlement during game period (1680-1820) EXCEPT the very end — First Fleet arrives 1788. Smallpox epidemic devastates Sydney region Aboriginal people 1789. Frontier wars begin immediately"]
+
+[[provinces]]
+id = "yolngu_western_nations"
+name = "Yolngu & Western Nations"
+subregion = "Australasia"
+terrain = "desert"
+climate = "tropical"
+has_coastline = true
+has_port = false
+sea_zone_access = ["south_pacific", "indian_ocean_east"]
+controller = "aboriginal_western"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Macassan trade continues"
+transformation_type = "colonial_independence"
+key_triggers = ["Macassan trepang trade with Yolngu is the most significant pre-European external contact in Australian history. British settle Swan River (Perth) 1829. Northern Australia colonised later. Aboriginal r"]
+
+[[provinces.emerging_nations]]
+name = "British colonisation of west (1826) and north (1860s+)"
+transformation_type = "national_liberation"
+key_triggers = ["Macassan trepang trade with Yolngu is the most significant pre-European external contact in Australian history. British settle Swan River (Perth) 1829. Northern Australia colonised later. Aboriginal r"]
+
+[[provinces]]
+id = "mariana_islands"
+name = "Mariana Islands"
+subregion = "Micronesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_pacific", "philippine_sea"]
+controller = "spain"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish colonial control consolidated"
+transformation_type = "colonial_independence"
+key_triggers = ["Chamorro-Spanish Wars (1670-1695) — active resistance at game start; population collapse from disease is one of the worst demographic disasters in Pacific history; Spain consolidates control by 1700; "]
+
+[[provinces.emerging_nations]]
+name = "Chamorro population collapse"
+transformation_type = "national_liberation"
+key_triggers = ["Chamorro-Spanish Wars (1670-1695) — active resistance at game start; population collapse from disease is one of the worst demographic disasters in Pacific history; Spain consolidates control by 1700; "]
+
+[[provinces]]
+id = "caroline_marshall_islands"
+name = "Caroline & Marshall Islands"
+subregion = "Micronesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_pacific", "philippine_sea"]
+controller = "micronesia"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish, then German, then Japanese, then US colonial control"
+transformation_type = "colonial_independence"
+key_triggers = ["Spain claims but barely visits; Germany buys from Spain (1899); Japan mandated after WWI; US trusteeship after WWII; nuclear testing at Bikini and Enewetak (1946-1958) — one of the great injustices of"]
+
+[[provinces.emerging_nations]]
+name = "nuclear testing in Marshalls"
+transformation_type = "colonial_independence"
+key_triggers = ["Spain claims but barely visits; Germany buys from Spain (1899); Japan mandated after WWI; US trusteeship after WWII; nuclear testing at Bikini and Enewetak (1946-1958) — one of the great injustices of"]

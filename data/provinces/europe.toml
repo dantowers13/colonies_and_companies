@@ -1,74 +1,7 @@
 [[provinces]]
-id = "london"
-name = "London"
-subregion = "British Isles"
-terrain = "coast"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["north_sea", "english_channel"]
-controller = "england"
-governance = "core_territory"
-population = 4
-development = 5
-loyalty = 0.90
-grievance = 0.05
-dominant_faith = "anglican"
-
-[[provinces.resources]]
-good = "textiles"
-output = 4
-
-[[provinces.resources]]
-good = "iron_and_armaments"
-output = 3
-
-[[provinces]]
-id = "bristol"
-name = "Bristol"
-subregion = "British Isles"
-terrain = "coast"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["english_channel", "north_atlantic"]
-controller = "england"
-governance = "core_territory"
-population = 3
-development = 4
-loyalty = 0.85
-grievance = 0.05
-dominant_faith = "anglican"
-
-[[provinces.resources]]
-good = "textiles"
-output = 3
-
-[[provinces]]
-id = "edinburgh"
-name = "Edinburgh"
-subregion = "British Isles"
-terrain = "hills"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["north_sea"]
-controller = "scotland"
-governance = "core_territory"
-population = 2
-development = 3
-loyalty = 0.70
-grievance = 0.20
-dominant_faith = "calvinist"
-
-[[provinces.resources]]
-good = "grain"
-output = 2
-
-[[provinces]]
-id = "paris"
-name = "Paris"
-subregion = "Northern France"
+id = "ile_de_france"
+name = "Île-de-France"
+subregion = "France"
 terrain = "plains"
 climate = "temperate"
 has_coastline = false
@@ -78,7 +11,46 @@ controller = "france"
 governance = "core_territory"
 population = 5
 development = 5
-loyalty = 0.88
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["National debt crisis + food shortage + high Enlightenment + faction discontent; historical: 1789"]
+
+[[provinces.emerging_nations]]
+name = "Commune of Paris"
+transformation_type = "republican_revolution"
+key_triggers = ["National debt crisis + food shortage + high Enlightenment + faction discontent; historical: 1789"]
+
+[[provinces]]
+id = "normandy"
+name = "Normandy"
+subregion = "France"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
 grievance = 0.08
 dominant_faith = "catholic"
 
@@ -88,60 +60,561 @@ output = 3
 
 [[provinces.resources]]
 good = "textiles"
-output = 3
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Norman identity weak but province could resist central authority"]
+
+[[provinces.emerging_nations]]
+name = "Norman separatism (unlikely)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Norman identity weak but province could resist central authority"]
 
 [[provinces]]
-id = "bordeaux"
-name = "Bordeaux"
-subregion = "Southern France"
-terrain = "coast"
-climate = "mediterranean"
+id = "brittany"
+name = "Brittany"
+subregion = "France"
+terrain = "hills"
+climate = "temperate"
 has_coastline = true
 has_port = true
-sea_zone_access = ["bay_of_biscay"]
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
 controller = "france"
 governance = "core_territory"
 population = 3
-development = 4
-loyalty = 0.82
-grievance = 0.10
+development = 3
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "catholic"
 
 [[provinces.resources]]
 good = "grain"
 output = 3
 
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; distinct Breton identity could produce separatist movement if central authority collapses"]
+
+[[provinces.emerging_nations]]
+name = "Breton Republic (unlikely)"
+transformation_type = "national_liberation"
+key_triggers = ["Follows capital revolution; distinct Breton identity could produce separatist movement if central authority collapses"]
+
 [[provinces]]
-id = "amsterdam"
-name = "Amsterdam"
-subregion = "Low Countries"
-terrain = "coast"
+id = "picardy"
+name = "Picardy"
+subregion = "France"
+terrain = "plains"
 climate = "temperate"
 has_coastline = true
-has_port = true
-sea_zone_access = ["north_sea"]
-controller = "netherlands"
+has_port = false
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
 governance = "core_territory"
-population = 4
-development = 5
-loyalty = 0.90
-grievance = 0.05
-dominant_faith = "calvinist"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
 
 [[provinces.resources]]
 good = "textiles"
-output = 4
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution"]
+
+[[provinces]]
+id = "champagne"
+name = "Champagne"
+subregion = "France"
+terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution"]
+
+[[provinces]]
+id = "burgundy"
+name = "Burgundy"
+subregion = "France"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution"]
+
+[[provinces]]
+id = "languedoc"
+name = "Languedoc"
+subregion = "France"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; OR Huguenot rebellion if religious persecution + low loyalty (Camisard War 1702-1710 is historical precedent)"]
+
+[[provinces.emerging_nations]]
+name = "Huguenot revolt"
+transformation_type = "national_liberation"
+key_triggers = ["Follows capital revolution; OR Huguenot rebellion if religious persecution + low loyalty (Camisard War 1702-1710 is historical precedent)"]
+
+[[provinces]]
+id = "provence"
+name = "Provence"
+subregion = "France"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Toulon could resist as royalist holdout"]
+
+[[provinces]]
+id = "guyenne"
+name = "Guyenne"
+subregion = "France"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
 
 [[provinces.resources]]
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Bordeaux historically resisted radical Paris (federalist revolt 1793)"]
+
+[[provinces.emerging_nations]]
+name = "Girondist republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Bordeaux historically resisted radical Paris (federalist revolt 1793)"]
+
 [[provinces]]
-id = "madrid"
-name = "Madrid"
-subregion = "Castile"
+id = "dauphine"
+name = "Dauphiné"
+subregion = "France"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Alpine province likely follows centre"]
+
+[[provinces]]
+id = "alsace"
+name = "Alsace"
+subregion = "France"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; OR German-speaking population could seek return to HRE if France weakened"]
+
+[[provinces.emerging_nations]]
+name = "German reclamation"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Follows capital revolution; OR German-speaking population could seek return to HRE if France weakened"]
+
+[[provinces]]
+id = "franche_comte"
+name = "Franche-Comté"
+subregion = "France"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; recently conquered, could revert if France collapses"]
+
+[[provinces]]
+id = "artois"
+name = "Artois"
+subregion = "France"
 terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; OR reverts to Spanish/Austrian control if France defeated"]
+
+[[provinces.emerging_nations]]
+name = "Spanish Netherlands reclamation"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Follows capital revolution; OR reverts to Spanish/Austrian control if France defeated"]
+
+[[provinces]]
+id = "french_flanders"
+name = "French Flanders"
+subregion = "France"
+terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Flemish-speaking population could seek reunion with Low Countries"]
+
+[[provinces.emerging_nations]]
+name = "Flemish separatism"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Follows capital revolution; Flemish-speaking population could seek reunion with Low Countries"]
+
+[[provinces]]
+id = "roussillon"
+name = "Roussillon"
+subregion = "France"
+terrain = "mountains"
 climate = "mediterranean"
+has_coastline = true
+has_port = false
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Catalan-speaking population could unify with Spanish Catalonia in independence scenario"]
+
+[[provinces.emerging_nations]]
+name = "Catalan unification with Catalonia"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Follows capital revolution; Catalan-speaking population could unify with Spanish Catalonia in independence scenario"]
+
+[[provinces]]
+id = "auvergne"
+name = "Auvergne"
+subregion = "France"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "france"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution"]
+
+[[provinces]]
+id = "poitou"
+name = "Poitou"
+subregion = "France"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["english_channel", "bay_of_biscay", "western_mediterranean"]
+controller = "france"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "French Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; OR Huguenot rebellion at La Rochelle if persecution intensifies"]
+
+[[provinces.emerging_nations]]
+name = "Huguenot revolt"
+transformation_type = "national_liberation"
+key_triggers = ["Follows capital revolution; OR Huguenot rebellion at La Rochelle if persecution intensifies"]
+
+[[provinces]]
+id = "old_castile"
+name = "Old Castile"
+subregion = "Iberia"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Spanish Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Succession crisis (Carlos II dies 1700); OR republican revolution if Enlightenment + debt + military defeat"]
+
+[[provinces.emerging_nations]]
+name = "Castilian core state"
+transformation_type = "succession_crisis"
+key_triggers = ["Succession crisis (Carlos II dies 1700); OR republican revolution if Enlightenment + debt + military defeat"]
+
+[[provinces]]
+id = "new_castile_la_mancha"
+name = "New Castile & La Mancha"
+subregion = "Iberia"
+terrain = "hills"
+climate = "arid"
 has_coastline = false
 has_port = false
 sea_zone_access = []
@@ -149,7 +622,7 @@ controller = "spain"
 governance = "core_territory"
 population = 3
 development = 4
-loyalty = 0.82
+loyalty = 0.78
 grievance = 0.08
 dominant_faith = "catholic"
 
@@ -157,102 +630,853 @@ dominant_faith = "catholic"
 good = "grain"
 output = 2
 
-[[provinces]]
-id = "cadiz"
-name = "Cádiz"
-subregion = "Andalusia"
-terrain = "coast"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["western_mediterranean", "north_atlantic"]
-controller = "spain"
-governance = "core_territory"
-population = 3
-development = 4
-loyalty = 0.85
-grievance = 0.06
-dominant_faith = "catholic"
-
 [[provinces.resources]]
 good = "precious_metals"
 output = 2
 
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Succession crisis; capital province — where revolution would centre"]
+
 [[provinces]]
-id = "lisbon"
-name = "Lisbon"
-subregion = "Portugal"
-terrain = "coast"
+id = "andalusia"
+name = "Andalusia"
+subregion = "Iberia"
+terrain = "plains"
 climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["bay_of_biscay", "north_atlantic"]
-controller = "portugal"
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "spain"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; historically loyal to crown but could fragment"]
+
+[[provinces.emerging_nations]]
+name = "Andalusian autonomy"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; historically loyal to crown but could fragment"]
+
+[[provinces]]
+id = "aragon"
+name = "Aragon"
+subregion = "Iberia"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Aragon (restored)"
+transformation_type = "national_liberation"
+key_triggers = ["High grievance + Catalan/Aragonese revolt; historical: War of Spanish Succession saw Aragon back Habsburgs vs Bourbons; Nueva Planta decrees abolished Aragonese liberties"]
+
+[[provinces]]
+id = "catalonia"
+name = "Catalonia"
+subregion = "Iberia"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "spain"
 governance = "core_territory"
 population = 3
 development = 4
-loyalty = 0.85
-grievance = 0.07
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Catalan Republic"
+transformation_type = "national_liberation"
+key_triggers = ["High grievance + Enlightenment + external support; historical: 1640 revolt, 1714 fall of Barcelona; strongest separatist identity in Spain"]
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Catalonia"
+transformation_type = "republican_revolution"
+key_triggers = ["High grievance + Enlightenment + external support; historical: 1640 revolt, 1714 fall of Barcelona; strongest separatist identity in Spain"]
+
+[[provinces]]
+id = "valencia"
+name = "Valencia"
+subregion = "Iberia"
+terrain = "plains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Valencia (restored)"
+transformation_type = "national_liberation"
+key_triggers = ["Follows Catalan revolt pattern; historical: also lost liberties in Nueva Planta"]
+
+[[provinces]]
+id = "galicia"
+name = "Galicia"
+subregion = "Iberia"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Galician identity distinct but separatism weak in period"]
+
+[[provinces.emerging_nations]]
+name = "Galician autonomy"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution; Galician identity distinct but separatism weak in period"]
+
+[[provinces]]
+id = "navarre"
+name = "Navarre"
+subregion = "Iberia"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
 dominant_faith = "catholic"
 
 [[provinces.resources]]
 good = "grain"
 output = 2
 
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Basque State"
+transformation_type = "national_liberation"
+key_triggers = ["Basque fueros (privileges) under threat + high grievance; Basque identity strong; mountain terrain aids resistance"]
+
 [[provinces]]
-id = "stockholm"
-name = "Stockholm"
-subregion = "Sweden"
-terrain = "coast"
-climate = "continental"
+id = "balearic_islands"
+name = "Balearic Islands"
+subregion = "Iberia"
+terrain = "hills"
+climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["baltic_sea"]
-controller = "sweden"
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "spain"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Island follows mainland"]
+
+[[provinces]]
+id = "murcia"
+name = "Murcia"
+subregion = "Iberia"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "spain"
 governance = "core_territory"
 population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows capital revolution"]
+
+[[provinces]]
+id = "spanish_netherlands"
+name = "Spanish Netherlands"
+subregion = "Low Countries"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel"]
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian Netherlands"
+transformation_type = "succession_crisis"
+key_triggers = ["Succession crisis → Austrian control (historical 1714); OR revolution if Enlightenment high (historical: 1789 Brabant Revolution)"]
+
+[[provinces.emerging_nations]]
+name = "Belgian Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Succession crisis → Austrian control (historical 1714); OR revolution if Enlightenment high (historical: 1789 Brabant Revolution)"]
+
+[[provinces]]
+id = "duchy_of_milan"
+name = "Duchy of Milan"
+subregion = "Italy"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 5
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian Milan"
+transformation_type = "succession_crisis"
+key_triggers = ["Succession crisis → Austrian (1714); OR French revolutionary conquest → republic"]
+
+[[provinces.emerging_nations]]
+name = "Cisalpine Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Succession crisis → Austrian (1714); OR French revolutionary conquest → republic"]
+
+[[provinces]]
+id = "kingdom_of_naples"
+name = "Kingdom of Naples"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "spain"
+governance = "core_territory"
+population = 4
 development = 3
-loyalty = 0.85
-grievance = 0.07
-dominant_faith = "protestant"
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian Naples"
+transformation_type = "succession_crisis"
+key_triggers = ["Succession crisis → Austrian then Bourbon; OR Parthenopean Republic (1799)"]
+
+[[provinces.emerging_nations]]
+name = "Neapolitan Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Succession crisis → Austrian then Bourbon; OR Parthenopean Republic (1799)"]
+
+[[provinces]]
+id = "kingdom_of_sicily"
+name = "Kingdom of Sicily"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "spain"
+governance = "core_territory"
+population = 3
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian Sicily"
+transformation_type = "succession_crisis"
+key_triggers = ["Follows European war settlements; exchanged between powers repeatedly"]
+
+[[provinces.emerging_nations]]
+name = "Savoyard Sicily"
+transformation_type = "succession_crisis"
+key_triggers = ["Follows European war settlements; exchanged between powers repeatedly"]
+
+[[provinces]]
+id = "sardinia"
+name = "Sardinia"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "spain"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Sardinia-Piedmont (Savoyard)"
+transformation_type = "succession_crisis"
+key_triggers = ["Transferred to Savoy 1720 historically; follows peace congress dynamics"]
+
+[[provinces]]
+id = "portugal"
+name = "Portugal"
+subregion = "Iberia"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "portugal"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Portuguese Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Late possibility; Enlightenment + economic crisis + colonial loss (Brazil independence devastating); historical republic not until 1910 but Pombaline reforms show tension"]
+
+[[provinces]]
+id = "algarve"
+name = "Algarve"
+subregion = "Iberia"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["bay_of_biscay", "western_mediterranean", "north_atlantic"]
+controller = "portugal"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Portuguese Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows Lisbon"]
+
+[[provinces]]
+id = "london_southeast_england"
+name = "London & Southeast England"
+subregion = "British Isles"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "england"
+governance = "core_territory"
+population = 5
+development = 5
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "English Republic (restored)"
+transformation_type = "republican_revolution"
+key_triggers = ["Regicide precedent exists (1649); Glorious Revolution (1688) as constitutional crisis; parliamentary faction + economic crisis + military defeat could produce republic"]
+
+[[provinces.emerging_nations]]
+name = "Parliamentary supremacy"
+transformation_type = "national_liberation"
+key_triggers = ["Regicide precedent exists (1649); Glorious Revolution (1688) as constitutional crisis; parliamentary faction + economic crisis + military defeat could produce republic"]
+
+[[provinces]]
+id = "southwest_england"
+name = "Southwest England"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "england"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
 
 [[provinces.resources]]
 good = "timber_and_naval_stores"
-output = 4
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "English Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Could be royalist holdout if London goes republican (Civil War pattern); Bristol's merchant class might favour republic"]
+
+[[provinces.emerging_nations]]
+name = "Royalist holdout"
+transformation_type = "republican_revolution"
+key_triggers = ["Could be royalist holdout if London goes republican (Civil War pattern); Bristol's merchant class might favour republic"]
+
+[[provinces]]
+id = "northern_england"
+name = "Northern England"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "england"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "anglican"
 
 [[provinces.resources]]
 good = "iron_and_armaments"
 output = 3
 
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "English Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows London; OR Jacobite sympathies in north could produce Stuart restoration attempt"]
+
+[[provinces.emerging_nations]]
+name = "Jacobite rising"
+transformation_type = "national_liberation"
+key_triggers = ["Follows London; OR Jacobite sympathies in north could produce Stuart restoration attempt"]
+
 [[provinces]]
-id = "copenhagen"
-name = "Copenhagen"
-subregion = "Denmark"
-terrain = "coast"
+id = "wales"
+name = "Wales"
+subregion = "British Isles"
+terrain = "mountains"
 climate = "temperate"
 has_coastline = true
 has_port = true
-sea_zone_access = ["north_sea", "baltic_sea"]
-controller = "denmark"
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "england"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "English Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows England; Welsh identity present but no independence movement in period"]
+
+[[provinces.emerging_nations]]
+name = "Welsh autonomy (very unlikely)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows England; Welsh identity present but no independence movement in period"]
+
+[[provinces]]
+id = "lowland_scotland"
+name = "Lowland Scotland"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "scotland"
 governance = "core_territory"
 population = 2
 development = 3
-loyalty = 0.85
-grievance = 0.05
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "protestant"
-
-[[provinces.resources]]
-good = "timber_and_naval_stores"
-output = 3
 
 [[provinces.resources]]
 good = "grain"
 output = 3
 
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Scotland (independent)"
+transformation_type = "national_liberation"
+key_triggers = ["Resists Acts of Union (1707); OR Jacobite restoration of Stuarts; Scottish identity strong; Darien disaster damages pro-union sentiment"]
+
+[[provinces.emerging_nations]]
+name = "Jacobite Scotland"
+transformation_type = "national_liberation"
+key_triggers = ["Resists Acts of Union (1707); OR Jacobite restoration of Stuarts; Scottish identity strong; Darien disaster damages pro-union sentiment"]
+
 [[provinces]]
-id = "berlin"
-name = "Berlin"
-subregion = "Prussia"
+id = "highland_scotland"
+name = "Highland Scotland"
+subregion = "British Isles"
+terrain = "mountains"
+climate = "subarctic"
+has_coastline = true
+has_port = false
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "scotland"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Jacobite Scotland"
+transformation_type = "national_liberation"
+key_triggers = ["Jacobite heartland; clan chiefs support Stuart restoration; 1689, 1715, 1745 risings are the pattern; mountain terrain enables resistance"]
+
+[[provinces.emerging_nations]]
+name = "Highland clans (fragmentation)"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Jacobite heartland; clan chiefs support Stuart restoration; 1689, 1715, 1745 risings are the pattern; mountain terrain enables resistance"]
+
+[[provinces]]
+id = "the_pale_leinster"
+name = "The Pale & Leinster"
+subregion = "British Isles"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Ireland"
+transformation_type = "national_liberation"
+key_triggers = ["Catholic majority + Protestant Ascendancy grievance + Enlightenment ideas; Williamite War (1689-91) as immediate test; Penal Laws fuel resentment; United Irishmen (1798) pattern; French support possib"]
+
+[[provinces.emerging_nations]]
+name = "Irish Catholic State"
+transformation_type = "national_liberation"
+key_triggers = ["Catholic majority + Protestant Ascendancy grievance + Enlightenment ideas; Williamite War (1689-91) as immediate test; Penal Laws fuel resentment; United Irishmen (1798) pattern; French support possib"]
+
+[[provinces]]
+id = "western_ireland"
+name = "Western Ireland"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel", "irish_sea", "north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Ireland (joins)"
+transformation_type = "national_liberation"
+key_triggers = ["Follows eastern revolt or independent Gaelic rising; rapparee resistance; stronger Catholic/Gaelic identity; harder for English to control"]
+
+[[provinces.emerging_nations]]
+name = "Gaelic Ireland"
+transformation_type = "national_liberation"
+key_triggers = ["Follows eastern revolt or independent Gaelic rising; rapparee resistance; stronger Catholic/Gaelic identity; harder for English to control"]
+
+[[provinces]]
+id = "holland"
+name = "Holland"
+subregion = "Low Countries"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "english_channel"]
+controller = "netherlands"
+governance = "core_territory"
+population = 4
+development = 5
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Batavian Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Already a republic; could go more radical (Patriot movement 1780s → Batavian Republic 1795); OR Orangist faction could centralise into monarchy"]
+
+[[provinces.emerging_nations]]
+name = "Orangist restoration"
+transformation_type = "national_liberation"
+key_triggers = ["Already a republic; could go more radical (Patriot movement 1780s → Batavian Republic 1795); OR Orangist faction could centralise into monarchy"]
+
+[[provinces]]
+id = "united_provinces_east"
+name = "United Provinces (East)"
+subregion = "Low Countries"
+terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "netherlands"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Batavian Republic (joins)"
+transformation_type = "republican_revolution"
+key_triggers = ["Follows Holland"]
+
+[[provinces]]
+id = "brandenburg"
+name = "Brandenburg"
+subregion = "HRE / Germany"
 terrain = "plains"
 climate = "continental"
 has_coastline = false
@@ -262,8 +1486,72 @@ controller = "prussia"
 governance = "core_territory"
 population = 2
 development = 3
-loyalty = 0.88
-grievance = 0.05
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Prussia"
+transformation_type = "national_liberation"
+key_triggers = ["Brandenburg-Prussia already centralising; becomes kingdom 1701; could evolve toward constitutional monarchy if Enlightenment high"]
+
+[[provinces]]
+id = "east_prussia"
+name = "East Prussia"
+subregion = "HRE / Germany"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea"]
+controller = "prussia"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Prussia (joins)"
+transformation_type = "national_liberation"
+key_triggers = ["Follows Brandenburg's trajectory"]
+
+[[provinces]]
+id = "pomerania"
+name = "Pomerania"
+subregion = "HRE / Germany"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea"]
+controller = "sweden"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -271,14 +1559,332 @@ good = "grain"
 output = 3
 
 [[provinces.resources]]
-good = "iron_and_armaments"
+good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.emerging_nations]]
+name = "Prussian annexation"
+transformation_type = "conquest"
+key_triggers = ["Changes hands in wars; will become Prussian after Great Northern War"]
+
+[[provinces.emerging_nations]]
+name = "Swedish reconquest"
+transformation_type = "conquest"
+key_triggers = ["Changes hands in wars; will become Prussian after Great Northern War"]
+
 [[provinces]]
-id = "vienna"
-name = "Vienna"
-subregion = "Austria"
+id = "saxony"
+name = "Saxony"
+subregion = "HRE / Germany"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "saxony"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Saxony"
+transformation_type = "national_liberation"
+key_triggers = ["Could become kingdom (historical 1806); or republic under revolutionary influence"]
+
+[[provinces.emerging_nations]]
+name = "Saxon Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Could become kingdom (historical 1806); or republic under revolutionary influence"]
+
+[[provinces]]
+id = "bavaria"
+name = "Bavaria"
+subregion = "HRE / Germany"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "bavaria"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Bavaria"
+transformation_type = "national_liberation"
+key_triggers = ["Becomes kingdom 1806 historically; strong Catholic identity maintains distinctiveness"]
+
+[[provinces]]
+id = "hanover"
+name = "Hanover"
+subregion = "HRE / Germany"
 terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "hanover"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Hanover"
+transformation_type = "national_liberation"
+key_triggers = ["Personal union with Britain from 1714; could become independent kingdom or be absorbed"]
+
+[[provinces.emerging_nations]]
+name = "British Hanover"
+transformation_type = "national_liberation"
+key_triggers = ["Personal union with Britain from 1714; could become independent kingdom or be absorbed"]
+
+[[provinces]]
+id = "palatinate"
+name = "Palatinate"
+subregion = "HRE / Germany"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "palatinate"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Palatinate restoration"
+transformation_type = "succession_crisis"
+key_triggers = ["Palatinate devastated in wars; could be rebuilt or absorbed"]
+
+[[provinces.emerging_nations]]
+name = "absorbed by neighbours"
+transformation_type = "succession_crisis"
+key_triggers = ["Palatinate devastated in wars; could be rebuilt or absorbed"]
+
+[[provinces]]
+id = "wurttemberg"
+name = "Württemberg"
+subregion = "HRE / Germany"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "wurttemberg"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Württemberg"
+transformation_type = "national_liberation"
+key_triggers = ["Becomes kingdom 1806; strong Protestant identity"]
+
+[[provinces]]
+id = "hesse"
+name = "Hesse"
+subregion = "HRE / Germany"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "hesse_kassel"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Hessian Republic"
+transformation_type = "national_liberation"
+key_triggers = ["Mercenary tradition continues; vulnerable to larger neighbours"]
+
+[[provinces.emerging_nations]]
+name = "absorbed by neighbours"
+transformation_type = "conquest"
+key_triggers = ["Mercenary tradition continues; vulnerable to larger neighbours"]
+
+[[provinces]]
+id = "rhineland"
+name = "Rhineland"
+subregion = "HRE / Germany"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "cologne"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Rhenish Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["French revolutionary armies historically annexed Rhineland; Enlightenment ideas spread along trade routes"]
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "conquest"
+key_triggers = ["French revolutionary armies historically annexed Rhineland; Enlightenment ideas spread along trade routes"]
+
+[[provinces]]
+id = "mecklenburg"
+name = "Mecklenburg"
+subregion = "HRE / Germany"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea"]
+controller = "mecklenburg"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Absorbed by Prussia or Sweden"
+transformation_type = "conquest"
+key_triggers = ["Small duchy vulnerable to larger neighbours"]
+
+[[provinces]]
+id = "franconia"
+name = "Franconia"
+subregion = "HRE / Germany"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "wurzburg"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Franconian consolidation"
+transformation_type = "conquest"
+key_triggers = ["Fragmented; historically absorbed into larger states"]
+
+[[provinces.emerging_nations]]
+name = "absorbed by Bavaria/Prussia"
+transformation_type = "conquest"
+key_triggers = ["Fragmented; historically absorbed into larger states"]
+
+[[provinces]]
+id = "austria"
+name = "Austria"
+subregion = "Habsburg Lands"
+terrain = "mountains"
 climate = "continental"
 has_coastline = false
 has_port = false
@@ -287,8 +1893,8 @@ controller = "habsburg"
 governance = "core_territory"
 population = 3
 development = 4
-loyalty = 0.82
-grievance = 0.10
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -296,71 +1902,355 @@ good = "grain"
 output = 3
 
 [[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.emerging_nations]]
+name = "Austrian Republic (very late)"
+transformation_type = "republican_revolution"
+key_triggers = ["Habsburg lands resistant to revolution but not immune; Enlightenment reforms under Joseph II pattern"]
+
+[[provinces.emerging_nations]]
+name = "Constitutional Austria"
+transformation_type = "national_liberation"
+key_triggers = ["Habsburg lands resistant to revolution but not immune; Enlightenment reforms under Joseph II pattern"]
+
 [[provinces]]
-id = "moscow"
-name = "Moscow"
-subregion = "Russia"
-terrain = "plains"
+id = "bohemia"
+name = "Bohemia"
+subregion = "Habsburg Lands"
+terrain = "hills"
 climate = "continental"
 has_coastline = false
 has_port = false
 sea_zone_access = []
-controller = "russia"
+controller = "habsburg"
 governance = "core_territory"
 population = 3
-development = 3
-loyalty = 0.80
-grievance = 0.10
-dominant_faith = "orthodox"
-
-[[provinces.resources]]
-good = "furs"
-output = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
 
 [[provinces.resources]]
 good = "grain"
 output = 2
 
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Bohemia (restored independence)"
+transformation_type = "national_liberation"
+key_triggers = ["Czech identity persists despite re-Catholicisation; Bohemian crown rights; national revival possible if Habsburg power weakens"]
+
+[[provinces.emerging_nations]]
+name = "Czech national revival"
+transformation_type = "national_liberation"
+key_triggers = ["Czech identity persists despite re-Catholicisation; Bohemian crown rights; national revival possible if Habsburg power weakens"]
+
 [[provinces]]
-id = "st_petersburg"
-name = "St. Petersburg"
-subregion = "Russia"
-terrain = "coast"
-climate = "subarctic"
-has_coastline = true
-has_port = true
-sea_zone_access = ["baltic_sea"]
-controller = "russia"
+id = "moravia"
+name = "Moravia"
+subregion = "Habsburg Lands"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Bohemia"
+transformation_type = "national_liberation"
+key_triggers = ["Linked to Bohemian crown; follows Prague's lead"]
+
+[[provinces]]
+id = "silesia"
+name = "Silesia"
+subregion = "Habsburg Lands"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Prussian Silesia"
+transformation_type = "conquest"
+key_triggers = ["Frederick the Great seizes it 1740 historically; Protestant population may welcome Prussian rule"]
+
+[[provinces.emerging_nations]]
+name = "Silesian autonomy"
+transformation_type = "conquest"
+key_triggers = ["Frederick the Great seizes it 1740 historically; Protestant population may welcome Prussian rule"]
+
+[[provinces]]
+id = "tyrol"
+name = "Tyrol"
+subregion = "Habsburg Lands"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
 governance = "core_territory"
 population = 1
-development = 2
-loyalty = 0.75
-grievance = 0.05
-dominant_faith = "orthodox"
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
 
 [[provinces.resources]]
 good = "timber_and_naval_stores"
-output = 3
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Loyal Habsburg province; Tyroleans fiercely resist invasion (historical 1809 revolt)"]
+
+[[provinces.emerging_nations]]
+name = "Bavarian annexation"
+transformation_type = "national_liberation"
+key_triggers = ["Loyal Habsburg province; Tyroleans fiercely resist invasion (historical 1809 revolt)"]
 
 [[provinces]]
-id = "constantinople"
-name = "Constantinople"
-subregion = "Ottoman Heartland"
-terrain = "coast"
+id = "styria"
+name = "Styria"
+subregion = "Habsburg Lands"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Loyal Habsburg heartland"]
+
+[[provinces]]
+id = "carniola"
+name = "Carniola"
+subregion = "Habsburg Lands"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian core"
+transformation_type = "national_liberation"
+key_triggers = ["Slovenian identity exists but no independence movement until much later"]
+
+[[provinces.emerging_nations]]
+name = "Slovenian national awakening (late)"
+transformation_type = "national_liberation"
+key_triggers = ["Slovenian identity exists but no independence movement until much later"]
+
+[[provinces]]
+id = "royal_hungary"
+name = "Royal Hungary"
+subregion = "Habsburg Lands"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "habsburg"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Hungary (independent)"
+transformation_type = "national_liberation"
+key_triggers = ["Hungarian nobility constantly push for autonomy; Rákóczi's rebellion 1703-1711; Hungarian Diet as power base; could break free if Habsburgs weakened"]
+
+[[provinces]]
+id = "croatia"
+name = "Croatia"
+subregion = "Habsburg Lands"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = false
+sea_zone_access = ["adriatic_sea"]
+controller = "habsburg"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Croatia"
+transformation_type = "national_liberation"
+key_triggers = ["Croatian identity strong but usually aligned with Habsburgs against Ottomans and Hungarians"]
+
+[[provinces.emerging_nations]]
+name = "Hungarian Croatia"
+transformation_type = "national_liberation"
+key_triggers = ["Croatian identity strong but usually aligned with Habsburgs against Ottomans and Hungarians"]
+
+[[provinces]]
+id = "rumelia_thrace"
+name = "Rumelia / Thrace"
+subregion = "Ottoman Europe"
+terrain = "plains"
 climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["eastern_mediterranean", "black_sea"]
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean", "black_sea"]
 controller = "ottoman"
 governance = "core_territory"
-population = 4
-development = 5
-loyalty = 0.85
-grievance = 0.06
+population = 5
+development = 4
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ottoman core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Constantinople secure; but palace coups and janissary revolts can change sultans"]
+
+[[provinces.emerging_nations]]
+name = "Palace revolution"
+transformation_type = "national_liberation"
+key_triggers = ["Constantinople secure; but palace coups and janissary revolts can change sultans"]
+
+[[provinces]]
+id = "greece"
+name = "Greece"
+subregion = "Ottoman Europe"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean", "black_sea"]
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
 
 [[provinces.resources]]
 good = "porcelain_and_luxury_goods"
@@ -370,56 +2260,124 @@ output = 3
 good = "grain"
 output = 2
 
-# ── Isle of Man ────────────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "castletown"
-name = "Isle of Man"
-subregion = "British Isles"
-terrain = "coast"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["irish_sea"]
-controller = "isle_of_man"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.88
-grievance = 0.08
-dominant_faith = "protestant"
-
-[[provinces.resources]]
-good = "grain"
-output = 1
-
-[[provinces.resources]]
-good = "textiles"
-output = 1
+[[provinces.emerging_nations]]
+name = "Kingdom of Greece"
+transformation_type = "national_liberation"
+key_triggers = ["Orthodox identity + Enlightenment + philhellenic European support; Greek War of Independence (1821) pattern; merchant class + diaspora fund revolution"]
 
 [[provinces.emerging_nations]]
-name = "Free State of Mann"
-transformation_type = "colonial_independence"
-key_triggers = ["england_distracted", "grievance > 0.6", "tynwald_asserts_independence"]
-
-# ── Ireland ───────────────────────────────────────────────────────────────────
+name = "Greek Republic"
+transformation_type = "national_liberation"
+key_triggers = ["Orthodox identity + Enlightenment + philhellenic European support; Greek War of Independence (1821) pattern; merchant class + diaspora fund revolution"]
 
 [[provinces]]
-id = "dublin"
-name = "Dublin"
-subregion = "British Isles"
-terrain = "coast"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["irish_sea", "north_atlantic"]
-controller = "ireland"
+id = "serbia"
+name = "Serbia"
+subregion = "Ottoman Europe"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
 governance = "core_territory"
 population = 2
 development = 2
-loyalty = 0.55
-grievance = 0.40
-dominant_faith = "catholic"
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Serbia"
+transformation_type = "national_liberation"
+key_triggers = ["Serbian Orthodox identity; First Serbian Uprising (1804); will seek independence as Ottoman power declines"]
+
+[[provinces]]
+id = "bosnia"
+name = "Bosnia"
+subregion = "Ottoman Europe"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Bosnian autonomy"
+transformation_type = "national_liberation"
+key_triggers = ["Complex religious mosaic makes unified independence difficult; historically annexed by Austria-Hungary"]
+
+[[provinces.emerging_nations]]
+name = "annexed by neighbours"
+transformation_type = "conquest"
+key_triggers = ["Complex religious mosaic makes unified independence difficult; historically annexed by Austria-Hungary"]
+
+[[provinces]]
+id = "ottoman_hungary"
+name = "Ottoman Hungary"
+subregion = "Ottoman Europe"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Habsburg Hungary (reconquest)"
+transformation_type = "conquest"
+key_triggers = ["Habsburgs reconquer after 1683 siege of Vienna; Ottoman Hungary reverts to Habsburg control historically"]
+
+[[provinces.emerging_nations]]
+name = "Independent Hungary"
+transformation_type = "national_liberation"
+key_triggers = ["Habsburgs reconquer after 1683 siege of Vienna; Ottoman Hungary reverts to Habsburg control historically"]
+
+[[provinces]]
+id = "wallachia"
+name = "Wallachia"
+subregion = "Ottoman Europe"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "wallachia"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "orthodox"
 
 [[provinces.resources]]
 good = "grain"
@@ -430,164 +2388,202 @@ good = "timber_and_naval_stores"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Irish Republic"
+name = "Kingdom of Romania (with Moldavia)"
 transformation_type = "national_liberation"
-key_triggers = ["england_weakened", "grievance > 0.75", "enlightenment > 0.40"]
-
-[[provinces]]
-id = "connacht"
-name = "Connacht"
-subregion = "British Isles"
-terrain = "hills"
-climate = "temperate"
-has_coastline = true
-has_port = false
-sea_zone_access = ["north_atlantic"]
-controller = "ireland"
-governance = "core_territory"
-population = 1
-development = 1
-loyalty = 0.65
-grievance = 0.30
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "grain"
-output = 2
-
-# ── Scotland (Highland territories beyond Edinburgh) ───────────────────────────
-
-[[provinces]]
-id = "highlands"
-name = "Scottish Highlands"
-subregion = "British Isles"
-terrain = "mountains"
-climate = "temperate"
-has_coastline = true
-has_port = false
-sea_zone_access = ["north_sea", "north_atlantic"]
-controller = "scotland"
-governance = "core_territory"
-population = 1
-development = 1
-loyalty = 0.70
-grievance = 0.22
-dominant_faith = "calvinist"
-
-[[provinces.resources]]
-good = "furs"
-output = 1
-
-[[provinces.resources]]
-good = "grain"
-output = 1
+key_triggers = ["Romanian national consciousness grows; Phanariot Greek governors; eventual unification with Moldavia (1859)"]
 
 [[provinces.emerging_nations]]
-name = "Highland Confederacy"
-transformation_type = "separatist_fragmentation"
-key_triggers = ["scotland_destabilised", "clan_unity"]
-
-# ── Andorra ───────────────────────────────────────────────────────────────────
+name = "Russian protectorate"
+transformation_type = "national_liberation"
+key_triggers = ["Romanian national consciousness grows; Phanariot Greek governors; eventual unification with Moldavia (1859)"]
 
 [[provinces]]
-id = "andorra_la_vella"
-name = "Andorra"
-subregion = "Iberia"
-terrain = "mountains"
-climate = "temperate"
+id = "moldavia"
+name = "Moldavia"
+subregion = "Ottoman Europe"
+terrain = "hills"
+climate = "continental"
 has_coastline = false
 has_port = false
 sea_zone_access = []
-controller = "andorra"
-governance = "core_territory"
-population = 1
-development = 1
-loyalty = 0.95
-grievance = 0.03
-dominant_faith = "catholic"
+controller = "moldavia"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "orthodox"
 
 [[provinces.resources]]
 good = "grain"
-output = 1
+output = 3
 
-# ── Malta (Order of Saint John) ───────────────────────────────────────────────
+[[provinces.emerging_nations]]
+name = "Kingdom of Romania (with Wallachia)"
+transformation_type = "national_liberation"
+key_triggers = ["Follows similar path to Wallachia; contested between Ottoman, Russian, and Polish influence"]
+
+[[provinces.emerging_nations]]
+name = "Russian protectorate"
+transformation_type = "national_liberation"
+key_triggers = ["Follows similar path to Wallachia; contested between Ottoman, Russian, and Polish influence"]
 
 [[provinces]]
-id = "valletta"
-name = "Malta"
-subregion = "Mediterranean"
-terrain = "coast"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["western_mediterranean", "eastern_mediterranean"]
-controller = "malta"
-governance = "core_territory"
-population = 1
-development = 3
-loyalty = 0.88
-grievance = 0.05
-dominant_faith = "catholic"
-fortification_level = 3
+id = "transylvania"
+name = "Transylvania"
+subregion = "Ottoman Europe"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "transylvania"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "protestant"
 
 [[provinces.resources]]
-good = "iron_and_armaments"
+good = "precious_metals"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Maltese Republic"
-transformation_type = "republican_revolution"
-key_triggers = ["order_collapsed", "enlightenment > 0.5"]
+name = "Habsburg Transylvania"
+transformation_type = "conquest"
+key_triggers = ["Habsburgs absorb after Ottoman retreat; Transylvanian autonomy traditions; multi-ethnic complexity"]
 
-# ── Republic of Ragusa (Dubrovnik) ────────────────────────────────────────────
+[[provinces.emerging_nations]]
+name = "Independent Transylvania"
+transformation_type = "national_liberation"
+key_triggers = ["Habsburgs absorb after Ottoman retreat; Transylvanian autonomy traditions; multi-ethnic complexity"]
 
 [[provinces]]
-id = "ragusa"
-name = "Ragusa (Dubrovnik)"
-subregion = "Balkans"
-terrain = "coast"
+id = "albania"
+name = "Albania"
+subregion = "Ottoman Europe"
+terrain = "mountains"
 climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["adriatic_sea", "eastern_mediterranean"]
-controller = "ragusa"
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean", "black_sea"]
+controller = "ottoman"
 governance = "core_territory"
-population = 2
-development = 4
-loyalty = 0.90
-grievance = 0.05
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "textiles"
-output = 2
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
 
 [[provinces.resources]]
 good = "grain"
-output = 1
-
-# ── Republic of Venice ────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "venice"
-name = "Venice"
-subregion = "Italy"
-terrain = "coast"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["adriatic_sea", "western_mediterranean"]
-controller = "venice"
-governance = "core_territory"
-population = 3
-development = 5
-loyalty = 0.85
-grievance = 0.08
-dominant_faith = "catholic"
+output = 2
 
 [[provinces.resources]]
-good = "textiles"
-output = 4
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Albanian state"
+transformation_type = "national_liberation"
+key_triggers = ["Albanian national identity crystallises late; Skanderbeg mythology; mountainous terrain preserves autonomy"]
+
+[[provinces.emerging_nations]]
+name = "annexed by neighbours"
+transformation_type = "national_liberation"
+key_triggers = ["Albanian national identity crystallises late; Skanderbeg mythology; mountainous terrain preserves autonomy"]
+
+[[provinces]]
+id = "macedonia"
+name = "Macedonia"
+subregion = "Ottoman Europe"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean", "black_sea"]
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Greek Macedonia"
+transformation_type = "national_liberation"
+key_triggers = ["Contested between Greek, Bulgarian, and Serbian national movements; Thessaloniki's diversity complicates"]
+
+[[provinces.emerging_nations]]
+name = "Bulgarian claims"
+transformation_type = "conquest"
+key_triggers = ["Contested between Greek, Bulgarian, and Serbian national movements; Thessaloniki's diversity complicates"]
+
+[[provinces]]
+id = "crete"
+name = "Crete"
+subregion = "Ottoman Europe"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean", "black_sea"]
+controller = "ottoman"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Greek Crete"
+transformation_type = "national_liberation"
+key_triggers = ["Cretan revolts against Ottoman rule; eventually united with Greece (1913); Venetian period possible if Venice resurgent"]
+
+[[provinces.emerging_nations]]
+name = "Venetian reconquest"
+transformation_type = "conquest"
+key_triggers = ["Cretan revolts against Ottoman rule; eventually united with Greece (1913); Venetian period possible if Venice resurgent"]
+
+[[provinces]]
+id = "morea_peloponnese"
+name = "Morea (Peloponnese)"
+subregion = "Ottoman Europe"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["adriatic_sea", "eastern_mediterranean", "black_sea"]
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
 
 [[provinces.resources]]
 good = "silk"
@@ -595,104 +2591,32 @@ output = 2
 
 [[provinces.resources]]
 good = "porcelain_and_luxury_goods"
-output = 3
-
-# ── Republic of Genoa ─────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "genoa"
-name = "Genoa"
-subregion = "Italy"
-terrain = "coast"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["western_mediterranean"]
-controller = "genoa"
-governance = "core_territory"
-population = 2
-development = 4
-loyalty = 0.80
-grievance = 0.10
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "textiles"
-output = 3
-
-[[provinces.resources]]
-good = "iron_and_armaments"
-output = 2
-
-[[provinces]]
-id = "corsica"
-name = "Corsica"
-subregion = "Mediterranean"
-terrain = "hills"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["western_mediterranean"]
-controller = "genoa"
-governance = "crown_colony"
-population = 1
-development = 2
-loyalty = 0.45
-grievance = 0.52
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "grain"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Corsican Republic"
-transformation_type = "colonial_independence"
-key_triggers = ["grievance > 0.70", "genoa_weakened"]
+name = "Venetian Morea"
+transformation_type = "conquest"
+key_triggers = ["Venice takes it 1685, Ottomans retake 1715; eventually Greek; demonstrates how provinces change hands"]
 
-# ── Papal States ──────────────────────────────────────────────────────────────
+[[provinces.emerging_nations]]
+name = "Greek state"
+transformation_type = "national_liberation"
+key_triggers = ["Venice takes it 1685, Ottomans retake 1715; eventually Greek; demonstrates how provinces change hands"]
 
 [[provinces]]
-id = "rome"
-name = "Rome"
-subregion = "Italy"
-terrain = "hills"
-climate = "mediterranean"
+id = "greater_poland"
+name = "Greater Poland"
+subregion = "Poland-Lithuania"
+terrain = "plains"
+climate = "continental"
 has_coastline = false
 has_port = false
 sea_zone_access = []
-controller = "papal_states"
-governance = "core_territory"
-population = 3
-development = 4
-loyalty = 0.85
-grievance = 0.07
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "grain"
-output = 2
-
-[[provinces.resources]]
-good = "porcelain_and_luxury_goods"
-output = 2
-
-# ── Duchy of Savoy ────────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "turin"
-name = "Turin (Savoy)"
-subregion = "Italy"
-terrain = "hills"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["western_mediterranean"]
-controller = "savoy"
+controller = "poland"
 governance = "core_territory"
 population = 2
 development = 3
-loyalty = 0.80
+loyalty = 0.78
 grievance = 0.08
 dominant_faith = "catholic"
 
@@ -701,93 +2625,58 @@ good = "grain"
 output = 2
 
 [[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Prussian partition"
+transformation_type = "conquest"
+key_triggers = ["Partitions of Poland (1772, 1793, 1795) historically; Polish nationalism as response; Kościuszko uprising (1794)"]
+
+[[provinces.emerging_nations]]
+name = "restored Polish state"
+transformation_type = "national_liberation"
+key_triggers = ["Partitions of Poland (1772, 1793, 1795) historically; Polish nationalism as response; Kościuszko uprising (1794)"]
+
+[[provinces]]
+id = "lesser_poland"
+name = "Lesser Poland"
+subregion = "Poland-Lithuania"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "poland"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
 good = "iron_and_armaments"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Kingdom of Sardinia"
-transformation_type = "succession_crisis"
-key_triggers = ["war_of_spanish_succession", "turn > 120"]
+name = "Austrian partition"
+transformation_type = "conquest"
+key_triggers = ["Kraków taken by Austria; Free City of Kraków (1815); Polish identity strongest here"]
 
-# ── Monaco ────────────────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "monaco"
-name = "Monaco"
-subregion = "Mediterranean"
-terrain = "coast"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["western_mediterranean"]
-controller = "monaco"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.90
-grievance = 0.04
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "porcelain_and_luxury_goods"
-output = 1
-
-# ── San Marino ────────────────────────────────────────────────────────────────
+[[provinces.emerging_nations]]
+name = "restored Polish state"
+transformation_type = "national_liberation"
+key_triggers = ["Kraków taken by Austria; Free City of Kraków (1815); Polish identity strongest here"]
 
 [[provinces]]
-id = "san_marino"
-name = "San Marino"
-subregion = "Italy"
-terrain = "hills"
-climate = "mediterranean"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "san_marino"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.95
-grievance = 0.02
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "grain"
-output = 1
-
-# ── Duchy of Courland ─────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "mitau"
-name = "Mitau (Jelgava)"
-subregion = "Baltic"
-terrain = "plains"
-climate = "continental"
-has_coastline = true
-has_port = true
-sea_zone_access = ["baltic_sea"]
-controller = "courland"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.78
-grievance = 0.12
-dominant_faith = "protestant"
-
-[[provinces.resources]]
-good = "timber_and_naval_stores"
-output = 3
-
-[[provinces.resources]]
-good = "grain"
-output = 2
-
-# ── Poland-Lithuania ──────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "warsaw"
-name = "Warsaw"
-subregion = "Eastern Europe"
+id = "masovia"
+name = "Masovia"
+subregion = "Poland-Lithuania"
 terrain = "plains"
 climate = "continental"
 has_coastline = false
@@ -797,27 +2686,71 @@ controller = "poland"
 governance = "core_territory"
 population = 3
 development = 3
-loyalty = 0.72
-grievance = 0.18
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "catholic"
 
 [[provinces.resources]]
 good = "grain"
-output = 4
+output = 2
 
 [[provinces.resources]]
 good = "timber_and_naval_stores"
-output = 3
+output = 2
 
 [[provinces.emerging_nations]]
-name = "Kingdom of Poland"
-transformation_type = "republican_revolution"
-key_triggers = ["constitution_of_1791", "enlightenment > 0.5"]
+name = "Prussian/Russian partition"
+transformation_type = "conquest"
+key_triggers = ["Warsaw changes hands in partitions; Napoleon creates Duchy of Warsaw; insurrection tradition"]
+
+[[provinces.emerging_nations]]
+name = "restored Polish state"
+transformation_type = "national_liberation"
+key_triggers = ["Warsaw changes hands in partitions; Napoleon creates Duchy of Warsaw; insurrection tradition"]
 
 [[provinces]]
-id = "vilnius"
-name = "Vilnius (Lithuania)"
-subregion = "Eastern Europe"
+id = "royal_prussia"
+name = "Royal Prussia"
+subregion = "Poland-Lithuania"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["baltic_sea"]
+controller = "poland"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Prussian annexation"
+transformation_type = "conquest"
+key_triggers = ["Gdańsk's urban autonomy; Prussian seizure; Free City concept recurs"]
+
+[[provinces.emerging_nations]]
+name = "Free City of Danzig"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Gdańsk's urban autonomy; Prussian seizure; Free City concept recurs"]
+
+[[provinces]]
+id = "lithuania"
+name = "Lithuania"
+subregion = "Poland-Lithuania"
 terrain = "forest"
 climate = "continental"
 has_coastline = false
@@ -827,78 +2760,1110 @@ controller = "poland"
 governance = "core_territory"
 population = 2
 development = 2
-loyalty = 0.68
-grievance = 0.22
-dominant_faith = "catholic"
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
 
 [[provinces.resources]]
 good = "furs"
 output = 2
 
-[[provinces.resources]]
-good = "timber_and_naval_stores"
-output = 3
+[[provinces.emerging_nations]]
+name = "Russian annexation"
+transformation_type = "conquest"
+key_triggers = ["Lithuania absorbed into Russia in partitions; Lithuanian identity persists; 1794 uprising in Vilnius"]
 
 [[provinces.emerging_nations]]
-name = "Grand Duchy of Lithuania"
-transformation_type = "separatist_fragmentation"
-key_triggers = ["poland_weakened", "grievance > 0.65"]
-
-# ── Zaporozhian Cossacks ──────────────────────────────────────────────────────
+name = "Lithuanian national revival"
+transformation_type = "national_liberation"
+key_triggers = ["Lithuania absorbed into Russia in partitions; Lithuanian identity persists; 1794 uprising in Vilnius"]
 
 [[provinces]]
-id = "sich"
-name = "Zaporizhzhian Sich"
-subregion = "Eastern Europe"
-terrain = "steppe"
+id = "ruthenia"
+name = "Ruthenia"
+subregion = "Poland-Lithuania"
+terrain = "hills"
 climate = "continental"
 has_coastline = false
 has_port = false
 sea_zone_access = []
-controller = "cossacks"
+controller = "poland"
 governance = "core_territory"
 population = 2
-development = 1
+development = 2
 loyalty = 0.78
-grievance = 0.20
+grievance = 0.11
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
 good = "grain"
 output = 3
 
-[[provinces.resources]]
-good = "furs"
-output = 1
+[[provinces.emerging_nations]]
+name = "Russian/Austrian partition"
+transformation_type = "conquest"
+key_triggers = ["Ukrainian Cossack traditions; Haidamaka revolts; Galicia to Austria; eastern regions to Russia"]
 
 [[provinces.emerging_nations]]
-name = "Hetmanate of Ukraine"
+name = "Ukrainian Cossack state"
 transformation_type = "national_liberation"
-key_triggers = ["russia_weakened", "poland_weakened", "cossack_unity"]
-
-# ── Crimean Khanate ───────────────────────────────────────────────────────────
+key_triggers = ["Ukrainian Cossack traditions; Haidamaka revolts; Galicia to Austria; eastern regions to Russia"]
 
 [[provinces]]
-id = "bakhchisarai"
-name = "Bakhchisarai (Crimea)"
-subregion = "Eastern Europe"
-terrain = "coast"
-climate = "mediterranean"
+id = "courland"
+name = "Courland"
+subregion = "Poland-Lithuania"
+terrain = "plains"
+climate = "continental"
 has_coastline = true
 has_port = true
-sea_zone_access = ["black_sea"]
-controller = "crimea"
+sea_zone_access = ["baltic_sea"]
+controller = "courland"
+governance = "vassal_tributary"
+population = 1
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian annexation"
+transformation_type = "conquest"
+key_triggers = ["Absorbed into Russian Empire 1795; German Baltic nobility retained privileges"]
+
+[[provinces.emerging_nations]]
+name = "Courland abolished"
+transformation_type = "conquest"
+key_triggers = ["Absorbed into Russian Empire 1795; German Baltic nobility retained privileges"]
+
+[[provinces]]
+id = "muscovy"
+name = "Muscovy"
+subregion = "Russia"
+terrain = "forest"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Republic (very late)"
+transformation_type = "republican_revolution"
+key_triggers = ["Decembrist revolt (1825) as early constitutional attempt; Russia resistant to revolution but not immune; Pugachev rebellion (1773-75) shows internal instability"]
+
+[[provinces.emerging_nations]]
+name = "Constitutional monarchy"
+transformation_type = "national_liberation"
+key_triggers = ["Decembrist revolt (1825) as early constitutional attempt; Russia resistant to revolution but not immune; Pugachev rebellion (1773-75) shows internal instability"]
+
+[[provinces]]
+id = "novgorod"
+name = "Novgorod"
+subregion = "Russia"
+terrain = "swamp"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
 governance = "core_territory"
 population = 2
 development = 2
-loyalty = 0.80
-grievance = 0.08
-dominant_faith = "sunni"
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
 
 [[provinces.resources]]
-good = "enslaved_people"
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Historic Russian territory; no separatist tradition"]
+
+[[provinces]]
+id = "archangelsk"
+name = "Archangelsk"
+subregion = "Russia"
+terrain = "tundra"
+climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["black_sea", "arctic_ocean", "baltic_sea"]
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Remote but no separatist movement"]
+
+[[provinces]]
+id = "don_region"
+name = "Don Region"
+subregion = "Russia"
+terrain = "steppe"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Don Cossack revolt"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Cossack autonomy traditions; Stenka Razin (1670), Bulavin (1707), Pugachev (1773) rebellions; Cossacks resist central control"]
+
+[[provinces.emerging_nations]]
+name = "Cossack autonomous state"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Cossack autonomy traditions; Stenka Razin (1670), Bulavin (1707), Pugachev (1773) rebellions; Cossacks resist central control"]
+
+[[provinces]]
+id = "astrakhan"
+name = "Astrakhan"
+subregion = "Russia"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Russian core"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Multi-ethnic frontier; Bashkir revolts; Kalmyk discontent; but firmly held"]
+
+[[provinces.emerging_nations]]
+name = "steppe revolt"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Multi-ethnic frontier; Bashkir revolts; Kalmyk discontent; but firmly held"]
+
+[[provinces]]
+id = "smolensk"
+name = "Smolensk"
+subregion = "Russia"
+terrain = "forest"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian core (stable)"
+transformation_type = "conquest"
+key_triggers = ["Recently recovered from Poland; could revert if Russia weakened"]
+
+[[provinces.emerging_nations]]
+name = "Polish reconquest"
+transformation_type = "conquest"
+key_triggers = ["Recently recovered from Poland; could revert if Russia weakened"]
+
+[[provinces]]
+id = "denmark"
+name = "Denmark"
+subregion = "Scandinavia"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "denmark"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Danish Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Danish Enlightenment strong (Struensee reforms 1770-72); constitutional reform possible"]
+
+[[provinces.emerging_nations]]
+name = "Constitutional Denmark"
+transformation_type = "national_liberation"
+key_triggers = ["Danish Enlightenment strong (Struensee reforms 1770-72); constitutional reform possible"]
+
+[[provinces]]
+id = "norway"
+name = "Norway"
+subregion = "Scandinavia"
+terrain = "mountains"
+climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "denmark"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "iron_and_armaments"
 output = 3
 
 [[provinces.resources]]
 good = "grain"
 output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Norway (independent)"
+transformation_type = "national_liberation"
+key_triggers = ["Norwegian identity persists under Danish rule; 1814 independence attempt; Constitution of Eidsvoll; could break free if Denmark collapses or is defeated"]
+
+[[provinces]]
+id = "iceland"
+name = "Iceland"
+subregion = "Scandinavia"
+terrain = "tundra"
+climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "denmark"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Icelandic autonomy"
+transformation_type = "national_liberation"
+key_triggers = ["Remote; Icelandic identity and Althing tradition; independence movement very late historically but could emerge earlier if Denmark weakened"]
+
+[[provinces.emerging_nations]]
+name = "Independent Iceland"
+transformation_type = "national_liberation"
+key_triggers = ["Remote; Icelandic identity and Althing tradition; independence movement very late historically but could emerge earlier if Denmark weakened"]
+
+[[provinces]]
+id = "faroe_islands"
+name = "Faroe Islands"
+subregion = "Scandinavia"
+terrain = "mountains"
+climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "denmark"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Faroese autonomy"
+transformation_type = "national_liberation"
+key_triggers = ["Tiny; follows whatever happens to Denmark-Norway"]
+
+[[provinces.emerging_nations]]
+name = "follows Denmark/Norway"
+transformation_type = "national_liberation"
+key_triggers = ["Tiny; follows whatever happens to Denmark-Norway"]
+
+[[provinces]]
+id = "sweden"
+name = "Sweden"
+subregion = "Scandinavia"
+terrain = "forest"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "sweden"
+governance = "core_territory"
+population = 2
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Swedish Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Age of Liberty (1718-1772) as historical constitutional experiment; Charles XII's death triggers reform"]
+
+[[provinces.emerging_nations]]
+name = "Constitutional Sweden"
+transformation_type = "national_liberation"
+key_triggers = ["Age of Liberty (1718-1772) as historical constitutional experiment; Charles XII's death triggers reform"]
+
+[[provinces]]
+id = "scania"
+name = "Scania"
+subregion = "Scandinavia"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "sweden"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Danish reconquest"
+transformation_type = "conquest"
+key_triggers = ["Scania could revert to Denmark if Sweden defeated; Swedification incomplete"]
+
+[[provinces.emerging_nations]]
+name = "Swedish core"
+transformation_type = "conquest"
+key_triggers = ["Scania could revert to Denmark if Sweden defeated; Swedification incomplete"]
+
+[[provinces]]
+id = "finland"
+name = "Finland"
+subregion = "Scandinavia"
+terrain = "forest"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "sweden"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Grand Duchy of Finland"
+transformation_type = "national_liberation"
+key_triggers = ["Finnish identity develops under Russian rule (from 1809); autonomous grand duchy; language movement; could emerge earlier if Sweden collapses"]
+
+[[provinces.emerging_nations]]
+name = "Finnish state"
+transformation_type = "national_liberation"
+key_triggers = ["Finnish identity develops under Russian rule (from 1809); autonomous grand duchy; language movement; could emerge earlier if Sweden collapses"]
+
+[[provinces]]
+id = "swedish_baltic_provinces"
+name = "Swedish Baltic Provinces"
+subregion = "Scandinavia"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea", "baltic_sea", "arctic_ocean"]
+controller = "sweden"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Baltic provinces"
+transformation_type = "conquest"
+key_triggers = ["Peter the Great conquers (1710-1721); Baltic German nobility retained; Latvian/Estonian national movements very late but possible"]
+
+[[provinces.emerging_nations]]
+name = "Baltic German autonomy"
+transformation_type = "national_liberation"
+key_triggers = ["Peter the Great conquers (1710-1721); Baltic German nobility retained; Latvian/Estonian national movements very late but possible"]
+
+[[provinces]]
+id = "republic_of_venice"
+name = "Republic of Venice"
+subregion = "Italy"
+terrain = "plains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "venice"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Venetian Republic persists"
+transformation_type = "conquest"
+key_triggers = ["Napoleon abolishes Venice 1797; could survive longer; democratic reform of oligarchy possible"]
+
+[[provinces.emerging_nations]]
+name = "Austrian annexation"
+transformation_type = "national_liberation"
+key_triggers = ["Napoleon abolishes Venice 1797; could survive longer; democratic reform of oligarchy possible"]
+
+[[provinces]]
+id = "papal_states"
+name = "Papal States"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "papal_states"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Papal States persist"
+transformation_type = "republican_revolution"
+key_triggers = ["Roman Republic 1798 under French influence; but Papacy highly resilient; Enlightenment challenge to temporal power"]
+
+[[provinces.emerging_nations]]
+name = "Roman Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Roman Republic 1798 under French influence; but Papacy highly resilient; Enlightenment challenge to temporal power"]
+
+[[provinces]]
+id = "grand_duchy_of_tuscany"
+name = "Grand Duchy of Tuscany"
+subregion = "Italy"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "tuscany"
+governance = "core_territory"
+population = 2
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Tuscan Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Medici line dies out 1737 → Austrian control; could go republican under French revolutionary influence"]
+
+[[provinces.emerging_nations]]
+name = "Austrian Tuscany"
+transformation_type = "succession_crisis"
+key_triggers = ["Medici line dies out 1737 → Austrian control; could go republican under French revolutionary influence"]
+
+[[provinces]]
+id = "republic_of_genoa"
+name = "Republic of Genoa"
+subregion = "Italy"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "genoa"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.emerging_nations]]
+name = "Genoese Republic persists"
+transformation_type = "republican_revolution"
+key_triggers = ["Ligurian Republic 1797; Napoleon absorbs; Corsican revolt a constant drain"]
+
+[[provinces.emerging_nations]]
+name = "Ligurian Republic"
+transformation_type = "conquest"
+key_triggers = ["Ligurian Republic 1797; Napoleon absorbs; Corsican revolt a constant drain"]
+
+[[provinces]]
+id = "duchy_of_savoy_piedmont"
+name = "Duchy of Savoy-Piedmont"
+subregion = "Italy"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "savoy"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Sardinia-Piedmont"
+transformation_type = "national_liberation"
+key_triggers = ["Savoy dynasty gains Sardinia 1720; becomes the nucleus of Italian unification; Piedmontese reformism"]
+
+[[provinces.emerging_nations]]
+name = "Italian unification nucleus"
+transformation_type = "national_liberation"
+key_triggers = ["Savoy dynasty gains Sardinia 1720; becomes the nucleus of Italian unification; Piedmontese reformism"]
+
+[[provinces]]
+id = "corsica"
+name = "Corsica"
+subregion = "Italy"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "genoa"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Corsican Republic"
+transformation_type = "national_liberation"
+key_triggers = ["Corsican independence movement (Paoli's republic 1755-1769); sold to France by Genoa; fierce resistance"]
+
+[[provinces.emerging_nations]]
+name = "French Corsica"
+transformation_type = "conquest"
+key_triggers = ["Corsican independence movement (Paoli's republic 1755-1769); sold to France by Genoa; fierce resistance"]
+
+[[provinces]]
+id = "emilia"
+name = "Emilia"
+subregion = "Italy"
+terrain = "plains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "modena_parma"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian absorption"
+transformation_type = "conquest"
+key_triggers = ["Both duchies change hands via dynastic politics and French revolutionary wars"]
+
+[[provinces.emerging_nations]]
+name = "French satellite"
+transformation_type = "succession_crisis"
+key_triggers = ["Both duchies change hands via dynastic politics and French revolutionary wars"]
+
+[[provinces]]
+id = "swiss_confederation"
+name = "Swiss Confederation"
+subregion = "Switzerland"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "switzerland"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Helvetic Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Already republican; Napoleon imposes Helvetic Republic (1798); Swiss cantons resist centralisation"]
+
+[[provinces.emerging_nations]]
+name = "Swiss neutrality persists"
+transformation_type = "national_liberation"
+key_triggers = ["Already republican; Napoleon imposes Helvetic Republic (1798); Swiss cantons resist centralisation"]
+
+[[provinces]]
+id = "andorra"
+name = "Andorra"
+subregion = "Small States"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "andorra"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Andorra persists (remarkably stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Co-principality survives virtually everything; too small to bother conquering"]
+
+[[provinces]]
+id = "monaco"
+name = "Monaco"
+subregion = "Small States"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "monaco"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "conquest"
+key_triggers = ["French revolutionary annexation then restoration; Grimaldis remarkably persistent"]
+
+[[provinces.emerging_nations]]
+name = "Monaco persists"
+transformation_type = "conquest"
+key_triggers = ["French revolutionary annexation then restoration; Grimaldis remarkably persistent"]
+
+[[provinces]]
+id = "san_marino"
+name = "San Marino"
+subregion = "Small States"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "san_marino"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "San Marino persists"
+transformation_type = "national_liberation"
+key_triggers = ["Oldest republic; Napoleon deliberately spared it; too small and too symbolically valuable to destroy"]
+
+[[provinces]]
+id = "malta"
+name = "Malta"
+subregion = "Small States"
+terrain = "coast"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "knights_of_st_john"
+governance = "core_territory"
+population = 1
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "conquest"
+key_triggers = ["Napoleon seizes 1798; Britain takes 1800; Knights expelled; Malta becomes British colony then independent"]
+
+[[provinces.emerging_nations]]
+name = "British Malta"
+transformation_type = "national_liberation"
+key_triggers = ["Napoleon seizes 1798; Britain takes 1800; Knights expelled; Malta becomes British colony then independent"]
+
+[[provinces]]
+id = "ragusa"
+name = "Ragusa"
+subregion = "Small States"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "adriatic_sea"]
+controller = "ragusa"
+governance = "core_territory"
+population = 1
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "conquest"
+key_triggers = ["Napoleon annexes 1808; Republic's independence ends; too small to survive great power competition"]
+
+[[provinces.emerging_nations]]
+name = "absorbed into neighbours"
+transformation_type = "conquest"
+key_triggers = ["Napoleon annexes 1808; Republic's independence ends; too small to survive great power competition"]
+
+[[provinces]]
+id = "luxembourg"
+name = "Luxembourg"
+subregion = "Small States"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Austrian Luxembourg"
+transformation_type = "conquest"
+key_triggers = ["Follows Spanish/Austrian Netherlands trajectory"]
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "succession_crisis"
+key_triggers = ["Follows Spanish/Austrian Netherlands trajectory"]
+
+[[provinces]]
+id = "lorraine"
+name = "Lorraine"
+subregion = "Small States"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "lorraine"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "conquest"
+key_triggers = ["France absorbs Lorraine 1766 historically; buffer state existence depends on French restraint"]
+
+[[provinces.emerging_nations]]
+name = "Lorraine persists as buffer"
+transformation_type = "conquest"
+key_triggers = ["France absorbs Lorraine 1766 historically; buffer state existence depends on French restraint"]
+
+[[provinces]]
+id = "liege"
+name = "Liège"
+subregion = "Small States"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "liege"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "French annexation"
+transformation_type = "conquest"
+key_triggers = ["Liège Revolution 1789 (same year as French!); independent revolutionary tradition; annexed by France 1795"]
+
+[[provinces.emerging_nations]]
+name = "Liégeois Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["Liège Revolution 1789 (same year as French!); independent revolutionary tradition; annexed by France 1795"]
+
+[[provinces]]
+id = "crimea"
+name = "Crimea"
+subregion = "Eastern Europe"
+terrain = "steppe"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["black_sea"]
+controller = "crimean_khanate"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Crimea"
+transformation_type = "conquest"
+key_triggers = ["Russia annexes 1783; Tatar population expelled/reduced; could resist Russian conquest longer or permanently"]
+
+[[provinces.emerging_nations]]
+name = "Crimean independence"
+transformation_type = "national_liberation"
+key_triggers = ["Russia annexes 1783; Tatar population expelled/reduced; could resist Russian conquest longer or permanently"]

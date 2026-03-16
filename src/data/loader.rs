@@ -29,11 +29,12 @@ struct ProvinceRaw {
     subregion: String,
     terrain: Terrain,
     climate: crate::model::province::Climate,
-    resources: Vec<ResourceRaw>,
     has_coastline: bool,
     has_port: bool,
     #[serde(default)]
     sea_zone_access: Vec<String>,
+    #[serde(default)]
+    resources: Vec<ResourceRaw>,
     #[serde(default)]
     emerging_nations: Vec<EmergingNationRaw>,
     // Initial state

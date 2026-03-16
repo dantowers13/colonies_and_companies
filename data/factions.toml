@@ -1,370 +1,1322 @@
 [[factions]]
-id = "england"
-name = "Kingdom of England"
-adjective = "English"
-government_type = "constitutional_monarchy"
-capital = "london"
-treasury = 800.0
-debt = 200.0
-stability = 0.75
-prestige = 0.80
-manpower = 50000
-naval_manpower = 40000
-aggression = 0.70
-primary_faith = "anglican"
-rivals = ["france", "netherlands", "spain"]
-
-[[factions]]
-id = "france"
-name = "Kingdom of France"
-adjective = "French"
-government_type = "absolute_monarchy"
-capital = "paris"
-treasury = 1200.0
-debt = 400.0
-stability = 0.70
-prestige = 0.85
-manpower = 120000
-naval_manpower = 50000
-aggression = 0.75
-primary_faith = "catholic"
-rivals = ["england", "habsburg", "netherlands"]
-
-[[factions]]
-id = "spain"
-name = "Kingdom of Spain"
-adjective = "Spanish"
-government_type = "absolute_monarchy"
-capital = "madrid"
-treasury = 900.0
-debt = 600.0
-stability = 0.65
-prestige = 0.75
-manpower = 80000
-naval_manpower = 35000
-aggression = 0.60
-primary_faith = "catholic"
-rivals = ["england", "france", "netherlands", "portugal"]
-
-[[factions]]
-id = "netherlands"
-name = "Dutch Republic"
-adjective = "Dutch"
-government_type = "merchant_republic"
-capital = "amsterdam"
-treasury = 1500.0
-debt = 100.0
-stability = 0.80
-prestige = 0.75
-manpower = 20000
-naval_manpower = 45000
-aggression = 0.55
-primary_faith = "calvinist"
-rivals = ["england", "spain", "france"]
-
-[[factions]]
-id = "portugal"
-name = "Kingdom of Portugal"
-adjective = "Portuguese"
-government_type = "absolute_monarchy"
-capital = "lisbon"
-treasury = 600.0
-debt = 150.0
+id = "aboriginal_eastern"
+name = "Aboriginal nations"
+adjective = "Aboriginalan"
+government_type = "indigenous_chiefdom"
+capital = "eora_eastern_nations"
+treasury = 740.0
 stability = 0.70
 prestige = 0.65
-manpower = 25000
-naval_manpower = 20000
-aggression = 0.55
-primary_faith = "catholic"
-rivals = ["spain"]
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
 
 [[factions]]
-id = "sweden"
-name = "Kingdom of Sweden"
-adjective = "Swedish"
+id = "aboriginal_western"
+name = "Aboriginal nations"
+adjective = "Aboriginalan"
+government_type = "indigenous_chiefdom"
+capital = "yolngu_western_nations"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "aceh"
+name = "Sultanate of Aceh"
+adjective = "Acehan"
 government_type = "absolute_monarchy"
-capital = "stockholm"
-treasury = 400.0
-debt = 50.0
-stability = 0.75
-prestige = 0.70
-manpower = 30000
-naval_manpower = 15000
-aggression = 0.75
+capital = "aceh"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "algiers"
+name = "Regency of Algiers"
+adjective = "Algiersan"
+government_type = "absolute_monarchy"
+capital = "algiers"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "allada"
+name = "Kingdom of Allada"
+adjective = "Alladan"
+government_type = "absolute_monarchy"
+capital = "aja_coast"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "andorra"
+name = "Co-Principality of Andorra"
+adjective = "Co-Principalityan"
+government_type = "absolute_monarchy"
+capital = "andorra"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.1
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "ayutthaya"
+name = "Kingdom of Ayutthaya"
+adjective = "Ayutthayan"
+government_type = "absolute_monarchy"
+capital = "ayutthaya_siam"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "banten"
+name = "Sultanate of Banten"
+adjective = "Bantenan"
+government_type = "absolute_monarchy"
+capital = "banten"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "bavaria"
+name = "Electorate of Bavaria"
+adjective = "Bavarian"
+government_type = "absolute_monarchy"
+capital = "bavaria"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "benin"
+name = "Kingdom of Benin"
+adjective = "Beninan"
+government_type = "absolute_monarchy"
+capital = "benin"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "bonny"
+name = "Kingdom of Bonny"
+adjective = "Bonnyan"
+government_type = "absolute_monarchy"
+capital = "niger_delta"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "bornu"
+name = "Bornu Empire"
+adjective = "Bornuan"
+government_type = "absolute_monarchy"
+capital = "bornu"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "bukhara"
+name = "Khanate of Bukhara"
+adjective = "Bukharan"
+government_type = "absolute_monarchy"
+capital = "bukhara"
+treasury = 1460.0
+stability = 0.70
+prestige = 0.65
+manpower = 1500
+naval_manpower = 450
+aggression = 0.5
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "bunyoro"
+name = "Kingdom of Bunyoro"
+adjective = "Bunyoroan"
+government_type = "absolute_monarchy"
+capital = "great_lakes"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "calicut"
+name = "Zamorin of Calicut"
+adjective = "Zamorinan"
+government_type = "indigenous_chiefdom"
+capital = "malabar_coast"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "hindu"
+rivals = []
+
+[[factions]]
+id = "cambodia"
+name = "Kingdom of Cambodia"
+adjective = "Cambodian"
+government_type = "absolute_monarchy"
+capital = "cambodia"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "cayor"
+name = "Kingdom of Cayor"
+adjective = "Cayoran"
+government_type = "absolute_monarchy"
+capital = "senegambia"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "cherokee"
+name = "Cherokee Nation"
+adjective = "Cherokeean"
+government_type = "indigenous_chiefdom"
+capital = "cherokee_s_appalachia"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.55
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "cochinchina"
+name = "Nguyễn Lords"
+adjective = "Nguyễnan"
+government_type = "absolute_monarchy"
+capital = "ang_trong_cochinchina"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "cologne"
+name = "Archbishopric of Cologne"
+adjective = "Colognean"
+government_type = "theocratic_state"
+capital = "rhineland"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "comanche"
+name = "Comanche Nation"
+adjective = "Comanchean"
+government_type = "indigenous_chiefdom"
+capital = "comancheria"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "courland"
+name = "Duchy of Courland"
+adjective = "Courlandan"
+government_type = "absolute_monarchy"
+capital = "courland"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
 primary_faith = "protestant"
-rivals = ["russia", "denmark", "poland"]
+rivals = ["poland", "russia"]
+
+[[factions]]
+id = "creek"
+name = "Creek Confederacy"
+adjective = "Creekan"
+government_type = "tribal_confederacy"
+capital = "creek_confederacy"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.55
+primary_faith = "animist"
+rivals = ["cherokee"]
+
+[[factions]]
+id = "crimean_khanate"
+name = "Crimean Khanate"
+adjective = "Crimeanan"
+government_type = "absolute_monarchy"
+capital = "crimea"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.75
+primary_faith = "sunni"
+rivals = ["russia"]
+
+[[factions]]
+id = "denkyira"
+name = "Kingdom of Denkyira"
+adjective = "Denkyiran"
+government_type = "absolute_monarchy"
+capital = "akan_coast"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
 
 [[factions]]
 id = "denmark"
 name = "Kingdom of Denmark-Norway"
-adjective = "Danish"
+adjective = "Denmark-Norwayan"
 government_type = "absolute_monarchy"
-capital = "copenhagen"
-treasury = 300.0
-debt = 80.0
-stability = 0.72
-prestige = 0.60
-manpower = 20000
-naval_manpower = 12000
+capital = "denmark"
+treasury = 1580.0
+stability = 0.70
+prestige = 0.65
+manpower = 1750
+naval_manpower = 525
 aggression = 0.55
 primary_faith = "protestant"
 rivals = ["sweden"]
 
 [[factions]]
-id = "prussia"
-name = "Brandenburg-Prussia"
-adjective = "Prussian"
+id = "dzungar"
+name = "Dzungar Khanate"
+adjective = "Dzungaran"
+government_type = "tribal_confederacy"
+capital = "dzungaria"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "england"
+name = "Kingdom of England"
+adjective = "Englandan"
 government_type = "absolute_monarchy"
-capital = "berlin"
-treasury = 350.0
-debt = 30.0
-stability = 0.78
-prestige = 0.55
-manpower = 40000
-naval_manpower = 2000
+capital = "london_southeast_england"
+treasury = 5180.0
+stability = 0.70
+prestige = 0.65
+manpower = 8000
+naval_manpower = 2400
+aggression = 0.7
+primary_faith = "anglican"
+rivals = ["france", "netherlands", "spain"]
+
+[[factions]]
+id = "ethiopia"
+name = "Ethiopian Empire"
+adjective = "Ethiopianan"
+government_type = "theocratic_state"
+capital = "ethiopia"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 1000
+naval_manpower = 300
+aggression = 0.6
+primary_faith = "orthodox"
+rivals = []
+
+[[factions]]
+id = "fiji"
+name = "Various Fijian chiefdoms"
+adjective = "Variousan"
+government_type = "indigenous_chiefdom"
+capital = "fiji"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "france"
+name = "Kingdom of France"
+adjective = "Francean"
+government_type = "absolute_monarchy"
+capital = "ile_de_france"
+treasury = 8060.0
+stability = 0.70
+prestige = 0.65
+manpower = 14500
+naval_manpower = 4350
 aggression = 0.75
-primary_faith = "calvinist"
-rivals = ["habsburg", "france", "sweden"]
+primary_faith = "catholic"
+rivals = ["england", "habsburg", "netherlands"]
+
+[[factions]]
+id = "genoa"
+name = "Republic of Genoa"
+adjective = "Genoan"
+government_type = "merchant_republic"
+capital = "republic_of_genoa"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "catholic"
+rivals = ["venice"]
+
+[[factions]]
+id = "golconda"
+name = "Kingdom of Golconda"
+adjective = "Golcondan"
+government_type = "absolute_monarchy"
+capital = "golconda_hyderabad"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "hindu"
+rivals = []
+
+[[factions]]
+id = "gowa"
+name = "Sultanate of Gowa"
+adjective = "Gowan"
+government_type = "absolute_monarchy"
+capital = "makassar_sulawesi"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
 
 [[factions]]
 id = "habsburg"
-name = "Habsburg Austria"
-adjective = "Austrian"
+name = "Habsburg Monarchy"
+adjective = "Habsburgan"
 government_type = "absolute_monarchy"
-capital = "vienna"
-treasury = 700.0
-debt = 300.0
-stability = 0.65
-prestige = 0.80
-manpower = 90000
-naval_manpower = 5000
-aggression = 0.60
+capital = "austria"
+treasury = 3500.0
+stability = 0.70
+prestige = 0.65
+manpower = 4250
+naval_manpower = 1275
+aggression = 0.6
 primary_faith = "catholic"
 rivals = ["france", "ottoman", "prussia"]
 
 [[factions]]
-id = "russia"
-name = "Tsardom of Russia"
-adjective = "Russian"
+id = "hanover"
+name = "Electorate of Hanover"
+adjective = "Hanoveran"
 government_type = "absolute_monarchy"
-capital = "moscow"
-treasury = 500.0
-debt = 100.0
-stability = 0.60
-prestige = 0.60
-manpower = 100000
-naval_manpower = 5000
-aggression = 0.80
-primary_faith = "orthodox"
-rivals = ["ottoman", "sweden", "poland"]
+capital = "hanover"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
 
 [[factions]]
-id = "ottoman"
-name = "Ottoman Empire"
-adjective = "Ottoman"
+id = "harar"
+name = "Emirate of Harar"
+adjective = "Hararan"
 government_type = "absolute_monarchy"
-capital = "constantinople"
-treasury = 1100.0
-debt = 200.0
-stability = 0.68
-prestige = 0.85
-manpower = 130000
-naval_manpower = 30000
-aggression = 0.80
+capital = "horn_of_africa"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
 primary_faith = "sunni"
-rivals = ["habsburg", "safavid", "russia"]
+rivals = []
+
+[[factions]]
+id = "haudenosaunee"
+name = "Haudenosaunee Confederacy"
+adjective = "Haudenosauneean"
+government_type = "tribal_confederacy"
+capital = "haudenosaunee_confederacy"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.6
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "hawaii"
+name = "Hawaiian Ali'i"
+adjective = "Hawaiianan"
+government_type = "indigenous_chiefdom"
+capital = "hawai_i"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "hesse_kassel"
+name = "Landgraviate of Hesse-Kassel"
+adjective = "Landgraviatean"
+government_type = "absolute_monarchy"
+capital = "hesse"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "calvinist"
+rivals = []
+
+[[factions]]
+id = "hudsons_bay_company"
+name = "Hudson's Bay Company"
+adjective = "Hudson'san"
+government_type = "charter_company"
+capital = "hudson_bay_territory"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "anglican"
+rivals = []
+
+[[factions]]
+id = "johor"
+name = "Sultanate of Johor"
+adjective = "Johoran"
+government_type = "absolute_monarchy"
+capital = "johor_malay_peninsula"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "joseon"
+name = "Joseon Dynasty"
+adjective = "Joseonan"
+government_type = "absolute_monarchy"
+capital = "korea"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "kalmyk"
+name = "Kalmyk Khanate"
+adjective = "Kalmykan"
+government_type = "absolute_monarchy"
+capital = "kalmyk_steppe"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "kandy"
+name = "Kingdom of Kandy / Dutch VOC"
+adjective = "Kandyan"
+government_type = "charter_company"
+capital = "ceylon"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "hindu"
+rivals = []
+
+[[factions]]
+id = "kano"
+name = "Emirate of Kano"
+adjective = "Kanoan"
+government_type = "absolute_monarchy"
+capital = "hausaland"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 1000
+naval_manpower = 300
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "kartli"
+name = "Kingdom of Kartli"
+adjective = "Kartlian"
+government_type = "absolute_monarchy"
+capital = "georgia"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "orthodox"
+rivals = []
+
+[[factions]]
+id = "kazakh_great"
+name = "Kazakh Khanate — Great Zhüz"
+adjective = "Kazakhan"
+government_type = "tribal_confederacy"
+capital = "kazakh_great_horde"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "kazakh_lesser"
+name = "Kazakh Khanate — Lesser Zhüz"
+adjective = "Kazakhan"
+government_type = "tribal_confederacy"
+capital = "kazakh_lesser_horde"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "kazakh_middle"
+name = "Kazakh Khanate — Middle Zhüz"
+adjective = "Kazakhan"
+government_type = "tribal_confederacy"
+capital = "kazakh_middle_horde"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "khiva"
+name = "Khanate of Khiva"
+adjective = "Khivan"
+government_type = "absolute_monarchy"
+capital = "khiva_khorezm"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "kilwa"
+name = "Sultanate of Kilwa"
+adjective = "Kilwan"
+government_type = "absolute_monarchy"
+capital = "kilwa_southern_swahili"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "knights_of_st_john"
+name = "Knights of St John"
+adjective = "Knightsan"
+government_type = "theocratic_state"
+capital = "malta"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "kongo"
+name = "Kingdom of Kongo"
+adjective = "Kongoan"
+government_type = "absolute_monarchy"
+capital = "kongo"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.5
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "lan_na"
+name = "Kingdom of Lan Na"
+adjective = "Lanan"
+government_type = "absolute_monarchy"
+capital = "lan_na"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "lan_xang"
+name = "Kingdom of Lan Xang"
+adjective = "Lanan"
+government_type = "absolute_monarchy"
+capital = "lan_xang_laos"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "liege"
+name = "Prince-Bishopric of Liège"
+adjective = "Prince-Bishoprican"
+government_type = "theocratic_state"
+capital = "liege"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "loango"
+name = "Kingdom of Loango"
+adjective = "Loangoan"
+government_type = "absolute_monarchy"
+capital = "loango_coast"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "lorraine"
+name = "Duchy of Lorraine"
+adjective = "Lorrainean"
+government_type = "absolute_monarchy"
+capital = "lorraine"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "lunda"
+name = "Lunda Empire"
+adjective = "Lundan"
+government_type = "absolute_monarchy"
+capital = "luba_lunda"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "madurai"
+name = "Madurai Nayak Kingdom"
+adjective = "Maduraian"
+government_type = "absolute_monarchy"
+capital = "madurai_deep_south"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "hindu"
+rivals = []
+
+[[factions]]
+id = "maori"
+name = "Māori iwi"
+adjective = "Māorian"
+government_type = "indigenous_chiefdom"
+capital = "aotearoa_new_zealand"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "mapuche"
+name = "Mapuche Nation"
+adjective = "Mapuchean"
+government_type = "tribal_confederacy"
+capital = "mapuche_araucania"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.75
+primary_faith = "animist"
+rivals = ["spain"]
+
+[[factions]]
+id = "maratha"
+name = "Maratha Empire"
+adjective = "Marathan"
+government_type = "absolute_monarchy"
+capital = "maratha_homeland"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.7
+primary_faith = "hindu"
+rivals = ["mughal"]
+
+[[factions]]
+id = "mataram"
+name = "Sultanate of Mataram"
+adjective = "Mataraman"
+government_type = "absolute_monarchy"
+capital = "mataram_java_interior"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 1000
+naval_manpower = 300
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "mecklenburg"
+name = "Duchy of Mecklenburg"
+adjective = "Mecklenburgan"
+government_type = "absolute_monarchy"
+capital = "mecklenburg"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
+
+[[factions]]
+id = "micronesia"
+name = "Various Micronesian chiefdoms"
+adjective = "Variousan"
+government_type = "indigenous_chiefdom"
+capital = "caroline_marshall_islands"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "modena_parma"
+name = "Duchies of Modena & Parma"
+adjective = "Duchiesan"
+government_type = "absolute_monarchy"
+capital = "emilia"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "moldavia"
+name = "Moldavia"
+adjective = "Moldavian"
+government_type = "absolute_monarchy"
+capital = "moldavia"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "orthodox"
+rivals = []
+
+[[factions]]
+id = "monaco"
+name = "Principality of Monaco"
+adjective = "Monacoan"
+government_type = "absolute_monarchy"
+capital = "monaco"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.15
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "mongolia"
+name = "Khalkha Mongols"
+adjective = "Khalkhan"
+government_type = "tribal_confederacy"
+capital = "mongolia"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "morocco"
+name = "Sultanate of Morocco"
+adjective = "Moroccoan"
+government_type = "absolute_monarchy"
+capital = "morocco"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.6
+primary_faith = "sunni"
+rivals = ["spain", "portugal"]
+
+[[factions]]
+id = "mount_lebanon"
+name = "Emirate of Mount Lebanon"
+adjective = "Mountan"
+government_type = "absolute_monarchy"
+capital = "lebanon"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
 
 [[factions]]
 id = "mughal"
 name = "Mughal Empire"
-adjective = "Mughal"
+adjective = "Mughalan"
 government_type = "absolute_monarchy"
-capital = "delhi"
-treasury = 1800.0
-debt = 0.0
-stability = 0.65
-prestige = 0.80
-manpower = 150000
-naval_manpower = 10000
+capital = "delhi_upper_doab"
+treasury = 4700.0
+stability = 0.70
+prestige = 0.65
+manpower = 9000
+naval_manpower = 2700
 aggression = 0.65
 primary_faith = "sunni"
 rivals = ["maratha", "safavid"]
 
 [[factions]]
-id = "qing"
-name = "Qing Dynasty"
-adjective = "Chinese"
+id = "mysore"
+name = "Kingdom of Mysore"
+adjective = "Mysorean"
 government_type = "absolute_monarchy"
-capital = "beijing"
-treasury = 2500.0
-debt = 0.0
-stability = 0.80
-prestige = 0.90
-manpower = 300000
-naval_manpower = 20000
+capital = "mysore"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "hindu"
+rivals = []
+
+[[factions]]
+id = "netherlands"
+name = "Dutch Republic"
+adjective = "Dutchan"
+government_type = "merchant_republic"
+capital = "holland"
+treasury = 1460.0
+stability = 0.70
+prestige = 0.65
+manpower = 1500
+naval_manpower = 450
+aggression = 0.55
+primary_faith = "calvinist"
+rivals = ["england", "spain", "france"]
+
+[[factions]]
+id = "oman"
+name = "Imamate of Oman"
+adjective = "Omanan"
+government_type = "absolute_monarchy"
+capital = "swahili_coast"
+treasury = 1220.0
+stability = 0.70
+prestige = 0.65
+manpower = 1000
+naval_manpower = 300
+aggression = 0.65
+primary_faith = "sunni"
+rivals = ["portugal", "mughal"]
+
+[[factions]]
+id = "ottoman"
+name = "Ottoman Empire"
+adjective = "Ottomanan"
+government_type = "theocratic_state"
+capital = "rumelia_thrace"
+treasury = 5900.0
+stability = 0.70
+prestige = 0.65
+manpower = 11000
+naval_manpower = 3300
+aggression = 0.8
+primary_faith = "sunni"
+rivals = ["habsburg", "safavid", "russia"]
+
+[[factions]]
+id = "oyo"
+name = "Oyo Empire"
+adjective = "Oyoan"
+government_type = "absolute_monarchy"
+capital = "oyo"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "palatinate"
+name = "Electorate of the Palatinate"
+adjective = "Palatinatean"
+government_type = "absolute_monarchy"
+capital = "palatinate"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "calvinist"
+rivals = []
+
+[[factions]]
+id = "papal_states"
+name = "Papal States"
+adjective = "Papalan"
+government_type = "theocratic_state"
+capital = "papal_states"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.3
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "pawnee"
+name = "Pawnee Confederacy"
+adjective = "Pawneean"
+government_type = "tribal_confederacy"
+capital = "great_plains_nations"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "pirate_republic"
+name = "Brethren of the Coast"
+adjective = "Brethrenan"
+government_type = "pirate_haven"
+capital = "tortuga"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.9
+primary_faith = "syncretic"
+rivals = ["spain", "england"]
+
+[[factions]]
+id = "poland"
+name = "Polish-Lithuanian Commonwealth"
+adjective = "Polish-Lithuanianan"
+government_type = "absolute_monarchy"
+capital = "greater_poland"
+treasury = 2420.0
+stability = 0.70
+prestige = 0.65
+manpower = 3500
+naval_manpower = 1050
+aggression = 0.55
+primary_faith = "catholic"
+rivals = ["russia", "sweden", "ottoman"]
+
+[[factions]]
+id = "portugal"
+name = "Kingdom of Portugal"
+adjective = "Portugalan"
+government_type = "absolute_monarchy"
+capital = "portugal"
+treasury = 2180.0
+stability = 0.70
+prestige = 0.65
+manpower = 3500
+naval_manpower = 1050
+aggression = 0.55
+primary_faith = "catholic"
+rivals = ["spain"]
+
+[[factions]]
+id = "prussia"
+name = "Brandenburg-Prussia"
+adjective = "Brandenburg-Prussian"
+government_type = "absolute_monarchy"
+capital = "brandenburg"
+treasury = 1100.0
+stability = 0.70
+prestige = 0.65
+manpower = 1000
+naval_manpower = 300
+aggression = 0.75
+primary_faith = "calvinist"
+rivals = ["habsburg", "france", "sweden"]
+
+[[factions]]
+id = "pueblo"
+name = "Pueblo Nations"
+adjective = "Puebloan"
+government_type = "indigenous_chiefdom"
+capital = "spanish_new_mexico"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "qing"
+name = "Qing Empire"
+adjective = "Qingan"
+government_type = "absolute_monarchy"
+capital = "zhili_northern_china"
+treasury = 4580.0
+stability = 0.70
+prestige = 0.65
+manpower = 8500
+naval_manpower = 2550
 aggression = 0.55
 primary_faith = "confucian"
 rivals = []
-
-[[factions]]
-id = "safavid"
-name = "Safavid Persia"
-adjective = "Persian"
-government_type = "absolute_monarchy"
-capital = "isfahan"
-treasury = 800.0
-debt = 100.0
-stability = 0.65
-prestige = 0.75
-manpower = 70000
-naval_manpower = 5000
-aggression = 0.60
-primary_faith = "shia"
-rivals = ["ottoman", "mughal"]
-
-[[factions]]
-id = "tokugawa"
-name = "Tokugawa Shogunate"
-adjective = "Japanese"
-government_type = "military_junta"
-capital = "edo"
-treasury = 1200.0
-debt = 0.0
-stability = 0.85
-prestige = 0.80
-manpower = 80000
-naval_manpower = 8000
-aggression = 0.30
-primary_faith = "buddhist"
-rivals = []
-
-[[factions]]
-id = "iroquois"
-name = "Haudenosaunee Confederacy"
-adjective = "Haudenosaunee"
-government_type = "tribal_confederacy"
-capital = "onondaga"
-treasury = 50.0
-debt = 0.0
-stability = 0.80
-prestige = 0.65
-manpower = 8000
-naval_manpower = 0
-aggression = 0.60
-primary_faith = "animist"
-rivals = []
-
-[[factions]]
-id = "ashanti"
-name = "Ashanti Confederacy"
-adjective = "Ashanti"
-government_type = "tribal_confederacy"
-capital = "kumasi"
-treasury = 200.0
-debt = 0.0
-stability = 0.75
-prestige = 0.70
-manpower = 25000
-naval_manpower = 0
-aggression = 0.70
-primary_faith = "animist"
-rivals = []
-
-[[factions]]
-id = "voc"
-name = "Dutch East India Company (VOC)"
-adjective = "Company"
-government_type = "charter_company"
-capital = "batavia"
-treasury = 2000.0
-debt = 500.0
-stability = 0.70
-prestige = 0.70
-manpower = 15000
-naval_manpower = 20000
-aggression = 0.65
-primary_faith = "calvinist"
-rivals = ["england", "portugal"]
-
-[[factions]]
-id = "scotland"
-name = "Kingdom of Scotland"
-adjective = "Scottish"
-government_type = "constitutional_monarchy"
-capital = "edinburgh"
-treasury = 120.0
-debt = 40.0
-stability = 0.65
-prestige = 0.55
-manpower = 15000
-naval_manpower = 3000
-aggression = 0.45
-primary_faith = "calvinist"
-rivals = ["england"]
-
-[[factions]]
-id = "ireland"
-name = "Kingdom of Ireland"
-adjective = "Irish"
-government_type = "tribal_confederacy"
-capital = "dublin"
-treasury = 60.0
-debt = 0.0
-stability = 0.50
-prestige = 0.40
-manpower = 12000
-naval_manpower = 500
-aggression = 0.40
-primary_faith = "catholic"
-rivals = ["england"]
-
-[[factions]]
-id = "isle_of_man"
-name = "Lordship of Man"
-adjective = "Manx"
-government_type = "constitutional_monarchy"
-capital = "castletown"
-treasury = 35.0
-debt = 0.0
-stability = 0.80
-prestige = 0.35
-manpower = 1200
-naval_manpower = 800
-aggression = 0.20
-primary_faith = "anglican"
-rivals = []
-
-[[factions]]
-id = "andorra"
-name = "Principality of Andorra"
-adjective = "Andorran"
-government_type = "tribal_confederacy"
-capital = "andorra_la_vella"
-treasury = 15.0
-debt = 0.0
-stability = 0.88
-prestige = 0.30
-manpower = 500
-naval_manpower = 0
-aggression = 0.10
-primary_faith = "catholic"
-rivals = []
-
-[[factions]]
-id = "malta"
-name = "Order of Saint John (Malta)"
-adjective = "Maltese"
-government_type = "theocratic_state"
-capital = "valletta"
-treasury = 350.0
-debt = 0.0
-stability = 0.85
-prestige = 0.75
-manpower = 8000
-naval_manpower = 6000
-aggression = 0.50
-primary_faith = "catholic"
-rivals = ["ottoman"]
 
 [[factions]]
 id = "ragusa"
@@ -372,316 +1324,521 @@ name = "Republic of Ragusa"
 adjective = "Ragusan"
 government_type = "merchant_republic"
 capital = "ragusa"
-treasury = 400.0
-debt = 30.0
-stability = 0.82
+treasury = 860.0
+stability = 0.70
 prestige = 0.65
-manpower = 4000
-naval_manpower = 5000
-aggression = 0.30
+manpower = 250
+naval_manpower = 75
+aggression = 0.3
 primary_faith = "catholic"
 rivals = []
 
 [[factions]]
-id = "venice"
-name = "Republic of Venice"
-adjective = "Venetian"
-government_type = "merchant_republic"
-capital = "venice"
-treasury = 700.0
-debt = 200.0
+id = "rajputs"
+name = "Rajput kingdoms"
+adjective = "Rajputan"
+government_type = "absolute_monarchy"
+capital = "rajputana"
+treasury = 860.0
 stability = 0.70
-prestige = 0.75
-manpower = 18000
-naval_manpower = 20000
-aggression = 0.45
-primary_faith = "catholic"
-rivals = ["ottoman", "genoa"]
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "hindu"
+rivals = []
 
 [[factions]]
-id = "genoa"
-name = "Republic of Genoa"
-adjective = "Genoese"
-government_type = "merchant_republic"
-capital = "genoa"
-treasury = 500.0
-debt = 150.0
-stability = 0.68
-prestige = 0.60
-manpower = 10000
-naval_manpower = 12000
-aggression = 0.40
-primary_faith = "catholic"
-rivals = ["venice"]
+id = "rozvi"
+name = "Rozvi Empire"
+adjective = "Rozvian"
+government_type = "absolute_monarchy"
+capital = "mutapa_zimbabwe"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
 
 [[factions]]
-id = "papal_states"
-name = "Papal States"
-adjective = "Papal"
+id = "russia"
+name = "Tsardom of Russia"
+adjective = "Russian"
+government_type = "absolute_monarchy"
+capital = "muscovy"
+treasury = 2300.0
+stability = 0.70
+prestige = 0.65
+manpower = 4000
+naval_manpower = 1200
+aggression = 0.8
+primary_faith = "orthodox"
+rivals = ["ottoman", "sweden", "poland"]
+
+[[factions]]
+id = "safavid"
+name = "Safavid Empire"
+adjective = "Safavidan"
 government_type = "theocratic_state"
-capital = "rome"
-treasury = 450.0
-debt = 80.0
-stability = 0.72
-prestige = 0.90
-manpower = 12000
-naval_manpower = 2000
-aggression = 0.30
+capital = "isfahan_central_persia"
+treasury = 2780.0
+stability = 0.70
+prestige = 0.65
+manpower = 3750
+naval_manpower = 1125
+aggression = 0.6
+primary_faith = "shia"
+rivals = ["ottoman", "mughal"]
+
+[[factions]]
+id = "sakalava"
+name = "Sakalava Kingdom"
+adjective = "Sakalavan"
+government_type = "absolute_monarchy"
+capital = "madagascar"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "samoa"
+name = "Samoan paramount chiefs"
+adjective = "Samoanan"
+government_type = "absolute_monarchy"
+capital = "samoa"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "san_marino"
+name = "Republic of San Marino"
+adjective = "Sanan"
+government_type = "merchant_republic"
+capital = "san_marino"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.1
 primary_faith = "catholic"
 rivals = []
 
 [[factions]]
 id = "savoy"
 name = "Duchy of Savoy"
-adjective = "Savoyard"
+adjective = "Savoyan"
 government_type = "absolute_monarchy"
-capital = "turin"
-treasury = 200.0
-debt = 50.0
-stability = 0.72
-prestige = 0.55
-manpower = 14000
-naval_manpower = 2000
-aggression = 0.50
+capital = "duchy_of_savoy_piedmont"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.5
 primary_faith = "catholic"
 rivals = ["france"]
 
 [[factions]]
-id = "monaco"
-name = "Principality of Monaco"
-adjective = "Monégasque"
+id = "saxony"
+name = "Electorate of Saxony"
+adjective = "Saxonyan"
 government_type = "absolute_monarchy"
-capital = "monaco"
-treasury = 80.0
-debt = 0.0
-stability = 0.85
-prestige = 0.40
-manpower = 400
-naval_manpower = 200
-aggression = 0.15
-primary_faith = "catholic"
-rivals = []
-
-[[factions]]
-id = "san_marino"
-name = "Most Serene Republic of San Marino"
-adjective = "Sammarinese"
-government_type = "republic"
-capital = "san_marino"
-treasury = 25.0
-debt = 0.0
-stability = 0.92
-prestige = 0.45
-manpower = 900
-naval_manpower = 0
-aggression = 0.10
-primary_faith = "catholic"
-rivals = []
-
-[[factions]]
-id = "courland"
-name = "Duchy of Courland and Semigallia"
-adjective = "Courlandic"
-government_type = "absolute_monarchy"
-capital = "mitau"
-treasury = 110.0
-debt = 20.0
+capital = "saxony"
+treasury = 980.0
 stability = 0.70
-prestige = 0.50
-manpower = 5000
-naval_manpower = 2500
-aggression = 0.40
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
 primary_faith = "protestant"
-rivals = ["poland", "russia"]
-
-[[factions]]
-id = "poland"
-name = "Polish-Lithuanian Commonwealth"
-adjective = "Polish"
-government_type = "constitutional_monarchy"
-capital = "warsaw"
-treasury = 650.0
-debt = 100.0
-stability = 0.55
-prestige = 0.70
-manpower = 80000
-naval_manpower = 4000
-aggression = 0.55
-primary_faith = "catholic"
-rivals = ["russia", "sweden", "ottoman"]
-
-[[factions]]
-id = "cossacks"
-name = "Zaporozhian Host"
-adjective = "Cossack"
-government_type = "tribal_confederacy"
-capital = "sich"
-treasury = 80.0
-debt = 0.0
-stability = 0.65
-prestige = 0.55
-manpower = 20000
-naval_manpower = 0
-aggression = 0.70
-primary_faith = "orthodox"
-rivals = ["ottoman", "crimea", "poland"]
-
-[[factions]]
-id = "crimea"
-name = "Crimean Khanate"
-adjective = "Crimean"
-government_type = "absolute_monarchy"
-capital = "bakhchisarai"
-treasury = 250.0
-debt = 0.0
-stability = 0.68
-prestige = 0.60
-manpower = 30000
-naval_manpower = 3000
-aggression = 0.75
-primary_faith = "sunni"
-rivals = ["russia", "cossacks"]
-
-[[factions]]
-id = "morocco"
-name = "Sultanate of Morocco"
-adjective = "Moroccan"
-government_type = "absolute_monarchy"
-capital = "meknes"
-treasury = 320.0
-debt = 0.0
-stability = 0.65
-prestige = 0.65
-manpower = 35000
-naval_manpower = 5000
-aggression = 0.60
-primary_faith = "sunni"
-rivals = ["spain", "portugal"]
-
-[[factions]]
-id = "kongo"
-name = "Kingdom of Kongo"
-adjective = "Kongolese"
-government_type = "absolute_monarchy"
-capital = "mbanza_kongo"
-treasury = 150.0
-debt = 0.0
-stability = 0.60
-prestige = 0.55
-manpower = 20000
-naval_manpower = 0
-aggression = 0.50
-primary_faith = "catholic"
 rivals = []
 
 [[factions]]
-id = "ethiopia"
-name = "Empire of Abyssinia"
-adjective = "Abyssinian"
+id = "scotland"
+name = "Kingdom of Scotland"
+adjective = "Scotlandan"
 government_type = "absolute_monarchy"
-capital = "gondar"
-treasury = 200.0
-debt = 0.0
-stability = 0.65
+capital = "lowland_scotland"
+treasury = 980.0
+stability = 0.70
 prestige = 0.65
-manpower = 40000
-naval_manpower = 0
-aggression = 0.60
-primary_faith = "orthodox"
-rivals = []
+manpower = 750
+naval_manpower = 225
+aggression = 0.45
+primary_faith = "calvinist"
+rivals = ["england"]
 
 [[factions]]
-id = "oman"
-name = "Sultanate of Oman"
-adjective = "Omani"
+id = "segou"
+name = "Kingdom of Ségou"
+adjective = "Ségouan"
 government_type = "absolute_monarchy"
-capital = "muscat"
-treasury = 300.0
-debt = 0.0
-stability = 0.72
+capital = "middle_niger_bambara"
+treasury = 740.0
+stability = 0.70
 prestige = 0.65
-manpower = 15000
-naval_manpower = 12000
-aggression = 0.65
-primary_faith = "sunni"
-rivals = ["portugal", "mughal"]
-
-[[factions]]
-id = "maratha"
-name = "Maratha Confederacy"
-adjective = "Maratha"
-government_type = "tribal_confederacy"
-capital = "poona"
-treasury = 250.0
-debt = 0.0
-stability = 0.62
-prestige = 0.60
-manpower = 50000
-naval_manpower = 2000
-aggression = 0.70
-primary_faith = "hindu"
-rivals = ["mughal"]
-
-[[factions]]
-id = "mapuche"
-name = "Mapuche Confederacy"
-adjective = "Mapuche"
-government_type = "tribal_confederacy"
-capital = "araucania"
-treasury = 20.0
-debt = 0.0
-stability = 0.82
-prestige = 0.55
-manpower = 10000
-naval_manpower = 0
-aggression = 0.75
-primary_faith = "animist"
-rivals = ["spain"]
-
-[[factions]]
-id = "pirate_republic"
-name = "Pirate Republic of Tortuga"
-adjective = "Buccaneer"
-government_type = "pirate_haven"
-capital = "tortuga"
-treasury = 180.0
-debt = 0.0
-stability = 0.45
-prestige = 0.30
-manpower = 3000
-naval_manpower = 4000
-aggression = 0.90
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
 primary_faith = "syncretic"
-rivals = ["spain", "england"]
+rivals = []
 
 [[factions]]
-id = "cherokee"
-name = "Cherokee Nation"
-adjective = "Cherokee"
+id = "spain"
+name = "Kingdom of Spain"
+adjective = "Spainan"
+government_type = "absolute_monarchy"
+capital = "duchy_of_milan"
+treasury = 10340.0
+stability = 0.70
+prestige = 0.65
+manpower = 17500
+naval_manpower = 5250
+aggression = 0.6
+primary_faith = "catholic"
+rivals = ["england", "france", "netherlands", "portugal"]
+
+[[factions]]
+id = "sulu"
+name = "Sultanate of Sulu"
+adjective = "Suluan"
+government_type = "absolute_monarchy"
+capital = "sulu_mindanao"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "susu"
+name = "Susu Kingdom"
+adjective = "Susuan"
+government_type = "absolute_monarchy"
+capital = "futa_jallon_upper_guinea"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "sweden"
+name = "Kingdom of Sweden"
+adjective = "Swedenan"
+government_type = "absolute_monarchy"
+capital = "sweden"
+treasury = 2180.0
+stability = 0.70
+prestige = 0.65
+manpower = 2000
+naval_manpower = 600
+aggression = 0.75
+primary_faith = "protestant"
+rivals = ["russia", "denmark", "poland"]
+
+[[factions]]
+id = "switzerland"
+name = "Swiss Confederation"
+adjective = "Swissan"
 government_type = "tribal_confederacy"
-capital = "chota"
-treasury = 30.0
-debt = 0.0
-stability = 0.80
-prestige = 0.55
-manpower = 6000
-naval_manpower = 0
-aggression = 0.55
+capital = "swiss_confederation"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
+
+[[factions]]
+id = "tibet"
+name = "Tibet"
+adjective = "Tibetan"
+government_type = "absolute_monarchy"
+capital = "tibet"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "syncretic"
+rivals = []
+
+[[factions]]
+id = "tlingit"
+name = "Tlingit Nation"
+adjective = "Tlingitan"
+government_type = "indigenous_chiefdom"
+capital = "pacific_northwest_nations"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
 primary_faith = "animist"
 rivals = []
 
 [[factions]]
-id = "creek"
-name = "Muscogee (Creek) Confederacy"
-adjective = "Muscogee"
-government_type = "tribal_confederacy"
-capital = "coweta"
-treasury = 25.0
-debt = 0.0
-stability = 0.78
-prestige = 0.50
-manpower = 5000
-naval_manpower = 0
-aggression = 0.55
+id = "tokugawa"
+name = "Tokugawa Shogunate"
+adjective = "Tokugawan"
+government_type = "military_junta"
+capital = "eastern_japan_kanto"
+treasury = 1820.0
+stability = 0.70
+prestige = 0.65
+manpower = 2750
+naval_manpower = 825
+aggression = 0.3
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "tonga"
+name = "Tu'i Kanokupolu"
+adjective = "Tu'ian"
+government_type = "absolute_monarchy"
+capital = "tonga"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
 primary_faith = "animist"
-rivals = ["cherokee"]
+rivals = []
+
+[[factions]]
+id = "tonkin"
+name = "Lê Dynasty / Trịnh Lords"
+adjective = "Lêan"
+government_type = "absolute_monarchy"
+capital = "ang_ngoai_tonkin"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "toungoo"
+name = "Toungoo Dynasty"
+adjective = "Toungooan"
+government_type = "absolute_monarchy"
+capital = "toungoo_burma"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.4
+primary_faith = "buddhist"
+rivals = []
+
+[[factions]]
+id = "transylvania"
+name = "Transylvania"
+adjective = "Transylvanian"
+government_type = "absolute_monarchy"
+capital = "transylvania"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
+
+[[factions]]
+id = "tripoli"
+name = "Regency of Tripoli"
+adjective = "Tripolian"
+government_type = "absolute_monarchy"
+capital = "tripoli"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 250
+naval_manpower = 75
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "tunis"
+name = "Regency of Tunis"
+adjective = "Tunisan"
+government_type = "absolute_monarchy"
+capital = "tunis"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "sunni"
+rivals = []
+
+[[factions]]
+id = "tupi"
+name = "Tupí Confederations"
+adjective = "Tupían"
+government_type = "tribal_confederacy"
+capital = "amazon_basin_peoples"
+treasury = 620.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "animist"
+rivals = []
+
+[[factions]]
+id = "tuscany"
+name = "Grand Duchy of Tuscany"
+adjective = "Tuscanyan"
+government_type = "absolute_monarchy"
+capital = "grand_duchy_of_tuscany"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "catholic"
+rivals = []
+
+[[factions]]
+id = "venice"
+name = "Republic of Venice"
+adjective = "Venicean"
+government_type = "merchant_republic"
+capital = "republic_of_venice"
+treasury = 980.0
+stability = 0.70
+prestige = 0.65
+manpower = 750
+naval_manpower = 225
+aggression = 0.45
+primary_faith = "catholic"
+rivals = ["ottoman", "genoa"]
+
+[[factions]]
+id = "voc"
+name = "Dutch Republic"
+adjective = "Dutchan"
+government_type = "charter_company"
+capital = "java_dutch_voc"
+treasury = 1340.0
+stability = 0.70
+prestige = 0.65
+manpower = 1500
+naval_manpower = 450
+aggression = 0.65
+primary_faith = "calvinist"
+rivals = ["england", "portugal"]
+
+[[factions]]
+id = "wallachia"
+name = "Wallachia"
+adjective = "Wallachian"
+government_type = "absolute_monarchy"
+capital = "wallachia"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "orthodox"
+rivals = []
+
+[[factions]]
+id = "wic"
+name = "Dutch Republic"
+adjective = "Dutchan"
+government_type = "merchant_republic"
+capital = "dutch_antilles"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
+
+[[factions]]
+id = "wurttemberg"
+name = "Duchy of Württemberg"
+adjective = "Württembergan"
+government_type = "absolute_monarchy"
+capital = "wurttemberg"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
+
+[[factions]]
+id = "wurzburg"
+name = "Bishopric of Würzburg"
+adjective = "Würzburgan"
+government_type = "theocratic_state"
+capital = "franconia"
+treasury = 860.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "protestant"
+rivals = []
+
+[[factions]]
+id = "zaidi_imamate"
+name = "Zaidi Imamate"
+adjective = "Zaidian"
+government_type = "theocratic_state"
+capital = "yemen"
+treasury = 740.0
+stability = 0.70
+prestige = 0.65
+manpower = 500
+naval_manpower = 150
+aggression = 0.4
+primary_faith = "shia"
+rivals = []

@@ -1,311 +1,269 @@
 [[provinces]]
-id = "cape_colony"
-name = "Cape Colony"
-subregion = "Southern Africa"
-terrain = "coast"
+id = "morocco"
+name = "Morocco"
+subregion = "North Africa"
+terrain = "mountains"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "eastern_mediterranean", "west_africa_coast"]
+controller = "morocco"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Moroccan stability"
+transformation_type = "national_liberation"
+key_triggers = ["Alaouite dynasty survives but succession crises produce civil wars (post-Moulay Ismail 1727)"]
+
+[[provinces.emerging_nations]]
+name = "dynastic civil war"
+transformation_type = "succession_crisis"
+key_triggers = ["Alaouite dynasty survives but succession crises produce civil wars (post-Moulay Ismail 1727)"]
+
+[[provinces]]
+id = "algiers"
+name = "Algiers"
+subregion = "North Africa"
+terrain = "mountains"
 climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["south_africa_cape", "indian_ocean_west"]
-controller = "netherlands"
-governance = "company_territory"
-population = 1
-development = 2
-loyalty = 0.65
-grievance = 0.20
-dominant_faith = "calvinist"
-
-[[provinces.resources]]
-good = "grain"
-output = 2
-
-[[provinces.emerging_nations]]
-name = "Cape Republic"
-transformation_type = "company_breakaway"
-key_triggers = ["voc_bankruptcy", "settler_autonomy > 0.6"]
-
-[[provinces]]
-id = "gold_coast"
-name = "Gold Coast"
-subregion = "West Africa"
-terrain = "jungle"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["gulf_of_guinea"]
-controller = "ashanti"
-governance = "core_territory"
-population = 3
-development = 2
-loyalty = 0.85
-grievance = 0.10
-dominant_faith = "animist"
-
-[[provinces.resources]]
-good = "precious_metals"
-output = 3
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 2
-
-[[provinces.emerging_nations]]
-name = "Ashanti Empire"
-transformation_type = "frontier_consolidation"
-key_triggers = ["ashanti_expansion", "turn > 20"]
-
-[[provinces]]
-id = "slave_coast"
-name = "Slave Coast (Dahomey)"
-subregion = "West Africa"
-terrain = "jungle"
-climate = "tropical"
-has_coastline = true
-has_port = false
-sea_zone_access = ["gulf_of_guinea"]
-controller = "ashanti"
+sea_zone_access = ["western_mediterranean", "eastern_mediterranean", "west_africa_coast"]
+controller = "algiers"
 governance = "vassal_tributary"
 population = 2
-development = 1
-loyalty = 0.55
-grievance = 0.45
-dominant_faith = "animist"
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 5
-
-[[provinces.emerging_nations]]
-name = "Kingdom of Dahomey"
-transformation_type = "separatist_fragmentation"
-key_triggers = ["ashanti_weakened", "grievance > 0.65"]
-
-[[provinces]]
-id = "senegal"
-name = "Senegambia"
-subregion = "West Africa"
-terrain = "plains"
-climate = "arid"
-has_coastline = true
-has_port = true
-sea_zone_access = ["west_africa_coast"]
-controller = "france"
-governance = "trading_post"
-population = 2
-development = 1
-loyalty = 0.55
-grievance = 0.35
-dominant_faith = "sunni"
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 3
-
-[[provinces.resources]]
-good = "precious_metals"
-output = 1
-
-[[provinces]]
-id = "angola"
-name = "Angola (Luanda)"
-subregion = "West Africa"
-terrain = "jungle"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["south_atlantic"]
-controller = "portugal"
-governance = "crown_colony"
-population = 2
 development = 2
-loyalty = 0.50
-grievance = 0.45
-dominant_faith = "animist"
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 5
-
-[[provinces]]
-id = "cairo"
-name = "Egypt (Cairo)"
-subregion = "North Africa"
-terrain = "desert"
-climate = "arid"
-has_coastline = true
-has_port = true
-sea_zone_access = ["eastern_mediterranean"]
-controller = "ottoman"
-governance = "vassal_tributary"
-population = 4
-development = 3
-loyalty = 0.70
-grievance = 0.20
+loyalty = 0.5
+grievance = 0.38
 dominant_faith = "sunni"
 
 [[provinces.resources]]
 good = "grain"
-output = 4
+output = 2
 
 [[provinces.resources]]
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.emerging_nations]]
+name = "Independent Algiers"
+transformation_type = "national_liberation"
+key_triggers = ["Increasing autonomy from Istanbul; effectively independent state by 18th century"]
+
+[[provinces.emerging_nations]]
+name = "Dey's republic"
+transformation_type = "national_liberation"
+key_triggers = ["Increasing autonomy from Istanbul; effectively independent state by 18th century"]
+
 [[provinces]]
-id = "mombasa"
-name = "Mombasa"
-subregion = "East Africa"
-terrain = "coast"
-climate = "tropical"
+id = "tunis"
+name = "Tunis"
+subregion = "North Africa"
+terrain = "desert"
+climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["east_africa_coast", "indian_ocean_west"]
-controller = "portugal"
-governance = "trading_post"
+sea_zone_access = ["western_mediterranean", "eastern_mediterranean", "west_africa_coast"]
+controller = "tunis"
+governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.55
-grievance = 0.35
+loyalty = 0.5
+grievance = 0.38
 dominant_faith = "sunni"
 
 [[provinces.resources]]
-good = "enslaved_people"
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Independent Tunis"
+transformation_type = "national_liberation"
+key_triggers = ["Husainid beys consolidate; practically independent from Ottomans"]
+
+[[provinces.emerging_nations]]
+name = "Husainid dynasty strengthens"
+transformation_type = "national_liberation"
+key_triggers = ["Husainid beys consolidate; practically independent from Ottomans"]
+
+[[provinces]]
+id = "tripoli"
+name = "Tripoli"
+subregion = "North Africa"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "eastern_mediterranean", "west_africa_coast"]
+controller = "tripoli"
+governance = "vassal_tributary"
+population = 1
+development = 1
+loyalty = 0.5
+grievance = 0.41
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Independent Tripoli"
+transformation_type = "national_liberation"
+key_triggers = ["Karamanli dynasty effectively independent from 1711"]
+
+[[provinces.emerging_nations]]
+name = "Karamanli dynasty"
+transformation_type = "national_liberation"
+key_triggers = ["Karamanli dynasty effectively independent from 1711"]
+
+[[provinces]]
+id = "egypt"
+name = "Egypt"
+subregion = "North Africa"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["western_mediterranean", "eastern_mediterranean", "west_africa_coast"]
+controller = "ottoman"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
 output = 2
 
 [[provinces.resources]]
 good = "spices"
-output = 1
-
-# ── Morocco ───────────────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "meknes"
-name = "Meknes"
-subregion = "North Africa"
-terrain = "plains"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["bay_of_biscay", "western_mediterranean"]
-controller = "morocco"
-governance = "core_territory"
-population = 3
-development = 3
-loyalty = 0.80
-grievance = 0.10
-dominant_faith = "sunni"
-
-[[provinces.resources]]
-good = "grain"
-output = 3
-
-[[provinces.resources]]
-good = "precious_metals"
-output = 1
-
-[[provinces]]
-id = "sallee"
-name = "Sale (Barbary Coast)"
-subregion = "North Africa"
-terrain = "coast"
-climate = "mediterranean"
-has_coastline = true
-has_port = true
-sea_zone_access = ["bay_of_biscay", "north_atlantic"]
-controller = "morocco"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.70
-grievance = 0.15
-dominant_faith = "sunni"
-
-[[provinces.resources]]
-good = "enslaved_people"
 output = 2
 
-# ── Kingdom of Kongo ──────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "mbanza_kongo"
-name = "Mbanza Kongo (Sao Salvador)"
-subregion = "Central Africa"
-terrain = "hills"
-climate = "tropical"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "kongo"
-governance = "core_territory"
-population = 3
-development = 2
-loyalty = 0.72
-grievance = 0.22
-dominant_faith = "catholic"
-
 [[provinces.resources]]
-good = "enslaved_people"
-output = 3
-
-[[provinces.resources]]
-good = "precious_metals"
-output = 1
+good = "cotton"
+output = 2
 
 [[provinces.emerging_nations]]
-name = "Kingdom of Kongo (Restored)"
+name = "Independent Egypt"
 transformation_type = "national_liberation"
-key_triggers = ["portuguese_expelled", "kongolese_unity"]
-
-# ── Abyssinia (Ethiopia) ──────────────────────────────────────────────────────
-
-[[provinces]]
-id = "gondar"
-name = "Gondar"
-subregion = "East Africa"
-terrain = "hills"
-climate = "tropical"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "ethiopia"
-governance = "core_territory"
-population = 3
-development = 2
-loyalty = 0.78
-grievance = 0.12
-dominant_faith = "orthodox"
-
-[[provinces.resources]]
-good = "tea_and_coffee"
-output = 3
-
-[[provinces.resources]]
-good = "grain"
-output = 2
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 1
+key_triggers = ["Egypt always semi-autonomous; Ali Bey's independence attempt 1769; Muhammad Ali (1805) establishes de facto independence"]
 
 [[provinces.emerging_nations]]
-name = "Ethiopian Empire (Unified)"
-transformation_type = "frontier_consolidation"
-key_triggers = ["zemene_mesafint_ends", "strong_emperor"]
+name = "Mamluk state restored"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Egypt always semi-autonomous; Ali Bey's independence attempt 1769; Muhammad Ali (1805) establishes de facto independence"]
 
 [[provinces]]
-id = "kumasi"
-name = "Kumasi"
+id = "senegambia"
+name = "Senegambia"
 subregion = "West Africa"
-terrain = "jungle"
+terrain = "steppe"
 climate = "tropical"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "ashanti"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast", "gulf_of_guinea"]
+controller = "cayor"
 governance = "core_territory"
 population = 2
 development = 2
-loyalty = 0.90
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Islamic Imamate of Futa Toro"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Islamic reform movements; Futa Toro imamate; or Wolof states consolidate"]
+
+[[provinces.emerging_nations]]
+name = "Wolof consolidation"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Islamic reform movements; Futa Toro imamate; or Wolof states consolidate"]
+
+[[provinces]]
+id = "futa_jallon_upper_guinea"
+name = "Futa Jallon & Upper Guinea"
+subregion = "West Africa"
+terrain = "hills"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast", "gulf_of_guinea"]
+controller = "susu"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Imamate of Futa Jallon"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Islamic jihad creates Futa Jallon theocratic state (1727); historical precedent for frontier → state"]
+
+[[provinces]]
+id = "akan_coast"
+name = "Akan Coast"
+subregion = "West Africa"
+terrain = "forest"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast", "gulf_of_guinea"]
+controller = "denkyira"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
 grievance = 0.08
 dominant_faith = "animist"
 
@@ -314,10 +272,735 @@ good = "precious_metals"
 output = 2
 
 [[provinces.resources]]
-good = "grain"
-output = 1
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
 
 [[provinces.emerging_nations]]
 name = "Ashanti Empire"
+transformation_type = "national_liberation"
+key_triggers = ["Ashanti defeats Denkyira 1701 and rapidly expands; the major emergent power of West Africa; conditional on military victories"]
+
+[[provinces]]
+id = "aja_coast"
+name = "Aja Coast"
+subregion = "West Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast", "gulf_of_guinea"]
+controller = "allada"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Dahomey"
 transformation_type = "frontier_consolidation"
-key_triggers = ["ashanti_expansion", "turn > 20"]
+key_triggers = ["Dahomey conquers Allada (1724) and Whydah (1727); aggressive militarist state; becomes dominant Slave Coast power"]
+
+[[provinces]]
+id = "benin"
+name = "Benin"
+subregion = "West Africa"
+terrain = "forest"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast", "gulf_of_guinea"]
+controller = "benin"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Benin persists"
+transformation_type = "national_liberation"
+key_triggers = ["Benin maintains independence but slowly declines; no major transformation"]
+
+[[provinces.emerging_nations]]
+name = "declining"
+transformation_type = "national_liberation"
+key_triggers = ["Benin maintains independence but slowly declines; no major transformation"]
+
+[[provinces]]
+id = "niger_delta"
+name = "Niger Delta"
+subregion = "West Africa"
+terrain = "swamp"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["west_africa_coast", "gulf_of_guinea"]
+controller = "bonny"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Bonny/Calabar trading states consolidate"
+transformation_type = "frontier_consolidation"
+key_triggers = ["City-states grow wealthier from slave trade; Bonny becomes dominant; no radical transformation"]
+
+[[provinces]]
+id = "oyo"
+name = "Oyo"
+subregion = "West Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "oyo"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Oyo persists then fragments"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Oyo peaks early 1700s then declines; Dahomey breaks free; internal succession crises; Yoruba Wars from 1790s"]
+
+[[provinces]]
+id = "bornu"
+name = "Bornu"
+subregion = "Sahel"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "bornu"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Bornu persists"
+transformation_type = "national_liberation"
+key_triggers = ["Long slow decline; Fulani jihad (1804) will challenge but not destroy"]
+
+[[provinces.emerging_nations]]
+name = "declining"
+transformation_type = "national_liberation"
+key_triggers = ["Long slow decline; Fulani jihad (1804) will challenge but not destroy"]
+
+[[provinces]]
+id = "hausaland"
+name = "Hausaland"
+subregion = "Sahel"
+terrain = "steppe"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kano"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "textiles"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Sokoto Caliphate"
+transformation_type = "national_liberation"
+key_triggers = ["Fulani jihad of Usman dan Fodio (1804-1808) creates Sokoto Caliphate from Hausa city-states; Islamic revolution transforms the region"]
+
+[[provinces]]
+id = "middle_niger_bambara"
+name = "Middle Niger / Bambara"
+subregion = "Sahel"
+terrain = "steppe"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "segou"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Bambara Kingdom of Ségou"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Ségou consolidates from fragmented post-Songhai states; Bambara military power"]
+
+[[provinces]]
+id = "kongo"
+name = "Kongo"
+subregion = "Central Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_atlantic", "gulf_of_guinea"]
+controller = "kongo"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kongo fragments further"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Kongo continues fragmenting after 1665 civil war; Portuguese nibble at edges"]
+
+[[provinces.emerging_nations]]
+name = "Portuguese expansion"
+transformation_type = "conquest"
+key_triggers = ["Kongo continues fragmenting after 1665 civil war; Portuguese nibble at edges"]
+
+[[provinces]]
+id = "ndongo_angola"
+name = "Ndongo / Angola"
+subregion = "Central Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_atlantic", "gulf_of_guinea"]
+controller = "portugal"
+governance = "crown_colony"
+population = 2
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Portuguese Angola expands"
+transformation_type = "colonial_independence"
+key_triggers = ["Portugal slowly expands; but indigenous resistance never fully overcome"]
+
+[[provinces.emerging_nations]]
+name = "Mbundu resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Portugal slowly expands; but indigenous resistance never fully overcome"]
+
+[[provinces]]
+id = "loango_coast"
+name = "Loango Coast"
+subregion = "Central Africa"
+terrain = "forest"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_atlantic", "gulf_of_guinea"]
+controller = "loango"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Loango persists"
+transformation_type = "national_liberation"
+key_triggers = ["Maintains independence but increasingly dependent on Atlantic slave trade"]
+
+[[provinces.emerging_nations]]
+name = "slave trade dependency deepens"
+transformation_type = "national_liberation"
+key_triggers = ["Maintains independence but increasingly dependent on Atlantic slave trade"]
+
+[[provinces]]
+id = "luba_lunda"
+name = "Luba-Lunda"
+subregion = "Central Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "lunda"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Lunda expansion continues"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Lunda sends out colonists; Kazembe kingdom in Katanga as semi-independent offshoot"]
+
+[[provinces.emerging_nations]]
+name = "Kazembe kingdom"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Lunda sends out colonists; Kazembe kingdom in Katanga as semi-independent offshoot"]
+
+[[provinces]]
+id = "ethiopia"
+name = "Ethiopia"
+subregion = "East Africa"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ethiopia"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ethiopian stability"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Imperial authority weakens; regional warlords dominate (Zemene Mesafint from 1769); emperor becomes figurehead"]
+
+[[provinces.emerging_nations]]
+name = "Zemene Mesafint (Era of Princes)"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Imperial authority weakens; regional warlords dominate (Zemene Mesafint from 1769); emperor becomes figurehead"]
+
+[[provinces]]
+id = "horn_of_africa"
+name = "Horn of Africa"
+subregion = "East Africa"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_africa_coast", "indian_ocean_west", "red_sea"]
+controller = "harar"
+governance = "core_territory"
+population = 2
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Omani consolidation"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Remains fragmented; Omani commercial influence grows; no state consolidation in period"]
+
+[[provinces.emerging_nations]]
+name = "Somali clan unification (unlikely)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Remains fragmented; Omani commercial influence grows; no state consolidation in period"]
+
+[[provinces]]
+id = "swahili_coast"
+name = "Swahili Coast"
+subregion = "East Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_africa_coast", "indian_ocean_west", "red_sea"]
+controller = "oman"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Omani Zanzibar Sultanate"
+transformation_type = "colonial_independence"
+key_triggers = ["Oman shifts capital to Zanzibar (1840s); Swahili coast becomes Omani commercial empire; clove plantations"]
+
+[[provinces]]
+id = "great_lakes"
+name = "Great Lakes"
+subregion = "East Africa"
+terrain = "hills"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "bunyoro"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Buganda dominance"
+transformation_type = "national_liberation"
+key_triggers = ["Buganda expands and dominates Great Lakes region; sophisticated bureaucratic state"]
+
+[[provinces.emerging_nations]]
+name = "Regional hegemony shift"
+transformation_type = "national_liberation"
+key_triggers = ["Buganda expands and dominates Great Lakes region; sophisticated bureaucratic state"]
+
+[[provinces]]
+id = "kilwa_southern_swahili"
+name = "Kilwa / Southern Swahili"
+subregion = "East Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_africa_coast", "indian_ocean_west", "red_sea"]
+controller = "kilwa"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Omani Kilwa"
+transformation_type = "conquest"
+key_triggers = ["Falls further under Omani commercial control"]
+
+[[provinces.emerging_nations]]
+name = "decline continues"
+transformation_type = "conquest"
+key_triggers = ["Falls further under Omani commercial control"]
+
+[[provinces]]
+id = "mutapa_zimbabwe"
+name = "Mutapa / Zimbabwe"
+subregion = "Southern Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "rozvi"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Rozvi decline"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Rozvi power slowly fades; Nguni invasions (mfecane) will devastate region later"]
+
+[[provinces.emerging_nations]]
+name = "Portuguese/Swahili encroachment"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Rozvi power slowly fades; Nguni invasions (mfecane) will devastate region later"]
+
+[[provinces]]
+id = "makua_coast"
+name = "Makua Coast"
+subregion = "Southern Africa"
+terrain = "steppe"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_africa_cape", "indian_ocean_west", "south_atlantic"]
+controller = "portugal"
+governance = "trading_post"
+population = 1
+development = 1
+loyalty = 0.72
+grievance = 0.18
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Portuguese Mozambique expands slowly"
+transformation_type = "colonial_independence"
+key_triggers = ["Prazo system; very slow expansion; prazeros become mixed-race local lords"]
+
+[[provinces]]
+id = "khoikhoi_lands_cape"
+name = "Khoikhoi Lands / Cape"
+subregion = "Southern Africa"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_africa_cape", "indian_ocean_west", "south_atlantic"]
+controller = "voc"
+governance = "charter_colony"
+population = 1
+development = 2
+loyalty = 0.58
+grievance = 0.31
+dominant_faith = "calvinist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Cape Colony expands"
+transformation_type = "colonial_independence"
+key_triggers = ["VOC colony grows; trekboers push frontier east; Khoisan/Xhosa resistance; Boer identity forming"]
+
+[[provinces.emerging_nations]]
+name = "Boer frontier state"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["VOC colony grows; trekboers push frontier east; Khoisan/Xhosa resistance; Boer identity forming"]
+
+[[provinces]]
+id = "madagascar"
+name = "Madagascar"
+subregion = "Southern Africa"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_africa_cape", "indian_ocean_west", "south_atlantic"]
+controller = "sakalava"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Merina Kingdom dominance"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Merina highland kingdom gradually dominates; unifies much of Madagascar by early 1800s"]
+
+[[provinces.emerging_nations]]
+name = "Kingdom consolidation"
+transformation_type = "national_liberation"
+key_triggers = ["Merina highland kingdom gradually dominates; unifies much of Madagascar by early 1800s"]

@@ -1,128 +1,87 @@
 [[provinces]]
-id = "barbados"
-name = "Barbados"
-subregion = "Caribbean"
-terrain = "coast"
-climate = "tropical"
+id = "new_england"
+name = "New England"
+subregion = "North America — English"
+terrain = "hills"
+climate = "continental"
 has_coastline = true
 has_port = true
-sea_zone_access = ["caribbean_sea"]
+sea_zone_access = ["north_atlantic"]
 controller = "england"
-governance = "crown_colony"
+governance = "charter_colony"
 population = 2
 development = 3
-loyalty = 0.60
-grievance = 0.35
+loyalty = 0.58
+grievance = 0.28
 dominant_faith = "protestant"
 
 [[provinces.resources]]
-good = "sugar"
-output = 4
+good = "grain"
+output = 2
 
 [[provinces.resources]]
-good = "tobacco"
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Free Colony of Barbados"
+name = "United States of America"
 transformation_type = "colonial_independence"
-key_triggers = ["grievance > 0.7", "enlightenment > 0.4", "england_distracted"]
+key_triggers = ["Highest Enlightenment + taxation without representation + military crackdown = revolution; 1775-1783 pattern; strongest self-governance tradition"]
+
+[[provinces.emerging_nations]]
+name = "New England Republic"
+transformation_type = "colonial_independence"
+key_triggers = ["Highest Enlightenment + taxation without representation + military crackdown = revolution; 1775-1783 pattern; strongest self-governance tradition"]
 
 [[provinces]]
-id = "jamaica"
-name = "Jamaica"
-subregion = "Caribbean"
-terrain = "jungle"
-climate = "tropical"
+id = "new_york_new_jersey"
+name = "New York & New Jersey"
+subregion = "North America — English"
+terrain = "hills"
+climate = "continental"
 has_coastline = true
 has_port = true
-sea_zone_access = ["caribbean_sea"]
+sea_zone_access = ["north_atlantic"]
 controller = "england"
 governance = "crown_colony"
 population = 2
-development = 3
-loyalty = 0.55
-grievance = 0.40
-dominant_faith = "protestant"
-
-[[provinces.resources]]
-good = "sugar"
-output = 5
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 2
-
-[[provinces.emerging_nations]]
-name = "Republic of Jamaica"
-transformation_type = "colonial_independence"
-key_triggers = ["grievance > 0.75", "slave_revolt"]
-
-[[provinces]]
-id = "saint_domingue"
-name = "Saint-Domingue"
-subregion = "Caribbean"
-terrain = "jungle"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["caribbean_sea"]
-controller = "france"
-governance = "crown_colony"
-population = 3
-development = 3
-loyalty = 0.45
-grievance = 0.55
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "sugar"
-output = 5
-
-[[provinces.resources]]
-good = "tea_and_coffee"
-output = 3
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 3
-
-[[provinces.emerging_nations]]
-name = "Republic of Haiti"
-transformation_type = "republican_revolution"
-key_triggers = ["slave_revolt", "enlightenment > 0.3", "france_weakened"]
-
-[[provinces]]
-id = "cuba"
-name = "Cuba"
-subregion = "Caribbean"
-terrain = "coast"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["caribbean_sea", "gulf_of_mexico"]
-controller = "spain"
-governance = "crown_colony"
-population = 2
-development = 3
-loyalty = 0.65
+development = 2
+loyalty = 0.62
 grievance = 0.25
-dominant_faith = "catholic"
+dominant_faith = "protestant"
 
 [[provinces.resources]]
-good = "sugar"
-output = 3
+good = "grain"
+output = 2
 
 [[provinces.resources]]
-good = "tobacco"
-output = 3
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "United States (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Divided loyalties (strong Loyalist/Dutch conservative element); strategic importance; follows Continental Congress"]
+
+[[provinces.emerging_nations]]
+name = "Loyalist holdout"
+transformation_type = "colonial_independence"
+key_triggers = ["Divided loyalties (strong Loyalist/Dutch conservative element); strategic importance; follows Continental Congress"]
 
 [[provinces]]
-id = "virginia"
-name = "Virginia"
-subregion = "North America"
+id = "pennsylvania_delaware"
+name = "Pennsylvania & Delaware"
+subregion = "North America — English"
 terrain = "plains"
-climate = "temperate"
+climate = "continental"
 has_coastline = true
 has_port = true
 sea_zone_access = ["north_atlantic"]
@@ -130,59 +89,142 @@ controller = "england"
 governance = "charter_colony"
 population = 2
 development = 2
-loyalty = 0.70
-grievance = 0.25
+loyalty = 0.58
+grievance = 0.31
 dominant_faith = "protestant"
-
-[[provinces.resources]]
-good = "tobacco"
-output = 4
 
 [[provinces.resources]]
 good = "grain"
 output = 2
 
-[[provinces.emerging_nations]]
-name = "Commonwealth of Virginia"
-transformation_type = "colonial_independence"
-key_triggers = ["taxation_without_representation", "enlightenment > 0.5", "grievance > 0.65"]
-
-[[provinces]]
-id = "massachusetts"
-name = "Massachusetts"
-subregion = "North America"
-terrain = "coast"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["north_atlantic"]
-controller = "england"
-governance = "charter_colony"
-population = 2
-development = 3
-loyalty = 0.65
-grievance = 0.30
-dominant_faith = "calvinist"
-
 [[provinces.resources]]
 good = "timber_and_naval_stores"
-output = 3
+output = 2
 
 [[provinces.resources]]
 good = "furs"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Republic of New England"
+name = "United States (joins)"
 transformation_type = "colonial_independence"
-key_triggers = ["stamp_act_crisis", "enlightenment > 0.55", "grievance > 0.60"]
+key_triggers = ["Quaker pacifism complicates but joins revolution; Philadelphia as Continental Congress seat"]
 
 [[provinces]]
-id = "new_france"
-name = "New France (Québec)"
-subregion = "North America"
-terrain = "forest"
+id = "virginia_maryland"
+name = "Virginia & Maryland"
+subregion = "North America — English"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "United States (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Virginia planter class provides revolutionary leadership (Washington, Jefferson, Madison); but also slaveholder interest"]
+
+[[provinces.emerging_nations]]
+name = "Virginian leadership of revolution"
+transformation_type = "colonial_independence"
+key_triggers = ["Virginia planter class provides revolutionary leadership (Washington, Jefferson, Madison); but also slaveholder interest"]
+
+[[provinces]]
+id = "carolinas"
+name = "Carolinas"
+subregion = "North America — English"
+terrain = "swamp"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "england"
+governance = "charter_colony"
+population = 1
+development = 2
+loyalty = 0.58
+grievance = 0.31
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "United States (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Rice/slave economy shapes political character; Charleston as wealthy port; slaveholder interests dominant"]
+
+[[provinces.emerging_nations]]
+name = "Southern slaveholder republic"
+transformation_type = "colonial_independence"
+key_triggers = ["Rice/slave economy shapes political character; Charleston as wealthy port; slaveholder interests dominant"]
+
+[[provinces]]
+id = "hudson_bay_territory"
+name = "Hudson Bay Territory"
+subregion = "North America — English"
+terrain = "tundra"
 climate = "subarctic"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "hudsons_bay_company"
+governance = "charter_colony"
+population = 1
+development = 1
+loyalty = 0.58
+grievance = 0.34
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "furs"
+output = 3
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "HBC persists"
+transformation_type = "national_liberation"
+key_triggers = ["HBC continues; eventually absorbed into Canada; indigenous nations maintain de facto sovereignty"]
+
+[[provinces.emerging_nations]]
+name = "British/Canadian control"
+transformation_type = "national_liberation"
+key_triggers = ["HBC continues; eventually absorbed into Canada; indigenous nations maintain de facto sovereignty"]
+
+[[provinces]]
+id = "canada_new_france"
+name = "Canada (New France)"
+subregion = "North America — French"
+terrain = "forest"
+climate = "continental"
 has_coastline = true
 has_port = true
 sea_zone_access = ["north_atlantic"]
@@ -190,73 +232,779 @@ controller = "france"
 governance = "crown_colony"
 population = 1
 development = 2
-loyalty = 0.75
-grievance = 0.18
+loyalty = 0.62
+grievance = 0.25
 dominant_faith = "catholic"
 
 [[provinces.resources]]
 good = "furs"
-output = 5
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
 
 [[provinces.resources]]
 good = "timber_and_naval_stores"
-output = 3
+output = 2
 
 [[provinces.emerging_nations]]
-name = "Nation of Québec"
-transformation_type = "colonial_independence"
-key_triggers = ["france_loses_war", "grievance > 0.70"]
+name = "British Canada"
+transformation_type = "conquest"
+key_triggers = ["Falls to Britain (1760); Québécois identity persists; Patriote Rebellion (1837-38); distinct French Catholic society in anglophone continent"]
+
+[[provinces.emerging_nations]]
+name = "Republic of Canada"
+transformation_type = "national_liberation"
+key_triggers = ["Falls to Britain (1760); Québécois identity persists; Patriote Rebellion (1837-38); distinct French Catholic society in anglophone continent"]
 
 [[provinces]]
-id = "mexico_city"
-name = "New Spain (Mexico)"
-subregion = "Central America"
-terrain = "hills"
-climate = "tropical"
+id = "acadia"
+name = "Acadia"
+subregion = "North America — French"
+terrain = "forest"
+climate = "continental"
 has_coastline = true
 has_port = true
-sea_zone_access = ["gulf_of_mexico"]
-controller = "spain"
+sea_zone_access = ["north_atlantic"]
+controller = "france"
 governance = "crown_colony"
-population = 4
-development = 4
-loyalty = 0.65
-grievance = 0.30
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
 dominant_faith = "catholic"
 
 [[provinces.resources]]
-good = "precious_metals"
-output = 5
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "British Acadia"
+transformation_type = "conquest"
+key_triggers = ["Britain takes Acadia (1713); expels Acadians (1755, le Grand Dérangement); they become Louisiana Cajuns"]
+
+[[provinces.emerging_nations]]
+name = "Acadian expulsion"
+transformation_type = "conquest"
+key_triggers = ["Britain takes Acadia (1713); expels Acadians (1755, le Grand Dérangement); they become Louisiana Cajuns"]
+
+[[provinces]]
+id = "louisiana_illinois_country"
+name = "Louisiana / Illinois Country"
+subregion = "North America — French"
+terrain = "swamp"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "france"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French Louisiana"
+transformation_type = "conquest"
+key_triggers = ["France → Spain (1762) → France (1800) → USA (1803); New Orleans founded 1718; huge territorial claims"]
+
+[[provinces.emerging_nations]]
+name = "Spanish Louisiana"
+transformation_type = "colonial_independence"
+key_triggers = ["France → Spain (1762) → France (1800) → USA (1803); New Orleans founded 1718; huge territorial claims"]
+
+[[provinces]]
+id = "haudenosaunee_confederacy"
+name = "Haudenosaunee Confederacy"
+subregion = "North America — Indigenous"
+terrain = "hills"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "haudenosaunee"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Six Nations (Tuscarora join ~1722)"
+transformation_type = "national_liberation"
+key_triggers = ["Tuscarora join (~1722); split during American Revolution (some nations each side); post-war devastation; but sovereignty traditions persist"]
+
+[[provinces.emerging_nations]]
+name = "Haudenosaunee maintain sovereignty and Great Law governance throughout period"
+transformation_type = "national_liberation"
+key_triggers = ["Tuscarora join (~1722); split during American Revolution (some nations each side); post-war devastation; but sovereignty traditions persist"]
+
+[[provinces]]
+id = "cherokee_s_appalachia"
+name = "Cherokee / S. Appalachia"
+subregion = "North America — Indigenous"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "cherokee"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
 
 [[provinces.resources]]
 good = "grain"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Mexican Empire"
-transformation_type = "colonial_independence"
-key_triggers = ["spain_weakened", "creole_grievance > 0.6", "enlightenment > 0.45"]
+name = "Cherokee Nation: extraordinary cultural adaptation including Sequoyah's syllabary (1821), Cherokee Phoenix newspaper, written constitution, Supreme Court victory (Worcester v. Georgia 1832)"
+transformation_type = "national_liberation"
+key_triggers = ["Cherokee develop written language, constitution, newspaper; but Trail of Tears (1830s) forces removal; remarkable cultural adaptation"]
+
+[[provinces.emerging_nations]]
+name = "forced removal on Trail of Tears (1830s) despite legal vindication"
+transformation_type = "conquest"
+key_triggers = ["Cherokee develop written language, constitution, newspaper; but Trail of Tears (1830s) forces removal; remarkable cultural adaptation"]
 
 [[provinces]]
-id = "lima"
-name = "Peru (Lima)"
-subregion = "South America"
+id = "creek_confederacy"
+name = "Creek Confederacy"
+subregion = "North America — Indigenous"
+terrain = "forest"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "creek"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Creek Nation persists"
+transformation_type = "national_liberation"
+key_triggers = ["Red Stick War (1813-14); eventually forced removal; but confederacy model influential"]
+
+[[provinces.emerging_nations]]
+name = "Creek War"
+transformation_type = "conquest"
+key_triggers = ["Red Stick War (1813-14); eventually forced removal; but confederacy model influential"]
+
+[[provinces]]
+id = "great_plains_nations"
+name = "Great Plains Nations"
+subregion = "North America — Indigenous"
+terrain = "steppe"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "pawnee"
+governance = "core_territory"
+population = 2
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Comanche Empire: hegemonic power controlling vast territory for 150+ years"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Comanche build 'empire' dominating southern Plains; Sioux expand west; both resist US expansion for decades"]
+
+[[provinces.emerging_nations]]
+name = "Lakota Sioux: built largest indigenous territory on the Plains"
+transformation_type = "conquest"
+key_triggers = ["Comanche build 'empire' dominating southern Plains; Sioux expand west; both resist US expansion for decades"]
+
+[[provinces]]
+id = "pacific_northwest_nations"
+name = "Pacific Northwest Nations"
+subregion = "North America — Indigenous"
 terrain = "mountains"
+climate = "temperate"
+has_coastline = true
+has_port = false
+sea_zone_access = ["north_atlantic"]
+controller = "tlingit"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "furs"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Thriving maritime civilisations prior to contact"
+transformation_type = "national_liberation"
+key_triggers = ["No European contact until 1770s-1780s; sea otter trade transforms coast; devastating epidemics follow contact"]
+
+[[provinces.emerging_nations]]
+name = "devastating epidemics (smallpox) precede physical European arrival by decades"
+transformation_type = "conquest"
+key_triggers = ["No European contact until 1770s-1780s; sea otter trade transforms coast; devastating epidemics follow contact"]
+
+[[provinces]]
+id = "jamaica"
+name = "Jamaica"
+subregion = "Caribbean"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Jamaican slave revolt"
+transformation_type = "national_liberation"
+key_triggers = ["Maroon Wars (1720s-1730s, 1795-96); massive slave revolt potential (Sam Sharpe 1831-32); sugar economy depends on slavery"]
+
+[[provinces.emerging_nations]]
+name = "Maroon state"
+transformation_type = "national_liberation"
+key_triggers = ["Maroon Wars (1720s-1730s, 1795-96); massive slave revolt potential (Sam Sharpe 1831-32); sugar economy depends on slavery"]
+
+[[provinces]]
+id = "barbados"
+name = "Barbados"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Barbadian slave revolt"
+transformation_type = "national_liberation"
+key_triggers = ["Bussa's Rebellion (1816); plantation system intensely oppressive; revolution potential if conditions align"]
+
+[[provinces.emerging_nations]]
+name = "Barbadian independence"
+transformation_type = "national_liberation"
+key_triggers = ["Bussa's Rebellion (1816); plantation system intensely oppressive; revolution potential if conditions align"]
+
+[[provinces]]
+id = "leeward_islands_english"
+name = "Leeward Islands (English)"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Slave revolts"
+transformation_type = "national_liberation"
+key_triggers = ["Each island could have independent revolt trajectory"]
+
+[[provinces.emerging_nations]]
+name = "independent island states"
+transformation_type = "national_liberation"
+key_triggers = ["Each island could have independent revolt trajectory"]
+
+[[provinces]]
+id = "saint_domingue"
+name = "Saint-Domingue"
+subregion = "Caribbean"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "france"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Haiti"
+transformation_type = "colonial_independence"
+key_triggers = ["THE test case for your colonial dynamics system: enslaved population 90% of total + Vodou as organising force + Enlightenment ideas + French Revolution chaos = Haitian Revolution (1791-1804); only suc"]
+
+[[provinces]]
+id = "martinique_guadeloupe"
+name = "Martinique & Guadeloupe"
+subregion = "Caribbean"
+terrain = "plains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "france"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "French revolutionary departments"
+transformation_type = "republican_revolution"
+key_triggers = ["Follow French Revolution's trajectory; or break free independently"]
+
+[[provinces.emerging_nations]]
+name = "independent islands"
+transformation_type = "colonial_independence"
+key_triggers = ["Follow French Revolution's trajectory; or break free independently"]
+
+[[provinces]]
+id = "santo_domingo"
+name = "Santo Domingo"
+subregion = "Caribbean"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Dominican Republic"
+transformation_type = "colonial_independence"
+key_triggers = ["Haiti invades (1822-1844); Dominican independence (1844); complex relationship with Haiti"]
+
+[[provinces.emerging_nations]]
+name = "Haitian conquest"
+transformation_type = "conquest"
+key_triggers = ["Haiti invades (1822-1844); Dominican independence (1844); complex relationship with Haiti"]
+
+[[provinces]]
+id = "cuba"
+name = "Cuba"
+subregion = "Caribbean"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Cuba"
+transformation_type = "colonial_independence"
+key_triggers = ["Cuban independence movement grows slowly; Ten Years' War (1868-78); eventual revolution (1895-1898)"]
+
+[[provinces.emerging_nations]]
+name = "US intervention"
+transformation_type = "colonial_independence"
+key_triggers = ["Cuban independence movement grows slowly; Ten Years' War (1868-78); eventual revolution (1895-1898)"]
+
+[[provinces]]
+id = "dutch_antilles"
+name = "Dutch Antilles"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "wic"
+governance = "charter_colony"
+population = 1
+development = 2
+loyalty = 0.58
+grievance = 0.31
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Dutch Antilles persist"
+transformation_type = "national_liberation"
+key_triggers = ["Trade islands rather than plantation islands; less revolutionary pressure; Curaçao remains commercial hub"]
+
+[[provinces.emerging_nations]]
+name = "trade hub status"
+transformation_type = "national_liberation"
+key_triggers = ["Trade islands rather than plantation islands; less revolutionary pressure; Curaçao remains commercial hub"]
+
+[[provinces]]
+id = "danish_west_indies"
+name = "Danish West Indies"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "denmark"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "protestant"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Danish West Indies persist"
+transformation_type = "national_liberation"
+key_triggers = ["Major slave revolt on St John (1733); eventually sold to US (1917); small but with plantation tensions"]
+
+[[provinces.emerging_nations]]
+name = "slave revolts"
+transformation_type = "national_liberation"
+key_triggers = ["Major slave revolt on St John (1733); eventually sold to US (1917); small but with plantation tensions"]
+
+[[provinces]]
+id = "central_mexico"
+name = "Central Mexico"
+subregion = "Central America"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "gulf_of_mexico", "north_pacific"]
+controller = "spain"
+governance = "crown_colony"
+population = 4
+development = 4
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Mexico"
+transformation_type = "colonial_independence"
+key_triggers = ["Criollo vs peninsulare tension + Enlightenment + Napoleonic crisis = Mexican independence (1810-1821); Hidalgo/Morelos revolts"]
+
+[[provinces.emerging_nations]]
+name = "Mexican Empire"
+transformation_type = "colonial_independence"
+key_triggers = ["Criollo vs peninsulare tension + Enlightenment + Napoleonic crisis = Mexican independence (1810-1821); Hidalgo/Morelos revolts"]
+
+[[provinces]]
+id = "northern_mexico_mining_frontier"
+name = "Northern Mexico / Mining Frontier"
+subregion = "Central America"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Mexico (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Mining provinces join Mexican independence; but northern frontier could go its own way if Mexico City's grip weakens; Texas pattern"]
+
+[[provinces.emerging_nations]]
+name = "Northern frontier independence"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Mining provinces join Mexican independence; but northern frontier could go its own way if Mexico City's grip weakens; Texas pattern"]
+
+[[provinces]]
+id = "central_america"
+name = "Central America"
+subregion = "Central America"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "gulf_of_mexico", "north_pacific"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Central American Federation"
+transformation_type = "colonial_independence"
+key_triggers = ["Joins Mexican Empire briefly; then independent federation (1823); fragments into individual republics by 1840s"]
+
+[[provinces.emerging_nations]]
+name = "United Provinces of Central America"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Joins Mexican Empire briefly; then independent federation (1823); fragments into individual republics by 1840s"]
+
+[[provinces]]
+id = "panama"
+name = "Panama"
+subregion = "Central America"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "gulf_of_mexico", "north_pacific"]
+controller = "spain"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Republic of Panama"
+transformation_type = "colonial_independence"
+key_triggers = ["Joins Gran Colombia; Bolívar's dream; eventually breaks away (1903 with US help); canal importance"]
+
+[[provinces.emerging_nations]]
+name = "Gran Colombia"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Joins Gran Colombia; Bolívar's dream; eventually breaks away (1903 with US help); canal importance"]
+
+[[provinces]]
+id = "coastal_peru_lima"
+name = "Coastal Peru & Lima"
+subregion = "South America — Spanish"
+terrain = "desert"
 climate = "arid"
 has_coastline = true
 has_port = true
-sea_zone_access = ["south_pacific"]
+sea_zone_access = ["north_atlantic"]
 controller = "spain"
 governance = "crown_colony"
 population = 3
 development = 4
 loyalty = 0.62
-grievance = 0.35
+grievance = 0.22
 dominant_faith = "catholic"
 
 [[provinces.resources]]
-good = "precious_metals"
-output = 5
+good = "grain"
+output = 2
 
 [[provinces.resources]]
 good = "cotton"
@@ -265,80 +1013,545 @@ output = 2
 [[provinces.emerging_nations]]
 name = "Republic of Peru"
 transformation_type = "colonial_independence"
-key_triggers = ["spain_weakened", "grievance > 0.65"]
+key_triggers = ["Bolívar and San Martín liberate; Lima as last royalist holdout; Peruvian republic emerges (1821-1824)"]
 
 [[provinces]]
-id = "rio_de_janeiro"
-name = "Brazil (Rio)"
-subregion = "South America"
-terrain = "jungle"
+id = "upper_peru_potosi"
+name = "Upper Peru & Potosí"
+subregion = "South America — Spanish"
+terrain = "mountains"
 climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["south_atlantic"]
-controller = "portugal"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "spain"
 governance = "crown_colony"
 population = 3
 development = 3
-loyalty = 0.68
-grievance = 0.28
+loyalty = 0.62
+grievance = 0.22
 dominant_faith = "catholic"
 
 [[provinces.resources]]
-good = "sugar"
-output = 4
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Bolivia"
+transformation_type = "colonial_independence"
+key_triggers = ["Upper Peru becomes Bolivia (named for Bolívar); Potosí's decline shapes new nation; indigenous majority"]
+
+[[provinces]]
+id = "rio_de_la_plata"
+name = "Río de la Plata"
+subregion = "South America — Spanish"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "spain"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Argentine Republic"
+transformation_type = "colonial_independence"
+key_triggers = ["Buenos Aires leads independence (1810-1816); gaucho armies; conflict between Buenos Aires and provinces"]
+
+[[provinces.emerging_nations]]
+name = "United Provinces of the Río de la Plata"
+transformation_type = "colonial_independence"
+key_triggers = ["Buenos Aires leads independence (1810-1816); gaucho armies; conflict between Buenos Aires and provinces"]
+
+[[provinces]]
+id = "chile"
+name = "Chile"
+subregion = "South America — Spanish"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Chile"
+transformation_type = "colonial_independence"
+key_triggers = ["Chilean independence (1810-1818); O'Higgins and San Martín; but Mapuche remain independent south of Bío-Bío"]
+
+[[provinces]]
+id = "new_granada"
+name = "New Granada"
+subregion = "South America — Spanish"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "catholic"
 
 [[provinces.resources]]
 good = "precious_metals"
 output = 3
 
 [[provinces.resources]]
-good = "enslaved_people"
-output = 4
+good = "sugar"
+output = 2
 
 [[provinces.emerging_nations]]
-name = "Empire of Brazil"
+name = "Gran Colombia"
 transformation_type = "colonial_independence"
-key_triggers = ["portugal_weakened", "grievance > 0.60"]
+key_triggers = ["Bolívar's Gran Colombia (1819-1831); Venezuela and Ecuador break away; Bolívar's dream fragments"]
+
+[[provinces.emerging_nations]]
+name = "Republic of Colombia"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Bolívar's Gran Colombia (1819-1831); Venezuela and Ecuador break away; Bolívar's dream fragments"]
 
 [[provinces]]
-id = "onondaga"
-name = "Haudenosaunee Heartland"
-subregion = "North America"
-terrain = "forest"
-climate = "temperate"
+id = "quito"
+name = "Quito"
+subregion = "South America — Spanish"
+terrain = "mountains"
+climate = "tropical"
 has_coastline = false
 has_port = false
 sea_zone_access = []
-controller = "iroquois"
-governance = "core_territory"
-population = 1
-development = 1
-loyalty = 0.90
-grievance = 0.10
-dominant_faith = "animist"
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
 
 [[provinces.resources]]
-good = "furs"
-output = 3
+good = "grain"
+output = 2
 
-# ── Tobago (Courland colony) ──────────────────────────────────────────────────
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Republic of Ecuador"
+transformation_type = "colonial_independence"
+key_triggers = ["Joins Gran Colombia then breaks away (1830); Quito independence movement"]
+
+[[provinces.emerging_nations]]
+name = "Gran Colombia"
+transformation_type = "colonial_independence"
+key_triggers = ["Joins Gran Colombia then breaks away (1830); Quito independence movement"]
 
 [[provinces]]
-id = "tobago"
-name = "Tobago"
-subregion = "Caribbean"
+id = "ne_brazil_bahia_pernambuco"
+name = "NE Brazil (Bahia/Pernambuco)"
+subregion = "South America — Portuguese"
 terrain = "jungle"
 climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["caribbean_sea"]
-controller = "courland"
+sea_zone_access = ["north_atlantic"]
+controller = "portugal"
+governance = "crown_colony"
+population = 3
+development = 3
+loyalty = 0.62
+grievance = 0.22
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Empire of Brazil"
+transformation_type = "colonial_independence"
+key_triggers = ["Portuguese court flees to Brazil (1808); Brazilian independence (1822) as EMPIRE not republic; unique in Americas; republic later (1889)"]
+
+[[provinces.emerging_nations]]
+name = "Republic of Brazil"
+transformation_type = "republican_revolution"
+key_triggers = ["Portuguese court flees to Brazil (1808); Brazilian independence (1822) as EMPIRE not republic; unique in Americas; republic later (1889)"]
+
+[[provinces]]
+id = "se_brazil_rio_sao_paulo"
+name = "SE Brazil (Rio/São Paulo)"
+subregion = "South America — Portuguese"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "portugal"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Empire of Brazil (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Follows northeastern independence trajectory; gold economy transforms region"]
+
+[[provinces]]
+id = "grao_para_amazon"
+name = "Grão-Pará / Amazon"
+subregion = "South America — Portuguese"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "portugal"
 governance = "crown_colony"
 population = 1
 development = 1
-loyalty = 0.60
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Empire of Brazil (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Joins Brazil; Cabanagem revolt (1835-40) shows regional resistance to central control"]
+
+[[provinces.emerging_nations]]
+name = "Amazonian autonomy"
+transformation_type = "colonial_independence"
+key_triggers = ["Joins Brazil; Cabanagem revolt (1835-40) shows regional resistance to central control"]
+
+[[provinces]]
+id = "southern_brazil_colonia"
+name = "Southern Brazil / Colônia"
+subregion = "South America — Portuguese"
+terrain = "coast"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "portugal"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Empire of Brazil (joins)"
+transformation_type = "colonial_independence"
+key_triggers = ["Contested between Brazil and Argentina; becomes independent Uruguay (1828); buffer state"]
+
+[[provinces.emerging_nations]]
+name = "Cisplatina dispute"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Contested between Brazil and Argentina; becomes independent Uruguay (1828); buffer state"]
+
+[[provinces]]
+id = "mapuche_araucania"
+name = "Mapuche Araucanía"
+subregion = "South America — Indigenous"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = true
+has_port = false
+sea_zone_access = ["north_atlantic"]
+controller = "mapuche"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 3
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Mapuche independence persists"
+transformation_type = "national_liberation"
+key_triggers = ["Mapuche maintain independence until 1880s; Occupation of Araucanía finally conquers them; remarkable resistance"]
+
+[[provinces.emerging_nations]]
+name = "Chilean/Argentine conquest"
+transformation_type = "national_liberation"
+key_triggers = ["Mapuche maintain independence until 1880s; Occupation of Araucanía finally conquers them; remarkable resistance"]
+
+[[provinces]]
+id = "comancheria"
+name = "Comanchería"
+subregion = "North America — Indigenous"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "comanche"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Comanche Empire dominance"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Comanche build dominant Southern Plains power; dictate terms to Spain, Mexico, Texas; US finally defeats them 1870s"]
+
+[[provinces.emerging_nations]]
+name = "eventual US conquest"
+transformation_type = "conquest"
+key_triggers = ["Comanche build dominant Southern Plains power; dictate terms to Spain, Mexico, Texas; US finally defeats them 1870s"]
+
+[[provinces]]
+id = "amazon_basin_peoples"
+name = "Amazon Basin Peoples"
+subregion = "South America — Indigenous"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "tupi"
+governance = "core_territory"
+population = 2
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Indigenous autonomy persists"
+transformation_type = "national_liberation"
+key_triggers = ["Gradual encroachment but Amazon interior remains largely indigenous throughout game period"]
+
+[[provinces.emerging_nations]]
+name = "Brazilian/Portuguese encroachment"
+transformation_type = "conquest"
+key_triggers = ["Gradual encroachment but Amazon interior remains largely indigenous throughout game period"]
+
+[[provinces]]
+id = "timucua_la_florida"
+name = "Timucua / La Florida"
+subregion = "North America — Spanish"
+terrain = "swamp"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "spain"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "British Florida"
+transformation_type = "conquest"
+key_triggers = ["Britain takes Florida (1763); Spain retakes; US acquires (1819); Seminole Wars"]
+
+[[provinces.emerging_nations]]
+name = "American Florida"
+transformation_type = "conquest"
+key_triggers = ["Britain takes Florida (1763); Spain retakes; US acquires (1819); Seminole Wars"]
+
+[[provinces]]
+id = "spanish_new_mexico"
+name = "Spanish New Mexico"
+subregion = "North America — Spanish"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "pueblo"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Spanish reconquest (1692)"
+transformation_type = "conquest"
+key_triggers = ["Spain reconquers 1692 but with more accommodation; Pueblo cultural practices survive; unique post-revolt arrangement"]
+
+[[provinces.emerging_nations]]
+name = "Pueblo autonomy within Spanish system"
+transformation_type = "national_liberation"
+key_triggers = ["Spain reconquers 1692 but with more accommodation; Pueblo cultural practices survive; unique post-revolt arrangement"]
+
+[[provinces]]
+id = "bermuda"
+name = "Bermuda"
+subregion = "Atlantic Islands"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic", "south_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 1
+development = 2
+loyalty = 0.62
 grievance = 0.25
+dominant_faith = "anglican"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Bermuda persists"
+transformation_type = "national_liberation"
+key_triggers = ["Stable colony; becomes loyalist refuge after American Revolution"]
+
+[[provinces.emerging_nations]]
+name = "British loyalist refuge"
+transformation_type = "national_liberation"
+key_triggers = ["Stable colony; becomes loyalist refuge after American Revolution"]
+
+[[provinces]]
+id = "guiana_coast"
+name = "Guiana Coast"
+subregion = "South America — European"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_sea"]
+controller = "wic"
+governance = "crown_colony"
+population = 1
+development = 1
+loyalty = 0.62
+grievance = 0.28
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -346,125 +1559,19 @@ good = "sugar"
 output = 2
 
 [[provinces.resources]]
-good = "tobacco"
-output = 2
-
-[[provinces.emerging_nations]]
-name = "Free Colony of Tobago"
-transformation_type = "colonial_independence"
-key_triggers = ["courland_collapses", "grievance > 0.60"]
-
-# ── Araucania (Mapuche) ───────────────────────────────────────────────────────
-
-[[provinces]]
-id = "araucania"
-name = "Araucania"
-subregion = "South America"
-terrain = "forest"
-climate = "temperate"
-has_coastline = true
-has_port = false
-sea_zone_access = ["south_pacific"]
-controller = "mapuche"
-governance = "core_territory"
-population = 2
-development = 1
-loyalty = 0.92
-grievance = 0.05
-dominant_faith = "animist"
-
-[[provinces.resources]]
-good = "furs"
+good = "tea_and_coffee"
 output = 2
 
 [[provinces.resources]]
-good = "grain"
-output = 1
-
-[[provinces.emerging_nations]]
-name = "Nation of Araucania"
-transformation_type = "frontier_consolidation"
-key_triggers = ["spanish_expelled", "mapuche_expansion"]
-
-# ── Cherokee heartland ────────────────────────────────────────────────────────
-
-[[provinces]]
-id = "chota"
-name = "Overhill Cherokee (Chota)"
-subregion = "North America"
-terrain = "hills"
-climate = "temperate"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "cherokee"
-governance = "core_territory"
-population = 1
-development = 1
-loyalty = 0.88
-grievance = 0.10
-dominant_faith = "animist"
-
-[[provinces.resources]]
-good = "furs"
-output = 3
-
-[[provinces.emerging_nations]]
-name = "Cherokee Nation (Sovereign)"
-transformation_type = "frontier_consolidation"
-key_triggers = ["european_retreat", "cherokee_confederation"]
-
-# ── Muscogee (Creek) Confederacy ──────────────────────────────────────────────
-
-[[provinces]]
-id = "coweta"
-name = "Coweta (Creek Heartland)"
-subregion = "North America"
-terrain = "plains"
-climate = "temperate"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "creek"
-governance = "core_territory"
-population = 1
-development = 1
-loyalty = 0.85
-grievance = 0.12
-dominant_faith = "animist"
-
-[[provinces.resources]]
-good = "furs"
-output = 3
-
-[[provinces.resources]]
-good = "grain"
+good = "timber_and_naval_stores"
 output = 2
 
 [[provinces.emerging_nations]]
-name = "Muscogee Nation (Sovereign)"
-transformation_type = "frontier_consolidation"
-key_triggers = ["european_retreat", "creek_unification"]
+name = "Dutch Suriname"
+transformation_type = "national_liberation"
+key_triggers = ["Maroon communities win treaty recognition (1760s); effectively independent interior zones; remarkable parallel governance"]
 
-# ── Tortuga (Pirate Republic) ─────────────────────────────────────────────────
-
-[[provinces]]
-id = "tortuga"
-name = "Tortuga"
-subregion = "Caribbean"
-terrain = "coast"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["caribbean_sea"]
-controller = "pirate_republic"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.70
-grievance = 0.10
-dominant_faith = "catholic"
-
-[[provinces.resources]]
-good = "tobacco"
-output = 1
+[[provinces.emerging_nations]]
+name = "Maroon autonomous territories"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Maroon communities win treaty recognition (1760s); effectively independent interior zones; remarkable parallel governance"]

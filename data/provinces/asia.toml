@@ -1,81 +1,1193 @@
 [[provinces]]
-id = "delhi"
-name = "Delhi"
-subregion = "North India"
-terrain = "plains"
-climate = "monsoon"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "mughal"
+id = "western_anatolia"
+name = "Western Anatolia"
+subregion = "Anatolia"
+terrain = "hills"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["eastern_mediterranean", "black_sea"]
+controller = "ottoman"
 governance = "core_territory"
-population = 5
-development = 5
+population = 3
+development = 3
 loyalty = 0.78
-grievance = 0.15
+grievance = 0.08
 dominant_faith = "sunni"
 
 [[provinces.resources]]
-good = "cotton"
-output = 4
+good = "grain"
+output = 2
 
 [[provinces.resources]]
-good = "textiles"
-output = 5
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ottoman core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Smyrna's Greek population grows but no separatism yet"]
+
+[[provinces.emerging_nations]]
+name = "Greek coastal enclaves"
+transformation_type = "national_liberation"
+key_triggers = ["Smyrna's Greek population grows but no separatism yet"]
+
+[[provinces]]
+id = "central_anatolia"
+name = "Central Anatolia"
+subregion = "Anatolia"
+terrain = "steppe"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
 
 [[provinces.resources]]
 good = "grain"
 output = 3
 
+[[provinces.emerging_nations]]
+name = "Ottoman core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Heartland; no separatist movement"]
+
 [[provinces]]
-id = "surat"
-name = "Surat"
-subregion = "Gujarat"
-terrain = "coast"
-climate = "monsoon"
+id = "eastern_anatolia"
+name = "Eastern Anatolia"
+subregion = "Anatolia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Kurdish autonomy"
+transformation_type = "national_liberation"
+key_triggers = ["Kurdish tribal autonomy; Armenian population; frontier province with divided loyalties"]
+
+[[provinces.emerging_nations]]
+name = "Armenian resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Kurdish tribal autonomy; Armenian population; frontier province with divided loyalties"]
+
+[[provinces]]
+id = "southern_anatolia_cilicia"
+name = "Southern Anatolia / Cilicia"
+subregion = "Anatolia"
+terrain = "mountains"
+climate = "mediterranean"
 has_coastline = true
 has_port = true
-sea_zone_access = ["arabian_sea"]
-controller = "mughal"
+sea_zone_access = ["eastern_mediterranean", "black_sea"]
+controller = "ottoman"
 governance = "core_territory"
-population = 3
-development = 4
-loyalty = 0.72
-grievance = 0.18
-dominant_faith = "hindu"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
 
 [[provinces.resources]]
 good = "cotton"
-output = 4
+output = 2
 
 [[provinces.resources]]
-good = "textiles"
-output = 4
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ottoman core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Productive province; no major separatist tendency"]
+
+[[provinces]]
+id = "syria"
+name = "Syria"
+subregion = "Levant"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Arab revolt"
+transformation_type = "national_liberation"
+key_triggers = ["Arab nationalism very late (19th century); but local autonomy traditions strong; Damascus always semi-independent"]
+
+[[provinces.emerging_nations]]
+name = "Syrian independence"
+transformation_type = "national_liberation"
+key_triggers = ["Arab nationalism very late (19th century); but local autonomy traditions strong; Damascus always semi-independent"]
+
+[[provinces]]
+id = "aleppo"
+name = "Aleppo"
+subregion = "Levant"
+terrain = "hills"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "silk"
+output = 2
 
 [[provinces.resources]]
 good = "spices"
 output = 2
 
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Syria"
+transformation_type = "national_liberation"
+key_triggers = ["Commercial wealth could fund independence but no historical precedent in period"]
+
+[[provinces.emerging_nations]]
+name = "Aleppo as independent city-state (unlikely)"
+transformation_type = "national_liberation"
+key_triggers = ["Commercial wealth could fund independence but no historical precedent in period"]
+
 [[provinces]]
-id = "madras"
-name = "Madras (Coromandel)"
-subregion = "South India"
-terrain = "coast"
+id = "palestine"
+name = "Palestine"
+subregion = "Levant"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["eastern_mediterranean"]
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ottoman core"
+transformation_type = "national_liberation"
+key_triggers = ["Remains Ottoman; Napoleon briefly invades 1799; changes come after game period"]
+
+[[provinces.emerging_nations]]
+name = "various occupiers"
+transformation_type = "conquest"
+key_triggers = ["Remains Ottoman; Napoleon briefly invades 1799; changes come after game period"]
+
+[[provinces]]
+id = "lebanon"
+name = "Lebanon"
+subregion = "Levant"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = true
+sea_zone_access = ["eastern_mediterranean"]
+controller = "mount_lebanon"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Lebanese autonomy strengthens"
+transformation_type = "national_liberation"
+key_triggers = ["Ma'an/Shihab emirs increase autonomy; Druze-Maronite balance is key; French interest grows"]
+
+[[provinces.emerging_nations]]
+name = "sectarian balance shifts"
+transformation_type = "national_liberation"
+key_triggers = ["Ma'an/Shihab emirs increase autonomy; Druze-Maronite balance is key; French interest grows"]
+
+[[provinces]]
+id = "iraq_baghdad"
+name = "Iraq (Baghdad)"
+subregion = "Mesopotamia"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Independent Iraq"
+transformation_type = "national_liberation"
+key_triggers = ["Local Mamluk dynasties govern semi-independently; British influence grows via Basra"]
+
+[[provinces.emerging_nations]]
+name = "Mamluk governors"
+transformation_type = "national_liberation"
+key_triggers = ["Local Mamluk dynasties govern semi-independently; British influence grows via Basra"]
+
+[[provinces]]
+id = "basra"
+name = "Basra"
+subregion = "Mesopotamia"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["persian_gulf", "arabian_sea"]
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Independent Basra"
+transformation_type = "national_liberation"
+key_triggers = ["Basra changes hands between Ottoman and local/Persian control; EIC agents increase influence"]
+
+[[provinces.emerging_nations]]
+name = "British sphere"
+transformation_type = "conquest"
+key_triggers = ["Basra changes hands between Ottoman and local/Persian control; EIC agents increase influence"]
+
+[[provinces]]
+id = "hejaz"
+name = "Hejaz"
+subregion = "Arabia"
+terrain = "mountains"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["red_sea", "arabian_sea", "persian_gulf"]
+controller = "ottoman"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Hashemite independence"
+transformation_type = "national_liberation"
+key_triggers = ["Sharifs maintain autonomy; but Wahhabi-Saudi forces will seize Mecca (1803-1813); Ottoman reconquest follows"]
+
+[[provinces.emerging_nations]]
+name = "Wahhabi conquest"
+transformation_type = "conquest"
+key_triggers = ["Sharifs maintain autonomy; but Wahhabi-Saudi forces will seize Mecca (1803-1813); Ottoman reconquest follows"]
+
+[[provinces]]
+id = "yemen"
+name = "Yemen"
+subregion = "Arabia"
+terrain = "mountains"
 climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["bay_of_bengal"]
-controller = "england"
-governance = "trading_post"
+sea_zone_access = ["red_sea", "arabian_sea", "persian_gulf"]
+controller = "zaidi_imamate"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Zaidi Yemen fully independent"
+transformation_type = "national_liberation"
+key_triggers = ["Already effectively independent; formalises as Ottomans lose interest"]
+
+[[provinces]]
+id = "oman"
+name = "Oman"
+subregion = "Arabia"
+terrain = "mountains"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["red_sea", "arabian_sea", "persian_gulf"]
+controller = "oman"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Omani Empire expands (East Africa)"
+transformation_type = "colonial_independence"
+key_triggers = ["Oman builds Indian Ocean commercial empire; Zanzibar becomes key holding"]
+
+[[provinces]]
+id = "inner_arabia_najd"
+name = "Inner Arabia / Najd"
+subregion = "Arabia"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "First Saudi State (Wahhabi)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Wahhabi religious movement + Al Saud family = First Saudi State (1744-1818); transforms Arabian politics; conquered by Egyptians"]
+
+[[provinces]]
+id = "azerbaijan_nw_persia"
+name = "Azerbaijan / NW Persia"
+subregion = "Persia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
 population = 3
 development = 3
-loyalty = 0.60
-grievance = 0.30
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Afghan conquest"
+transformation_type = "conquest"
+key_triggers = ["Afghans conquer (1722); Nader Shah rebuilds from Khorasan; Qajar dynasty eventually emerges"]
+
+[[provinces.emerging_nations]]
+name = "Afsharid Persia"
+transformation_type = "succession_crisis"
+key_triggers = ["Afghans conquer (1722); Nader Shah rebuilds from Khorasan; Qajar dynasty eventually emerges"]
+
+[[provinces]]
+id = "isfahan_central_persia"
+name = "Isfahan / Central Persia"
+subregion = "Persia"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Afghan conquest destroys Isfahan"
+transformation_type = "conquest"
+key_triggers = ["Afghan sack of Isfahan (1722) ends Safavid golden age; one of the most dramatic events of the 18th century"]
+
+[[provinces.emerging_nations]]
+name = "Persian capital moves"
+transformation_type = "conquest"
+key_triggers = ["Afghan sack of Isfahan (1722) ends Safavid golden age; one of the most dramatic events of the 18th century"]
+
+[[provinces]]
+id = "fars"
+name = "Fars"
+subregion = "Persia"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Persian succession"
+transformation_type = "succession_crisis"
+key_triggers = ["Fars follows whichever dynasty controls Persia"]
+
+[[provinces]]
+id = "khorasan"
+name = "Khorasan"
+subregion = "Persia"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Afsharid power base"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Khorasan becomes Nader Shah's base for rebuilding Persian power (1730s-1747); invades India; brief empire collapses at his death"]
+
+[[provinces.emerging_nations]]
+name = "Nader Shah's empire"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Khorasan becomes Nader Shah's base for rebuilding Persian power (1730s-1747); invades India; brief empire collapses at his death"]
+
+[[provinces]]
+id = "persian_gulf_coast"
+name = "Persian Gulf Coast"
+subregion = "Persia"
+terrain = "desert"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "persian_gulf"]
+controller = "safavid"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "shia"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Persian succession"
+transformation_type = "succession_crisis"
+key_triggers = ["EIC/VOC factories become more influential as Persian central authority weakens"]
+
+[[provinces.emerging_nations]]
+name = "British commercial influence"
+transformation_type = "colonial_independence"
+key_triggers = ["EIC/VOC factories become more influential as Persian central authority weakens"]
+
+[[provinces]]
+id = "khuzestan"
+name = "Khuzestan"
+subregion = "Persia"
+terrain = "swamp"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Persian succession"
+transformation_type = "succession_crisis"
+key_triggers = ["Arabic-speaking province; tribal autonomy increases as Safavids weaken"]
+
+[[provinces.emerging_nations]]
+name = "Arab tribal autonomy"
+transformation_type = "succession_crisis"
+key_triggers = ["Arabic-speaking province; tribal autonomy increases as Safavids weaken"]
+
+[[provinces]]
+id = "delhi_upper_doab"
+name = "Delhi & Upper Doab"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Mughal rump state"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Mughal authority collapses after Aurangzeb (d. 1707); Delhi becomes prize fought over by Marathas, Afghans, eventually British; Mughal emperor as figurehead"]
+
+[[provinces.emerging_nations]]
+name = "Delhi Sultanate revival"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Mughal authority collapses after Aurangzeb (d. 1707); Delhi becomes prize fought over by Marathas, Afghans, eventually British; Mughal emperor as figurehead"]
+
+[[provinces]]
+id = "bihar"
+name = "Bihar"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Nawab of Bihar"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Becomes semi-autonomous; falls to EIC after Plassey/Buxar (1757-1764)"]
+
+[[provinces.emerging_nations]]
+name = "EIC control"
+transformation_type = "company_breakaway"
+key_triggers = ["Becomes semi-autonomous; falls to EIC after Plassey/Buxar (1757-1764)"]
+
+[[provinces]]
+id = "western_bengal"
+name = "Western Bengal"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Nawabate of Bengal"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Nawabs become independent from Mughals; then EIC takes over after Plassey (1757); becomes foundation of British India"]
+
+[[provinces.emerging_nations]]
+name = "EIC Bengal"
+transformation_type = "company_breakaway"
+key_triggers = ["Nawabs become independent from Mughals; then EIC takes over after Plassey (1757); becomes foundation of British India"]
+
+[[provinces]]
+id = "eastern_bengal_dhaka"
+name = "Eastern Bengal & Dhaka"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "mughal"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Nawabate of Bengal (joins)"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Follows Murshidabad; Calcutta becomes EIC headquarters"]
+
+[[provinces.emerging_nations]]
+name = "EIC Bengal"
+transformation_type = "company_breakaway"
+key_triggers = ["Follows Murshidabad; Calcutta becomes EIC headquarters"]
+
+[[provinces]]
+id = "awadh"
+name = "Awadh"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Nawabate of Awadh"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Becomes effectively independent under nawabs from 1722; wealthy state; buffer between Mughals and expanding powers"]
+
+[[provinces]]
+id = "punjab"
+name = "Punjab"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Sikh Empire"
+transformation_type = "national_liberation"
+key_triggers = ["Sikhs form Khalsa (1699); Dal Khalsa confederacy; Ranjit Singh's Sikh Empire (1799-1849); Afghan invasions first"]
+
+[[provinces.emerging_nations]]
+name = "Durrani Afghan control"
+transformation_type = "conquest"
+key_triggers = ["Sikhs form Khalsa (1699); Dal Khalsa confederacy; Ranjit Singh's Sikh Empire (1799-1849); Afghan invasions first"]
+
+[[provinces]]
+id = "rajputana"
+name = "Rajputana"
+subregion = "India — Mughal Core"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "rajputs"
+governance = "vassal_tributary"
+population = 3
+development = 3
+loyalty = 0.5
+grievance = 0.35
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Rajput independence"
+transformation_type = "national_liberation"
+key_triggers = ["Rajput kingdoms reassert independence as Mughals weaken; then submit to Maratha overlordship; eventually British"]
+
+[[provinces.emerging_nations]]
+name = "Maratha suzerainty"
+transformation_type = "national_liberation"
+key_triggers = ["Rajput kingdoms reassert independence as Mughals weaken; then submit to Maratha overlordship; eventually British"]
+
+[[provinces]]
+id = "gujarat"
+name = "Gujarat"
+subregion = "India — Mughal Core"
+terrain = "plains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "mughal"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "hindu"
 
 [[provinces.resources]]
 good = "textiles"
-output = 4
+output = 3
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Gujarat Nawabate"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Becomes semi-independent; Marathas take over; then EIC; Surat's importance declines as Bombay rises"]
+
+[[provinces.emerging_nations]]
+name = "Maratha Gujarat"
+transformation_type = "conquest"
+key_triggers = ["Becomes semi-independent; Marathas take over; then EIC; Surat's importance declines as Bombay rises"]
+
+[[provinces]]
+id = "sindh"
+name = "Sindh"
+subregion = "India — Mughal Core"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "mughal"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Sindhi independence"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Breaks from Mughals; Kalhora then Talpur dynasties; briefly under Durrani suzerainty"]
+
+[[provinces.emerging_nations]]
+name = "Afghan Durrani control"
+transformation_type = "conquest"
+key_triggers = ["Breaks from Mughals; Kalhora then Talpur dynasties; briefly under Durrani suzerainty"]
+
+[[provinces]]
+id = "kashmir"
+name = "Kashmir"
+subregion = "India — Mughal Core"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Durrani Afghan conquest"
+transformation_type = "conquest"
+key_triggers = ["Afghans then Sikhs then British; Kashmir's fate determined by external powers"]
+
+[[provinces.emerging_nations]]
+name = "Sikh conquest"
+transformation_type = "conquest"
+key_triggers = ["Afghans then Sikhs then British; Kashmir's fate determined by external powers"]
+
+[[provinces]]
+id = "bijapur"
+name = "Bijapur"
+subregion = "India — Deccan"
+terrain = "hills"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Maratha conquest"
+transformation_type = "conquest"
+key_triggers = ["Becomes part of Hyderabad Nizam's domains after Mughal collapse"]
+
+[[provinces.emerging_nations]]
+name = "Hyderabad Nizam"
+transformation_type = "conquest"
+key_triggers = ["Becomes part of Hyderabad Nizam's domains after Mughal collapse"]
+
+[[provinces]]
+id = "golconda_hyderabad"
+name = "Golconda / Hyderabad"
+subregion = "India — Deccan"
+terrain = "hills"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "golconda"
+governance = "core_territory"
+population = 3
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Nizam of Hyderabad"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Becomes independent Hyderabad state under Asaf Jah I (1724); one of the richest successor states; EIC ally"]
+
+[[provinces]]
+id = "maratha_homeland"
+name = "Maratha Homeland"
+subregion = "India — Deccan"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "maratha"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Maratha Confederacy"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Marathas become dominant Indian power; Peshwa system; confederacy model; defeated at Panipat (1761) but survive; eventually fall to British"]
+
+[[provinces.emerging_nations]]
+name = "Maratha Empire"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Marathas become dominant Indian power; Peshwa system; confederacy model; defeated at Panipat (1761) but survive; eventually fall to British"]
+
+[[provinces]]
+id = "mysore"
+name = "Mysore"
+subregion = "India — Deccan"
+terrain = "hills"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mysore"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
 
 [[provinces.resources]]
 good = "spices"
@@ -83,244 +1195,1989 @@ output = 2
 
 [[provinces.emerging_nations]]
 name = "Kingdom of Mysore"
-transformation_type = "national_liberation"
-key_triggers = ["mughal_collapse", "grievance > 0.60", "local_military_strength"]
+transformation_type = "frontier_consolidation"
+key_triggers = ["Hyder Ali usurps power (1761); son Tipu Sultan modernises; fights multiple wars against British; falls 1799"]
+
+[[provinces.emerging_nations]]
+name = "Hyder Ali's Mysore"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Hyder Ali usurps power (1761); son Tipu Sultan modernises; fights multiple wars against British; falls 1799"]
 
 [[provinces]]
-id = "calcutta"
-name = "Bengal (Calcutta)"
-subregion = "Bengal"
-terrain = "plains"
-climate = "monsoon"
+id = "malabar_coast"
+name = "Malabar Coast"
+subregion = "India — South"
+terrain = "hills"
+climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["bay_of_bengal"]
-controller = "mughal"
-governance = "vassal_tributary"
-population = 4
-development = 4
-loyalty = 0.65
-grievance = 0.28
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "calicut"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "hindu"
 
 [[provinces.resources]]
-good = "cotton"
-output = 4
+good = "spices"
+output = 3
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "EIC Malabar"
+transformation_type = "conquest"
+key_triggers = ["Hyder Ali conquers much of Malabar; then EIC takes over; spice trade controlled by Europeans"]
+
+[[provinces.emerging_nations]]
+name = "Mysorean conquest"
+transformation_type = "company_breakaway"
+key_triggers = ["Hyder Ali conquers much of Malabar; then EIC takes over; spice trade controlled by Europeans"]
+
+[[provinces]]
+id = "coromandel_coast"
+name = "Coromandel Coast"
+subregion = "India — South"
+terrain = "plains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
 
 [[provinces.resources]]
 good = "textiles"
-output = 4
-
-[[provinces.resources]]
-good = "silk"
 output = 3
 
+[[provinces.resources]]
+good = "grain"
+output = 2
+
 [[provinces.emerging_nations]]
-name = "Nawabate of Bengal"
-transformation_type = "separatist_fragmentation"
-key_triggers = ["mughal_collapse", "turn > 40"]
+name = "EIC Madras Presidency"
+transformation_type = "company_breakaway"
+key_triggers = ["English gradually expand from Fort St George; absorb Nayak kingdoms; Coromandel becomes British-controlled"]
 
 [[provinces]]
-id = "batavia"
-name = "Batavia (Java)"
-subregion = "East Indies"
-terrain = "jungle"
+id = "ceylon"
+name = "Ceylon"
+subregion = "India — South"
+terrain = "mountains"
 climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["south_china_sea", "indian_ocean_east"]
-controller = "voc"
-governance = "company_territory"
-population = 3
-development = 3
-loyalty = 0.55
-grievance = 0.42
-dominant_faith = "animist"
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "kandy"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "hindu"
 
 [[provinces.resources]]
 good = "spices"
-output = 5
+output = 2
 
 [[provinces.resources]]
-good = "sugar"
-output = 3
+good = "precious_metals"
+output = 2
 
 [[provinces.emerging_nations]]
-name = "Kingdom of Java"
-transformation_type = "company_breakaway"
-key_triggers = ["voc_bankruptcy", "grievance > 0.70"]
+name = "British Ceylon"
+transformation_type = "conquest"
+key_triggers = ["British take coastal Ceylon from Dutch (1796); Kandy kingdom holds out until 1815; cinnamon monopoly shifts to British"]
+
+[[provinces.emerging_nations]]
+name = "Kandyan independence persists"
+transformation_type = "conquest"
+key_triggers = ["British take coastal Ceylon from Dutch (1796); Kandy kingdom holds out until 1815; cinnamon monopoly shifts to British"]
 
 [[provinces]]
-id = "malacca"
-name = "Malacca"
-subregion = "Southeast Asia"
-terrain = "coast"
+id = "madurai_deep_south"
+name = "Madurai / Deep South"
+subregion = "India — South"
+terrain = "plains"
 climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["south_china_sea", "bay_of_bengal"]
-controller = "netherlands"
-governance = "trading_post"
+sea_zone_access = ["arabian_sea", "bay_of_bengal"]
+controller = "madurai"
+governance = "core_territory"
 population = 2
 development = 3
-loyalty = 0.60
-grievance = 0.30
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "hindu"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Madras/EIC expansion"
+transformation_type = "company_breakaway"
+key_triggers = ["Nawab of Arcot as Mughal successor; Carnatic Wars between French and English; EIC dominates"]
+
+[[provinces.emerging_nations]]
+name = "Nawab of Arcot"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Nawab of Arcot as Mughal successor; Carnatic Wars between French and English; EIC dominates"]
+
+[[provinces]]
+id = "bukhara"
+name = "Bukhara"
+subregion = "Central Asia"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "bukhara"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
 dominant_faith = "sunni"
 
 [[provinces.resources]]
-good = "spices"
-output = 4
+good = "porcelain_and_luxury_goods"
+output = 3
 
 [[provinces.resources]]
 good = "silk"
 output = 2
 
-[[provinces]]
-id = "canton"
-name = "Canton (Guangzhou)"
-subregion = "South China"
-terrain = "coast"
-climate = "monsoon"
-has_coastline = true
-has_port = true
-sea_zone_access = ["south_china_sea"]
-controller = "qing"
-governance = "core_territory"
-population = 5
-development = 4
-loyalty = 0.88
-grievance = 0.05
-dominant_faith = "confucian"
-
 [[provinces.resources]]
-good = "silk"
-output = 4
+good = "cotton"
+output = 2
 
-[[provinces.resources]]
-good = "porcelain_and_luxury_goods"
-output = 5
+[[provinces.emerging_nations]]
+name = "Bukhara persists"
+transformation_type = "national_liberation"
+key_triggers = ["Khanate survives but declines; eventually Russian protectorate (1868)"]
 
-[[provinces.resources]]
-good = "tea_and_coffee"
-output = 4
+[[provinces.emerging_nations]]
+name = "Russian protectorate (late)"
+transformation_type = "conquest"
+key_triggers = ["Khanate survives but declines; eventually Russian protectorate (1868)"]
 
 [[provinces]]
-id = "beijing"
-name = "Beijing"
-subregion = "North China"
+id = "samarkand"
+name = "Samarkand"
+subregion = "Central Asia"
 terrain = "plains"
 climate = "continental"
 has_coastline = false
 has_port = false
 sea_zone_access = []
+controller = "bukhara"
+governance = "core_territory"
+population = 2
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Bukhara"
+transformation_type = "national_liberation"
+key_triggers = ["Samarkand's fate tied to Bukhara"]
+
+[[provinces.emerging_nations]]
+name = "Kokand splits off"
+transformation_type = "national_liberation"
+key_triggers = ["Samarkand's fate tied to Bukhara"]
+
+[[provinces]]
+id = "ferghana_valley"
+name = "Ferghana Valley"
+subregion = "Central Asia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "bukhara"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Khanate of Kokand (independent)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Breaks from Bukhara ~1709; becomes independent khanate; cotton and silk; Russian conquest 1876"]
+
+[[provinces]]
+id = "khiva_khorezm"
+name = "Khiva / Khorezm"
+subregion = "Central Asia"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "khiva"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 3
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Khiva persists"
+transformation_type = "national_liberation"
+key_triggers = ["Survives as isolated khanate; Russian protectorate 1873"]
+
+[[provinces.emerging_nations]]
+name = "Russian protectorate (late)"
+transformation_type = "conquest"
+key_triggers = ["Survives as isolated khanate; Russian protectorate 1873"]
+
+[[provinces]]
+id = "kazakh_lesser_horde"
+name = "Kazakh Lesser Horde"
+subregion = "Central Asia — Steppe"
+terrain = "desert"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kazakh_lesser"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian protectorate"
+transformation_type = "conquest"
+key_triggers = ["Seeks Russian protection against Dzungars (1731); gradually loses autonomy; periodic revolts"]
+
+[[provinces.emerging_nations]]
+name = "Kazakh resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Seeks Russian protection against Dzungars (1731); gradually loses autonomy; periodic revolts"]
+
+[[provinces]]
+id = "kazakh_middle_horde"
+name = "Kazakh Middle Horde"
+subregion = "Central Asia — Steppe"
+terrain = "steppe"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kazakh_middle"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian protectorate"
+transformation_type = "conquest"
+key_triggers = ["Follows Lesser Horde pattern but later; Dzungar threat is the driver"]
+
+[[provinces.emerging_nations]]
+name = "Kazakh resistance"
+transformation_type = "conquest"
+key_triggers = ["Follows Lesser Horde pattern but later; Dzungar threat is the driver"]
+
+[[provinces]]
+id = "kazakh_great_horde"
+name = "Kazakh Great Horde"
+subregion = "Central Asia — Steppe"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kazakh_great"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian protectorate"
+transformation_type = "conquest"
+key_triggers = ["Last horde to submit; caught between Russia and Qing; Dzungar destruction removes buffer"]
+
+[[provinces.emerging_nations]]
+name = "Qing influence"
+transformation_type = "conquest"
+key_triggers = ["Last horde to submit; caught between Russia and Qing; Dzungar destruction removes buffer"]
+
+[[provinces]]
+id = "turkmen_lands"
+name = "Turkmen Lands"
+subregion = "Central Asia — Steppe"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = false
+sea_zone_access = ["south_china_sea"]
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Turkmen independence persists"
+transformation_type = "national_liberation"
+key_triggers = ["Remain independent longest; Battle of Geok Tepe (1881) finally breaks resistance"]
+
+[[provinces.emerging_nations]]
+name = "Russian conquest (very late)"
+transformation_type = "national_liberation"
+key_triggers = ["Remain independent longest; Battle of Geok Tepe (1881) finally breaks resistance"]
+
+[[provinces]]
+id = "kabul"
+name = "Kabul"
+subregion = "Afghanistan"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Durrani Afghan Empire"
+transformation_type = "national_liberation"
+key_triggers = ["Ahmad Shah Durrani creates empire from Kabul base (1747); Afghan state emerges"]
+
+[[provinces.emerging_nations]]
+name = "independent Kabul"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Ahmad Shah Durrani creates empire from Kabul base (1747); Afghan state emerges"]
+
+[[provinces]]
+id = "kandahar"
+name = "Kandahar"
+subregion = "Afghanistan"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Afghan Hotaki dynasty"
+transformation_type = "national_liberation"
+key_triggers = ["Mirwais Hotak revolt (1709) destroys Safavids; Ghilzai then Durrani Afghans create states; pivotal province"]
+
+[[provinces.emerging_nations]]
+name = "Durrani Empire"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Mirwais Hotak revolt (1709) destroys Safavids; Ghilzai then Durrani Afghans create states; pivotal province"]
+
+[[provinces]]
+id = "herat"
+name = "Herat"
+subregion = "Afghanistan"
+terrain = "mountains"
+climate = "arid"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "safavid"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Durrani power base"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Ahmad Shah Durrani rules from Kandahar/Herat; Herat becomes contested between Persia and Afghanistan"]
+
+[[provinces.emerging_nations]]
+name = "independent Herat"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Ahmad Shah Durrani rules from Kandahar/Herat; Herat becomes contested between Persia and Afghanistan"]
+
+[[provinces]]
+id = "baluchistan"
+name = "Baluchistan"
+subregion = "Afghanistan borderlands"
+terrain = "mountains"
+climate = "arid"
+has_coastline = true
+has_port = false
+sea_zone_access = []
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Khanate of Kalat consolidates"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Kalat khanate grows; eventually British sphere of influence; frontier territory"]
+
+[[provinces.emerging_nations]]
+name = "British sphere"
+transformation_type = "conquest"
+key_triggers = ["Kalat khanate grows; eventually British sphere of influence; frontier territory"]
+
+[[provinces]]
+id = "western_siberia"
+name = "Western Siberia"
+subregion = "Siberia"
+terrain = "steppe"
+climate = "subarctic"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Siberia (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Firmly Russian; but indigenous resistance continues; exile colony grows"]
+
+[[provinces.emerging_nations]]
+name = "indigenous revolts"
+transformation_type = "national_liberation"
+key_triggers = ["Firmly Russian; but indigenous resistance continues; exile colony grows"]
+
+[[provinces]]
+id = "central_siberia"
+name = "Central Siberia"
+subregion = "Siberia"
+terrain = "mountains"
+climate = "subarctic"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Siberia (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Remote; firmly Russian"]
+
+[[provinces]]
+id = "eastern_siberia_yakutia"
+name = "Eastern Siberia / Yakutia"
+subregion = "Siberia"
+terrain = "tundra"
+climate = "subarctic"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Siberia (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Remote; firmly Russian"]
+
+[[provinces]]
+id = "transbaikal_dauria"
+name = "Transbaikal / Dauria"
+subregion = "Siberia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Transbaikal (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Buryat Mongol population maintains cultural identity under Russian rule"]
+
+[[provinces.emerging_nations]]
+name = "Buryat autonomy"
+transformation_type = "national_liberation"
+key_triggers = ["Buryat Mongol population maintains cultural identity under Russian rule"]
+
+[[provinces]]
+id = "kamchatka_pacific_coast"
+name = "Kamchatka / Pacific Coast"
+subregion = "Siberia"
+terrain = "tundra"
+climate = "subarctic"
+has_coastline = true
+has_port = false
+sea_zone_access = ["arctic_ocean", "north_pacific"]
+controller = "russia"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "animist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Russian Alaska expansion"
+transformation_type = "colonial_independence"
+key_triggers = ["Springboard for Russian America (Alaska, 1784); sea otter fur drives expansion"]
+
+[[provinces.emerging_nations]]
+name = "Pacific claims"
+transformation_type = "colonial_independence"
+key_triggers = ["Springboard for Russian America (Alaska, 1784); sea otter fur drives expansion"]
+
+[[provinces]]
+id = "kalmyk_steppe"
+name = "Kalmyk Steppe"
+subregion = "Steppe"
+terrain = "steppe"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kalmyk"
+governance = "vassal_tributary"
+population = 1
+development = 1
+loyalty = 0.5
+grievance = 0.41
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Kalmyk exodus to China"
+transformation_type = "national_liberation"
+key_triggers = ["Extraordinary mass migration back to Dzungaria (1771); half die en route; remnant absorbed into Russia"]
+
+[[provinces.emerging_nations]]
+name = "Russian absorption"
+transformation_type = "conquest"
+key_triggers = ["Extraordinary mass migration back to Dzungaria (1771); half die en route; remnant absorbed into Russia"]
+
+[[provinces]]
+id = "georgia"
+name = "Georgia"
+subregion = "Caucasus"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "kartli"
+governance = "vassal_tributary"
+population = 1
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "United Georgian Kingdom"
+transformation_type = "national_liberation"
+key_triggers = ["Georgian kings seek Russian protection; Treaty of Georgievsk (1783); Russian annexation (1801)"]
+
+[[provinces.emerging_nations]]
+name = "Russian protectorate"
+transformation_type = "conquest"
+key_triggers = ["Georgian kings seek Russian protection; Treaty of Georgievsk (1783); Russian annexation (1801)"]
+
+[[provinces]]
+id = "armenia"
+name = "Armenia"
+subregion = "Caucasus"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "orthodox"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Armenian diaspora persists"
+transformation_type = "conquest"
+key_triggers = ["Armenia remains divided; Russian conquest of eastern Armenia (1828); diaspora maintains identity"]
+
+[[provinces.emerging_nations]]
+name = "Russian Armenia"
+transformation_type = "conquest"
+key_triggers = ["Armenia remains divided; Russian conquest of eastern Armenia (1828); diaspora maintains identity"]
+
+[[provinces]]
+id = "dagestan_north_caucasus"
+name = "Dagestan / North Caucasus"
+subregion = "Caucasus"
+terrain = "mountains"
+climate = "continental"
+has_coastline = true
+has_port = false
+sea_zone_access = ["black_sea"]
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Imamate of Dagestan"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Imam Shamil's resistance (1834-1859); Islamic mountain warfare against Russian conquest; fierce independence"]
+
+[[provinces.emerging_nations]]
+name = "resistance to Russia"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Imam Shamil's resistance (1834-1859); Islamic mountain warfare against Russian conquest; fierce independence"]
+
+[[provinces]]
+id = "circassia"
+name = "Circassia"
+subregion = "Caucasus"
+terrain = "mountains"
+climate = "mediterranean"
+has_coastline = true
+has_port = false
+sea_zone_access = ["black_sea"]
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Circassian resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Circassians resist Russian conquest for decades; eventual mass expulsion (1860s); diaspora to Ottoman Empire"]
+
+[[provinces.emerging_nations]]
+name = "Russian genocide/expulsion"
+transformation_type = "conquest"
+key_triggers = ["Circassians resist Russian conquest for decades; eventual mass expulsion (1860s); diaspora to Ottoman Empire"]
+
+[[provinces]]
+id = "zhili_northern_china"
+name = "Zhili / Northern China"
+subregion = "China"
+terrain = "plains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "east_china_sea"]
 controller = "qing"
 governance = "core_territory"
 population = 5
 development = 5
-loyalty = 0.90
-grievance = 0.05
-dominant_faith = "confucian"
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
 
 [[provinces.resources]]
 good = "grain"
-output = 4
+output = 2
 
 [[provinces.resources]]
-good = "silk"
-output = 3
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Beijing secure under Kangxi consolidation; long-term: White Lotus Rebellion (1796) signals cracks"]
+
+[[provinces.emerging_nations]]
+name = "Taiping (very late)"
+transformation_type = "national_liberation"
+key_triggers = ["Beijing secure under Kangxi consolidation; long-term: White Lotus Rebellion (1796) signals cracks"]
 
 [[provinces]]
-id = "edo"
-name = "Edo (Tokyo)"
-subregion = "Japan"
-terrain = "coast"
+id = "jiangnan_lower_yangtze"
+name = "Jiangnan / Lower Yangtze"
+subregion = "China"
+terrain = "plains"
 climate = "temperate"
 has_coastline = true
 has_port = true
-sea_zone_access = ["east_china_sea"]
-controller = "tokugawa"
+sea_zone_access = ["south_china_sea", "east_china_sea"]
+controller = "qing"
+governance = "core_territory"
+population = 5
+development = 5
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Wealthiest region; no separatist tradition; Qing maintain control"]
+
+[[provinces.emerging_nations]]
+name = "economic powerhouse"
+transformation_type = "national_liberation"
+key_triggers = ["Wealthiest region; no separatist tradition; Qing maintain control"]
+
+[[provinces]]
+id = "fujian_south_coast"
+name = "Fujian / South Coast"
+subregion = "China"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "east_china_sea"]
+controller = "qing"
 governance = "core_territory"
 population = 4
 development = 4
-loyalty = 0.92
-grievance = 0.03
-dominant_faith = "confucian"
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 3
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core"
+transformation_type = "national_liberation"
+key_triggers = ["Post-Zheng dynasty loyalty; maritime commerce tradition; some resistance to Manchu rule"]
+
+[[provinces.emerging_nations]]
+name = "maritime resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Post-Zheng dynasty loyalty; maritime commerce tradition; some resistance to Manchu rule"]
+
+[[provinces]]
+id = "guangdong_canton"
+name = "Guangdong / Canton"
+subregion = "China"
+terrain = "hills"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "east_china_sea"]
+controller = "qing"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core"
+transformation_type = "national_liberation"
+key_triggers = ["Europeans confined to Canton; Cohong merchant system; opium trade tensions (late)"]
+
+[[provinces.emerging_nations]]
+name = "Canton system trade hub"
+transformation_type = "national_liberation"
+key_triggers = ["Europeans confined to Canton; Cohong merchant system; opium trade tensions (late)"]
+
+[[provinces]]
+id = "sichuan"
+name = "Sichuan"
+subregion = "China"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Isolated basin; firmly under Qing control after Wu Sangui rebellion"]
+
+[[provinces]]
+id = "yunnan"
+name = "Yunnan"
+subregion = "China"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "buddhist"
 
 [[provinces.resources]]
 good = "iron_and_armaments"
 output = 3
 
 [[provinces.resources]]
-good = "silk"
+good = "tea_and_coffee"
 output = 2
 
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core"
+transformation_type = "national_liberation"
+key_triggers = ["Multi-ethnic; periodic minority revolts but Qing maintain control"]
+
+[[provinces.emerging_nations]]
+name = "minority resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Multi-ethnic; periodic minority revolts but Qing maintain control"]
+
 [[provinces]]
-id = "isfahan"
-name = "Isfahan"
-subregion = "Persia"
-terrain = "plains"
-climate = "arid"
+id = "huguang_central_china"
+name = "Huguang / Central China"
+subregion = "China"
+terrain = "hills"
+climate = "temperate"
 has_coastline = false
 has_port = false
 sea_zone_access = []
-controller = "safavid"
+controller = "qing"
 governance = "core_territory"
-population = 3
+population = 4
 development = 4
-loyalty = 0.82
-grievance = 0.12
-dominant_faith = "shia"
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Central; agricultural; firmly controlled"]
+
+[[provinces]]
+id = "shandong"
+name = "Shandong"
+subregion = "China"
+terrain = "hills"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "east_china_sea"]
+controller = "qing"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "confucian"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
 
 [[provinces.resources]]
 good = "silk"
-output = 4
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Densely populated; no separatist tendency"]
+
+[[provinces]]
+id = "manchuria"
+name = "Manchuria"
+subregion = "China"
+terrain = "mountains"
+climate = "continental"
+has_coastline = true
+has_port = false
+sea_zone_access = ["south_china_sea", "east_china_sea"]
+controller = "qing"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "confucian"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Manchu homeland (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Off-limits to Han; protected as Manchu reserve; Treaty of Nerchinsk defines border"]
+
+[[provinces.emerging_nations]]
+name = "Russian pressure"
+transformation_type = "national_liberation"
+key_triggers = ["Off-limits to Han; protected as Manchu reserve; Treaty of Nerchinsk defines border"]
+
+[[provinces]]
+id = "taiwan"
+name = "Taiwan"
+subregion = "China"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea", "east_china_sea"]
+controller = "qing"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "confucian"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing Taiwan"
+transformation_type = "national_liberation"
+key_triggers = ["Recently conquered; Han settlement continues; indigenous resistance in mountains"]
+
+[[provinces.emerging_nations]]
+name = "frontier settlement"
+transformation_type = "national_liberation"
+key_triggers = ["Recently conquered; Han settlement continues; indigenous resistance in mountains"]
+
+[[provinces]]
+id = "eastern_japan_kanto"
+name = "Eastern Japan (Kanto)"
+subregion = "East Asia"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_china_sea", "philippine_sea"]
+controller = "tokugawa"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Tokugawa stability"
+transformation_type = "national_liberation"
+key_triggers = ["Sakoku maintained; but rangaku (Dutch learning) creates reformist current; Meiji Restoration pattern (1868) if opened to trade"]
+
+[[provinces.emerging_nations]]
+name = "Imperial restoration"
+transformation_type = "national_liberation"
+key_triggers = ["Sakoku maintained; but rangaku (Dutch learning) creates reformist current; Meiji Restoration pattern (1868) if opened to trade"]
+
+[[provinces]]
+id = "western_japan_kansai"
+name = "Western Japan (Kansai)"
+subregion = "East Asia"
+terrain = "mountains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_china_sea", "philippine_sea"]
+controller = "tokugawa"
+governance = "core_territory"
+population = 4
+development = 4
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "textiles"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Follows Edo"
+transformation_type = "national_liberation"
+key_triggers = ["Merchant wealth vs samurai governance; reform pressure from commercial class"]
+
+[[provinces.emerging_nations]]
+name = "Osaka merchant class as reform driver"
+transformation_type = "national_liberation"
+key_triggers = ["Merchant wealth vs samurai governance; reform pressure from commercial class"]
+
+[[provinces]]
+id = "kyushu"
+name = "Kyushu"
+subregion = "East Asia"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_china_sea", "philippine_sea"]
+controller = "tokugawa"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.resources]]
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Satsuma/Chōshū reform"
+transformation_type = "national_liberation"
+key_triggers = ["Kyushu domains most exposed to foreign ideas via Nagasaki; Satsuma and Chōshū lead Meiji Restoration historically"]
+
+[[provinces.emerging_nations]]
+name = "opening to trade"
+transformation_type = "national_liberation"
+key_triggers = ["Kyushu domains most exposed to foreign ideas via Nagasaki; Satsuma and Chōshū lead Meiji Restoration historically"]
+
+[[provinces]]
+id = "korea"
+name = "Korea"
+subregion = "East Asia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = true
+has_port = true
+sea_zone_access = ["east_china_sea", "philippine_sea"]
+controller = "joseon"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Joseon persists"
+transformation_type = "national_liberation"
+key_triggers = ["Hermit kingdom maintains isolation; tributary to Qing; pressure mounts late in period"]
+
+[[provinces.emerging_nations]]
+name = "Japanese/Russian pressure (late)"
+transformation_type = "national_liberation"
+key_triggers = ["Hermit kingdom maintains isolation; tributary to Qing; pressure mounts late in period"]
+
+[[provinces]]
+id = "mongolia"
+name = "Mongolia"
+subregion = "Inner Asia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mongolia"
+governance = "vassal_tributary"
+population = 1
+development = 1
+loyalty = 0.5
+grievance = 0.41
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing Mongolia"
+transformation_type = "conquest"
+key_triggers = ["Khalkha submit to Qing (1691) after Dzungar invasion; Qing protectorate; Mongol identity persists"]
+
+[[provinces.emerging_nations]]
+name = "Mongol resistance"
+transformation_type = "conquest"
+key_triggers = ["Khalkha submit to Qing (1691) after Dzungar invasion; Qing protectorate; Mongol identity persists"]
+
+[[provinces]]
+id = "dzungaria"
+name = "Dzungaria"
+subregion = "Inner Asia"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "dzungar"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing genocide"
+transformation_type = "conquest"
+key_triggers = ["Qing destroy Dzungar Khanate (1750s-1760s); near-total genocide; territory becomes Xinjiang; one of the 18th century's greatest atrocities"]
+
+[[provinces.emerging_nations]]
+name = "Dzungar destruction"
+transformation_type = "conquest"
+key_triggers = ["Qing destroy Dzungar Khanate (1750s-1760s); near-total genocide; territory becomes Xinjiang; one of the 18th century's greatest atrocities"]
+
+[[provinces]]
+id = "tibet"
+name = "Tibet"
+subregion = "Inner Asia"
+terrain = "mountains"
+climate = "subarctic"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "tibet"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Qing protectorate"
+transformation_type = "conquest"
+key_triggers = ["Qing establish ambans (commissioners) in Lhasa; Dalai Lama governs locally; complex Qing-Tibetan relationship"]
+
+[[provinces.emerging_nations]]
+name = "Tibetan theocracy persists"
+transformation_type = "conquest"
+key_triggers = ["Qing establish ambans (commissioners) in Lhasa; Dalai Lama governs locally; complex Qing-Tibetan relationship"]
+
+[[provinces]]
+id = "ayutthaya_siam"
+name = "Ayutthaya (Siam)"
+subregion = "SE Asia — Mainland"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "ayutthaya"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.resources]]
+good = "furs"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Ayutthaya persists"
+transformation_type = "succession_crisis"
+key_triggers = ["1688 revolution expels foreigners; Ayutthaya eventually destroyed by Burma (1767); Taksin then Chakri dynasty rebuild as Bangkok"]
+
+[[provinces.emerging_nations]]
+name = "Thonburi/Bangkok dynasty"
+transformation_type = "republican_revolution"
+key_triggers = ["1688 revolution expels foreigners; Ayutthaya eventually destroyed by Burma (1767); Taksin then Chakri dynasty rebuild as Bangkok"]
+
+[[provinces]]
+id = "lan_na"
+name = "Lan Na"
+subregion = "SE Asia — Mainland"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "lan_na"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Siamese absorption"
+transformation_type = "conquest"
+key_triggers = ["Eventually absorbed into Siam; could maintain independence if Siam/Burma both weakened"]
+
+[[provinces.emerging_nations]]
+name = "Lan Na independence"
+transformation_type = "national_liberation"
+key_triggers = ["Eventually absorbed into Siam; could maintain independence if Siam/Burma both weakened"]
+
+[[provinces]]
+id = "lan_xang_laos"
+name = "Lan Xang / Laos"
+subregion = "SE Asia — Mainland"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "lan_xang"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Splits into three kingdoms"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Lan Xang splits into Luang Prabang, Vientiane, Champasak (1707); all become Siamese tributaries"]
+
+[[provinces.emerging_nations]]
+name = "Siamese vassals"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Lan Xang splits into Luang Prabang, Vientiane, Champasak (1707); all become Siamese tributaries"]
+
+[[provinces]]
+id = "toungoo_burma"
+name = "Toungoo Burma"
+subregion = "SE Asia — Mainland"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "toungoo"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "cotton"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Konbaung Burma"
+transformation_type = "succession_crisis"
+key_triggers = ["Toungoo dynasty collapses; Konbaung dynasty rises (1752); destroys Ayutthaya (1767); expansionist"]
+
+[[provinces.emerging_nations]]
+name = "Toungoo collapse"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Toungoo dynasty collapses; Konbaung dynasty rises (1752); destroys Ayutthaya (1767); expansionist"]
+
+[[provinces]]
+id = "ang_ngoai_tonkin"
+name = "Đàng Ngoài (Tonkin)"
+subregion = "SE Asia — Mainland"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "tonkin"
+governance = "core_territory"
+population = 3
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "buddhist"
 
 [[provinces.resources]]
 good = "porcelain_and_luxury_goods"
 output = 3
 
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Unified Vietnam"
+transformation_type = "national_liberation"
+key_triggers = ["Tây Sơn rebellion (1771-1802) overthrows both Trịnh and Nguyễn; then Nguyễn Ánh reunifies as Emperor Gia Long"]
+
+[[provinces.emerging_nations]]
+name = "Tây Sơn revolt"
+transformation_type = "republican_revolution"
+key_triggers = ["Tây Sơn rebellion (1771-1802) overthrows both Trịnh and Nguyễn; then Nguyễn Ánh reunifies as Emperor Gia Long"]
+
 [[provinces]]
-id = "hormuz"
-name = "Hormuz"
-subregion = "Persian Gulf"
-terrain = "coast"
-climate = "arid"
+id = "ang_trong_cochinchina"
+name = "Đàng Trong (Cochinchina)"
+subregion = "SE Asia — Mainland"
+terrain = "mountains"
+climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["persian_gulf", "arabian_sea"]
-controller = "safavid"
+sea_zone_access = ["south_china_sea"]
+controller = "cochinchina"
 governance = "core_territory"
 population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "silk"
+output = 2
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Unified Vietnam"
+transformation_type = "national_liberation"
+key_triggers = ["Nguyễn lords expanding south; Tây Sơn revolt disrupts; Nguyễn Ánh eventually wins"]
+
+[[provinces.emerging_nations]]
+name = "Tây Sơn revolt"
+transformation_type = "national_liberation"
+key_triggers = ["Nguyễn lords expanding south; Tây Sơn revolt disrupts; Nguyễn Ánh eventually wins"]
+
+[[provinces]]
+id = "cambodia"
+name = "Cambodia"
+subregion = "SE Asia — Mainland"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "cambodia"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "buddhist"
+
+[[provinces.resources]]
+good = "grain"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Vietnamese absorption"
+transformation_type = "conquest"
+key_triggers = ["Squeezed between Vietnam and Siam; loses Mekong Delta; survives as buffer state"]
+
+[[provinces.emerging_nations]]
+name = "Siamese protectorate"
+transformation_type = "national_liberation"
+key_triggers = ["Squeezed between Vietnam and Siam; loses Mekong Delta; survives as buffer state"]
+
+[[provinces]]
+id = "java_dutch_voc"
+name = "Java (Dutch VOC)"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "voc"
+governance = "charter_colony"
+population = 4
 development = 3
-loyalty = 0.75
-grievance = 0.15
-dominant_faith = "shia"
+loyalty = 0.58
+grievance = 0.28
+dominant_faith = "sunni"
 
 [[provinces.resources]]
 good = "spices"
 output = 3
 
 [[provinces.resources]]
-good = "porcelain_and_luxury_goods"
-output = 3
+good = "grain"
+output = 2
 
-# ── Sultanate of Oman ─────────────────────────────────────────────────────────
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "VOC empire persists"
+transformation_type = "company_breakaway"
+key_triggers = ["VOC goes bankrupt (1799); Dutch state takes over; Javanese resistance (Diponegoro War 1825-30)"]
+
+[[provinces.emerging_nations]]
+name = "Javanese revolt"
+transformation_type = "national_liberation"
+key_triggers = ["VOC goes bankrupt (1799); Dutch state takes over; Javanese resistance (Diponegoro War 1825-30)"]
 
 [[provinces]]
-id = "muscat"
-name = "Muscat"
-subregion = "Arabian Peninsula"
-terrain = "coast"
-climate = "arid"
+id = "mataram_java_interior"
+name = "Mataram (Java interior)"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mataram"
+governance = "core_territory"
+population = 4
+development = 3
+loyalty = 0.78
+grievance = 0.08
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tea_and_coffee"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Mataram splits"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["Splits into Surakarta and Yogyakarta (1755); both become VOC vassals; Javanese culture persists"]
+
+[[provinces.emerging_nations]]
+name = "VOC puppet states"
+transformation_type = "conquest"
+key_triggers = ["Splits into Surakarta and Yogyakarta (1755); both become VOC vassals; Javanese culture persists"]
+
+[[provinces]]
+id = "maluku_spice_islands"
+name = "Maluku (Spice Islands)"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["arabian_sea", "persian_gulf"]
-controller = "oman"
+sea_zone_access = ["south_china_sea"]
+controller = "voc"
+governance = "charter_colony"
+population = 1
+development = 2
+loyalty = 0.58
+grievance = 0.31
+dominant_faith = "syncretic"
+
+[[provinces.resources]]
+good = "spices"
+output = 3
+
+[[provinces.emerging_nations]]
+name = "Dutch colonial control deepens"
+transformation_type = "national_liberation"
+key_triggers = ["VOC monopoly absolute; local resistance crushed; exploitation continues"]
+
+[[provinces]]
+id = "makassar_sulawesi"
+name = "Makassar / Sulawesi"
+subregion = "SE Asia — Maritime"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "gowa"
+governance = "vassal_tributary"
+population = 2
+development = 2
+loyalty = 0.5
+grievance = 0.38
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Bugis expansion"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Bugis diaspora spreads; Gowa declines further; Dutch gradually dominate"]
+
+[[provinces.emerging_nations]]
+name = "Dutch control deepens"
+transformation_type = "conquest"
+key_triggers = ["Bugis diaspora spreads; Gowa declines further; Dutch gradually dominate"]
+
+[[provinces]]
+id = "aceh"
+name = "Aceh"
+subregion = "SE Asia — Maritime"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "aceh"
 governance = "core_territory"
 population = 2
-development = 3
-loyalty = 0.82
-grievance = 0.08
+development = 2
+loyalty = 0.78
+grievance = 0.11
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -329,95 +3186,227 @@ output = 2
 
 [[provinces.resources]]
 good = "precious_metals"
-output = 1
-
-[[provinces]]
-id = "zanzibar"
-name = "Zanzibar"
-subregion = "East Africa"
-terrain = "coast"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["east_africa_coast", "indian_ocean_west"]
-controller = "oman"
-governance = "crown_colony"
-population = 2
-development = 2
-loyalty = 0.65
-grievance = 0.28
-dominant_faith = "sunni"
-
-[[provinces.resources]]
-good = "spices"
-output = 4
-
-[[provinces.resources]]
-good = "enslaved_people"
-output = 3
-
-[[provinces.emerging_nations]]
-name = "Zanzibar Sultanate"
-transformation_type = "separatist_fragmentation"
-key_triggers = ["oman_weakened", "turn > 200"]
-
-# ── Maratha Confederacy ───────────────────────────────────────────────────────
-
-[[provinces]]
-id = "poona"
-name = "Poona (Pune)"
-subregion = "West India"
-terrain = "hills"
-climate = "monsoon"
-has_coastline = false
-has_port = false
-sea_zone_access = []
-controller = "maratha"
-governance = "core_territory"
-population = 3
-development = 3
-loyalty = 0.85
-grievance = 0.08
-dominant_faith = "hindu"
-
-[[provinces.resources]]
-good = "cotton"
 output = 2
 
 [[provinces.resources]]
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
-good = "grain"
-output = 2
+[[provinces.emerging_nations]]
+name = "Acehnese resistance"
+transformation_type = "national_liberation"
+key_triggers = ["Aceh maintains independence longest; Aceh War (1873-1914) is Netherlands' Vietnam; fierce Islamic resistance"]
 
 [[provinces.emerging_nations]]
-name = "Maratha Empire"
-transformation_type = "frontier_consolidation"
-key_triggers = ["mughal_weakened", "maratha_expansion", "turn > 40"]
+name = "Dutch conquest (very late)"
+transformation_type = "national_liberation"
+key_triggers = ["Aceh maintains independence longest; Aceh War (1873-1914) is Netherlands' Vietnam; fierce Islamic resistance"]
 
 [[provinces]]
-id = "raigad"
-name = "Raigad Fort (Konkan)"
-subregion = "West India"
-terrain = "coast"
-climate = "monsoon"
+id = "johor_malay_peninsula"
+name = "Johor / Malay Peninsula"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
 has_coastline = true
 has_port = true
-sea_zone_access = ["arabian_sea"]
-controller = "maratha"
+sea_zone_access = ["south_china_sea"]
+controller = "johor"
 governance = "core_territory"
 population = 2
 development = 2
-loyalty = 0.88
-grievance = 0.06
-dominant_faith = "hindu"
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
 
 [[provinces.resources]]
-good = "cotton"
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.resources]]
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Bugis Johor"
+transformation_type = "conquest"
+key_triggers = ["Bugis take over Johor; British found Singapore (1819); Malay sultanates become British protectorates"]
+
+[[provinces.emerging_nations]]
+name = "British Singapore"
+transformation_type = "national_liberation"
+key_triggers = ["Bugis take over Johor; British found Singapore (1819); Malay sultanates become British protectorates"]
+
+[[provinces]]
+id = "banten"
+name = "Banten"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "banten"
+governance = "core_territory"
+population = 2
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "spices"
+output = 2
+
+[[provinces.resources]]
+good = "precious_metals"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "VOC vassal"
+transformation_type = "conquest"
+key_triggers = ["VOC intervenes in civil war (1682); Banten becomes vassal; eventually fully absorbed"]
+
+[[provinces.emerging_nations]]
+name = "absorbed into Dutch Java"
+transformation_type = "conquest"
+key_triggers = ["VOC intervenes in civil war (1682); Banten becomes vassal; eventually fully absorbed"]
+
+[[provinces]]
+id = "borneo"
+name = "Borneo"
+subregion = "SE Asia — Maritime"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "precious_metals"
 output = 3
 
 [[provinces.resources]]
 good = "spices"
-output = 1
+output = 2
+
+[[provinces.resources]]
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Brooke Sarawak"
+transformation_type = "conquest"
+key_triggers = ["European powers carve up Borneo in 19th century; Brunei shrinks; Brooke family rules Sarawak"]
+
+[[provinces.emerging_nations]]
+name = "British North Borneo"
+transformation_type = "colonial_independence"
+key_triggers = ["European powers carve up Borneo in 19th century; Brunei shrinks; Brooke family rules Sarawak"]
+
+[[provinces]]
+id = "philippines"
+name = "Philippines"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "spain"
+governance = "crown_colony"
+population = 2
+development = 2
+loyalty = 0.62
+grievance = 0.25
+dominant_faith = "catholic"
+
+[[provinces.resources]]
+good = "grain"
+output = 2
+
+[[provinces.resources]]
+good = "sugar"
+output = 2
+
+[[provinces.resources]]
+good = "tobacco"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Philippine independence"
+transformation_type = "national_liberation"
+key_triggers = ["Philippine Revolution (1896-1898) against Spain; US takes over; Moro resistance never fully quelled"]
+
+[[provinces.emerging_nations]]
+name = "Moro resistance continues"
+transformation_type = "national_liberation"
+key_triggers = ["Philippine Revolution (1896-1898) against Spain; US takes over; Moro resistance never fully quelled"]
+
+[[provinces]]
+id = "sulu_mindanao"
+name = "Sulu / Mindanao"
+subregion = "SE Asia — Maritime"
+terrain = "jungle"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_china_sea"]
+controller = "sulu"
+governance = "core_territory"
+population = 1
+development = 1
+loyalty = 0.78
+grievance = 0.14
+dominant_faith = "sunni"
+
+[[provinces.resources]]
+good = "enslaved_people"
+output = 2
+
+[[provinces.emerging_nations]]
+name = "Sulu persists"
+transformation_type = "national_liberation"
+key_triggers = ["Sulu maintains independence into 19th century; ceded to Spain on paper but never truly conquered"]
+
+[[provinces.emerging_nations]]
+name = "resists all colonisers"
+transformation_type = "national_liberation"
+key_triggers = ["Sulu maintains independence into 19th century; ceded to Spain on paper but never truly conquered"]
+
+[[provinces]]
+id = "tortuga"
+name = "Tortuga"
+subregion = "Caribbean"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["caribbean_sea", "north_atlantic"]
+controller = "pirate_republic"
+governance = "core_territory"
+population = 1
+development = 2
+loyalty = 0.78
+grievance = 0.11
+dominant_faith = "catholic"
+
+[[provinces.emerging_nations]]
+name = "Republic of Pirates (Nassau)"
+transformation_type = "frontier_consolidation"
+key_triggers = ["Golden Age peaks ~1690-1730; Republic of Pirates at Nassau ~1706-1718; Madagascar pirate haven; Woodes Rogers suppresses Nassau (1718); pirate victory = survive and thrive beyond historical suppressio"]
+
+[[provinces.emerging_nations]]
+name = "Pirate Madagascar"
+transformation_type = "conquest"
+key_triggers = ["Golden Age peaks ~1690-1730; Republic of Pirates at Nassau ~1706-1718; Madagascar pirate haven; Woodes Rogers suppresses Nassau (1718); pirate victory = survive and thrive beyond historical suppressio"]
