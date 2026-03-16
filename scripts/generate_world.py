@@ -468,7 +468,7 @@ def faith_for_faction(fid, province_faiths):
 
 def default_loyalty(governance):
     return {
-        'core_territory': 0.78, 'vassal_tributary': 0.50,
+        'core_territory': 0.78, 'vassal_tributary': 0.60,
         'crown_colony': 0.62,   'charter_colony': 0.58,
         'trading_post': 0.72,   'company_territory': 0.62,
         'frontier': 0.50,
@@ -476,7 +476,7 @@ def default_loyalty(governance):
 
 def default_grievance(governance, dev_tier):
     base = {
-        'core_territory': 0.08, 'vassal_tributary': 0.35,
+        'core_territory': 0.08, 'vassal_tributary': 0.20,
         'crown_colony': 0.22,   'charter_colony': 0.28,
         'trading_post': 0.12,   'company_territory': 0.22,
         'frontier': 0.10,

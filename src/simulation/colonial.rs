@@ -46,15 +46,18 @@ fn compute_grievance_delta(province: &Province) -> f32 {
         GovernanceType::CrownColony => delta += 0.004,
         GovernanceType::CharterColony => delta += 0.002,
         GovernanceType::CompanyTerritory => delta += 0.007,
-        GovernanceType::VassalTributary => delta += 0.005,
+        GovernanceType::VassalTributary => delta += 0.001,
         _ => {}
     }
 
     // Enlightenment radicalises the population
     delta += province.state.enlightenment * 0.003;
 
-    // Higher development = more organised dissent
-    delta += (province.state.development.as_f32() - 1.0) * 0.0015;
+    // Higher development = more organised dissent (colonies only — vassals have
+    // their own internal governance so development doesn't directly fuel revolt)
+    if province.state.governance != GovernanceType::VassalTributary {
+        delta += (province.state.development.as_f32() - 1.0) * 0.0015;
+    }
 
     // Garrison suppresses grievance growth
     let suppression = (province.state.garrison as f32 * 0.001).min(0.003);
@@ -69,8 +72,10 @@ fn compute_grievance_delta(province: &Province) -> f32 {
 fn compute_loyalty_delta(province: &Province) -> f32 {
     let mut delta = 0.0f32;
 
-    // Higher development means population has more to gain from autonomy
-    delta -= (province.state.development.as_f32() - 1.0) * 0.002;
+    // Higher development means population has more to gain from autonomy (colonies only)
+    if province.state.governance != GovernanceType::VassalTributary {
+        delta -= (province.state.development.as_f32() - 1.0) * 0.002;
+    }
 
     // Garrison stabilises
     delta += (province.state.garrison as f32 * 0.006).min(0.015);
@@ -78,8 +83,13 @@ fn compute_loyalty_delta(province: &Province) -> f32 {
     // Grievance steadily erodes loyalty
     delta -= province.state.grievance * 0.006;
 
-    // Slow mean-reversion toward 0.55 — keeps it from drifting to extremes
-    delta += (0.55 - province.state.loyalty) * 0.002;
+    // Slow mean-reversion — keeps loyalty from drifting to extremes.
+    // Vassals revert to a higher baseline (more autonomous, less exploited).
+    let loyalty_target = match province.state.governance {
+        GovernanceType::VassalTributary => 0.65,
+        _ => 0.55,
+    };
+    delta += (loyalty_target - province.state.loyalty) * 0.002;
 
     delta
 }

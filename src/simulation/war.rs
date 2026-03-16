@@ -1,7 +1,7 @@
 use crate::data::adjacency::SubregionAdjacency;
 use crate::model::diplomacy::{CasusBelli, DiplomacyState, RelationStatus, War};
 use crate::model::faction::{Faction, FactionId};
-use crate::model::province::Province;
+use crate::model::province::{GovernanceType, Province, ProvinceId};
 use crate::model::sea_zone::SeaZoneId;
 use rand::rngs::SmallRng;
 use rand::Rng;
@@ -233,9 +233,12 @@ pub fn declare_war(
 // ── War tick ──────────────────────────────────────────────────────────────────
 
 /// Advance all active wars: update war scores and check for peace.
+/// When a war ends in victory, the winner may annex provinces from the loser.
 pub fn tick_wars(
     diplomacy: &mut DiplomacyState,
     factions: &mut BTreeMap<FactionId, Faction>,
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+    adjacency: &SubregionAdjacency,
     log: &mut Vec<String>,
     rng: &mut SmallRng,
     current_tick: u32,
@@ -273,7 +276,7 @@ pub fn tick_wars(
         // War exhaustion cost
         for fid in war.attackers.iter().chain(war.defenders.iter()) {
             if let Some(f) = factions.get_mut(fid) {
-                f.treasury -= f.manpower as f32 * 0.001; // small war drain
+                f.treasury -= f.manpower as f32 * 0.001;
                 f.stability = (f.stability - 0.0005).max(if f.is_bankrupt { 0.0 } else { 0.1 });
             }
         }
@@ -296,9 +299,43 @@ pub fn tick_wars(
             let war_name = war.name.clone();
             log.push(format!("  [PEACE] {} ends — {}.", war_name, outcome));
 
+            // Territory transfer on decisive victories
+            let attackers = war.attackers.clone();
+            let defenders = war.defenders.clone();
+            let score = war.war_score;
+
+            if attacker_wins {
+                // How many provinces to transfer: 1 normally, 2 if dominant
+                let transfers = if score >= 90 { 2 } else { 1 };
+                // Decisive victories (≥85) can take the loser's capital if they
+                // have no other reachable provinces to offer
+                let decisive = score >= 85;
+                for attacker_id in &attackers {
+                    for defender_id in &defenders {
+                        transfer_provinces(
+                            attacker_id, defender_id, transfers, decisive,
+                            provinces, adjacency, factions, log,
+                        );
+                    }
+                }
+            } else if defender_wins {
+                // Defender may recover a concession on crushing victory
+                if score <= -85 {
+                    for defender_id in &defenders {
+                        for attacker_id in &attackers {
+                            transfer_provinces(
+                                defender_id, attacker_id, 1, false,
+                                provinces, adjacency, factions, log,
+                            );
+                        }
+                    }
+                }
+            }
+            // Exhaustion peace: status quo — no transfer
+
             // Normalise relations
-            for a in &war.attackers.clone() {
-                for d in &war.defenders.clone() {
+            for a in &attackers {
+                for d in &defenders {
                     let key = if a <= d { (a.clone(), d.clone()) } else { (d.clone(), a.clone()) };
                     let rel = diplomacy.relations.entry(key).or_default();
                     rel.status = RelationStatus::HostileNeutral;
@@ -307,6 +344,120 @@ pub fn tick_wars(
             }
 
             diplomacy.wars.remove(&war_id);
+        }
+    }
+}
+
+// ── Territory transfer ────────────────────────────────────────────────────────
+
+/// Transfer up to `count` provinces from `loser` to `winner`.
+/// Priority: non-core (colonies/trading posts) → vassal → core territory.
+/// Conquered core territory becomes a crown colony for the winner.
+fn transfer_provinces(
+    winner_id: &FactionId,
+    loser_id: &FactionId,
+    count: usize,
+    decisive: bool,
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+    adjacency: &SubregionAdjacency,
+    factions: &BTreeMap<FactionId, Faction>,
+    log: &mut Vec<String>,
+) {
+    // Collect winner's provinces for adjacency check
+    let winner_provs: Vec<_> = provinces
+        .values()
+        .filter(|p| p.state.controller.as_ref() == Some(winner_id))
+        .map(|p| (p.subregion.clone(), p.sea_zone_access.clone()))
+        .collect();
+
+    let loser_capital = factions.get(loser_id).map(|f| f.capital.clone());
+
+    // Score each of loser's provinces as a transfer candidate
+    let mut candidates: Vec<(ProvinceId, u8)> = provinces
+        .iter()
+        .filter(|(_, p)| p.state.controller.as_ref() == Some(loser_id))
+        .filter(|(pid, _)| {
+            // On a decisive victory we may take the capital; otherwise skip it
+            if decisive { true } else { loser_capital.as_ref() != Some(pid) }
+        })
+        .filter(|(_, p)| {
+            // Must be reachable — adjacent subregion or shared sea zone
+            winner_provs.iter().any(|(subr, zones)| {
+                adjacency.are_adjacent(subr, &p.subregion)
+                    || zones.iter().any(|z| p.sea_zone_access.contains(z))
+            })
+        })
+        .map(|(id, p)| {
+            // Priority score: lowest = transferred first
+            let gov_score = match p.state.governance {
+                GovernanceType::TradingPost      => 0,
+                GovernanceType::CompanyTerritory => 1,
+                GovernanceType::CharterColony    => 2,
+                GovernanceType::CrownColony      => 3,
+                GovernanceType::VassalTributary  => 4,
+                GovernanceType::CoreTerritory    => 5,
+                GovernanceType::Frontier         => 99,
+            };
+            (id.clone(), gov_score)
+        })
+        .collect();
+
+    // If no non-capital provinces are available, fall back to taking the capital
+    // (the loser has nothing left to offer as a concession otherwise)
+    if candidates.is_empty() {
+        if let Some(ref cap_id) = loser_capital {
+            if let Some(cap_prov) = provinces.get(cap_id) {
+                let reachable = winner_provs.iter().any(|(subr, zones)| {
+                    adjacency.are_adjacent(subr, &cap_prov.subregion)
+                        || zones.iter().any(|z| cap_prov.sea_zone_access.contains(z))
+                });
+                if reachable {
+                    let gov_score = match cap_prov.state.governance {
+                        GovernanceType::TradingPost      => 0,
+                        GovernanceType::CompanyTerritory => 1,
+                        GovernanceType::CharterColony    => 2,
+                        GovernanceType::CrownColony      => 3,
+                        GovernanceType::VassalTributary  => 4,
+                        GovernanceType::CoreTerritory    => 5,
+                        GovernanceType::Frontier         => 99,
+                    };
+                    candidates.push((cap_id.clone(), gov_score));
+                }
+            }
+        }
+    }
+
+    if candidates.is_empty() {
+        return;
+    }
+
+    // Sort: lowest score (easiest to take) first
+    candidates.sort_by_key(|(_, s)| *s);
+
+    let winner_name = factions.get(winner_id).map(|f| f.name.as_str()).unwrap_or("?");
+    let loser_name  = factions.get(loser_id).map(|f| f.name.as_str()).unwrap_or("?");
+
+    for (pid, _) in candidates.iter().take(count) {
+        if let Some(prov) = provinces.get_mut(pid) {
+            let prev_gov = prov.state.governance;
+
+            // Conquered core territory → crown colony (not yet integrated)
+            let new_gov = if prev_gov == GovernanceType::CoreTerritory {
+                GovernanceType::CrownColony
+            } else {
+                prev_gov
+            };
+
+            prov.state.controller = Some(winner_id.clone());
+            prov.state.governance = new_gov;
+            // Conquered province starts restless
+            prov.state.loyalty   = 0.35;
+            prov.state.grievance = 0.55;
+
+            log.push(format!(
+                "  [TERRITORY] {} seizes {} from {} (was {:?} → now {:?})",
+                winner_name, prov.name, loser_name, prev_gov, new_gov
+            ));
         }
     }
 }

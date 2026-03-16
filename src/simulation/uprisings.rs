@@ -33,8 +33,9 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) 
 
             let risk = province.uprising_risk(bankruptcy_ticks);
 
-            // Only bother rolling for provinces with meaningful risk
-            if risk < 0.15 {
+            // Only bother rolling for provinces with meaningful risk.
+            // 0.25 filters out minor grievances that should simmer, not explode.
+            if risk < 0.25 {
                 return None;
             }
 

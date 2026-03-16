@@ -2375,8 +2375,8 @@ controller = "wallachia"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2410,8 +2410,8 @@ controller = "moldavia"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2441,8 +2441,8 @@ controller = "transylvania"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -2830,8 +2830,8 @@ controller = "courland"
 governance = "vassal_tributary"
 population = 1
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3846,8 +3846,8 @@ controller = "crimean_khanate"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "sunni"
 
 [[provinces.resources]]

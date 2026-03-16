@@ -258,8 +258,8 @@ controller = "mount_lebanon"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "syncretic"
 
 [[provinces.resources]]
@@ -390,8 +390,8 @@ controller = "zaidi_imamate"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "shia"
 
 [[provinces.resources]]
@@ -913,8 +913,8 @@ controller = "rajputs"
 governance = "vassal_tributary"
 population = 3
 development = 3
-loyalty = 0.5
-grievance = 0.35
+loyalty = 0.6
+grievance = 0.2
 dominant_faith = "hindu"
 
 [[provinces.resources]]
@@ -1280,8 +1280,8 @@ controller = "kandy"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "hindu"
 
 [[provinces.resources]]
@@ -1964,8 +1964,8 @@ controller = "kalmyk"
 governance = "vassal_tributary"
 population = 1
 development = 1
-loyalty = 0.5
-grievance = 0.41
+loyalty = 0.6
+grievance = 0.26
 dominant_faith = "syncretic"
 
 [[provinces.resources]]
@@ -1995,8 +1995,8 @@ controller = "kartli"
 governance = "vassal_tributary"
 population = 1
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2671,8 +2671,8 @@ controller = "mongolia"
 governance = "vassal_tributary"
 population = 1
 development = 1
-loyalty = 0.5
-grievance = 0.41
+loyalty = 0.6
+grievance = 0.26
 dominant_faith = "syncretic"
 
 [[provinces.resources]]
@@ -2815,8 +2815,8 @@ controller = "lan_na"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "buddhist"
 
 [[provinces.resources]]
@@ -3141,8 +3141,8 @@ controller = "gowa"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "sunni"
 
 [[provinces.resources]]

@@ -31,6 +31,8 @@ pub fn decide(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng
     war::tick_wars(
         &mut state.diplomacy,
         &mut state.factions,
+        &mut state.provinces,
+        &state.adjacency,
         &mut result.log,
         rng,
         state.date.absolute_tick(),

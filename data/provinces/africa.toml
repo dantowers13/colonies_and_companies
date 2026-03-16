@@ -50,8 +50,8 @@ controller = "algiers"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -85,8 +85,8 @@ controller = "tunis"
 governance = "vassal_tributary"
 population = 2
 development = 2
-loyalty = 0.5
-grievance = 0.38
+loyalty = 0.6
+grievance = 0.23
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -120,8 +120,8 @@ controller = "tripoli"
 governance = "vassal_tributary"
 population = 1
 development = 1
-loyalty = 0.5
-grievance = 0.41
+loyalty = 0.6
+grievance = 0.26
 dominant_faith = "sunni"
 
 [[provinces.resources]]
