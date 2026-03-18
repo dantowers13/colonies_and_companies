@@ -1,0 +1,165 @@
+//! Utility AI framework.
+//!
+//! The AI pipeline is intentionally problem-agnostic:
+//!
+//! 1. A `DecisionContext` is built from a read-only snapshot of the world state
+//!    for a single actor.
+//! 2. Each module (`military`, `diplomacy`, `economics`, `colonial`) produces a
+//!    `Vec<Box<dyn Decision>>` of candidates for that actor.
+//! 3. The framework scores every candidate, selects the highest-scoring ones, then
+//!    releases the read borrow and executes them in a separate mutable pass.
+//!
+//! Adding new behaviour means adding a new `Decision` impl — nothing else changes.
+
+pub mod colonial;
+pub mod diplomacy;
+pub mod economics;
+pub mod military;
+
+use crate::data::adjacency::SubregionAdjacency;
+use crate::model::diplomacy::DiplomacyState;
+use crate::model::faction::{Faction, FactionId};
+use crate::model::province::{Province, ProvinceId};
+use crate::simulation::turn::TickResult;
+use crate::GameState;
+use rand::rngs::SmallRng;
+use std::collections::BTreeMap;
+
+// ── Decision trait ─────────────────────────────────────────────────────────────
+
+/// A candidate action for an AI actor.
+///
+/// Scoring is pure and read-only; execution owns the decision and may mutate
+/// game state.  The two-phase design lets us collect and rank all options before
+/// committing to any of them.
+pub trait Decision {
+    /// How desirable is this action right now?  0.0 = never; higher = more urgent.
+    /// Values are relative — they are only compared against each other.
+    fn score(&self, ctx: &DecisionContext) -> f32;
+
+    /// Carry out the decision.  Called with the state fully unlocked for mutation.
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        rng: &mut SmallRng,
+    );
+
+    /// Short human-readable label used in log messages.
+    fn label(&self) -> String;
+}
+
+// ── Decision context ──────────────────────────────────────────────────────────
+
+/// Read-only snapshot of the world from one actor's perspective.
+/// Pre-computes a few commonly needed derived values so individual `Decision`
+/// implementations don't repeat the same filtering work.
+pub struct DecisionContext<'a> {
+    pub actor_id: &'a FactionId,
+    pub actor: &'a Faction,
+    pub provinces: &'a BTreeMap<ProvinceId, Province>,
+    pub factions: &'a BTreeMap<FactionId, Faction>,
+    pub diplomacy: &'a DiplomacyState,
+    pub adjacency: &'a SubregionAdjacency,
+    pub tick: u32,
+    /// Provinces this actor currently controls (pre-filtered for convenience).
+    pub actor_provinces: Vec<&'a Province>,
+    /// Number of wars the actor is currently involved in.
+    pub actor_war_count: usize,
+}
+
+impl<'a> DecisionContext<'a> {
+    /// Build a context for `actor_id`.  Returns `None` if the faction no longer
+    /// exists (e.g. was just destroyed).
+    pub fn new(actor_id: &'a FactionId, state: &'a GameState) -> Option<Self> {
+        let actor = state.factions.get(actor_id)?;
+        let actor_provinces: Vec<&Province> = state
+            .provinces
+            .values()
+            .filter(|p| p.state.controller.as_ref() == Some(actor_id))
+            .collect();
+        let actor_war_count = state
+            .diplomacy
+            .wars
+            .values()
+            .filter(|w| {
+                w.attackers.contains(actor_id) || w.defenders.contains(actor_id)
+            })
+            .count();
+        Some(Self {
+            actor_id,
+            actor,
+            provinces: &state.provinces,
+            factions: &state.factions,
+            diplomacy: &state.diplomacy,
+            adjacency: &state.adjacency,
+            tick: state.date.absolute_tick(),
+            actor_provinces,
+            actor_war_count,
+        })
+    }
+}
+
+// ── Main entry point ──────────────────────────────────────────────────────────
+
+/// Run the AI decision pipeline for all factions, then advance all active wars.
+pub fn decide(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) {
+    let faction_ids: Vec<FactionId> = state.factions.keys().cloned().collect();
+
+    for fid in &faction_ids {
+        decide_for(&fid, state, result, rng);
+    }
+
+    // Advance all active wars (separate from per-faction decisions)
+    crate::simulation::war::tick_wars(
+        &mut state.diplomacy,
+        &mut state.factions,
+        &mut state.provinces,
+        &state.adjacency,
+        &mut result.log,
+        rng,
+        state.date.absolute_tick(),
+    );
+}
+
+/// Run the full scoring → selection → execution pipeline for one actor.
+fn decide_for(
+    actor_id: &FactionId,
+    state: &mut GameState,
+    result: &mut TickResult,
+    rng: &mut SmallRng,
+) {
+    // ── Phase 1: score candidates (read-only borrow of state) ─────────────────
+    let chosen: Vec<(Box<dyn Decision>, f32)> = {
+        let ctx = match DecisionContext::new(actor_id, state) {
+            Some(c) => c,
+            None => return,
+        };
+
+        let mut candidates: Vec<Box<dyn Decision>> = Vec::new();
+        candidates.extend(military::candidates(&ctx, rng));
+        candidates.extend(diplomacy::candidates(&ctx));
+        candidates.extend(economics::candidates(&ctx));
+        candidates.extend(colonial::candidates(&ctx));
+
+        let mut scored: Vec<(Box<dyn Decision>, f32)> = candidates
+            .into_iter()
+            .map(|d| {
+                let s = d.score(&ctx);
+                (d, s)
+            })
+            .filter(|(_, s)| *s > 0.0)
+            .collect();
+
+        // Best decisions first; cap at 3 per faction per tick to avoid runaway AI
+        scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        scored.truncate(3);
+        scored
+        // ctx dropped here — read borrow on state released
+    };
+
+    // ── Phase 2: execute (mutable borrow of state) ────────────────────────────
+    for (decision, _score) in chosen {
+        decision.execute(state, result, rng);
+    }
+}

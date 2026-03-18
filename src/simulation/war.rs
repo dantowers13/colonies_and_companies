@@ -85,6 +85,34 @@ pub fn consider_declaring_war(
     Some((attacker_id.clone(), target_id, motivation))
 }
 
+// ── Peace helpers ─────────────────────────────────────────────────────────────
+
+use crate::model::diplomacy::WarId;
+
+/// Force a status-quo peace for the given war (no territory changes).
+/// Used when an AI faction sues for peace before the war resolves naturally.
+pub fn end_war_status_quo(
+    war_id: &WarId,
+    diplomacy: &mut DiplomacyState,
+    log: &mut Vec<String>,
+) {
+    if let Some(war) = diplomacy.wars.remove(war_id) {
+        for a in &war.attackers {
+            for d in &war.defenders {
+                let key = if a <= d {
+                    (a.clone(), d.clone())
+                } else {
+                    (d.clone(), a.clone())
+                };
+                let rel = diplomacy.relations.entry(key).or_default();
+                rel.status = RelationStatus::HostileNeutral;
+                rel.opinion = -20;
+            }
+        }
+        log.push(format!("  [PEACE] {} ends — status quo (AI sue for peace).", war.name));
+    }
+}
+
 // ── Geographic adjacency ──────────────────────────────────────────────────────
 
 /// Returns true if `a` and `b` are geographic neighbours — either:
