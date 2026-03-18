@@ -31,6 +31,22 @@ impl SubregionAdjacency {
         self.borders.contains(&key)
     }
 
+    /// Return all subregions that are adjacent to `subregion` (not including itself).
+    pub fn adjacent_to(&self, subregion: &str) -> Vec<String> {
+        self.borders
+            .iter()
+            .filter_map(|(a, b)| {
+                if a == subregion {
+                    Some(b.clone())
+                } else if b == subregion {
+                    Some(a.clone())
+                } else {
+                    None
+                }
+            })
+            .collect()
+    }
+
     pub fn len(&self) -> usize {
         self.borders.len()
     }

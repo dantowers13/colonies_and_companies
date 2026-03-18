@@ -484,6 +484,51 @@ def default_grievance(governance, dev_tier):
     # lower dev = slightly more grievance
     return round(base + max(0, (3 - dev_tier) * 0.03), 2)
 
+# Starting Enlightenment by subregion — 1680 reflects early Scientific Revolution,
+# concentrated in NW Europe and spreading outward.
+ENLIGHTENMENT_BY_SUBREGION = {
+    # Vanguard of the Scientific Revolution
+    'Low Countries':         0.18,
+    'British Isles':         0.16,
+    'France':                0.15,
+    'Italy':                 0.14,
+    'HRE / Germany':         0.13,
+    'Iberia':                0.10,
+    'Scandinavia':           0.10,
+    # Eastern and Southern Europe — lagging
+    'Poland-Lithuania':      0.07,
+    'Eastern Europe':        0.06,
+    'Ottoman Europe':        0.05,
+    'Russia':                0.04,
+    # Middle East — some intellectual tradition but not yet Enlightenment
+    'Anatolia':              0.03,
+    'Levant':                0.03,
+    'Arabia':                0.02,
+    'Persia':                0.03,
+    # Asia — own intellectual traditions, low European-Enlightenment penetration
+    'India - Mughal Core':   0.02,
+    'India - Deccan':        0.02,
+    'India - South':         0.02,
+    'India - Bengal':        0.02,
+    'India - Rajputana':     0.01,
+    'India - Maratha':       0.02,
+    'China':                 0.01,
+    'Japan':                 0.02,
+    'SE Asia - Mainland':    0.01,
+    'SE Asia - Maritime':    0.01,
+    # Americas — minimal before colonial contact deepens
+    'Caribbean':             0.04,
+    'North America - East Coast': 0.05,
+    'North America - New France': 0.04,
+    # Africa, Oceania — negligible
+}
+
+def default_enlightenment(subregion, dev_tier):
+    base = ENLIGHTENMENT_BY_SUBREGION.get(subregion, 0.0)
+    # Higher development amplifies slightly — literate merchant classes
+    bonus = max(0, dev_tier - 2) * 0.01
+    return round(min(base + bonus, 0.30), 3)
+
 # ── Parse TSV ─────────────────────────────────────────────────────────────────
 
 def parse_tsv(path):
@@ -542,6 +587,7 @@ def province_entry(p, pid, faction_id):
     resource_list   = map_resources(resources)
     loyalty         = default_loyalty(governance)
     grievance       = default_grievance(governance, dev)
+    enlightenment   = default_enlightenment(subregion, dev)
 
     lines = [f'[[provinces]]']
     lines.append(f'id = {toml_str(pid)}')
@@ -565,6 +611,8 @@ def province_entry(p, pid, faction_id):
     lines.append(f'development = {dev}')
     lines.append(f'loyalty = {loyalty}')
     lines.append(f'grievance = {grievance}')
+    if enlightenment > 0.0:
+        lines.append(f'enlightenment = {enlightenment}')
     lines.append(f'dominant_faith = {toml_str(mapped_faith)}')
 
     for good, tier in resource_list:

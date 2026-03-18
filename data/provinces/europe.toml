@@ -13,6 +13,7 @@ population = 5
 development = 5
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.18
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -52,6 +53,7 @@ population = 4
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -91,6 +93,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -126,6 +129,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -156,6 +160,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -186,6 +191,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -220,6 +226,7 @@ population = 4
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -259,6 +266,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -289,6 +297,7 @@ population = 4
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -328,6 +337,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -358,6 +368,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -397,6 +408,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -431,6 +443,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -466,6 +479,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -501,6 +515,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -536,6 +551,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -562,6 +578,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -593,6 +610,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.11
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -624,6 +642,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.12
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -658,6 +677,7 @@ population = 4
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.12
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -693,6 +713,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.11
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -719,6 +740,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.12
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -754,6 +776,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.11
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -788,6 +811,7 @@ population = 3
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -823,6 +847,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -853,6 +878,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -883,6 +909,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -913,6 +940,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.2
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -948,6 +976,7 @@ population = 3
 development = 5
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -987,6 +1016,7 @@ population = 4
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1026,6 +1056,7 @@ population = 3
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.14
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1057,6 +1088,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.14
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1083,6 +1115,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.11
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1113,6 +1146,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1139,6 +1173,7 @@ population = 5
 development = 5
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.19
 dominant_faith = "anglican"
 
 [[provinces.resources]]
@@ -1174,6 +1209,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "anglican"
 
 [[provinces.resources]]
@@ -1213,6 +1249,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "anglican"
 
 [[provinces.resources]]
@@ -1248,6 +1285,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.16
 dominant_faith = "anglican"
 
 [[provinces.resources]]
@@ -1283,6 +1321,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.17
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1322,6 +1361,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.16
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1357,6 +1397,7 @@ population = 2
 development = 3
 loyalty = 0.62
 grievance = 0.22
+enlightenment = 0.17
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1392,6 +1433,7 @@ population = 2
 development = 1
 loyalty = 0.62
 grievance = 0.28
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1423,6 +1465,7 @@ population = 4
 development = 5
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.21
 dominant_faith = "calvinist"
 
 [[provinces.resources]]
@@ -1458,6 +1501,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.19
 dominant_faith = "calvinist"
 
 [[provinces.resources]]
@@ -1488,6 +1532,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "calvinist"
 
 [[provinces.resources]]
@@ -1518,6 +1563,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.13
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1552,6 +1598,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.13
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1587,6 +1634,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.15
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1626,6 +1674,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1656,6 +1705,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1691,6 +1741,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "calvinist"
 
 [[provinces.resources]]
@@ -1726,6 +1777,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1760,6 +1812,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.13
 dominant_faith = "calvinist"
 
 [[provinces.resources]]
@@ -1795,6 +1848,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1830,6 +1884,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.13
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1860,6 +1915,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.14
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -1895,6 +1951,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1934,6 +1991,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -1973,6 +2031,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -2007,6 +2066,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -2042,6 +2102,7 @@ population = 1
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -2215,6 +2276,7 @@ population = 5
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.07
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -2250,6 +2312,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2285,6 +2348,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2311,6 +2375,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2346,6 +2411,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "syncretic"
 
 [[provinces.resources]]
@@ -2377,6 +2443,7 @@ population = 2
 development = 2
 loyalty = 0.6
 grievance = 0.23
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2412,6 +2479,7 @@ population = 2
 development = 2
 loyalty = 0.6
 grievance = 0.23
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2443,6 +2511,7 @@ population = 2
 development = 2
 loyalty = 0.6
 grievance = 0.23
+enlightenment = 0.05
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -2478,6 +2547,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2513,6 +2583,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2548,6 +2619,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2579,6 +2651,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2618,6 +2691,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.08
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -2653,6 +2727,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.08
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -2688,6 +2763,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.08
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -2723,6 +2799,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.08
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -2762,6 +2839,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.07
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2801,6 +2879,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.07
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2832,6 +2911,7 @@ population = 1
 development = 2
 loyalty = 0.6
 grievance = 0.23
+enlightenment = 0.07
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -2871,6 +2951,7 @@ population = 4
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.05
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2910,6 +2991,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.04
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2940,6 +3022,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.04
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -2970,6 +3053,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.04
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -3001,6 +3085,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.04
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -3032,6 +3117,7 @@ population = 2
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.04
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -3067,6 +3153,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.12
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3098,6 +3185,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3132,6 +3220,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.1
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3163,6 +3252,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.1
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3194,6 +3284,7 @@ population = 2
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.12
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3229,6 +3320,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.11
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3260,6 +3352,7 @@ population = 1
 development = 2
 loyalty = 0.78
 grievance = 0.11
+enlightenment = 0.1
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3299,6 +3392,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.11
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3334,6 +3428,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3365,6 +3460,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3396,6 +3492,7 @@ population = 2
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.16
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3431,6 +3528,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.emerging_nations]]
@@ -3458,6 +3556,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3497,6 +3596,7 @@ population = 1
 development = 1
 loyalty = 0.78
 grievance = 0.14
+enlightenment = 0.14
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3528,6 +3628,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.15
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3563,6 +3664,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "protestant"
 
 [[provinces.resources]]
@@ -3685,6 +3787,7 @@ population = 1
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3716,6 +3819,7 @@ population = 1
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3782,6 +3886,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3817,6 +3922,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "catholic"
 
 [[provinces.resources]]
@@ -3848,6 +3954,7 @@ population = 2
 development = 2
 loyalty = 0.6
 grievance = 0.23
+enlightenment = 0.06
 dominant_faith = "sunni"
 
 [[provinces.resources]]

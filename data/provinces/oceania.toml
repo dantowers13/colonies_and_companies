@@ -13,6 +13,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "animist"
 
 [[provinces.resources]]
@@ -130,6 +131,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "animist"
 
 [[provinces.resources]]
@@ -169,6 +171,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "animist"
 
 [[provinces.resources]]

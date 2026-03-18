@@ -13,6 +13,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -153,6 +154,7 @@ population = 4
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -265,6 +267,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "animist"
 
 [[provinces.resources]]
@@ -329,6 +332,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "animist"
 
 [[provinces.resources]]
@@ -394,6 +398,7 @@ population = 3
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "animist"
 
 [[provinces.resources]]
@@ -463,6 +468,7 @@ population = 4
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "syncretic"
 
 [[provinces.resources]]
@@ -687,6 +693,7 @@ population = 4
 development = 4
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.02
 dominant_faith = "orthodox"
 
 [[provinces.resources]]
@@ -765,6 +772,7 @@ population = 2
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "sunni"
 
 [[provinces.resources]]
@@ -795,6 +803,7 @@ population = 3
 development = 3
 loyalty = 0.78
 grievance = 0.08
+enlightenment = 0.01
 dominant_faith = "animist"
 
 [[provinces.resources]]

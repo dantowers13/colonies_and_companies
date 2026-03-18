@@ -127,6 +127,7 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
     // 6b. Built-in structural checks
     super::events::check_independence_crises(
         &mut state.provinces,
+        &mut state.factions,
         &mut result.events_fired,
         &mut result.log,
         rng,
@@ -143,9 +144,62 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
 }
 
 fn enlightenment_tick(state: &mut GameState) {
+    use std::collections::BTreeMap;
+
     let season_mod = state.date.season.production_modifier();
-    for province in state.provinces.values_mut() {
-        let base = 0.0015 * province.state.development.as_f32() * season_mod;
-        province.state.enlightenment = (province.state.enlightenment + base).clamp(0.0, 1.0);
+
+    // 1. Compute subregion average enlightenment from current values (read-only pass).
+    let mut subregion_sum: BTreeMap<String, (f32, u32)> = BTreeMap::new();
+    for p in state.provinces.values() {
+        let e = subregion_sum.entry(p.subregion.clone()).or_insert((0.0, 0));
+        e.0 += p.state.enlightenment;
+        e.1 += 1;
+    }
+    let subregion_avg: BTreeMap<String, f32> = subregion_sum
+        .into_iter()
+        .map(|(k, (sum, n))| (k, if n > 0 { sum / n as f32 } else { 0.0 }))
+        .collect();
+
+    // 2. Compute max enlightenment of each province's sea-zone neighbours.
+    //    Two provinces sharing a sea zone can exchange ideas.
+    use crate::model::sea_zone::SeaZoneId;
+    let sea_zone_max: BTreeMap<SeaZoneId, f32> = {
+        let mut zone_max: BTreeMap<SeaZoneId, f32> = BTreeMap::new();
+        for p in state.provinces.values() {
+            for z in &p.sea_zone_access {
+                let entry = zone_max.entry(z.clone()).or_insert(0.0);
+                *entry = entry.max(p.state.enlightenment);
+            }
+        }
+        zone_max
+    };
+
+    // 3. Update each province.
+    for p in state.provinces.values_mut() {
+        let dev = p.state.development.as_f32();
+
+        // Intrinsic growth: universities, printing presses, literate merchant class.
+        // Very slow on its own — Enlightenment needs contact to thrive.
+        let own_growth = 0.0003 * dev * season_mod;
+
+        // Contagion from adjacent subregions (land spread).
+        let land_spread: f32 = state.adjacency
+            .adjacent_to(p.subregion.as_str())
+            .iter()
+            .filter_map(|adj| subregion_avg.get(adj))
+            .map(|&avg| (avg - p.state.enlightenment).max(0.0))
+            .fold(0.0_f32, f32::max)
+            * 0.0008;
+
+        // Sea spread: ideas flow along trade routes.
+        let sea_spread: f32 = p.sea_zone_access
+            .iter()
+            .filter_map(|z| sea_zone_max.get(z))
+            .map(|&max_e| (max_e - p.state.enlightenment).max(0.0))
+            .fold(0.0_f32, f32::max)
+            * 0.0005;
+
+        let delta = (own_growth + land_spread + sea_spread) * season_mod;
+        p.state.enlightenment = (p.state.enlightenment + delta).clamp(0.0, 1.0);
     }
 }

@@ -129,3 +129,36 @@ fn province_values_stay_in_bounds() {
         }
     }
 }
+
+/// After 40 years (1720), Western Europe should have higher Enlightenment than
+/// sub-Saharan Africa. The contagion model should produce this gradient.
+#[test]
+fn enlightenment_gradient_europe_leads() {
+    let state = run(42, 40); // 10 years — gradient is set by starting values
+
+    let europe_avg: f32 = {
+        let provs: Vec<f32> = state
+            .provinces
+            .values()
+            .filter(|p| matches!(p.subregion.as_str(), "British Isles" | "France" | "Low Countries"))
+            .map(|p| p.state.enlightenment)
+            .collect();
+        if provs.is_empty() { 0.0 } else { provs.iter().sum::<f32>() / provs.len() as f32 }
+    };
+
+    let africa_avg: f32 = {
+        let provs: Vec<f32> = state
+            .provinces
+            .values()
+            .filter(|p| matches!(p.subregion.as_str(), "West Africa" | "Central Africa" | "East Africa"))
+            .map(|p| p.state.enlightenment)
+            .collect();
+        if provs.is_empty() { 0.0 } else { provs.iter().sum::<f32>() / provs.len() as f32 }
+    };
+
+    assert!(
+        europe_avg > africa_avg + 0.05,
+        "Western Europe (avg {:.3}) should be significantly more enlightened than Africa (avg {:.3}) by 1720",
+        europe_avg, africa_avg
+    );
+}

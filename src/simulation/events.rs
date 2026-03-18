@@ -1,6 +1,6 @@
 use crate::model::economy::FinancialReport;
-use crate::model::faction::FactionId;
-use crate::model::province::{Province, ProvinceId};
+use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
+use crate::model::province::{GovernanceType, Province, ProvinceId, TransformationType};
 use rand::rngs::SmallRng;
 use rand::Rng;
 use serde::{Deserialize, Serialize};
@@ -197,6 +197,7 @@ pub fn apply_effects(
 
 pub fn check_independence_crises(
     provinces: &mut BTreeMap<ProvinceId, Province>,
+    factions: &mut BTreeMap<FactionId, Faction>,
     fired_titles: &mut Vec<String>,
     log: &mut Vec<String>,
     rng: &mut SmallRng,
@@ -211,15 +212,51 @@ pub fn check_independence_crises(
         if rng.gen::<f32>() < 0.05 {
             if let Some(province) = provinces.get_mut(&pid) {
                 if let Some(emerging) = province.emerging_nations.first().cloned() {
-                    let msg = format!(
+                    let faction_id = FactionId(slugify(&emerging.name));
+
+                    // Create the new faction if it doesn't exist yet
+                    if !factions.contains_key(&faction_id) {
+                        let gov = government_for_independence(
+                            emerging.transformation_type,
+                            province.state.enlightenment,
+                        );
+                        let dev = province.state.development.as_f32();
+                        let new_faction = Faction {
+                            id: faction_id.clone(),
+                            name: emerging.name.clone(),
+                            adjective: emerging.name.clone(), // approximate
+                            government_type: gov,
+                            capital: pid.clone(),
+                            treasury: 50.0 + dev * 80.0,
+                            debt: 0.0,
+                            stability: 0.60,
+                            prestige: 0.30,
+                            domestic_factions: DomesticFactions::default(),
+                            trade_policies: std::collections::BTreeMap::new(),
+                            manpower: (200.0 + dev * 150.0) as u32,
+                            naval_manpower: 0,
+                            is_bankrupt: false,
+                            bankruptcy_ticks: 0,
+                            reputation: 0.5,
+                            aggression: 0.3,
+                            primary_faith: province.state.dominant_faith,
+                            rivals: Vec::new(),
+                        };
+                        factions.insert(faction_id.clone(), new_faction);
+                    }
+
+                    // Hand the province to the new faction
+                    province.state.controller = Some(faction_id.clone());
+                    province.state.governance = GovernanceType::CoreTerritory;
+                    province.state.grievance = 0.15;
+                    province.state.loyalty = 0.85; // euphoria of independence
+                    province.state.garrison = 0;
+
+                    log.push(format!(
                         "  *** {} has declared independence as the {}! ***",
                         name, emerging.name
-                    );
+                    ));
                     fired_titles.push(format!("Independence: {}", emerging.name));
-                    log.push(msg);
-                    province.state.grievance = 0.3;
-                    province.state.loyalty = 0.8;
-                    province.state.controller = None;
                 }
             }
         } else {
@@ -229,6 +266,32 @@ pub fn check_independence_crises(
                 risk * 100.0
             ));
         }
+    }
+}
+
+/// Slugify a name to a valid faction ID (lowercase, spaces to underscores, strip special chars).
+fn slugify(name: &str) -> String {
+    name.chars()
+        .map(|c| if c.is_alphanumeric() { c.to_lowercase().next().unwrap_or(c) } else { '_' })
+        .collect::<String>()
+        .split('_')
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join("_")
+}
+
+/// Choose a government type appropriate for this kind of independence.
+fn government_for_independence(t: TransformationType, enlightenment: f32) -> GovernmentType {
+    match t {
+        TransformationType::RepublicanRevolution => GovernmentType::Republic,
+        TransformationType::CompanyBreakaway => GovernmentType::MerchantRepublic,
+        TransformationType::ColonialIndependence if enlightenment > 0.40 => {
+            GovernmentType::Republic
+        }
+        TransformationType::ColonialIndependence => GovernmentType::ConstitutionalMonarchy,
+        TransformationType::NationalLiberation => GovernmentType::TribalConfederacy,
+        TransformationType::FrontierConsolidation => GovernmentType::TribalConfederacy,
+        _ => GovernmentType::AbsoluteMonarchy,
     }
 }
 
