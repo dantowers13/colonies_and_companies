@@ -8,6 +8,8 @@ use rand::rngs::SmallRng;
 
 struct RaiseTariffs {
     actor: FactionId,
+    /// Province count at decision-creation time — avoids rescanning in execute().
+    province_count: usize,
 }
 
 impl Decision for RaiseTariffs {
@@ -35,7 +37,7 @@ impl Decision for RaiseTariffs {
             }
         }
         // Only surface log entry for multi-province factions worth watching
-        if ctx_province_count(state, &self.actor) >= 2 {
+        if self.province_count >= 2 {
             let name = state.factions.get(&self.actor).map(|f| f.name.as_str()).unwrap_or("?");
             let treasury = state.factions.get(&self.actor).map(|f| f.treasury).unwrap_or(0.0);
             result.log(format!("  [ECON] {} raises tariffs (treasury {:.0}g)", name, treasury));
@@ -113,7 +115,7 @@ impl Decision for InvestInProvince {
         let target = state
             .provinces
             .iter()
-            .filter(|(_, p)| p.state.controller.as_ref() == Some(&self.actor))
+            .filter(|(_, p)| p.is_controlled_by(&self.actor))
             .min_by_key(|(_, p)| p.state.development.0 as u32)
             .map(|(id, p)| (id.clone(), p.name.clone(), p.state.development.0));
 
@@ -142,17 +144,84 @@ impl Decision for InvestInProvince {
     }
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::data::adjacency::SubregionAdjacency;
+    use crate::model::diplomacy::DiplomacyState;
+    use crate::model::faction::{DomesticFactions, GovernmentType};
+    use crate::model::province::ProvinceId;
+    use crate::model::religion::Faith;
+    use std::collections::BTreeMap;
 
-fn ctx_province_count(state: &GameState, actor: &FactionId) -> usize {
-    state.provinces.values().filter(|p| p.state.controller.as_ref() == Some(actor)).count()
+    fn make_faction(id: &str, treasury: f32, is_bankrupt: bool) -> crate::model::faction::Faction {
+        crate::model::faction::Faction {
+            id: FactionId(id.into()),
+            name: id.into(),
+            adjective: id.into(),
+            government_type: GovernmentType::AbsoluteMonarchy,
+            capital: ProvinceId("cap".into()),
+            treasury,
+            debt: 0.0,
+            stability: 0.7,
+            prestige: 0.5,
+            domestic_factions: DomesticFactions::default(),
+            trade_policies: BTreeMap::new(),
+            manpower: 1000,
+            naval_manpower: 0,
+            is_bankrupt,
+            bankruptcy_ticks: 0,
+            reputation: 0.5,
+            aggression: 0.3,
+            primary_faith: Faith::Catholic,
+            rivals: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn raise_tariffs_urgency_when_poor() {
+        let fid = FactionId("poor_nation".into());
+        let faction = make_faction("poor_nation", 10.0, false);
+        let mut factions = BTreeMap::new();
+        factions.insert(fid.clone(), faction.clone());
+        let diplomacy = DiplomacyState::default();
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        let ctx = DecisionContext {
+            actor_id: &fid, actor: &faction, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+        };
+        let decision = RaiseTariffs { actor: fid.clone(), province_count: 1 };
+        let score = decision.score(&ctx);
+        assert!(score > 0.5, "poor faction should urgently raise tariffs (score={})", score);
+    }
+
+    #[test]
+    fn raise_tariffs_zero_when_bankrupt() {
+        let fid = FactionId("broke".into());
+        let faction = make_faction("broke", 10.0, true);
+        let mut factions = BTreeMap::new();
+        factions.insert(fid.clone(), faction.clone());
+        let diplomacy = DiplomacyState::default();
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        let ctx = DecisionContext {
+            actor_id: &fid, actor: &faction, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+        };
+        let decision = RaiseTariffs { actor: fid.clone(), province_count: 1 };
+        assert_eq!(decision.score(&ctx), 0.0, "bankrupt faction cannot raise tariffs");
+    }
 }
 
 // ── Candidate generation ──────────────────────────────────────────────────────
 
 pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
+    let province_count = ctx.actor_provinces.len();
     vec![
-        Box::new(RaiseTariffs { actor: ctx.actor_id.clone() }),
+        Box::new(RaiseTariffs { actor: ctx.actor_id.clone(), province_count }),
         Box::new(LowerTariffs { actor: ctx.actor_id.clone() }),
         Box::new(InvestInProvince { actor: ctx.actor_id.clone() }),
     ]

@@ -146,6 +146,87 @@ fn opinion_to_status(opinion: i32) -> RelationStatus {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::data::adjacency::SubregionAdjacency;
+    use crate::model::diplomacy::DiplomacyState;
+    use crate::model::faction::{DomesticFactions, GovernmentType};
+    use crate::model::province::ProvinceId;
+    use crate::model::religion::Faith;
+    use std::collections::BTreeMap;
+
+    fn make_faction(id: &str, rivals: Vec<FactionId>, stability: f32) -> crate::model::faction::Faction {
+        crate::model::faction::Faction {
+            id: FactionId(id.into()),
+            name: id.into(),
+            adjective: id.into(),
+            government_type: GovernmentType::AbsoluteMonarchy,
+            capital: ProvinceId("cap".into()),
+            treasury: 500.0,
+            debt: 0.0,
+            stability,
+            prestige: 0.5,
+            domestic_factions: DomesticFactions::default(),
+            trade_policies: BTreeMap::new(),
+            manpower: 1000,
+            naval_manpower: 0,
+            is_bankrupt: false,
+            bankruptcy_ticks: 0,
+            reputation: 0.5,
+            aggression: 0.3,
+            primary_faith: Faith::Catholic,
+            rivals,
+        }
+    }
+
+    #[test]
+    fn seek_alliance_blocked_for_rivals() {
+        let actor_id = FactionId("france".into());
+        let rival_id = FactionId("england".into());
+        let actor = make_faction("france", vec![rival_id.clone()], 0.7);
+        let partner = make_faction("england", Vec::new(), 0.7);
+        let mut factions = BTreeMap::new();
+        factions.insert(actor_id.clone(), actor.clone());
+        factions.insert(rival_id.clone(), partner);
+        let diplomacy = DiplomacyState::default();
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        let ctx = DecisionContext {
+            actor_id: &actor_id, actor: &actor, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+        };
+        let decision = SeekAlliance { actor: actor_id.clone(), partner: rival_id.clone() };
+        assert_eq!(decision.score(&ctx), 0.0, "should never ally with a declared rival");
+    }
+
+    #[test]
+    fn seek_alliance_positive_when_mutual_threat() {
+        let actor_id = FactionId("france".into());
+        let partner_id = FactionId("spain".into());
+        let shared_rival = FactionId("austria".into());
+        let actor = make_faction("france", vec![shared_rival.clone()], 0.7);
+        let partner = make_faction("spain", vec![shared_rival.clone()], 0.7);
+        let rival_faction = make_faction("austria", Vec::new(), 0.7);
+        let mut factions = BTreeMap::new();
+        factions.insert(actor_id.clone(), actor.clone());
+        factions.insert(partner_id.clone(), partner);
+        factions.insert(shared_rival.clone(), rival_faction);
+        let diplomacy = DiplomacyState::default();
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        let ctx = DecisionContext {
+            actor_id: &actor_id, actor: &actor, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+        };
+        let decision = SeekAlliance { actor: actor_id.clone(), partner: partner_id.clone() };
+        let score = decision.score(&ctx);
+        assert!(score > 0.0, "should seek alliance when sharing a mutual threat (score={})", score);
+    }
+}
+
 // ── Candidate generation ──────────────────────────────────────────────────────
 
 pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
