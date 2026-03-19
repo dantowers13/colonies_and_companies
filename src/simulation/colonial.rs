@@ -1,4 +1,4 @@
-use crate::model::province::{GovernanceType, Province, ProvinceId};
+use crate::model::province::{GovernanceType, Province};
 use crate::simulation::turn::TickResult;
 use crate::GameState;
 
@@ -16,22 +16,14 @@ pub fn tick(state: &mut GameState, result: &mut TickResult) {
         province.state.loyalty = (province.state.loyalty + loyalty_delta).clamp(0.0, 1.0);
     }
 
-    // Report notable colonial situations
-    let notable: Vec<(String, f32, String)> = state
-        .provinces
-        .iter()
-        .filter(|(_, p)| p.is_colonial() && p.independence_risk() > 0.4)
-        .map(|(_, p)| {
-            let nation = p.emerging_nations.first().map(|n| n.name.clone()).unwrap_or_default();
-            (p.name.clone(), p.independence_risk(), nation)
-        })
-        .collect();
-
-    for (name, risk, nation) in notable {
-        if risk > 0.75 {
+    // Report critical colonial situations (risk > 75%)
+    for p in state.provinces.values() {
+        let risk = p.independence_risk();
+        if p.is_colonial() && risk > 0.75 {
+            let nation = p.emerging_nations.first().map(|n| n.name.as_str()).unwrap_or("unknown");
             result.log(format!(
                 "  [CRISIS] {} — independence risk {:.0}% (potential: {})",
-                name,
+                p.name,
                 risk * 100.0,
                 nation
             ));

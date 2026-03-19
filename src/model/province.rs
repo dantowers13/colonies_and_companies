@@ -65,6 +65,22 @@ pub enum GovernanceType {
     Frontier,
 }
 
+impl GovernanceType {
+    /// Priority for war territory transfer: lowest value = easiest to seize first.
+    /// Frontier provinces are never transferred (u8::MAX).
+    pub fn transfer_priority(self) -> u8 {
+        match self {
+            GovernanceType::TradingPost      => 0,
+            GovernanceType::CompanyTerritory => 1,
+            GovernanceType::CharterColony    => 2,
+            GovernanceType::CrownColony      => 3,
+            GovernanceType::VassalTributary  => 4,
+            GovernanceType::CoreTerritory    => 5,
+            GovernanceType::Frontier         => u8::MAX,
+        }
+    }
+}
+
 /// 1 (lowest) to 5 (highest), matching the design spreadsheet tiers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Tier(pub u8);
@@ -227,6 +243,21 @@ mod tests {
     }
 
     #[test]
+    fn transfer_priority_ordering() {
+        // Periphery (trading posts, company land) should yield before core territory
+        assert!(
+            GovernanceType::TradingPost.transfer_priority()
+                < GovernanceType::CoreTerritory.transfer_priority()
+        );
+        assert!(
+            GovernanceType::CharterColony.transfer_priority()
+                < GovernanceType::CoreTerritory.transfer_priority()
+        );
+        // Frontier provinces are never transferred
+        assert_eq!(GovernanceType::Frontier.transfer_priority(), u8::MAX);
+    }
+
+    #[test]
     fn enlightenment_raises_risk() {
         let mut low = make_province(0.2, 0.6, 0);
         let mut high = make_province(0.2, 0.6, 0);
@@ -241,6 +272,11 @@ mod tests {
 }
 
 impl Province {
+    /// True if `id` is the current controller of this province.
+    pub fn is_controlled_by(&self, id: &FactionId) -> bool {
+        self.state.controller.as_ref() == Some(id)
+    }
+
     /// Base tax income in gold per season (before modifiers).
     pub fn base_tax(&self) -> f32 {
         self.state.development.as_f32() * 5.0 * self.state.loyalty

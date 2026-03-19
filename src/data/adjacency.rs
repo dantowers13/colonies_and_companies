@@ -1,21 +1,31 @@
-use serde::Deserialize;
-use std::collections::BTreeSet;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
 
-/// Normalised set of subregion pairs that share a land border.
-/// Pairs are stored with the lexicographically smaller name first so lookups
-/// don't need to try both orderings.
-#[derive(Debug, Clone, Default, serde::Serialize, Deserialize)]
+/// Normalised set of subregion pairs that share a land border, with an inverse
+/// index for O(log n) neighbour lookups instead of scanning all pairs.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct SubregionAdjacency {
+    /// Canonical pairs (a ≤ b lexicographically) for O(log n) existence checks.
     borders: BTreeSet<(String, String)>,
+    /// Inverse index: subregion → sorted list of its neighbours.
+    /// Built eagerly in `from_pairs`; `adjacent_to` is O(1) after that.
+    #[serde(skip)]
+    index: BTreeMap<String, Vec<String>>,
 }
 
 impl SubregionAdjacency {
     pub fn from_pairs(pairs: impl IntoIterator<Item = (String, String)>) -> Self {
-        let borders = pairs
-            .into_iter()
-            .map(|(a, b)| if a <= b { (a, b) } else { (b, a) })
-            .collect();
-        Self { borders }
+        let mut borders = BTreeSet::new();
+        let mut index: BTreeMap<String, Vec<String>> = BTreeMap::new();
+
+        for (a, b) in pairs {
+            index.entry(a.clone()).or_default().push(b.clone());
+            index.entry(b.clone()).or_default().push(a.clone());
+            let pair = if a <= b { (a, b) } else { (b, a) };
+            borders.insert(pair);
+        }
+
+        Self { borders, index }
     }
 
     /// True if the two subregions share a land border (or are the same).
@@ -31,20 +41,9 @@ impl SubregionAdjacency {
         self.borders.contains(&key)
     }
 
-    /// Return all subregions that are adjacent to `subregion` (not including itself).
-    pub fn adjacent_to(&self, subregion: &str) -> Vec<String> {
-        self.borders
-            .iter()
-            .filter_map(|(a, b)| {
-                if a == subregion {
-                    Some(b.clone())
-                } else if b == subregion {
-                    Some(a.clone())
-                } else {
-                    None
-                }
-            })
-            .collect()
+    /// All subregions adjacent to `subregion` — O(log n) via the inverse index.
+    pub fn adjacent_to(&self, subregion: &str) -> &[String] {
+        self.index.get(subregion).map(Vec::as_slice).unwrap_or(&[])
     }
 
     pub fn len(&self) -> usize {

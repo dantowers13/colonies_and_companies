@@ -130,11 +130,11 @@ fn are_geographic_neighbors(
 ) -> bool {
     let a_provs: Vec<&Province> = provinces
         .values()
-        .filter(|p| p.state.controller.as_ref() == Some(a_id))
+        .filter(|p| p.is_controlled_by(a_id))
         .collect();
     let b_provs: Vec<&Province> = provinces
         .values()
-        .filter(|p| p.state.controller.as_ref() == Some(b_id))
+        .filter(|p| p.is_controlled_by(b_id))
         .collect();
 
     // Collect sea zones for each side (only ports matter for naval reach)
@@ -394,62 +394,37 @@ fn transfer_provinces(
     // Collect winner's provinces for adjacency check
     let winner_provs: Vec<_> = provinces
         .values()
-        .filter(|p| p.state.controller.as_ref() == Some(winner_id))
+        .filter(|p| p.is_controlled_by(winner_id))
         .map(|p| (p.subregion.clone(), p.sea_zone_access.clone()))
         .collect();
 
     let loser_capital = factions.get(loser_id).map(|f| f.capital.clone());
 
+    let is_reachable = |p: &Province| {
+        winner_provs.iter().any(|(subr, zones)| {
+            adjacency.are_adjacent(subr, &p.subregion)
+                || zones.iter().any(|z| p.sea_zone_access.contains(z))
+        })
+    };
+
     // Score each of loser's provinces as a transfer candidate
     let mut candidates: Vec<(ProvinceId, u8)> = provinces
         .iter()
-        .filter(|(_, p)| p.state.controller.as_ref() == Some(loser_id))
+        .filter(|(_, p)| p.is_controlled_by(loser_id))
         .filter(|(pid, _)| {
             // On a decisive victory we may take the capital; otherwise skip it
             if decisive { true } else { loser_capital.as_ref() != Some(pid) }
         })
-        .filter(|(_, p)| {
-            // Must be reachable — adjacent subregion or shared sea zone
-            winner_provs.iter().any(|(subr, zones)| {
-                adjacency.are_adjacent(subr, &p.subregion)
-                    || zones.iter().any(|z| p.sea_zone_access.contains(z))
-            })
-        })
-        .map(|(id, p)| {
-            // Priority score: lowest = transferred first
-            let gov_score = match p.state.governance {
-                GovernanceType::TradingPost      => 0,
-                GovernanceType::CompanyTerritory => 1,
-                GovernanceType::CharterColony    => 2,
-                GovernanceType::CrownColony      => 3,
-                GovernanceType::VassalTributary  => 4,
-                GovernanceType::CoreTerritory    => 5,
-                GovernanceType::Frontier         => 99,
-            };
-            (id.clone(), gov_score)
-        })
+        .filter(|(_, p)| is_reachable(p))
+        .map(|(id, p)| (id.clone(), p.state.governance.transfer_priority()))
         .collect();
 
     // If no non-capital provinces are available, fall back to taking the capital
-    // (the loser has nothing left to offer as a concession otherwise)
     if candidates.is_empty() {
         if let Some(ref cap_id) = loser_capital {
             if let Some(cap_prov) = provinces.get(cap_id) {
-                let reachable = winner_provs.iter().any(|(subr, zones)| {
-                    adjacency.are_adjacent(subr, &cap_prov.subregion)
-                        || zones.iter().any(|z| cap_prov.sea_zone_access.contains(z))
-                });
-                if reachable {
-                    let gov_score = match cap_prov.state.governance {
-                        GovernanceType::TradingPost      => 0,
-                        GovernanceType::CompanyTerritory => 1,
-                        GovernanceType::CharterColony    => 2,
-                        GovernanceType::CrownColony      => 3,
-                        GovernanceType::VassalTributary  => 4,
-                        GovernanceType::CoreTerritory    => 5,
-                        GovernanceType::Frontier         => 99,
-                    };
-                    candidates.push((cap_id.clone(), gov_score));
+                if is_reachable(cap_prov) {
+                    candidates.push((cap_id.clone(), cap_prov.state.governance.transfer_priority()));
                 }
             }
         }

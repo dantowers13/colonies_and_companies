@@ -10,6 +10,24 @@ use std::collections::BTreeMap;
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct FactionId(pub String);
 
+impl FactionId {
+    /// Convert a human-readable faction name into a snake_case ID.
+    /// "Republic of Haiti" → `republic_of_haiti`
+    pub fn from_name(name: &str) -> Self {
+        let slug = name
+            .chars()
+            .map(|c| if c.is_alphanumeric() { c.to_ascii_lowercase() } else { '_' })
+            .collect::<String>();
+        // Collapse consecutive underscores and trim leading/trailing ones
+        let slug = slug
+            .split('_')
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join("_");
+        FactionId(slug)
+    }
+}
+
 impl std::fmt::Display for FactionId {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)

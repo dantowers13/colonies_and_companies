@@ -14,7 +14,7 @@ pub fn supply_tick(state: &mut GameState, result: &mut TickResult) {
         let can_supply = state
             .provinces
             .get(&army.location)
-            .map(|p| p.state.controller.as_ref() == Some(&army.owner))
+            .map(|p| p.is_controlled_by(&army.owner))
             .unwrap_or(false);
 
         army.supply_level = if can_supply {

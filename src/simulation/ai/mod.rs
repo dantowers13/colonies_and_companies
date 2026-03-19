@@ -76,7 +76,7 @@ impl<'a> DecisionContext<'a> {
         let actor_provinces: Vec<&Province> = state
             .provinces
             .values()
-            .filter(|p| p.state.controller.as_ref() == Some(actor_id))
+            .filter(|p| p.is_controlled_by(actor_id))
             .collect();
         let actor_war_count = state
             .diplomacy

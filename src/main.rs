@@ -205,7 +205,7 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                     println!("Usage: province <id>");
                     println!("Your provinces:");
                     for (id, p) in &state.provinces {
-                        if p.state.controller.as_ref() == Some(&player_fid) {
+                        if p.is_controlled_by(&player_fid) {
                             println!("  {} — {}", id.0, p.name);
                         }
                     }
@@ -306,7 +306,7 @@ fn print_hud(state: &GameState, fid: &FactionId, recent_log: &[String]) {
     let crises: Vec<_> = state
         .provinces
         .values()
-        .filter(|p| p.state.controller.as_ref() == Some(fid) && p.independence_risk() > 0.35)
+        .filter(|p| p.is_controlled_by(fid) && p.independence_risk() > 0.35)
         .collect();
 
     if !crises.is_empty() {
@@ -374,7 +374,7 @@ fn print_faction_detail(state: &GameState, id: &str) {
             println!("  Stability:   {:.0}%   Prestige: {:.0}%", f.stability * 100.0, f.prestige * 100.0);
             println!("  Manpower:    {}   Naval: {}", f.manpower, f.naval_manpower);
             println!("  Provinces ({}):", state.province_count(&fid));
-            for p in state.provinces.values().filter(|p| p.state.controller.as_ref() == Some(&fid)) {
+            for p in state.provinces.values().filter(|p| p.is_controlled_by(&fid)) {
                 println!("    {} — {:?} (loyalty {:.0}%, grievance {:.0}%)",
                     p.name, p.state.governance, p.state.loyalty * 100.0, p.state.grievance * 100.0);
             }

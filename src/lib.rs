@@ -84,7 +84,7 @@ impl GameState {
     pub fn province_count(&self, fid: &FactionId) -> usize {
         self.provinces
             .values()
-            .filter(|p| p.state.controller.as_ref() == Some(fid))
+            .filter(|p| p.is_controlled_by(fid))
             .count()
     }
 

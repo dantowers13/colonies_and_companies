@@ -1,4 +1,3 @@
-use crate::model::economy::FinancialReport;
 use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
 use crate::model::province::{GovernanceType, Province, ProvinceId, TransformationType};
 use rand::rngs::SmallRng;
@@ -212,7 +211,7 @@ pub fn check_independence_crises(
         if rng.gen::<f32>() < 0.05 {
             if let Some(province) = provinces.get_mut(&pid) {
                 if let Some(emerging) = province.emerging_nations.first().cloned() {
-                    let faction_id = FactionId(slugify(&emerging.name));
+                    let faction_id = FactionId::from_name(&emerging.name);
 
                     // Create the new faction if it doesn't exist yet
                     if !factions.contains_key(&faction_id) {
@@ -267,17 +266,6 @@ pub fn check_independence_crises(
             ));
         }
     }
-}
-
-/// Slugify a name to a valid faction ID (lowercase, spaces to underscores, strip special chars).
-fn slugify(name: &str) -> String {
-    name.chars()
-        .map(|c| if c.is_alphanumeric() { c.to_lowercase().next().unwrap_or(c) } else { '_' })
-        .collect::<String>()
-        .split('_')
-        .filter(|s| !s.is_empty())
-        .collect::<Vec<_>>()
-        .join("_")
 }
 
 /// Choose a government type appropriate for this kind of independence.
