@@ -129,12 +129,31 @@ impl Default for TradePolicy {
     }
 }
 
+// ── Regional markets ──────────────────────────────────────────────────────────
+
+/// Market state for one region (subregion): local prices that respond to
+/// what was actually delivered there versus local demand.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RegionalMarket {
+    pub prices: BTreeMap<TradeGood, f32>,
+    /// Demand index last tick (for display / AI reasoning).
+    pub demand: BTreeMap<TradeGood, f32>,
+    /// Goods delivered here last tick.
+    pub delivered: BTreeMap<TradeGood, f32>,
+}
+
 // ── Global market ─────────────────────────────────────────────────────────────
 
-/// World-market state: prices for all goods, recent flow history.
+/// World-market state: world-average prices for display, per-region markets
+/// beneath, and recent flow history.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GlobalMarket {
+    /// World-average prices (volume-agnostic mean over regions) — used for
+    /// display and as the fallback when a region has no local price yet.
     pub prices: BTreeMap<TradeGood, GoodPrice>,
+    /// Per-region markets, keyed by subregion name.
+    #[serde(default)]
+    pub regions: BTreeMap<String, RegionalMarket>,
     /// Flows resolved last tick (for display / AI reasoning).
     pub last_tick_flows: Vec<TradeFlow>,
 }
@@ -156,11 +175,23 @@ impl GlobalMarket {
                 )
             })
             .collect();
-        GlobalMarket { prices, last_tick_flows: Vec::new() }
+        GlobalMarket { prices, regions: BTreeMap::new(), last_tick_flows: Vec::new() }
     }
 
     pub fn price_of(&self, good: TradeGood) -> f32 {
         self.prices.get(&good).map(|p| p.price).unwrap_or(1.0)
+    }
+
+    pub fn base_price_of(&self, good: TradeGood) -> f32 {
+        self.prices.get(&good).map(|p| p.base_price).unwrap_or(1.0)
+    }
+
+    /// Local price of a good in a region, falling back to the world price.
+    pub fn regional_price(&self, region: &str, good: TradeGood) -> f32 {
+        self.regions
+            .get(region)
+            .and_then(|r| r.prices.get(&good).copied())
+            .unwrap_or_else(|| self.price_of(good))
     }
 }
 
@@ -184,6 +215,8 @@ pub struct TradeGoodDef {
 pub struct FinancialReport {
     pub tax_revenue: f32,
     pub customs_revenue: f32,
+    /// The state's share of merchant trade profits from exports.
+    pub trade_profit: f32,
     pub colonial_remittances: f32,
     pub military_expenditure: f32,
     pub naval_expenditure: f32,
@@ -193,7 +226,7 @@ pub struct FinancialReport {
 
 impl FinancialReport {
     pub fn net_income(&self) -> f32 {
-        self.tax_revenue + self.customs_revenue + self.colonial_remittances
+        self.tax_revenue + self.customs_revenue + self.trade_profit + self.colonial_remittances
             - self.military_expenditure
             - self.naval_expenditure
             - self.administration_expenditure
