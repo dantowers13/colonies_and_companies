@@ -137,6 +137,9 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
     );
     super::events::check_bankruptcy(&mut state.factions, &mut result.log);
 
+    // 6c. Factions that hold no territory cease to exist
+    remove_landless_factions(state, &mut result);
+
     // 7. AI decisions (including war)
     super::ai::decide(state, &mut result, rng);
 
@@ -144,6 +147,64 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
     state.date.advance();
 
     Ok(result)
+}
+
+/// A faction that controls no provinces has been annexed, partitioned, or
+/// dissolved — remove it and everything that references it. (Freshly spawned
+/// independence factions always receive provinces at creation, so they are
+/// never culled here.)
+fn remove_landless_factions(state: &mut GameState, result: &mut TickResult) {
+    use std::collections::BTreeSet;
+
+    let landed: BTreeSet<_> = state
+        .provinces
+        .values()
+        .filter_map(|p| p.state.controller.clone())
+        .collect();
+
+    let dead: Vec<_> = state
+        .factions
+        .keys()
+        .filter(|fid| !landed.contains(*fid))
+        .cloned()
+        .collect();
+
+    for fid in &dead {
+        let name = state
+            .factions
+            .get(fid)
+            .map(|f| f.name.clone())
+            .unwrap_or_else(|| fid.0.clone());
+        result.log(format!("  [COLLAPSE] {} has ceased to exist.", name));
+
+        state.factions.remove(fid);
+        state.armies.retain(|a| &a.owner != fid);
+        state.fleets.retain(|f| &f.owner != fid);
+
+        // Lift any occupations it was maintaining.
+        for p in state.provinces.values_mut() {
+            if p.state.occupier.as_ref() == Some(fid) {
+                p.state.occupier = None;
+            }
+        }
+
+        // Strike it from wars; wars with an empty side end.
+        let war_ids: Vec<_> = state.diplomacy.wars.keys().cloned().collect();
+        for wid in war_ids {
+            let Some(war) = state.diplomacy.wars.get_mut(&wid) else { continue };
+            war.attackers.retain(|f| f != fid);
+            war.defenders.retain(|f| f != fid);
+            if war.attackers.is_empty() || war.defenders.is_empty() {
+                let war_name = war.name.clone();
+                state.diplomacy.wars.remove(&wid);
+                result.log(format!("  [PEACE] {} ends — a belligerent no longer exists.", war_name));
+            }
+        }
+
+        // Void treaties and relations involving it.
+        state.diplomacy.treaties.retain(|_, t| !t.parties.contains(fid));
+        state.diplomacy.relations.retain(|(a, b), _| a != fid && b != fid);
+    }
 }
 
 fn enlightenment_tick(state: &mut GameState) {
