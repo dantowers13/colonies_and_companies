@@ -65,17 +65,42 @@ max_tick = 380   # 1775
 
 [[events.effect]]
 type = "modify_grievance"
-province_id = "massachusetts"
+province_id = "new_england"
 delta = 0.20
 
 [[events.effect]]
 type = "modify_grievance"
-province_id = "virginia"
+province_id = "virginia_maryland"
 delta = 0.15
 
 [[events.effect]]
 type = "log_message"
 message = "Colonial pamphlets spread Enlightenment ideas: 'No Taxation Without Representation!'"
+
+[[events]]
+id = "aurangzeb_death"
+title = "Death of Aurangzeb"
+description = "The last great Mughal emperor dies after a half-century reign spent at war. The succession fractures the empire's foundations."
+repeatable = false
+
+[events.trigger]
+type = "turn_range"
+min_tick = 108   # 1707
+max_tick = 116   # 1709
+
+[[events.effect]]
+type = "modify_stability"
+faction_id = "mughal"
+delta = -0.18
+
+[[events.effect]]
+type = "modify_grievance"
+province_id = "maratha_homeland"
+delta = 0.15
+
+[[events.effect]]
+type = "log_message"
+message = "Aurangzeb is dead. His sons fight for the Peacock Throne while the Marathas, Sikhs, and provincial governors sense the empire's weakness."
 
 [[events]]
 id = "french_revolution_window"

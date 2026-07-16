@@ -246,9 +246,89 @@ pub struct Faction {
     pub rivals: Vec<FactionId>,
 }
 
+// ── Haven micro-states ────────────────────────────────────────────────────────
+
+/// The set of "haven" micro-states: single-province, tiny-population polities
+/// (San Marino, Andorra, Monaco, Ragusa, Malta…) whose survival rests on the
+/// neutral services they provide — banking, refuge, discreet diplomacy — that
+/// both sides of any war want to keep. Havens neither declare wars nor have
+/// wars declared on them, and their trade earns a neutral-flag premium.
+///
+/// A deliberate touch of gameplay over strict realism: it keeps the map's
+/// smallest states out of absurd wars and gives them a distinct role.
+pub fn haven_states(
+    provinces: &std::collections::BTreeMap<crate::model::province::ProvinceId, crate::model::province::Province>,
+) -> std::collections::BTreeSet<FactionId> {
+    use std::collections::BTreeMap;
+    // (province count, smallest population tier) per controller
+    let mut tally: BTreeMap<&FactionId, (u32, u8)> = BTreeMap::new();
+    for p in provinces.values() {
+        if let Some(owner) = &p.state.controller {
+            let e = tally.entry(owner).or_insert((0, u8::MAX));
+            e.0 += 1;
+            e.1 = e.1.min(p.state.population.0);
+        }
+    }
+    tally
+        .into_iter()
+        .filter(|(_, (count, pop))| *count == 1 && *pop == 1)
+        .map(|(fid, _)| fid.clone())
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::province::{
+        Climate, GovernanceType, Province, ProvinceId, ProvinceState, Terrain, Tier,
+    };
+    use crate::model::religion::Faith;
+    use std::collections::BTreeMap;
+
+    fn province(id: &str, controller: &str, population: u8) -> Province {
+        Province {
+            id: ProvinceId(id.into()),
+            name: id.into(),
+            subregion: "test".into(),
+            terrain: Terrain::Plains,
+            climate: Climate::Temperate,
+            resources: vec![],
+            has_coastline: false,
+            has_port: false,
+            sea_zone_access: vec![],
+            emerging_nations: vec![],
+            state: ProvinceState {
+                controller: Some(FactionId(controller.into())),
+                occupier: None,
+                governance: GovernanceType::CoreTerritory,
+                population: Tier::new(population),
+                development: Tier::new(2),
+                loyalty: 0.8,
+                grievance: 0.1,
+                enlightenment: 0.0,
+                garrison: 0,
+                fortification_level: 0,
+                dominant_faith: Faith::Catholic,
+                religious_tension: 0.0,
+            },
+        }
+    }
+
+    #[test]
+    fn haven_is_single_tiny_province() {
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("sm".into()), province("sm", "san_marino", 1));
+        // Two-province minor: not a haven even if both tiny
+        provinces.insert(ProvinceId("c1".into()), province("c1", "courland_like", 1));
+        provinces.insert(ProvinceId("c2".into()), province("c2", "courland_like", 1));
+        // Single province but substantial population: a real state, fair game
+        provinces.insert(ProvinceId("w".into()), province("w", "wallachia_like", 2));
+
+        let havens = haven_states(&provinces);
+        assert!(havens.contains(&FactionId("san_marino".into())));
+        assert!(!havens.contains(&FactionId("courland_like".into())));
+        assert!(!havens.contains(&FactionId("wallachia_like".into())));
+    }
 
     #[test]
     fn revolution_absolute_to_constitutional_with_enlightenment() {

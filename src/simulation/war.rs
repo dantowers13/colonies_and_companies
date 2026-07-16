@@ -34,6 +34,14 @@ pub fn consider_declaring_war(
         return None;
     }
 
+    // Haven micro-states sit outside great-power warfare entirely: they
+    // neither declare wars nor get declared on — their neutrality is the
+    // service everyone is buying.
+    let havens = crate::model::faction::haven_states(provinces);
+    if havens.contains(attacker_id) {
+        return None;
+    }
+
     // Don't go to war if already fighting 2+ wars
     let active_wars = diplomacy
         .wars
@@ -49,6 +57,7 @@ pub fn consider_declaring_war(
 
     for (target_id, target) in factions {
         if target_id == attacker_id
+            || havens.contains(target_id)
             || diplomacy.are_at_war(attacker_id, target_id)
             || diplomacy.are_allied(attacker_id, target_id)
         {

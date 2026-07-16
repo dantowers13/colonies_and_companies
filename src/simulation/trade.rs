@@ -42,8 +42,10 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, _rng: &mut SmallRng)
     update_prices(state, &demand, &delivered);
 
     // 5. State revenue from taxes, customs, and trade profit.
-    let reports = compute_revenues(state, &flows);
+    let havens = crate::model::faction::haven_states(&state.provinces);
+    let reports = compute_revenues(state, &flows, &havens);
     apply_finances(state, &reports);
+    apply_haven_prosperity(state, &havens);
 
     // 6. Human cost of the trade in enslaved people accrues in destinations.
     apply_slave_trade_consequences(state, &flows);
@@ -272,6 +274,7 @@ fn update_prices(
 fn compute_revenues(
     state: &GameState,
     flows: &[TradeFlow],
+    havens: &std::collections::BTreeSet<FactionId>,
 ) -> BTreeMap<FactionId, FinancialReport> {
     let mut reports: BTreeMap<FactionId, FinancialReport> = BTreeMap::new();
 
@@ -310,7 +313,12 @@ fn compute_revenues(
         }
         // Merchants pay their share whether or not the cargo cleared customs —
         // smuggled goods still enrich the port cities, at a reduced state cut.
-        let share = if flow.is_smuggled { TRADE_PROFIT_SHARE * 0.3 } else { TRADE_PROFIT_SHARE };
+        let mut share = if flow.is_smuggled { TRADE_PROFIT_SHARE * 0.3 } else { TRADE_PROFIT_SHARE };
+        // Neutral-flag premium: haven micro-states carry cargo no belligerent
+        // flag can, and bank the proceeds.
+        if havens.contains(owner) {
+            share *= 2.5;
+        }
         report.trade_profit += flow.value * share;
     }
 
@@ -336,6 +344,31 @@ fn apply_finances(state: &mut GameState, reports: &BTreeMap<FactionId, Financial
         }
         if faction.is_bankrupt && faction.treasury > 0.0 {
             faction.is_bankrupt = false; // recovered
+        }
+    }
+}
+
+// ── Haven prosperity ──────────────────────────────────────────────────────────
+
+/// Neutral wealth trickles down: haven micro-states are prosperous, contented
+/// places — banking centres don't storm their own counting houses. Keeps the
+/// map's smallest states from revolving-door revolutions.
+fn apply_haven_prosperity(
+    state: &mut GameState,
+    havens: &std::collections::BTreeSet<FactionId>,
+) {
+    for fid in havens {
+        if let Some(f) = state.factions.get_mut(fid) {
+            if f.stability < 0.75 {
+                f.stability = (f.stability + 0.004).min(0.75);
+            }
+        }
+    }
+    for p in state.provinces.values_mut() {
+        let Some(owner) = &p.state.controller else { continue };
+        if havens.contains(owner) {
+            p.state.loyalty = (p.state.loyalty + 0.003).min(0.9);
+            p.state.grievance = (p.state.grievance - 0.002).max(0.0);
         }
     }
 }

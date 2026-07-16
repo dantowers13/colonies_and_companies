@@ -141,6 +141,29 @@ impl DiplomacyState {
         matches!(self.relation(a, b).status, RelationStatus::Allied)
     }
 
+    /// All factions currently at war with `f`, across every active war.
+    pub fn enemies_of(&self, f: &FactionId) -> std::collections::BTreeSet<FactionId> {
+        let mut out = std::collections::BTreeSet::new();
+        for war in self.wars.values() {
+            if war.attackers.contains(f) {
+                out.extend(war.defenders.iter().cloned());
+            } else if war.defenders.contains(f) {
+                out.extend(war.attackers.iter().cloned());
+            }
+        }
+        out
+    }
+
+    /// True if some third power is at war with both `a` and `b` — the
+    /// coalition condition: a shared enemy makes allies of strangers.
+    pub fn share_an_enemy(&self, a: &FactionId, b: &FactionId) -> bool {
+        let enemies_a = self.enemies_of(a);
+        if enemies_a.is_empty() {
+            return false;
+        }
+        self.enemies_of(b).iter().any(|e| enemies_a.contains(e))
+    }
+
     pub fn next_treaty_id(&mut self) -> TreatyId {
         let id = TreatyId(self.next_treaty_id);
         self.next_treaty_id += 1;

@@ -52,7 +52,15 @@ impl Decision for SeekAlliance {
             .filter(|r| partner.rivals.contains(r))
             .count() as f32;
 
-        0.3 + shared_rivals * 0.2
+        // Coalition urgency: both of us are fighting the same power right
+        // now — the strongest reason two states ever had to combine.
+        let coalition_bonus = if ctx.diplomacy.share_an_enemy(ctx.actor_id, &self.partner) {
+            0.5
+        } else {
+            0.0
+        };
+
+        0.3 + shared_rivals * 0.2 + coalition_bonus
     }
 
     fn execute(
@@ -201,6 +209,91 @@ mod tests {
         assert_eq!(decision.score(&ctx), 0.0, "should never ally with a declared rival");
     }
 
+    fn war_between(a: &str, b: &str, diplomacy: &mut DiplomacyState) {
+        use crate::model::diplomacy::{CasusBelli, War};
+        let id = diplomacy.next_war_id();
+        diplomacy.wars.insert(
+            id.clone(),
+            War {
+                id,
+                name: format!("{a} vs {b}"),
+                attackers: vec![FactionId(a.into())],
+                defenders: vec![FactionId(b.into())],
+                started_turn: 0,
+                casus_belli: CasusBelli::BalanceOfPower,
+                war_score: 0,
+            },
+        );
+    }
+
+    #[test]
+    fn shared_enemy_boosts_alliance_score() {
+        // Portugal and the Mapuche are both at war with Spain: strangers,
+        // but coalition partners.
+        let actor_id = FactionId("portugal".into());
+        let partner_id = FactionId("mapuche".into());
+        let actor = make_faction("portugal", Vec::new(), 0.7);
+        let partner = make_faction("mapuche", Vec::new(), 0.7);
+        let spain = make_faction("spain", Vec::new(), 0.7);
+        let mut factions = BTreeMap::new();
+        factions.insert(actor_id.clone(), actor.clone());
+        factions.insert(partner_id.clone(), partner);
+        factions.insert(FactionId("spain".into()), spain);
+
+        let mut diplomacy = DiplomacyState::default();
+        war_between("spain", "portugal", &mut diplomacy);
+        war_between("spain", "mapuche", &mut diplomacy);
+
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        let ctx = DecisionContext {
+            actor_id: &actor_id, actor: &actor, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
+        };
+        let decision = SeekAlliance { actor: actor_id.clone(), partner: partner_id.clone() };
+        let score = decision.score(&ctx);
+        assert!(
+            score >= 0.8,
+            "joint war against Spain should make the alliance urgent (score={score})"
+        );
+    }
+
+    #[test]
+    fn coalition_candidate_generated_despite_distance() {
+        // No provinces at all → definitely not geographic neighbours; the
+        // shared enemy alone must produce the alliance candidate.
+        let actor_id = FactionId("portugal".into());
+        let actor = make_faction("portugal", Vec::new(), 0.7);
+        let partner = make_faction("mapuche", Vec::new(), 0.7);
+        let spain = make_faction("spain", Vec::new(), 0.7);
+        let mut factions = BTreeMap::new();
+        factions.insert(actor_id.clone(), actor.clone());
+        factions.insert(FactionId("mapuche".into()), partner);
+        factions.insert(FactionId("spain".into()), spain);
+
+        let mut diplomacy = DiplomacyState::default();
+        war_between("spain", "portugal", &mut diplomacy);
+        war_between("spain", "mapuche", &mut diplomacy);
+
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        // tick chosen to pass the every-4-ticks diplomacy gate for "portugal" (len 8 % 4 == 0)
+        let ctx = DecisionContext {
+            actor_id: &actor_id, actor: &actor, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
+        };
+        let candidates = candidates(&ctx);
+        let has_mapuche_alliance = candidates
+            .iter()
+            .any(|c| c.label().contains("mapuche") && c.label().contains("alliance"));
+        assert!(
+            has_mapuche_alliance,
+            "shared enemy must allow an alliance candidate across any distance"
+        );
+    }
+
     #[test]
     fn seek_alliance_positive_when_mutual_threat() {
         let actor_id = FactionId("france".into());
@@ -238,6 +331,11 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
 
     let mut out: Vec<Box<dyn Decision>> = Vec::new();
 
+    // Haven micro-states stay out of military pacts on either side —
+    // armed neutrality is the service they sell.
+    let havens = crate::model::faction::haven_states(ctx.provinces);
+    let actor_is_haven = havens.contains(ctx.actor_id);
+
     for (fid, _faction) in ctx.factions {
         if fid == ctx.actor_id {
             continue;
@@ -248,14 +346,18 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
 
         // A mutual-defence pact is only meaningful between powers that could
         // actually come to each other's aid — land neighbours or navally
-        // connected states. (England–Portugal: shared Atlantic; Portugal–
-        // Mapuche: nothing.)
-        if crate::simulation::war::are_geographic_neighbors(
-            ctx.actor_id,
-            fid,
-            ctx.provinces,
-            ctx.adjacency,
-        ) {
+        // connected states — UNLESS both are already fighting the same enemy:
+        // a shared war makes coalition partners of strangers (Portugal and
+        // the Mapuche would gladly coordinate against a common Spain).
+        let pact_eligible = !actor_is_haven && !havens.contains(fid);
+        let reachable = pact_eligible
+            && crate::simulation::war::are_geographic_neighbors(
+                ctx.actor_id,
+                fid,
+                ctx.provinces,
+                ctx.adjacency,
+            );
+        if reachable || (pact_eligible && ctx.diplomacy.share_an_enemy(ctx.actor_id, fid)) {
             out.push(Box::new(SeekAlliance {
                 actor: ctx.actor_id.clone(),
                 partner: fid.clone(),

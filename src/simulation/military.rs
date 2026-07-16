@@ -136,15 +136,7 @@ fn first_step_towards(
 
 /// Enemies of `faction` across all active wars.
 fn enemies_of(faction: &FactionId, state: &GameState) -> BTreeSet<FactionId> {
-    let mut out = BTreeSet::new();
-    for war in state.diplomacy.wars.values() {
-        if war.attackers.contains(faction) {
-            out.extend(war.defenders.iter().cloned());
-        } else if war.defenders.contains(faction) {
-            out.extend(war.attackers.iter().cloned());
-        }
-    }
-    out
+    state.diplomacy.enemies_of(faction)
 }
 
 /// How far an army will march to invade enemy territory. Kept short so wars

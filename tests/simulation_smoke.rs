@@ -73,12 +73,12 @@ fn full_campaign_no_panic() {
     assert_eq!(state.date.year, 1710);
 }
 
-/// Province and faction counts must stay consistent (no data corruption).
+/// Provinces never disappear, and every faction reference stays valid even as
+/// factions collapse (landless states dissolve) and new ones win independence.
 #[test]
-fn province_and_faction_counts_stable() {
+fn province_and_faction_references_stay_consistent() {
     let mut state = GameState::new_campaign(data_dir(), 7).unwrap();
     let initial_provinces = state.provinces.len();
-    let initial_factions = state.factions.len();
 
     for _ in 0..40 {
         state.advance_tick().unwrap();
@@ -89,11 +89,25 @@ fn province_and_faction_counts_stable() {
         initial_provinces,
         "province count should not change (provinces only change controller, not disappear)"
     );
-    assert_eq!(
-        state.factions.len(),
-        initial_factions,
-        "faction count should not change (factions don't die yet)"
-    );
+
+    // Referential integrity: every controller, occupier, army owner, and war
+    // belligerent must be a living faction.
+    for p in state.provinces.values() {
+        if let Some(c) = &p.state.controller {
+            assert!(state.factions.contains_key(c), "province {} controlled by dead faction {}", p.id, c);
+        }
+        if let Some(o) = &p.state.occupier {
+            assert!(state.factions.contains_key(o), "province {} occupied by dead faction {}", p.id, o);
+        }
+    }
+    for a in &state.armies {
+        assert!(state.factions.contains_key(&a.owner), "army {} owned by dead faction {}", a.name, a.owner);
+    }
+    for w in state.diplomacy.wars.values() {
+        for f in w.attackers.iter().chain(w.defenders.iter()) {
+            assert!(state.factions.contains_key(f), "war {} involves dead faction {}", w.name, f);
+        }
+    }
 }
 
 /// All faction stabilities must remain in [0.0, 1.0] throughout.
