@@ -662,6 +662,187 @@ pub fn demobilise_weakest(fid: &FactionId, state: &mut GameState, result: &mut T
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::data::adjacency::SubregionAdjacency;
+    use crate::model::diplomacy::{CasusBelli, DiplomacyState, War, WarId};
+    use crate::model::province::{Climate, GovernanceType, ProvinceState, Tier};
+    use crate::model::religion::Faith;
+
+    fn make_province(id: &str, subregion: &str, controller: Option<&str>) -> Province {
+        Province {
+            id: ProvinceId(id.into()),
+            name: id.into(),
+            subregion: subregion.into(),
+            terrain: Terrain::Plains,
+            climate: Climate::Temperate,
+            resources: vec![],
+            has_coastline: false,
+            has_port: false,
+            sea_zone_access: vec![],
+            emerging_nations: vec![],
+            state: ProvinceState {
+                controller: controller.map(|c| FactionId(c.into())),
+                occupier: None,
+                governance: GovernanceType::CoreTerritory,
+                population: Tier::new(3),
+                development: Tier::new(3),
+                loyalty: 0.8,
+                grievance: 0.1,
+                enlightenment: 0.0,
+                garrison: 0,
+                fortification_level: 0,
+                dominant_faith: Faith::Catholic,
+                religious_tension: 0.0,
+            },
+        }
+    }
+
+    /// Three provinces in a chain of subregions: a — b — c.
+    fn chain_world() -> (BTreeMap<ProvinceId, Province>, SubregionAdjacency) {
+        let mut provinces = BTreeMap::new();
+        for (id, subregion, owner) in [
+            ("a", "west", Some("red")),
+            ("b", "middle", None),
+            ("c", "east", Some("blue")),
+        ] {
+            provinces.insert(ProvinceId(id.into()), make_province(id, subregion, owner));
+        }
+        let adjacency = SubregionAdjacency::from_pairs([
+            ("west".into(), "middle".into()),
+            ("middle".into(), "east".into()),
+        ]);
+        (provinces, adjacency)
+    }
+
+    #[test]
+    fn pathfinding_takes_first_step_along_chain() {
+        let (provinces, adjacency) = chain_world();
+        let graph = ProvinceGraph::build(&provinces, &adjacency);
+        let blue = FactionId("blue".into());
+        let step = first_step_towards(
+            &ProvinceId("a".into()),
+            |p| p.is_controlled_by(&blue),
+            &provinces,
+            &graph,
+            10,
+        );
+        assert_eq!(step, Some(ProvinceId("b".into())));
+    }
+
+    #[test]
+    fn pathfinding_respects_depth_limit() {
+        let (provinces, adjacency) = chain_world();
+        let graph = ProvinceGraph::build(&provinces, &adjacency);
+        let blue = FactionId("blue".into());
+        let step = first_step_towards(
+            &ProvinceId("a".into()),
+            |p| p.is_controlled_by(&blue),
+            &provinces,
+            &graph,
+            1, // c is 2 steps away
+        );
+        assert_eq!(step, None, "target beyond max_depth must be unreachable");
+    }
+
+    #[test]
+    fn sea_zone_access_bridges_provinces() {
+        let mut provinces = BTreeMap::new();
+        let mut island = make_province("island", "isolated", Some("blue"));
+        island.sea_zone_access = vec![crate::model::sea_zone::SeaZoneId("channel".into())];
+        let mut mainland = make_province("mainland", "elsewhere", Some("red"));
+        mainland.sea_zone_access = vec![crate::model::sea_zone::SeaZoneId("channel".into())];
+        provinces.insert(island.id.clone(), island);
+        provinces.insert(mainland.id.clone(), mainland);
+
+        let graph = ProvinceGraph::build(&provinces, &SubregionAdjacency::default());
+        let blue = FactionId("blue".into());
+        let step = first_step_towards(
+            &ProvinceId("mainland".into()),
+            |p| p.is_controlled_by(&blue),
+            &provinces,
+            &graph,
+            3,
+        );
+        assert_eq!(step, Some(ProvinceId("island".into())));
+    }
+
+    fn one_war(attacker: &str, defender: &str) -> DiplomacyState {
+        let mut diplomacy = DiplomacyState::default();
+        let id = diplomacy.next_war_id();
+        diplomacy.wars.insert(
+            id.clone(),
+            War {
+                id,
+                name: "Test War".into(),
+                attackers: vec![FactionId(attacker.into())],
+                defenders: vec![FactionId(defender.into())],
+                started_turn: 0,
+                casus_belli: CasusBelli::BalanceOfPower,
+                war_score: 0,
+            },
+        );
+        diplomacy
+    }
+
+    #[test]
+    fn war_score_moves_towards_winner() {
+        let red = FactionId("red".into());
+        let blue = FactionId("blue".into());
+
+        // Attacker (red) wins → score rises
+        let mut diplomacy = one_war("red", "blue");
+        adjust_war_score(&red, &blue, 10, &mut diplomacy);
+        assert_eq!(diplomacy.wars[&WarId(0)].war_score, 10);
+
+        // Defender (blue) wins → score falls
+        adjust_war_score(&blue, &red, 25, &mut diplomacy);
+        assert_eq!(diplomacy.wars[&WarId(0)].war_score, -15);
+    }
+
+    #[test]
+    fn war_score_ignores_unrelated_factions() {
+        let mut diplomacy = one_war("red", "blue");
+        adjust_war_score(
+            &FactionId("green".into()),
+            &FactionId("blue".into()),
+            10,
+            &mut diplomacy,
+        );
+        assert_eq!(diplomacy.wars[&WarId(0)].war_score, 0);
+    }
+
+    #[test]
+    fn peace_clears_occupations_both_ways() {
+        let (mut provinces, _) = chain_world();
+        let red = FactionId("red".into());
+        let blue = FactionId("blue".into());
+        // Blue occupies red's province and vice versa
+        provinces.get_mut(&ProvinceId("a".into())).unwrap().state.occupier = Some(blue.clone());
+        provinces.get_mut(&ProvinceId("c".into())).unwrap().state.occupier = Some(red.clone());
+
+        clear_occupations_between(&red, &blue, &mut provinces);
+
+        assert!(provinces[&ProvinceId("a".into())].state.occupier.is_none());
+        assert!(provinces[&ProvinceId("c".into())].state.occupier.is_none());
+    }
+
+    #[test]
+    fn third_party_occupation_survives_others_peace() {
+        let (mut provinces, _) = chain_world();
+        let green = FactionId("green".into());
+        provinces.get_mut(&ProvinceId("a".into())).unwrap().state.occupier = Some(green.clone());
+
+        clear_occupations_between(
+            &FactionId("red".into()),
+            &FactionId("blue".into()),
+            &mut provinces,
+        );
+
+        assert_eq!(
+            provinces[&ProvinceId("a".into())].state.occupier,
+            Some(green),
+            "green's occupation is not party to the red–blue peace"
+        );
+    }
 
     #[test]
     fn standard_composition_is_mostly_infantry() {
