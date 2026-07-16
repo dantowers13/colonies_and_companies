@@ -71,6 +71,7 @@ impl Decision for SueForPeace {
             &self.war_id,
             &mut state.diplomacy,
             &mut state.provinces,
+            state.date.absolute_tick(),
             &mut result.log,
         );
     }
@@ -265,6 +266,7 @@ pub fn candidates(ctx: &DecisionContext, rng: &mut SmallRng) -> Vec<Box<dyn Deci
         ctx.diplomacy,
         ctx.provinces,
         ctx.adjacency,
+        ctx.tick,
         rng,
     ) {
         out.push(Box::new(DeclareWar { attacker: atk, defender: def, motivation }));

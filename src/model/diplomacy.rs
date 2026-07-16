@@ -113,6 +113,10 @@ pub struct DiplomacyState {
     pub relations: BTreeMap<(FactionId, FactionId), Relation>,
     pub treaties: BTreeMap<TreatyId, Treaty>,
     pub wars: BTreeMap<WarId, War>,
+    /// Post-war truces: sorted faction pair → tick the truce expires.
+    /// No new war may be declared between the pair before then.
+    #[serde(default)]
+    pub truces: BTreeMap<(FactionId, FactionId), u32>,
     pub active_congress: Option<Congress>,
     next_treaty_id: u32,
     next_war_id: u32,
@@ -162,6 +166,30 @@ impl DiplomacyState {
             return false;
         }
         self.enemies_of(b).iter().any(|e| enemies_a.contains(e))
+    }
+
+    /// Record a truce between two factions lasting until `expires_tick`.
+    pub fn set_truce(&mut self, a: &FactionId, b: &FactionId, expires_tick: u32) {
+        let entry = self.truces.entry(Self::relation_key(a, b)).or_insert(0);
+        *entry = (*entry).max(expires_tick);
+    }
+
+    /// True if a truce between the two factions is still in force at `tick`.
+    pub fn under_truce(&self, a: &FactionId, b: &FactionId, tick: u32) -> bool {
+        self.truces
+            .get(&Self::relation_key(a, b))
+            .map_or(false, |&expires| tick < expires)
+    }
+
+    /// All factions formally allied to `f`.
+    pub fn allies_of(&self, f: &FactionId) -> Vec<FactionId> {
+        self.relations
+            .iter()
+            .filter(|((a, b), rel)| {
+                rel.status == RelationStatus::Allied && (a == f || b == f)
+            })
+            .map(|((a, b), _)| if a == f { b.clone() } else { a.clone() })
+            .collect()
     }
 
     pub fn next_treaty_id(&mut self) -> TreatyId {

@@ -15,6 +15,11 @@ pub struct WarMotivation {
     pub reason: &'static str,
 }
 
+/// Length of the truce imposed between belligerents when a war ends:
+/// 40 seasonal ticks = 10 years. Stops rivals from re-declaring the moment
+/// the ink dries and grinding a weaker power down war after war.
+pub const TRUCE_TICKS: u32 = 40;
+
 // ── War declaration ───────────────────────────────────────────────────────────
 
 /// Consider whether `attacker` should declare war on any faction this tick.
@@ -25,6 +30,7 @@ pub fn consider_declaring_war(
     diplomacy: &DiplomacyState,
     provinces: &BTreeMap<crate::model::province::ProvinceId, Province>,
     adjacency: &SubregionAdjacency,
+    current_tick: u32,
     rng: &mut SmallRng,
 ) -> Option<(FactionId, FactionId, WarMotivation)> {
     let attacker = factions.get(attacker_id)?;
@@ -60,6 +66,7 @@ pub fn consider_declaring_war(
             || havens.contains(target_id)
             || diplomacy.are_at_war(attacker_id, target_id)
             || diplomacy.are_allied(attacker_id, target_id)
+            || diplomacy.under_truce(attacker_id, target_id, current_tick)
         {
             continue;
         }
@@ -104,6 +111,7 @@ pub fn end_war_status_quo(
     war_id: &WarId,
     diplomacy: &mut DiplomacyState,
     provinces: &mut BTreeMap<ProvinceId, Province>,
+    current_tick: u32,
     log: &mut Vec<String>,
 ) {
     if let Some(war) = diplomacy.wars.remove(war_id) {
@@ -118,6 +126,7 @@ pub fn end_war_status_quo(
                 rel.status = RelationStatus::HostileNeutral;
                 rel.opinion = -20;
                 crate::simulation::military::clear_occupations_between(a, d, provinces);
+                diplomacy.set_truce(a, d, current_tick + TRUCE_TICKS);
             }
         }
         log.push(format!("  [PEACE] {} ends — status quo (AI sue for peace).", war.name));
@@ -246,26 +255,43 @@ pub fn declare_war(
         attacker_name, defender_name, motivation.reason
     ));
 
+    // Defensive allies honour their treaties — unless they are also allied
+    // to the attacker (conflicted loyalties keep them neutral).
+    let mut defenders = vec![defender_id.clone()];
+    for ally in diplomacy.allies_of(&defender_id) {
+        if ally == attacker_id || diplomacy.are_allied(&ally, &attacker_id) {
+            continue;
+        }
+        let ally_name = factions.get(&ally).map(|f| f.name.as_str()).unwrap_or("?");
+        log.push(format!(
+            "      {} honours its alliance with {} and joins the war.",
+            ally_name, defender_name
+        ));
+        defenders.push(ally);
+    }
+
     let war_id = diplomacy.next_war_id();
     let war = War {
         id: war_id.clone(),
         name: format!("{} vs. {} War", attacker_name, defender_name),
         attackers: vec![attacker_id.clone()],
-        defenders: vec![defender_id.clone()],
+        defenders,
         started_turn: current_tick,
         casus_belli: motivation.casus_belli,
         war_score: 0,
     };
 
-    // Update bilateral relation
-    let key = if attacker_id <= defender_id {
-        (attacker_id.clone(), defender_id.clone())
-    } else {
-        (defender_id.clone(), attacker_id.clone())
-    };
-    let rel = diplomacy.relations.entry(key).or_default();
-    rel.status = RelationStatus::AtWar;
-    rel.opinion -= 50;
+    // Update bilateral relations between the attacker and every defender
+    for def in &war.defenders {
+        let key = if attacker_id <= *def {
+            (attacker_id.clone(), def.clone())
+        } else {
+            (def.clone(), attacker_id.clone())
+        };
+        let rel = diplomacy.relations.entry(key).or_default();
+        rel.status = RelationStatus::AtWar;
+        rel.opinion -= 50;
+    }
 
     diplomacy.wars.insert(war_id, war);
 }
@@ -363,36 +389,36 @@ pub fn tick_wars(
             let defenders = war.defenders.clone();
             let score = war.war_score;
 
+            // Territory changes hands only between the principal belligerents —
+            // allies who joined to honour a treaty neither gain nor lose land.
             if attacker_wins {
                 // How many provinces to transfer: 1 normally, 2 if dominant
                 let transfers = if score >= 90 { 2 } else { 1 };
-                // Decisive victories (≥85) can take the loser's capital if they
-                // have no other reachable provinces to offer
-                let decisive = score >= 85;
-                for attacker_id in &attackers {
-                    for defender_id in &defenders {
-                        transfer_provinces(
-                            attacker_id, defender_id, transfers, decisive,
-                            provinces, adjacency, factions, log,
-                        );
-                    }
+                if let (Some(attacker_id), Some(defender_id)) =
+                    (attackers.first(), defenders.first())
+                {
+                    transfer_provinces(
+                        attacker_id, defender_id, transfers,
+                        provinces, adjacency, factions, log,
+                    );
                 }
             } else if defender_wins {
                 // Defender may recover a concession on crushing victory
                 if score <= -85 {
-                    for defender_id in &defenders {
-                        for attacker_id in &attackers {
-                            transfer_provinces(
-                                defender_id, attacker_id, 1, false,
-                                provinces, adjacency, factions, log,
-                            );
-                        }
+                    if let (Some(defender_id), Some(attacker_id)) =
+                        (defenders.first(), attackers.first())
+                    {
+                        transfer_provinces(
+                            defender_id, attacker_id, 1,
+                            provinces, adjacency, factions, log,
+                        );
                     }
                 }
             }
             // Exhaustion peace: status quo — no transfer
 
-            // Normalise relations and lift military occupations
+            // Normalise relations, lift occupations, and impose a truce:
+            // ten years must pass before these powers may fight again.
             for a in &attackers {
                 for d in &defenders {
                     let key = if a <= d { (a.clone(), d.clone()) } else { (d.clone(), a.clone()) };
@@ -400,6 +426,7 @@ pub fn tick_wars(
                     rel.status = RelationStatus::HostileNeutral;
                     rel.opinion = -30;
                     crate::simulation::military::clear_occupations_between(a, d, provinces);
+                    diplomacy.set_truce(a, d, current_tick + TRUCE_TICKS);
                 }
             }
 
@@ -408,19 +435,304 @@ pub fn tick_wars(
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::faction::{DomesticFactions, GovernmentType as Gov};
+    use crate::model::province::{Climate, ProvinceState, Terrain, Tier};
+    use crate::model::religion::Faith;
+    use rand::SeedableRng;
+
+    fn faction(id: &str, capital: &str) -> Faction {
+        Faction {
+            id: FactionId(id.into()),
+            name: id.into(),
+            adjective: id.into(),
+            government_type: Gov::AbsoluteMonarchy,
+            capital: ProvinceId(capital.into()),
+            treasury: 1000.0,
+            debt: 0.0,
+            stability: 0.7,
+            prestige: 0.5,
+            domestic_factions: DomesticFactions::default(),
+            trade_policies: BTreeMap::new(),
+            manpower: 5000,
+            naval_manpower: 0,
+            is_bankrupt: false,
+            bankruptcy_ticks: 0,
+            reputation: 0.5,
+            aggression: 0.5,
+            primary_faith: Faith::Catholic,
+            rivals: Vec::new(),
+        }
+    }
+
+    fn province(id: &str, subregion: &str, controller: &str) -> Province {
+        Province {
+            id: ProvinceId(id.into()),
+            name: id.into(),
+            subregion: subregion.into(),
+            terrain: Terrain::Plains,
+            climate: Climate::Temperate,
+            resources: vec![],
+            has_coastline: false,
+            has_port: false,
+            sea_zone_access: vec![],
+            emerging_nations: vec![],
+            state: ProvinceState {
+                controller: Some(FactionId(controller.into())),
+                occupier: None,
+                governance: GovernanceType::CoreTerritory,
+                population: Tier::new(3),
+                development: Tier::new(3),
+                loyalty: 0.8,
+                grievance: 0.1,
+                enlightenment: 0.0,
+                garrison: 0,
+                fortification_level: 0,
+                dominant_faith: Faith::Catholic,
+                religious_tension: 0.0,
+            },
+        }
+    }
+
+    /// End a war (score pinned at attacker victory) and return the world after.
+    fn run_victorious_peace(
+        provinces: &mut BTreeMap<ProvinceId, Province>,
+        factions: &mut BTreeMap<FactionId, Faction>,
+        adjacency: &SubregionAdjacency,
+    ) -> Vec<String> {
+        let mut diplomacy = DiplomacyState::default();
+        let war_id = diplomacy.next_war_id();
+        diplomacy.wars.insert(
+            war_id.clone(),
+            War {
+                id: war_id,
+                name: "Test War".into(),
+                attackers: vec![FactionId("winner".into())],
+                defenders: vec![FactionId("loser".into())],
+                started_turn: 0,
+                casus_belli: CasusBelli::BalanceOfPower,
+                war_score: 95,
+            },
+        );
+        let mut log = Vec::new();
+        let mut rng = rand::rngs::SmallRng::seed_from_u64(1);
+        tick_wars(&mut diplomacy, factions, provinces, &[], adjacency, &mut log, &mut rng, 10);
+        log
+    }
+
+    #[test]
+    fn capital_never_falls_while_other_land_is_reachable() {
+        let adjacency = SubregionAdjacency::from_pairs([("W".into(), "L".into())]);
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("w1".into()), province("w1", "W", "winner"));
+        provinces.insert(ProvinceId("cap".into()), province("cap", "L", "loser"));
+        provinces.insert(ProvinceId("border".into()), province("border", "L", "loser"));
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("winner".into()), faction("winner", "w1"));
+        factions.insert(FactionId("loser".into()), faction("loser", "cap"));
+
+        run_victorious_peace(&mut provinces, &mut factions, &adjacency);
+
+        assert!(
+            provinces[&ProvinceId("cap".into())].is_controlled_by(&FactionId("loser".into())),
+            "capital must not transfer while the loser holds other provinces"
+        );
+        assert!(
+            provinces[&ProvinceId("border".into())].is_controlled_by(&FactionId("winner".into())),
+            "the reachable border province is what changes hands"
+        );
+    }
+
+    #[test]
+    fn unreachable_hinterland_means_indemnity_not_decapitation() {
+        // Loser's capital borders the winner; its other province is beyond
+        // reach (no adjacency). The winner must settle for reparations.
+        let adjacency = SubregionAdjacency::from_pairs([("W".into(), "L".into())]);
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("w1".into()), province("w1", "W", "winner"));
+        provinces.insert(ProvinceId("cap".into()), province("cap", "L", "loser"));
+        provinces.insert(ProvinceId("far".into()), province("far", "FAR", "loser"));
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("winner".into()), faction("winner", "w1"));
+        factions.insert(FactionId("loser".into()), faction("loser", "cap"));
+
+        // Make the capital the only reachable province: 'far' shares no
+        // border with anything.
+        let log = run_victorious_peace(&mut provinces, &mut factions, &adjacency);
+
+        assert!(
+            provinces[&ProvinceId("cap".into())].is_controlled_by(&FactionId("loser".into())),
+            "capital survives — the hinterland exists even if unreachable"
+        );
+        assert!(
+            factions[&FactionId("winner".into())].treasury > 1000.0,
+            "winner takes an indemnity instead"
+        );
+        assert!(
+            log.iter().any(|l| l.contains("INDEMNITY")),
+            "indemnity should be logged: {log:?}"
+        );
+    }
+
+    #[test]
+    fn war_end_imposes_truce() {
+        let adjacency = SubregionAdjacency::from_pairs([("W".into(), "L".into())]);
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("w1".into()), province("w1", "W", "winner"));
+        provinces.insert(ProvinceId("cap".into()), province("cap", "L", "loser"));
+        provinces.insert(ProvinceId("border".into()), province("border", "L", "loser"));
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("winner".into()), faction("winner", "w1"));
+        factions.insert(FactionId("loser".into()), faction("loser", "cap"));
+
+        let mut diplomacy = DiplomacyState::default();
+        let war_id = diplomacy.next_war_id();
+        diplomacy.wars.insert(
+            war_id.clone(),
+            War {
+                id: war_id,
+                name: "Test War".into(),
+                attackers: vec![FactionId("winner".into())],
+                defenders: vec![FactionId("loser".into())],
+                started_turn: 0,
+                casus_belli: CasusBelli::BalanceOfPower,
+                war_score: 95,
+            },
+        );
+        let mut log = Vec::new();
+        let mut rng = rand::rngs::SmallRng::seed_from_u64(1);
+        tick_wars(&mut diplomacy, &mut factions, &mut provinces, &[], &adjacency, &mut log, &mut rng, 10);
+
+        let w = FactionId("winner".into());
+        let l = FactionId("loser".into());
+        assert!(diplomacy.wars.is_empty(), "war should have ended");
+        assert!(diplomacy.under_truce(&w, &l, 11), "truce in force just after peace");
+        assert!(diplomacy.under_truce(&l, &w, 10 + TRUCE_TICKS - 1), "symmetric, lasts full term");
+        assert!(!diplomacy.under_truce(&w, &l, 10 + TRUCE_TICKS), "truce expires on schedule");
+    }
+
+    #[test]
+    fn defensive_ally_joins_the_war() {
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("bully".into()), faction("bully", "b1"));
+        factions.insert(FactionId("victim".into()), faction("victim", "v1"));
+        factions.insert(FactionId("friend".into()), faction("friend", "f1"));
+
+        let mut diplomacy = DiplomacyState::default();
+        // victim ↔ friend alliance
+        let key = (FactionId("friend".into()), FactionId("victim".into()));
+        diplomacy.relations.insert(
+            key,
+            crate::model::diplomacy::Relation {
+                opinion: 60,
+                status: RelationStatus::Allied,
+                active_treaties: Vec::new(),
+            },
+        );
+
+        let mut log = Vec::new();
+        declare_war(
+            FactionId("bully".into()),
+            FactionId("victim".into()),
+            WarMotivation { casus_belli: CasusBelli::BalanceOfPower, reason: "test" },
+            &mut diplomacy,
+            &factions,
+            &mut log,
+            0,
+        );
+
+        let war = diplomacy.wars.values().next().expect("war exists");
+        assert!(
+            war.defenders.contains(&FactionId("friend".into())),
+            "ally must honour the defensive pact: {:?}",
+            war.defenders
+        );
+        assert!(
+            diplomacy.are_at_war(&FactionId("bully".into()), &FactionId("friend".into())),
+            "ally and aggressor are now at war"
+        );
+    }
+
+    #[test]
+    fn conflicted_ally_stays_neutral() {
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("bully".into()), faction("bully", "b1"));
+        factions.insert(FactionId("victim".into()), faction("victim", "v1"));
+        factions.insert(FactionId("torn".into()), faction("torn", "t1"));
+
+        let mut diplomacy = DiplomacyState::default();
+        for pair in [("torn", "victim"), ("bully", "torn")] {
+            let key = if pair.0 <= pair.1 {
+                (FactionId(pair.0.into()), FactionId(pair.1.into()))
+            } else {
+                (FactionId(pair.1.into()), FactionId(pair.0.into()))
+            };
+            diplomacy.relations.insert(
+                key,
+                crate::model::diplomacy::Relation {
+                    opinion: 60,
+                    status: RelationStatus::Allied,
+                    active_treaties: Vec::new(),
+                },
+            );
+        }
+
+        let mut log = Vec::new();
+        declare_war(
+            FactionId("bully".into()),
+            FactionId("victim".into()),
+            WarMotivation { casus_belli: CasusBelli::BalanceOfPower, reason: "test" },
+            &mut diplomacy,
+            &factions,
+            &mut log,
+            0,
+        );
+
+        let war = diplomacy.wars.values().next().expect("war exists");
+        assert!(
+            !war.defenders.contains(&FactionId("torn".into())),
+            "an ally of both sides sits the war out"
+        );
+    }
+
+    #[test]
+    fn last_province_capital_falls_to_total_conquest() {
+        let adjacency = SubregionAdjacency::from_pairs([("W".into(), "L".into())]);
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("w1".into()), province("w1", "W", "winner"));
+        provinces.insert(ProvinceId("cap".into()), province("cap", "L", "loser"));
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("winner".into()), faction("winner", "w1"));
+        factions.insert(FactionId("loser".into()), faction("loser", "cap"));
+
+        run_victorious_peace(&mut provinces, &mut factions, &adjacency);
+
+        assert!(
+            provinces[&ProvinceId("cap".into())].is_controlled_by(&FactionId("winner".into())),
+            "a capital that is the loser's last province falls — total conquest"
+        );
+    }
+}
+
 // ── Territory transfer ────────────────────────────────────────────────────────
 
 /// Transfer up to `count` provinces from `loser` to `winner`.
 /// Priority: non-core (colonies/trading posts) → vassal → core territory.
 /// Conquered core territory becomes a crown colony for the winner.
+///
+/// The loser's capital never transfers while they hold anything else —
+/// no single war decapitates an empire (the Ottomans annexing Muscovy in
+/// one peace deal, say). Only when the capital is all that remains can it
+/// fall, which is total conquest.
 fn transfer_provinces(
     winner_id: &FactionId,
     loser_id: &FactionId,
     count: usize,
-    decisive: bool,
     provinces: &mut BTreeMap<ProvinceId, Province>,
     adjacency: &SubregionAdjacency,
-    factions: &BTreeMap<FactionId, Faction>,
+    factions: &mut BTreeMap<FactionId, Faction>,
     log: &mut Vec<String>,
 ) {
     // Collect winner's provinces for adjacency check
@@ -450,16 +762,42 @@ fn transfer_provinces(
     let mut candidates: Vec<(ProvinceId, (u8, u8))> = provinces
         .iter()
         .filter(|(_, p)| p.is_controlled_by(loser_id))
-        .filter(|(pid, _)| {
-            // On a decisive victory we may take the capital; otherwise skip it
-            if decisive { true } else { loser_capital.as_ref() != Some(pid) }
-        })
+        .filter(|(pid, _)| loser_capital.as_ref() != Some(pid))
         .filter(|(_, p)| is_reachable(p))
         .map(|(id, p)| (id.clone(), transfer_key(p)))
         .collect();
 
-    // If no non-capital provinces are available, fall back to taking the capital
+    // No non-capital province is reachable. The capital itself falls only in
+    // total conquest — when it is the loser's last province. If the loser
+    // still holds territory the winner can't reach (Russia beyond the Urals),
+    // the winner settles for a war indemnity instead.
     if candidates.is_empty() {
+        let loser_holds_other_land = provinces
+            .values()
+            .any(|p| p.is_controlled_by(loser_id) && Some(&p.id) != loser_capital.as_ref());
+
+        if loser_holds_other_land {
+            let indemnity = factions
+                .get(loser_id)
+                .map(|f| (f.treasury * 0.2).max(0.0))
+                .unwrap_or(0.0);
+            if indemnity > 0.0 {
+                if let Some(loser) = factions.get_mut(loser_id) {
+                    loser.treasury -= indemnity;
+                }
+                if let Some(winner) = factions.get_mut(winner_id) {
+                    winner.treasury += indemnity;
+                }
+                let winner_name = factions.get(winner_id).map(|f| f.name.as_str()).unwrap_or("?");
+                let loser_name = factions.get(loser_id).map(|f| f.name.as_str()).unwrap_or("?");
+                log.push(format!(
+                    "  [INDEMNITY] {} exacts {:.0}g in reparations from {} (no annexable territory in reach).",
+                    winner_name, indemnity, loser_name
+                ));
+            }
+            return;
+        }
+
         if let Some(ref cap_id) = loser_capital {
             if let Some(cap_prov) = provinces.get(cap_id) {
                 if is_reachable(cap_prov) {
