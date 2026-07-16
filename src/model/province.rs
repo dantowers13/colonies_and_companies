@@ -128,6 +128,10 @@ pub enum TransformationType {
 pub struct ProvinceState {
     /// Currently controlling faction (None = frontier / contested).
     pub controller: Option<FactionId>,
+    /// Wartime military occupier, if an enemy army holds the province.
+    /// Cleared at peace: the province is either transferred or restored.
+    #[serde(default)]
+    pub occupier: Option<FactionId>,
     pub governance: GovernanceType,
     /// Population scale 1–5.
     pub population: Tier,
@@ -186,6 +190,7 @@ mod tests {
             emerging_nations: vec![],
             state: ProvinceState {
                 controller: None,
+                occupier: None,
                 governance: GovernanceType::CoreTerritory,
                 population: Tier::new(3),
                 development: Tier::new(3),

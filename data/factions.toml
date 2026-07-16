@@ -1,7 +1,7 @@
 [[factions]]
 id = "aboriginal_eastern"
 name = "Aboriginal nations"
-adjective = "Aboriginalan"
+adjective = "Aboriginal"
 government_type = "indigenous_chiefdom"
 capital = "eora_eastern_nations"
 treasury = 740.0
@@ -16,7 +16,7 @@ rivals = []
 [[factions]]
 id = "aboriginal_western"
 name = "Aboriginal nations"
-adjective = "Aboriginalan"
+adjective = "Aboriginal"
 government_type = "indigenous_chiefdom"
 capital = "yolngu_western_nations"
 treasury = 620.0
@@ -31,7 +31,7 @@ rivals = []
 [[factions]]
 id = "aceh"
 name = "Sultanate of Aceh"
-adjective = "Acehan"
+adjective = "Acehnese"
 government_type = "absolute_monarchy"
 capital = "aceh"
 treasury = 740.0
@@ -46,7 +46,7 @@ rivals = []
 [[factions]]
 id = "algiers"
 name = "Regency of Algiers"
-adjective = "Algiersan"
+adjective = "Algerine"
 government_type = "absolute_monarchy"
 capital = "algiers"
 treasury = 740.0
@@ -61,7 +61,7 @@ rivals = []
 [[factions]]
 id = "allada"
 name = "Kingdom of Allada"
-adjective = "Alladan"
+adjective = "Allada"
 government_type = "absolute_monarchy"
 capital = "aja_coast"
 treasury = 740.0
@@ -76,7 +76,7 @@ rivals = []
 [[factions]]
 id = "andorra"
 name = "Co-Principality of Andorra"
-adjective = "Co-Principalityan"
+adjective = "Andorran"
 government_type = "absolute_monarchy"
 capital = "andorra"
 treasury = 620.0
@@ -91,7 +91,7 @@ rivals = []
 [[factions]]
 id = "ayutthaya"
 name = "Kingdom of Ayutthaya"
-adjective = "Ayutthayan"
+adjective = "Siamese"
 government_type = "absolute_monarchy"
 capital = "ayutthaya_siam"
 treasury = 860.0
@@ -106,7 +106,7 @@ rivals = []
 [[factions]]
 id = "banten"
 name = "Sultanate of Banten"
-adjective = "Bantenan"
+adjective = "Bantenese"
 government_type = "absolute_monarchy"
 capital = "banten"
 treasury = 740.0
@@ -136,7 +136,7 @@ rivals = []
 [[factions]]
 id = "benin"
 name = "Kingdom of Benin"
-adjective = "Beninan"
+adjective = "Benin"
 government_type = "absolute_monarchy"
 capital = "benin"
 treasury = 980.0
@@ -151,7 +151,7 @@ rivals = []
 [[factions]]
 id = "bonny"
 name = "Kingdom of Bonny"
-adjective = "Bonnyan"
+adjective = "Bonny"
 government_type = "absolute_monarchy"
 capital = "niger_delta"
 treasury = 740.0
@@ -166,7 +166,7 @@ rivals = []
 [[factions]]
 id = "bornu"
 name = "Bornu Empire"
-adjective = "Bornuan"
+adjective = "Bornu"
 government_type = "absolute_monarchy"
 capital = "bornu"
 treasury = 740.0
@@ -196,7 +196,7 @@ rivals = []
 [[factions]]
 id = "bunyoro"
 name = "Kingdom of Bunyoro"
-adjective = "Bunyoroan"
+adjective = "Bunyoro"
 government_type = "absolute_monarchy"
 capital = "great_lakes"
 treasury = 860.0
@@ -211,7 +211,7 @@ rivals = []
 [[factions]]
 id = "calicut"
 name = "Zamorin of Calicut"
-adjective = "Zamorinan"
+adjective = "Calicut"
 government_type = "indigenous_chiefdom"
 capital = "malabar_coast"
 treasury = 860.0
@@ -241,7 +241,7 @@ rivals = []
 [[factions]]
 id = "cayor"
 name = "Kingdom of Cayor"
-adjective = "Cayoran"
+adjective = "Cayor"
 government_type = "absolute_monarchy"
 capital = "senegambia"
 treasury = 740.0
@@ -256,7 +256,7 @@ rivals = []
 [[factions]]
 id = "cherokee"
 name = "Cherokee Nation"
-adjective = "Cherokeean"
+adjective = "Cherokee"
 government_type = "indigenous_chiefdom"
 capital = "cherokee_s_appalachia"
 treasury = 860.0
@@ -271,7 +271,7 @@ rivals = []
 [[factions]]
 id = "cochinchina"
 name = "Nguyễn Lords"
-adjective = "Nguyễnan"
+adjective = "Cochinchinese"
 government_type = "absolute_monarchy"
 capital = "ang_trong_cochinchina"
 treasury = 740.0
@@ -286,7 +286,7 @@ rivals = []
 [[factions]]
 id = "cologne"
 name = "Archbishopric of Cologne"
-adjective = "Colognean"
+adjective = "Cologne"
 government_type = "theocratic_state"
 capital = "rhineland"
 treasury = 860.0
@@ -301,7 +301,7 @@ rivals = []
 [[factions]]
 id = "comanche"
 name = "Comanche Nation"
-adjective = "Comanchean"
+adjective = "Comanche"
 government_type = "indigenous_chiefdom"
 capital = "comancheria"
 treasury = 620.0
@@ -316,7 +316,7 @@ rivals = []
 [[factions]]
 id = "courland"
 name = "Duchy of Courland"
-adjective = "Courlandan"
+adjective = "Courland"
 government_type = "absolute_monarchy"
 capital = "courland"
 treasury = 740.0
@@ -331,7 +331,7 @@ rivals = ["poland", "russia"]
 [[factions]]
 id = "creek"
 name = "Creek Confederacy"
-adjective = "Creekan"
+adjective = "Creek"
 government_type = "tribal_confederacy"
 capital = "creek_confederacy"
 treasury = 860.0
@@ -346,7 +346,7 @@ rivals = ["cherokee"]
 [[factions]]
 id = "crimean_khanate"
 name = "Crimean Khanate"
-adjective = "Crimeanan"
+adjective = "Crimean"
 government_type = "absolute_monarchy"
 capital = "crimea"
 treasury = 740.0
@@ -361,7 +361,7 @@ rivals = ["russia"]
 [[factions]]
 id = "denkyira"
 name = "Kingdom of Denkyira"
-adjective = "Denkyiran"
+adjective = "Denkyira"
 government_type = "absolute_monarchy"
 capital = "akan_coast"
 treasury = 980.0
@@ -376,7 +376,7 @@ rivals = []
 [[factions]]
 id = "denmark"
 name = "Kingdom of Denmark-Norway"
-adjective = "Denmark-Norwayan"
+adjective = "Danish"
 government_type = "absolute_monarchy"
 capital = "denmark"
 treasury = 1580.0
@@ -391,7 +391,7 @@ rivals = ["sweden"]
 [[factions]]
 id = "dzungar"
 name = "Dzungar Khanate"
-adjective = "Dzungaran"
+adjective = "Dzungar"
 government_type = "tribal_confederacy"
 capital = "dzungaria"
 treasury = 620.0
@@ -406,7 +406,7 @@ rivals = []
 [[factions]]
 id = "england"
 name = "Kingdom of England"
-adjective = "Englandan"
+adjective = "English"
 government_type = "absolute_monarchy"
 capital = "london_southeast_england"
 treasury = 5180.0
@@ -421,7 +421,7 @@ rivals = ["france", "netherlands", "spain"]
 [[factions]]
 id = "ethiopia"
 name = "Ethiopian Empire"
-adjective = "Ethiopianan"
+adjective = "Ethiopian"
 government_type = "theocratic_state"
 capital = "ethiopia"
 treasury = 980.0
@@ -436,7 +436,7 @@ rivals = []
 [[factions]]
 id = "fiji"
 name = "Various Fijian chiefdoms"
-adjective = "Variousan"
+adjective = "Fijian"
 government_type = "indigenous_chiefdom"
 capital = "fiji"
 treasury = 740.0
@@ -451,7 +451,7 @@ rivals = []
 [[factions]]
 id = "france"
 name = "Kingdom of France"
-adjective = "Francean"
+adjective = "French"
 government_type = "absolute_monarchy"
 capital = "ile_de_france"
 treasury = 8060.0
@@ -466,7 +466,7 @@ rivals = ["england", "habsburg", "netherlands"]
 [[factions]]
 id = "genoa"
 name = "Republic of Genoa"
-adjective = "Genoan"
+adjective = "Genoese"
 government_type = "merchant_republic"
 capital = "republic_of_genoa"
 treasury = 980.0
@@ -481,7 +481,7 @@ rivals = ["venice"]
 [[factions]]
 id = "golconda"
 name = "Kingdom of Golconda"
-adjective = "Golcondan"
+adjective = "Golconda"
 government_type = "absolute_monarchy"
 capital = "golconda_hyderabad"
 treasury = 980.0
@@ -496,7 +496,7 @@ rivals = []
 [[factions]]
 id = "gowa"
 name = "Sultanate of Gowa"
-adjective = "Gowan"
+adjective = "Gowa"
 government_type = "absolute_monarchy"
 capital = "makassar_sulawesi"
 treasury = 740.0
@@ -511,7 +511,7 @@ rivals = []
 [[factions]]
 id = "habsburg"
 name = "Habsburg Monarchy"
-adjective = "Habsburgan"
+adjective = "Habsburg"
 government_type = "absolute_monarchy"
 capital = "austria"
 treasury = 3500.0
@@ -526,7 +526,7 @@ rivals = ["france", "ottoman", "prussia"]
 [[factions]]
 id = "hanover"
 name = "Electorate of Hanover"
-adjective = "Hanoveran"
+adjective = "Hanoverian"
 government_type = "absolute_monarchy"
 capital = "hanover"
 treasury = 860.0
@@ -541,7 +541,7 @@ rivals = []
 [[factions]]
 id = "harar"
 name = "Emirate of Harar"
-adjective = "Hararan"
+adjective = "Harari"
 government_type = "absolute_monarchy"
 capital = "horn_of_africa"
 treasury = 620.0
@@ -556,7 +556,7 @@ rivals = []
 [[factions]]
 id = "haudenosaunee"
 name = "Haudenosaunee Confederacy"
-adjective = "Haudenosauneean"
+adjective = "Haudenosaunee"
 government_type = "tribal_confederacy"
 capital = "haudenosaunee_confederacy"
 treasury = 860.0
@@ -571,7 +571,7 @@ rivals = []
 [[factions]]
 id = "hawaii"
 name = "Hawaiian Ali'i"
-adjective = "Hawaiianan"
+adjective = "Hawaiian"
 government_type = "indigenous_chiefdom"
 capital = "hawai_i"
 treasury = 860.0
@@ -586,7 +586,7 @@ rivals = []
 [[factions]]
 id = "hesse_kassel"
 name = "Landgraviate of Hesse-Kassel"
-adjective = "Landgraviatean"
+adjective = "Hessian"
 government_type = "absolute_monarchy"
 capital = "hesse"
 treasury = 740.0
@@ -601,7 +601,7 @@ rivals = []
 [[factions]]
 id = "hudsons_bay_company"
 name = "Hudson's Bay Company"
-adjective = "Hudson'san"
+adjective = "Hudson's Bay"
 government_type = "charter_company"
 capital = "hudson_bay_territory"
 treasury = 620.0
@@ -616,7 +616,7 @@ rivals = []
 [[factions]]
 id = "johor"
 name = "Sultanate of Johor"
-adjective = "Johoran"
+adjective = "Johor"
 government_type = "absolute_monarchy"
 capital = "johor_malay_peninsula"
 treasury = 740.0
@@ -631,7 +631,7 @@ rivals = []
 [[factions]]
 id = "joseon"
 name = "Joseon Dynasty"
-adjective = "Joseonan"
+adjective = "Korean"
 government_type = "absolute_monarchy"
 capital = "korea"
 treasury = 860.0
@@ -646,7 +646,7 @@ rivals = []
 [[factions]]
 id = "kalmyk"
 name = "Kalmyk Khanate"
-adjective = "Kalmykan"
+adjective = "Kalmyk"
 government_type = "absolute_monarchy"
 capital = "kalmyk_steppe"
 treasury = 620.0
@@ -676,7 +676,7 @@ rivals = []
 [[factions]]
 id = "kano"
 name = "Emirate of Kano"
-adjective = "Kanoan"
+adjective = "Kano"
 government_type = "absolute_monarchy"
 capital = "hausaland"
 treasury = 980.0
@@ -691,7 +691,7 @@ rivals = []
 [[factions]]
 id = "kartli"
 name = "Kingdom of Kartli"
-adjective = "Kartlian"
+adjective = "Georgian"
 government_type = "absolute_monarchy"
 capital = "georgia"
 treasury = 740.0
@@ -706,7 +706,7 @@ rivals = []
 [[factions]]
 id = "kazakh_great"
 name = "Kazakh Khanate — Great Zhüz"
-adjective = "Kazakhan"
+adjective = "Kazakh"
 government_type = "tribal_confederacy"
 capital = "kazakh_great_horde"
 treasury = 620.0
@@ -721,7 +721,7 @@ rivals = []
 [[factions]]
 id = "kazakh_lesser"
 name = "Kazakh Khanate — Lesser Zhüz"
-adjective = "Kazakhan"
+adjective = "Kazakh"
 government_type = "tribal_confederacy"
 capital = "kazakh_lesser_horde"
 treasury = 620.0
@@ -736,7 +736,7 @@ rivals = []
 [[factions]]
 id = "kazakh_middle"
 name = "Kazakh Khanate — Middle Zhüz"
-adjective = "Kazakhan"
+adjective = "Kazakh"
 government_type = "tribal_confederacy"
 capital = "kazakh_middle_horde"
 treasury = 620.0
@@ -766,7 +766,7 @@ rivals = []
 [[factions]]
 id = "kilwa"
 name = "Sultanate of Kilwa"
-adjective = "Kilwan"
+adjective = "Kilwa"
 government_type = "absolute_monarchy"
 capital = "kilwa_southern_swahili"
 treasury = 740.0
@@ -781,7 +781,7 @@ rivals = []
 [[factions]]
 id = "knights_of_st_john"
 name = "Knights of St John"
-adjective = "Knightsan"
+adjective = "Maltese"
 government_type = "theocratic_state"
 capital = "malta"
 treasury = 860.0
@@ -796,7 +796,7 @@ rivals = []
 [[factions]]
 id = "kongo"
 name = "Kingdom of Kongo"
-adjective = "Kongoan"
+adjective = "Kongolese"
 government_type = "absolute_monarchy"
 capital = "kongo"
 treasury = 740.0
@@ -811,7 +811,7 @@ rivals = []
 [[factions]]
 id = "lan_na"
 name = "Kingdom of Lan Na"
-adjective = "Lanan"
+adjective = "Lan Na"
 government_type = "absolute_monarchy"
 capital = "lan_na"
 treasury = 740.0
@@ -826,7 +826,7 @@ rivals = []
 [[factions]]
 id = "lan_xang"
 name = "Kingdom of Lan Xang"
-adjective = "Lanan"
+adjective = "Lao"
 government_type = "absolute_monarchy"
 capital = "lan_xang_laos"
 treasury = 620.0
@@ -841,7 +841,7 @@ rivals = []
 [[factions]]
 id = "liege"
 name = "Prince-Bishopric of Liège"
-adjective = "Prince-Bishoprican"
+adjective = "Liège"
 government_type = "theocratic_state"
 capital = "liege"
 treasury = 860.0
@@ -856,7 +856,7 @@ rivals = []
 [[factions]]
 id = "loango"
 name = "Kingdom of Loango"
-adjective = "Loangoan"
+adjective = "Loango"
 government_type = "absolute_monarchy"
 capital = "loango_coast"
 treasury = 740.0
@@ -871,7 +871,7 @@ rivals = []
 [[factions]]
 id = "lorraine"
 name = "Duchy of Lorraine"
-adjective = "Lorrainean"
+adjective = "Lorraine"
 government_type = "absolute_monarchy"
 capital = "lorraine"
 treasury = 860.0
@@ -886,7 +886,7 @@ rivals = []
 [[factions]]
 id = "lunda"
 name = "Lunda Empire"
-adjective = "Lundan"
+adjective = "Lunda"
 government_type = "absolute_monarchy"
 capital = "luba_lunda"
 treasury = 740.0
@@ -901,7 +901,7 @@ rivals = []
 [[factions]]
 id = "madurai"
 name = "Madurai Nayak Kingdom"
-adjective = "Maduraian"
+adjective = "Madurai"
 government_type = "absolute_monarchy"
 capital = "madurai_deep_south"
 treasury = 860.0
@@ -916,7 +916,7 @@ rivals = []
 [[factions]]
 id = "maori"
 name = "Māori iwi"
-adjective = "Māorian"
+adjective = "Māori"
 government_type = "indigenous_chiefdom"
 capital = "aotearoa_new_zealand"
 treasury = 860.0
@@ -931,7 +931,7 @@ rivals = []
 [[factions]]
 id = "mapuche"
 name = "Mapuche Nation"
-adjective = "Mapuchean"
+adjective = "Mapuche"
 government_type = "tribal_confederacy"
 capital = "mapuche_araucania"
 treasury = 860.0
@@ -946,7 +946,7 @@ rivals = ["spain"]
 [[factions]]
 id = "maratha"
 name = "Maratha Empire"
-adjective = "Marathan"
+adjective = "Maratha"
 government_type = "absolute_monarchy"
 capital = "maratha_homeland"
 treasury = 860.0
@@ -961,7 +961,7 @@ rivals = ["mughal"]
 [[factions]]
 id = "mataram"
 name = "Sultanate of Mataram"
-adjective = "Mataraman"
+adjective = "Javanese"
 government_type = "absolute_monarchy"
 capital = "mataram_java_interior"
 treasury = 860.0
@@ -976,7 +976,7 @@ rivals = []
 [[factions]]
 id = "mecklenburg"
 name = "Duchy of Mecklenburg"
-adjective = "Mecklenburgan"
+adjective = "Mecklenburg"
 government_type = "absolute_monarchy"
 capital = "mecklenburg"
 treasury = 740.0
@@ -991,7 +991,7 @@ rivals = []
 [[factions]]
 id = "micronesia"
 name = "Various Micronesian chiefdoms"
-adjective = "Variousan"
+adjective = "Micronesian"
 government_type = "indigenous_chiefdom"
 capital = "caroline_marshall_islands"
 treasury = 740.0
@@ -1006,7 +1006,7 @@ rivals = []
 [[factions]]
 id = "modena_parma"
 name = "Duchies of Modena & Parma"
-adjective = "Duchiesan"
+adjective = "Modenese"
 government_type = "absolute_monarchy"
 capital = "emilia"
 treasury = 860.0
@@ -1036,7 +1036,7 @@ rivals = []
 [[factions]]
 id = "monaco"
 name = "Principality of Monaco"
-adjective = "Monacoan"
+adjective = "Monégasque"
 government_type = "absolute_monarchy"
 capital = "monaco"
 treasury = 620.0
@@ -1051,7 +1051,7 @@ rivals = []
 [[factions]]
 id = "mongolia"
 name = "Khalkha Mongols"
-adjective = "Khalkhan"
+adjective = "Mongol"
 government_type = "tribal_confederacy"
 capital = "mongolia"
 treasury = 620.0
@@ -1066,7 +1066,7 @@ rivals = []
 [[factions]]
 id = "morocco"
 name = "Sultanate of Morocco"
-adjective = "Moroccoan"
+adjective = "Moroccan"
 government_type = "absolute_monarchy"
 capital = "morocco"
 treasury = 980.0
@@ -1081,7 +1081,7 @@ rivals = ["spain", "portugal"]
 [[factions]]
 id = "mount_lebanon"
 name = "Emirate of Mount Lebanon"
-adjective = "Mountan"
+adjective = "Lebanese"
 government_type = "absolute_monarchy"
 capital = "lebanon"
 treasury = 740.0
@@ -1096,7 +1096,7 @@ rivals = []
 [[factions]]
 id = "mughal"
 name = "Mughal Empire"
-adjective = "Mughalan"
+adjective = "Mughal"
 government_type = "absolute_monarchy"
 capital = "delhi_upper_doab"
 treasury = 4700.0
@@ -1126,7 +1126,7 @@ rivals = []
 [[factions]]
 id = "netherlands"
 name = "Dutch Republic"
-adjective = "Dutchan"
+adjective = "Dutch"
 government_type = "merchant_republic"
 capital = "holland"
 treasury = 1460.0
@@ -1141,7 +1141,7 @@ rivals = ["england", "spain", "france"]
 [[factions]]
 id = "oman"
 name = "Imamate of Oman"
-adjective = "Omanan"
+adjective = "Omani"
 government_type = "absolute_monarchy"
 capital = "swahili_coast"
 treasury = 1220.0
@@ -1156,7 +1156,7 @@ rivals = ["portugal", "mughal"]
 [[factions]]
 id = "ottoman"
 name = "Ottoman Empire"
-adjective = "Ottomanan"
+adjective = "Ottoman"
 government_type = "theocratic_state"
 capital = "rumelia_thrace"
 treasury = 5900.0
@@ -1171,7 +1171,7 @@ rivals = ["habsburg", "safavid", "russia"]
 [[factions]]
 id = "oyo"
 name = "Oyo Empire"
-adjective = "Oyoan"
+adjective = "Oyo"
 government_type = "absolute_monarchy"
 capital = "oyo"
 treasury = 980.0
@@ -1186,7 +1186,7 @@ rivals = []
 [[factions]]
 id = "palatinate"
 name = "Electorate of the Palatinate"
-adjective = "Palatinatean"
+adjective = "Palatine"
 government_type = "absolute_monarchy"
 capital = "palatinate"
 treasury = 860.0
@@ -1201,7 +1201,7 @@ rivals = []
 [[factions]]
 id = "papal_states"
 name = "Papal States"
-adjective = "Papalan"
+adjective = "Papal"
 government_type = "theocratic_state"
 capital = "papal_states"
 treasury = 860.0
@@ -1216,7 +1216,7 @@ rivals = []
 [[factions]]
 id = "pawnee"
 name = "Pawnee Confederacy"
-adjective = "Pawneean"
+adjective = "Pawnee"
 government_type = "tribal_confederacy"
 capital = "great_plains_nations"
 treasury = 620.0
@@ -1231,7 +1231,7 @@ rivals = []
 [[factions]]
 id = "pirate_republic"
 name = "Brethren of the Coast"
-adjective = "Brethrenan"
+adjective = "Pirate"
 government_type = "pirate_haven"
 capital = "tortuga"
 treasury = 740.0
@@ -1246,7 +1246,7 @@ rivals = ["spain", "england"]
 [[factions]]
 id = "poland"
 name = "Polish-Lithuanian Commonwealth"
-adjective = "Polish-Lithuanianan"
+adjective = "Polish"
 government_type = "absolute_monarchy"
 capital = "greater_poland"
 treasury = 2420.0
@@ -1261,7 +1261,7 @@ rivals = ["russia", "sweden", "ottoman"]
 [[factions]]
 id = "portugal"
 name = "Kingdom of Portugal"
-adjective = "Portugalan"
+adjective = "Portuguese"
 government_type = "absolute_monarchy"
 capital = "portugal"
 treasury = 2180.0
@@ -1276,7 +1276,7 @@ rivals = ["spain"]
 [[factions]]
 id = "prussia"
 name = "Brandenburg-Prussia"
-adjective = "Brandenburg-Prussian"
+adjective = "Prussian"
 government_type = "absolute_monarchy"
 capital = "brandenburg"
 treasury = 1100.0
@@ -1291,7 +1291,7 @@ rivals = ["habsburg", "france", "sweden"]
 [[factions]]
 id = "pueblo"
 name = "Pueblo Nations"
-adjective = "Puebloan"
+adjective = "Pueblo"
 government_type = "indigenous_chiefdom"
 capital = "spanish_new_mexico"
 treasury = 620.0
@@ -1306,7 +1306,7 @@ rivals = []
 [[factions]]
 id = "qing"
 name = "Qing Empire"
-adjective = "Qingan"
+adjective = "Qing"
 government_type = "absolute_monarchy"
 capital = "zhili_northern_china"
 treasury = 4580.0
@@ -1336,7 +1336,7 @@ rivals = []
 [[factions]]
 id = "rajputs"
 name = "Rajput kingdoms"
-adjective = "Rajputan"
+adjective = "Rajput"
 government_type = "absolute_monarchy"
 capital = "rajputana"
 treasury = 860.0
@@ -1351,7 +1351,7 @@ rivals = []
 [[factions]]
 id = "rozvi"
 name = "Rozvi Empire"
-adjective = "Rozvian"
+adjective = "Rozvi"
 government_type = "absolute_monarchy"
 capital = "mutapa_zimbabwe"
 treasury = 740.0
@@ -1381,7 +1381,7 @@ rivals = ["ottoman", "sweden", "poland"]
 [[factions]]
 id = "safavid"
 name = "Safavid Empire"
-adjective = "Safavidan"
+adjective = "Persian"
 government_type = "theocratic_state"
 capital = "isfahan_central_persia"
 treasury = 2780.0
@@ -1396,7 +1396,7 @@ rivals = ["ottoman", "mughal"]
 [[factions]]
 id = "sakalava"
 name = "Sakalava Kingdom"
-adjective = "Sakalavan"
+adjective = "Sakalava"
 government_type = "absolute_monarchy"
 capital = "madagascar"
 treasury = 740.0
@@ -1411,7 +1411,7 @@ rivals = []
 [[factions]]
 id = "samoa"
 name = "Samoan paramount chiefs"
-adjective = "Samoanan"
+adjective = "Samoan"
 government_type = "absolute_monarchy"
 capital = "samoa"
 treasury = 740.0
@@ -1426,7 +1426,7 @@ rivals = []
 [[factions]]
 id = "san_marino"
 name = "Republic of San Marino"
-adjective = "Sanan"
+adjective = "Sammarinese"
 government_type = "merchant_republic"
 capital = "san_marino"
 treasury = 620.0
@@ -1441,7 +1441,7 @@ rivals = []
 [[factions]]
 id = "savoy"
 name = "Duchy of Savoy"
-adjective = "Savoyan"
+adjective = "Savoyard"
 government_type = "absolute_monarchy"
 capital = "duchy_of_savoy_piedmont"
 treasury = 860.0
@@ -1456,7 +1456,7 @@ rivals = ["france"]
 [[factions]]
 id = "saxony"
 name = "Electorate of Saxony"
-adjective = "Saxonyan"
+adjective = "Saxon"
 government_type = "absolute_monarchy"
 capital = "saxony"
 treasury = 980.0
@@ -1471,7 +1471,7 @@ rivals = []
 [[factions]]
 id = "scotland"
 name = "Kingdom of Scotland"
-adjective = "Scotlandan"
+adjective = "Scottish"
 government_type = "absolute_monarchy"
 capital = "lowland_scotland"
 treasury = 980.0
@@ -1486,7 +1486,7 @@ rivals = ["england"]
 [[factions]]
 id = "segou"
 name = "Kingdom of Ségou"
-adjective = "Ségouan"
+adjective = "Bambara"
 government_type = "absolute_monarchy"
 capital = "middle_niger_bambara"
 treasury = 740.0
@@ -1501,7 +1501,7 @@ rivals = []
 [[factions]]
 id = "spain"
 name = "Kingdom of Spain"
-adjective = "Spainan"
+adjective = "Spanish"
 government_type = "absolute_monarchy"
 capital = "duchy_of_milan"
 treasury = 10340.0
@@ -1516,7 +1516,7 @@ rivals = ["england", "france", "netherlands", "portugal"]
 [[factions]]
 id = "sulu"
 name = "Sultanate of Sulu"
-adjective = "Suluan"
+adjective = "Sulu"
 government_type = "absolute_monarchy"
 capital = "sulu_mindanao"
 treasury = 620.0
@@ -1531,7 +1531,7 @@ rivals = []
 [[factions]]
 id = "susu"
 name = "Susu Kingdom"
-adjective = "Susuan"
+adjective = "Susu"
 government_type = "absolute_monarchy"
 capital = "futa_jallon_upper_guinea"
 treasury = 740.0
@@ -1546,7 +1546,7 @@ rivals = []
 [[factions]]
 id = "sweden"
 name = "Kingdom of Sweden"
-adjective = "Swedenan"
+adjective = "Swedish"
 government_type = "absolute_monarchy"
 capital = "sweden"
 treasury = 2180.0
@@ -1561,7 +1561,7 @@ rivals = ["russia", "denmark", "poland"]
 [[factions]]
 id = "switzerland"
 name = "Swiss Confederation"
-adjective = "Swissan"
+adjective = "Swiss"
 government_type = "tribal_confederacy"
 capital = "swiss_confederation"
 treasury = 860.0
@@ -1591,7 +1591,7 @@ rivals = []
 [[factions]]
 id = "tlingit"
 name = "Tlingit Nation"
-adjective = "Tlingitan"
+adjective = "Tlingit"
 government_type = "indigenous_chiefdom"
 capital = "pacific_northwest_nations"
 treasury = 860.0
@@ -1606,7 +1606,7 @@ rivals = []
 [[factions]]
 id = "tokugawa"
 name = "Tokugawa Shogunate"
-adjective = "Tokugawan"
+adjective = "Japanese"
 government_type = "military_junta"
 capital = "eastern_japan_kanto"
 treasury = 1820.0
@@ -1621,7 +1621,7 @@ rivals = []
 [[factions]]
 id = "tonga"
 name = "Tu'i Kanokupolu"
-adjective = "Tu'ian"
+adjective = "Tongan"
 government_type = "absolute_monarchy"
 capital = "tonga"
 treasury = 860.0
@@ -1636,7 +1636,7 @@ rivals = []
 [[factions]]
 id = "tonkin"
 name = "Lê Dynasty / Trịnh Lords"
-adjective = "Lêan"
+adjective = "Tonkinese"
 government_type = "absolute_monarchy"
 capital = "ang_ngoai_tonkin"
 treasury = 860.0
@@ -1651,7 +1651,7 @@ rivals = []
 [[factions]]
 id = "toungoo"
 name = "Toungoo Dynasty"
-adjective = "Toungooan"
+adjective = "Burmese"
 government_type = "absolute_monarchy"
 capital = "toungoo_burma"
 treasury = 860.0
@@ -1681,7 +1681,7 @@ rivals = []
 [[factions]]
 id = "tripoli"
 name = "Regency of Tripoli"
-adjective = "Tripolian"
+adjective = "Tripolitan"
 government_type = "absolute_monarchy"
 capital = "tripoli"
 treasury = 620.0
@@ -1696,7 +1696,7 @@ rivals = []
 [[factions]]
 id = "tunis"
 name = "Regency of Tunis"
-adjective = "Tunisan"
+adjective = "Tunisian"
 government_type = "absolute_monarchy"
 capital = "tunis"
 treasury = 740.0
@@ -1711,7 +1711,7 @@ rivals = []
 [[factions]]
 id = "tupi"
 name = "Tupí Confederations"
-adjective = "Tupían"
+adjective = "Tupi"
 government_type = "tribal_confederacy"
 capital = "amazon_basin_peoples"
 treasury = 620.0
@@ -1726,7 +1726,7 @@ rivals = []
 [[factions]]
 id = "tuscany"
 name = "Grand Duchy of Tuscany"
-adjective = "Tuscanyan"
+adjective = "Tuscan"
 government_type = "absolute_monarchy"
 capital = "grand_duchy_of_tuscany"
 treasury = 980.0
@@ -1741,7 +1741,7 @@ rivals = []
 [[factions]]
 id = "venice"
 name = "Republic of Venice"
-adjective = "Venicean"
+adjective = "Venetian"
 government_type = "merchant_republic"
 capital = "republic_of_venice"
 treasury = 980.0
@@ -1756,7 +1756,7 @@ rivals = ["ottoman", "genoa"]
 [[factions]]
 id = "voc"
 name = "Dutch Republic"
-adjective = "Dutchan"
+adjective = "VOC"
 government_type = "charter_company"
 capital = "java_dutch_voc"
 treasury = 1340.0
@@ -1786,7 +1786,7 @@ rivals = []
 [[factions]]
 id = "wic"
 name = "Dutch Republic"
-adjective = "Dutchan"
+adjective = "WIC"
 government_type = "merchant_republic"
 capital = "dutch_antilles"
 treasury = 860.0
@@ -1801,7 +1801,7 @@ rivals = []
 [[factions]]
 id = "wurttemberg"
 name = "Duchy of Württemberg"
-adjective = "Württembergan"
+adjective = "Württemberg"
 government_type = "absolute_monarchy"
 capital = "wurttemberg"
 treasury = 860.0
@@ -1816,7 +1816,7 @@ rivals = []
 [[factions]]
 id = "wurzburg"
 name = "Bishopric of Würzburg"
-adjective = "Würzburgan"
+adjective = "Würzburg"
 government_type = "theocratic_state"
 capital = "franconia"
 treasury = 860.0
@@ -1831,7 +1831,7 @@ rivals = []
 [[factions]]
 id = "zaidi_imamate"
 name = "Zaidi Imamate"
-adjective = "Zaidian"
+adjective = "Zaidi"
 government_type = "theocratic_state"
 capital = "yemen"
 treasury = 740.0

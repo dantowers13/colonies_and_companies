@@ -1,0 +1,687 @@
+//! Physical military simulation: army movement, battles, sieges, occupation.
+//!
+//! Armies move one step per tick along the province graph (same subregion,
+//! land-adjacent subregion, or shared sea zone — an abstracted amphibious hop).
+//! When armies of warring factions meet in a province a battle is resolved and
+//! the result feeds the war score. An unopposed army in enemy territory storms
+//! or besieges the province and establishes a military occupation, which
+//! drives war score in `war::tick_wars` and territory transfer at the peace.
+
+use crate::model::faction::FactionId;
+use crate::model::military::{Army, BattleStance, Regiment, UnitType};
+use crate::model::province::{Province, ProvinceId, Terrain};
+use crate::simulation::turn::TickResult;
+use crate::GameState;
+use rand::rngs::SmallRng;
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
+
+// ── Main tick ─────────────────────────────────────────────────────────────────
+
+pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) {
+    let graph = ProvinceGraph::build(&state.provinces, &state.adjacency);
+    regenerate_manpower(state);
+    let moved = move_armies(state, &graph, result);
+    resolve_battles(state, &graph, result, rng);
+    resolve_occupations(state, &moved, result);
+    // Clean up destroyed armies
+    state.armies.retain(|a| a.regiments.iter().any(|r| r.strength > 0.05));
+}
+
+// ── Manpower ──────────────────────────────────────────────────────────────────
+
+/// Slowly regenerate faction manpower toward a cap derived from the population
+/// of controlled, non-occupied provinces.
+fn regenerate_manpower(state: &mut GameState) {
+    let mut caps: BTreeMap<FactionId, u32> = BTreeMap::new();
+    for p in state.provinces.values() {
+        if let Some(owner) = &p.state.controller {
+            if p.state.occupier.is_some() {
+                continue; // occupied provinces yield no recruits
+            }
+            *caps.entry(owner.clone()).or_insert(0) += p.state.population.as_f32() as u32 * 300;
+        }
+    }
+    for (fid, faction) in state.factions.iter_mut() {
+        let cap = caps.get(fid).copied().unwrap_or(0);
+        if faction.manpower < cap {
+            faction.manpower = (faction.manpower + (cap / 50).max(10)).min(cap);
+        }
+    }
+}
+
+// ── Movement ──────────────────────────────────────────────────────────────────
+
+/// Precomputed province movement graph, rebuilt once per tick.
+/// Provinces are one step apart if they share a subregion, sit in land-adjacent
+/// subregions, or share a sea zone (abstract amphibious transport).
+pub struct ProvinceGraph {
+    edges: BTreeMap<ProvinceId, Vec<ProvinceId>>,
+}
+
+impl ProvinceGraph {
+    pub fn build(
+        provinces: &BTreeMap<ProvinceId, Province>,
+        adjacency: &crate::data::adjacency::SubregionAdjacency,
+    ) -> Self {
+        let mut edges: BTreeMap<ProvinceId, Vec<ProvinceId>> = BTreeMap::new();
+        let all: Vec<&Province> = provinces.values().collect();
+        for from in &all {
+            let list: Vec<ProvinceId> = all
+                .iter()
+                .filter(|p| {
+                    p.id != from.id
+                        && (p.subregion == from.subregion
+                            || adjacency.are_adjacent(&from.subregion, &p.subregion)
+                            || from
+                                .sea_zone_access
+                                .iter()
+                                .any(|z| p.sea_zone_access.contains(z)))
+                })
+                .map(|p| p.id.clone())
+                .collect();
+            edges.insert(from.id.clone(), list);
+        }
+        ProvinceGraph { edges }
+    }
+
+    fn neighbours(&self, id: &ProvinceId) -> &[ProvinceId] {
+        self.edges.get(id).map(|v| v.as_slice()).unwrap_or(&[])
+    }
+}
+
+/// BFS from `start` to the nearest province satisfying `target`.
+/// Returns the first step of the path, or None if unreachable within `max_depth`.
+fn first_step_towards(
+    start: &ProvinceId,
+    target: impl Fn(&Province) -> bool,
+    provinces: &BTreeMap<ProvinceId, Province>,
+    graph: &ProvinceGraph,
+    max_depth: u32,
+) -> Option<ProvinceId> {
+    let start_prov = provinces.get(start)?;
+    if target(start_prov) {
+        return None; // already there
+    }
+
+    let mut visited: BTreeSet<&ProvinceId> = BTreeSet::new();
+    visited.insert(start);
+    // Queue holds (province, first_step_taken, depth)
+    let mut queue: VecDeque<(&ProvinceId, ProvinceId, u32)> = VecDeque::new();
+
+    for n in graph.neighbours(start) {
+        if visited.insert(n) {
+            queue.push_back((n, n.clone(), 1));
+        }
+    }
+
+    while let Some((current, first, depth)) = queue.pop_front() {
+        let prov = match provinces.get(current) {
+            Some(p) => p,
+            None => continue,
+        };
+        if target(prov) {
+            return Some(first);
+        }
+        if depth >= max_depth {
+            continue;
+        }
+        for n in graph.neighbours(current) {
+            if visited.insert(n) {
+                queue.push_back((n, first.clone(), depth + 1));
+            }
+        }
+    }
+    None
+}
+
+/// Enemies of `faction` across all active wars.
+fn enemies_of(faction: &FactionId, state: &GameState) -> BTreeSet<FactionId> {
+    let mut out = BTreeSet::new();
+    for war in state.diplomacy.wars.values() {
+        if war.attackers.contains(faction) {
+            out.extend(war.defenders.iter().cloned());
+        } else if war.defenders.contains(faction) {
+            out.extend(war.attackers.iter().cloned());
+        }
+    }
+    out
+}
+
+/// How far an army will march to invade enemy territory. Kept short so wars
+/// stay in their theatre — no Ottoman columns marching to Kamchatka.
+const OFFENSIVE_REACH: u32 = 5;
+/// Armies will go further to defend their own realm than to invade.
+const DEFENSIVE_REACH: u32 = 10;
+
+/// Move all armies one march. Returns the ids of armies that moved this tick —
+/// they cannot storm a province the same season they arrive in it.
+fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickResult) -> BTreeSet<u32> {
+    // Which factions have armies where (for interception targeting).
+    let mut presence: BTreeMap<ProvinceId, BTreeSet<FactionId>> = BTreeMap::new();
+    for army in &state.armies {
+        presence
+            .entry(army.location.clone())
+            .or_default()
+            .insert(army.owner.clone());
+    }
+
+    let moves: Vec<(usize, ProvinceId)> = state
+        .armies
+        .iter()
+        .enumerate()
+        .filter_map(|(i, army)| {
+            let enemies = enemies_of(&army.owner, state);
+            let here = state.provinces.get(&army.location)?;
+            let owner = army.owner.clone();
+
+            // Pinned: an enemy army in the same province must be fought,
+            // not marched away from.
+            if presence
+                .get(&army.location)
+                .map_or(false, |who| who.iter().any(|f| enemies.contains(f)))
+            {
+                return None;
+            }
+
+            if !enemies.is_empty() {
+                let threatened = |p: &Province| {
+                    p.is_controlled_by(&owner)
+                        && (p.state.occupier.as_ref().map_or(false, |o| enemies.contains(o))
+                            || presence
+                                .get(&p.id)
+                                .map_or(false, |who| who.iter().any(|f| enemies.contains(f))))
+                };
+
+                // Hold position where there is fighting to be done: enemy land
+                // to subdue, or home ground under threat.
+                let in_enemy_land = here
+                    .state
+                    .controller
+                    .as_ref()
+                    .map_or(false, |c| enemies.contains(c));
+                let already_occupying = here.state.occupier.as_ref() == Some(&owner);
+                if (in_enemy_land && !already_occupying) || threatened(here) {
+                    return None;
+                }
+
+                // Priority 1: defend the realm — march on invaders at home.
+                // Interior lines: a second step if the first didn't arrive,
+                // so defenders can actually run invaders down.
+                if let Some(step) = first_step_towards(
+                    &army.location,
+                    threatened,
+                    &state.provinces,
+                    graph,
+                    DEFENSIVE_REACH,
+                ) {
+                    let arrived = state.provinces.get(&step).map_or(false, |p| threatened(p));
+                    if !arrived {
+                        if let Some(step2) = first_step_towards(
+                            &step,
+                            threatened,
+                            &state.provinces,
+                            graph,
+                            DEFENSIVE_REACH,
+                        ) {
+                            return Some((i, step2));
+                        }
+                    }
+                    return Some((i, step));
+                }
+
+                // Priority 2: carry the war to the enemy, but only in theatre.
+                let step = first_step_towards(
+                    &army.location,
+                    |p| {
+                        p.state.controller.as_ref().map_or(false, |c| enemies.contains(c))
+                            && p.state.occupier.as_ref() != Some(&owner)
+                    },
+                    &state.provinces,
+                    graph,
+                    OFFENSIVE_REACH,
+                )?;
+                Some((i, step))
+            } else {
+                // At peace: head home if stranded abroad.
+                if here.is_controlled_by(&owner) {
+                    return None;
+                }
+                let step = first_step_towards(
+                    &army.location,
+                    |p| p.is_controlled_by(&owner),
+                    &state.provinces,
+                    graph,
+                    DEFENSIVE_REACH,
+                )?;
+                Some((i, step))
+            }
+        })
+        .collect();
+
+    let mut moved = BTreeSet::new();
+    for (i, dest) in moves {
+        if let Some(army) = state.armies.get_mut(i) {
+            army.location = dest;
+            army.is_besieging = false;
+            moved.insert(army.id);
+        }
+    }
+    let _ = result;
+    moved
+}
+
+// ── Battles ───────────────────────────────────────────────────────────────────
+
+fn terrain_defence_modifier(terrain: Terrain, fort_level: u8, defender_controls: bool) -> f32 {
+    let base = match terrain {
+        Terrain::Mountains => 1.3,
+        Terrain::Hills | Terrain::Forest | Terrain::Jungle | Terrain::Swamp => 1.15,
+        _ => 1.0,
+    };
+    let fort = if defender_controls { fort_level as f32 * 0.1 } else { 0.0 };
+    base + fort
+}
+
+fn resolve_battles(
+    state: &mut GameState,
+    graph: &ProvinceGraph,
+    result: &mut TickResult,
+    rng: &mut SmallRng,
+) {
+    // Group army indices by province.
+    let mut by_province: BTreeMap<ProvinceId, Vec<usize>> = BTreeMap::new();
+    for (i, army) in state.armies.iter().enumerate() {
+        by_province.entry(army.location.clone()).or_default().push(i);
+    }
+
+    for (pid, indices) in by_province {
+        if indices.len() < 2 {
+            continue;
+        }
+        // Find the first pair of armies whose owners are at war (one battle
+        // per province per tick keeps things simple and bounded).
+        let pair = {
+            let mut found = None;
+            'outer: for (a_pos, &a) in indices.iter().enumerate() {
+                for &b in &indices[a_pos + 1..] {
+                    let (oa, ob) = (&state.armies[a].owner, &state.armies[b].owner);
+                    if oa != ob && state.diplomacy.are_at_war(oa, ob) {
+                        found = Some((a, b));
+                        break 'outer;
+                    }
+                }
+            }
+            found
+        };
+        let Some((a, b)) = pair else { continue };
+
+        // The controller's army defends; otherwise the earlier-raised army
+        // (lower index) is treated as the one caught in place.
+        let controller = state.provinces.get(&pid).and_then(|p| p.state.controller.clone());
+        let (att_i, def_i) = if controller.as_ref() == Some(&state.armies[b].owner) {
+            (a, b)
+        } else if controller.as_ref() == Some(&state.armies[a].owner) {
+            (b, a)
+        } else {
+            (b, a)
+        };
+
+        let (terrain, fort) = state
+            .provinces
+            .get(&pid)
+            .map(|p| (p.terrain, p.state.fortification_level))
+            .unwrap_or((Terrain::Plains, 0));
+        let defender_controls = controller.as_ref() == Some(&state.armies[def_i].owner);
+        let terrain_mod = terrain_defence_modifier(terrain, fort, defender_controls);
+
+        let attacker_stance = if state.armies[att_i].total_power() > state.armies[def_i].total_power() {
+            BattleStance::AggressiveAssault
+        } else {
+            BattleStance::Cautious
+        };
+
+        let location_name = state
+            .provinces
+            .get(&pid)
+            .map(|p| p.name.as_str())
+            .unwrap_or(pid.0.as_str());
+        let battle = super::combat::resolve_battle(
+            &state.armies[att_i],
+            &state.armies[def_i],
+            attacker_stance,
+            BattleStance::Defensive,
+            terrain_mod,
+            location_name,
+            rng,
+        );
+
+        result.log(format!("  [BATTLE] {}", battle.narrative));
+
+        // Apply casualties and morale shifts.
+        for (idx, casualties, won) in [
+            (att_i, battle.attacker_casualties, battle.attacker_won),
+            (def_i, battle.defender_casualties, !battle.attacker_won),
+        ] {
+            let army = &mut state.armies[idx];
+            for r in army.regiments.iter_mut() {
+                r.strength = (r.strength - casualties).max(0.0);
+                r.morale = (r.morale + if won { 0.1 } else { -0.2 }).clamp(0.05, 1.0);
+            }
+            army.regiments.retain(|r| r.strength > 0.05);
+        }
+
+        // War score: decisiveness scales with loser casualties (0.2–0.5 → 6–15).
+        let loser_casualties = if battle.attacker_won {
+            battle.defender_casualties
+        } else {
+            battle.attacker_casualties
+        };
+        let magnitude = (loser_casualties * 30.0) as i32;
+        let (winner, loser) = if battle.attacker_won {
+            (state.armies[att_i].owner.clone(), state.armies[def_i].owner.clone())
+        } else {
+            (state.armies[def_i].owner.clone(), state.armies[att_i].owner.clone())
+        };
+        adjust_war_score(&winner, &loser, magnitude, &mut state.diplomacy);
+
+        // Loser retreats toward friendly territory.
+        let loser_i = if battle.attacker_won { def_i } else { att_i };
+        let loser_owner = state.armies[loser_i].owner.clone();
+        if let Some(step) = first_step_towards(
+            &pid,
+            |p| p.is_controlled_by(&loser_owner),
+            &state.provinces,
+            graph,
+            6,
+        ) {
+            if let Some(army) = state.armies.get_mut(loser_i) {
+                army.location = step;
+                army.is_besieging = false;
+            }
+        }
+    }
+}
+
+/// Shift the war score of the war between `winner` and `loser` by `magnitude`
+/// in the winner's favour (positive = attacker side winning).
+pub fn adjust_war_score(
+    winner: &FactionId,
+    loser: &FactionId,
+    magnitude: i32,
+    diplomacy: &mut crate::model::diplomacy::DiplomacyState,
+) {
+    for war in diplomacy.wars.values_mut() {
+        let winner_attacks = war.attackers.contains(winner) && war.defenders.contains(loser);
+        let winner_defends = war.defenders.contains(winner) && war.attackers.contains(loser);
+        if winner_attacks {
+            war.war_score = (war.war_score + magnitude).clamp(-100, 100);
+        } else if winner_defends {
+            war.war_score = (war.war_score - magnitude).clamp(-100, 100);
+        }
+    }
+}
+
+// ── Sieges & occupation ───────────────────────────────────────────────────────
+
+fn resolve_occupations(state: &mut GameState, moved: &BTreeSet<u32>, result: &mut TickResult) {
+    // Which factions have an army in each province (post-battle survivors)?
+    // Armies that marched this tick are still deploying — they can hold ground
+    // and fight, but cannot storm or besiege until next season.
+    let mut army_power: BTreeMap<(ProvinceId, FactionId), f32> = BTreeMap::new();
+    for army in &state.armies {
+        if moved.contains(&army.id) {
+            continue;
+        }
+        *army_power
+            .entry((army.location.clone(), army.owner.clone()))
+            .or_insert(0.0) += army.total_power();
+    }
+
+    // Every faction with any army (deployed or deploying) in each province —
+    // presence blocks enemy action even before the army has settled in.
+    let mut presence: BTreeMap<ProvinceId, BTreeSet<FactionId>> = BTreeMap::new();
+    for army in &state.armies {
+        presence
+            .entry(army.location.clone())
+            .or_default()
+            .insert(army.owner.clone());
+    }
+
+    // Liberation: a controller's army standing unopposed in its own occupied
+    // province lifts the occupation.
+    let mut liberations: Vec<ProvinceId> = Vec::new();
+    for ((pid, fid), _) in &army_power {
+        let Some(province) = state.provinces.get(pid) else { continue };
+        if province.state.controller.as_ref() != Some(fid) {
+            continue;
+        }
+        let Some(occupier) = province.state.occupier.clone() else { continue };
+        let occupier_present = presence
+            .get(pid)
+            .map_or(false, |who| who.contains(&occupier));
+        if !occupier_present {
+            liberations.push(pid.clone());
+        }
+    }
+    for pid in liberations {
+        if let Some(province) = state.provinces.get_mut(&pid) {
+            province.state.occupier = None;
+            result.log(format!("  [LIBERATION] {} is retaken by its garrison's relief.", province.name));
+        }
+    }
+
+    let mut occupations: Vec<(ProvinceId, FactionId, bool)> = Vec::new(); // (province, occupier, stormed)
+
+    for ((pid, fid), power) in &army_power {
+        let Some(province) = state.provinces.get(pid) else { continue };
+        let Some(controller) = province.state.controller.clone() else { continue };
+        if controller == *fid || !state.diplomacy.are_at_war(fid, &controller) {
+            continue;
+        }
+        if province.state.occupier.as_ref() == Some(fid) {
+            continue; // already held
+        }
+        // Any hostile army in the province — even one still deploying —
+        // prevents occupation.
+        let contested = presence.get(pid).map_or(false, |who| {
+            who.iter().any(|other| other != fid && state.diplomacy.are_at_war(fid, other))
+        });
+        if contested {
+            continue;
+        }
+
+        let defence = province.state.garrison as f32 * 0.3
+            + province.state.fortification_level as f32 * 4.0;
+        occupations.push((pid.clone(), fid.clone(), *power >= defence));
+    }
+
+    for (pid, fid, stormed) in occupations {
+        let occupier_name = state
+            .factions
+            .get(&fid)
+            .map(|f| f.name.clone())
+            .unwrap_or_else(|| fid.0.clone());
+        let Some(province) = state.provinces.get_mut(&pid) else { continue };
+
+        if stormed {
+            province.state.occupier = Some(fid.clone());
+            province.state.garrison = 0;
+            province.state.loyalty = (province.state.loyalty - 0.1).max(0.0);
+            result.log(format!(
+                "  [OCCUPATION] {} occupies {}.",
+                occupier_name, province.name
+            ));
+            for army in state.armies.iter_mut() {
+                if army.location == pid && army.owner == fid {
+                    army.is_besieging = false;
+                }
+            }
+        } else {
+            // Siege: garrison is worn down each tick until the place falls.
+            province.state.garrison -= (province.state.garrison / 8).max(1).min(province.state.garrison);
+            for army in state.armies.iter_mut() {
+                if army.location == pid && army.owner == fid && !army.is_besieging {
+                    army.is_besieging = true;
+                    result.log(format!(
+                        "  [SIEGE] {} lays siege to {}.",
+                        occupier_name, province.name
+                    ));
+                }
+            }
+        }
+    }
+}
+
+/// Clear all occupations between two now-at-peace factions.
+/// Transferred provinces should be reassigned before calling this.
+pub fn clear_occupations_between(
+    a: &FactionId,
+    b: &FactionId,
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+) {
+    for p in provinces.values_mut() {
+        let occ = p.state.occupier.as_ref();
+        let ctrl = p.state.controller.as_ref();
+        if (occ == Some(a) && ctrl == Some(b)) || (occ == Some(b) && ctrl == Some(a)) {
+            p.state.occupier = None;
+        }
+    }
+}
+
+// ── Recruitment & demobilisation ──────────────────────────────────────────────
+
+/// Standard field-army composition for `n` regiments: mostly line infantry
+/// with supporting cavalry and artillery.
+fn standard_composition(n: usize) -> Vec<UnitType> {
+    (0..n)
+        .map(|i| match i % 5 {
+            3 => UnitType::Cavalry,
+            4 => UnitType::Artillery,
+            _ => UnitType::LineInfantry,
+        })
+        .collect()
+}
+
+pub const GOLD_PER_REGIMENT: f32 = 25.0;
+
+/// Raise a new army for `fid` at `location`, sized to treasury and manpower.
+/// Returns the number of regiments raised (0 if nothing could be afforded).
+pub fn raise_army(
+    fid: &FactionId,
+    location: ProvinceId,
+    state: &mut GameState,
+    result: &mut TickResult,
+) -> usize {
+    let Some(faction) = state.factions.get_mut(fid) else { return 0 };
+
+    let affordable_gold = (faction.treasury / (GOLD_PER_REGIMENT * 2.0)) as usize;
+    let mut n = affordable_gold.clamp(0, 10);
+
+    // Shrink to what the manpower pool supports.
+    loop {
+        if n == 0 {
+            return 0;
+        }
+        let manpower_cost: u32 = standard_composition(n)
+            .iter()
+            .map(|u| u.recruitment_cost())
+            .sum();
+        if manpower_cost <= faction.manpower {
+            faction.manpower -= manpower_cost;
+            break;
+        }
+        n -= 1;
+    }
+    if n < 2 {
+        return 0; // not worth fielding a single regiment
+    }
+
+    faction.treasury -= n as f32 * GOLD_PER_REGIMENT;
+    let adjective = faction.adjective.clone();
+    let location_name = state
+        .provinces
+        .get(&location)
+        .map(|p| p.name.clone())
+        .unwrap_or_else(|| location.0.clone());
+    let name = format!("{} Army of {}", adjective, location_name);
+    let next_id = state.armies.iter().map(|a| a.id).max().map_or(0, |m| m + 1);
+
+    let regiments: Vec<Regiment> = standard_composition(n)
+        .into_iter()
+        .map(|unit_type| Regiment {
+            unit_type,
+            strength: 1.0,
+            morale: 0.7,
+            home_province: location.clone(),
+        })
+        .collect();
+
+    state.armies.push(Army {
+        id: next_id,
+        owner: fid.clone(),
+        name: name.clone(),
+        location,
+        regiments,
+        supply_level: 1.0,
+        attrition: 0.0,
+        is_besieging: false,
+    });
+
+    result.log(format!("  [MUSTER] {} raised ({} regiments).", name, n));
+    n
+}
+
+/// Disband the weakest army of `fid`, returning half its manpower to the pool.
+pub fn demobilise_weakest(fid: &FactionId, state: &mut GameState, result: &mut TickResult) {
+    let weakest = state
+        .armies
+        .iter()
+        .enumerate()
+        .filter(|(_, a)| &a.owner == fid)
+        .min_by(|(_, a), (_, b)| {
+            a.total_power()
+                .partial_cmp(&b.total_power())
+                .unwrap_or(std::cmp::Ordering::Equal)
+        })
+        .map(|(i, _)| i);
+
+    if let Some(i) = weakest {
+        let army = state.armies.remove(i);
+        let returned: u32 = army
+            .regiments
+            .iter()
+            .map(|r| (r.unit_type.recruitment_cost() as f32 * r.strength * 0.5) as u32)
+            .sum();
+        if let Some(faction) = state.factions.get_mut(fid) {
+            faction.manpower += returned;
+        }
+        result.log(format!("  [DISBAND] {} demobilised.", army.name));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn standard_composition_is_mostly_infantry() {
+        let comp = standard_composition(10);
+        let infantry = comp.iter().filter(|u| **u == UnitType::LineInfantry).count();
+        let cavalry = comp.iter().filter(|u| **u == UnitType::Cavalry).count();
+        let artillery = comp.iter().filter(|u| **u == UnitType::Artillery).count();
+        assert_eq!(infantry, 6);
+        assert_eq!(cavalry, 2);
+        assert_eq!(artillery, 2);
+    }
+
+    #[test]
+    fn terrain_modifier_rewards_mountains_and_forts() {
+        let plains = terrain_defence_modifier(Terrain::Plains, 0, true);
+        let mountains = terrain_defence_modifier(Terrain::Mountains, 0, true);
+        let fortified = terrain_defence_modifier(Terrain::Plains, 3, true);
+        let fort_not_theirs = terrain_defence_modifier(Terrain::Plains, 3, false);
+        assert!(mountains > plains);
+        assert!(fortified > plains);
+        assert_eq!(fort_not_theirs, plains, "fort only helps its controller");
+    }
+}

@@ -1,6 +1,8 @@
 use super::{Decision, DecisionContext};
 use crate::model::diplomacy::WarId;
 use crate::model::faction::FactionId;
+use crate::model::province::ProvinceId;
+use crate::simulation::military;
 use crate::simulation::turn::TickResult;
 use crate::simulation::war::{self, WarMotivation};
 use crate::GameState;
@@ -65,11 +67,90 @@ impl Decision for SueForPeace {
         result: &mut TickResult,
         _rng: &mut SmallRng,
     ) {
-        war::end_war_status_quo(&self.war_id, &mut state.diplomacy, &mut result.log);
+        war::end_war_status_quo(
+            &self.war_id,
+            &mut state.diplomacy,
+            &mut state.provinces,
+            &mut result.log,
+        );
     }
 
     fn label(&self) -> String {
         format!("sues for peace in {}", self.war_name)
+    }
+}
+
+// ── Raise army ────────────────────────────────────────────────────────────────
+
+struct RaiseArmy {
+    faction: FactionId,
+    location: ProvinceId,
+}
+
+impl Decision for RaiseArmy {
+    fn score(&self, ctx: &DecisionContext) -> f32 {
+        if ctx.actor_war_count > 0 {
+            // At war: urgency grows when outmatched in the field
+            let own = ctx.army_power_of(ctx.actor_id);
+            let enemy = ctx.enemy_army_power();
+            let outmatched = if own < enemy { 0.4 } else { 0.0 };
+            0.5 + outmatched
+        } else {
+            // Peacetime standing army for wealthy, assertive powers
+            0.12 * ctx.actor.aggression.max(0.3)
+        }
+    }
+
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        _rng: &mut SmallRng,
+    ) {
+        military::raise_army(&self.faction, self.location, state, result);
+    }
+
+    fn label(&self) -> String {
+        format!("raises an army at {}", self.location)
+    }
+}
+
+// ── Demobilise ────────────────────────────────────────────────────────────────
+
+struct Demobilise {
+    faction: FactionId,
+}
+
+impl Decision for Demobilise {
+    fn score(&self, ctx: &DecisionContext) -> f32 {
+        if ctx.actor_war_count > 0 {
+            return 0.0; // never demobilise mid-war
+        }
+        let mut score = 0.0;
+        if ctx.actor.is_bankrupt {
+            score += 0.7;
+        }
+        if ctx.actor.treasury < 300.0 {
+            score += 0.35;
+        }
+        // Peacetime army beyond a single standing force is expensive vanity
+        if ctx.army_count_of(ctx.actor_id) > 1 {
+            score += 0.3;
+        }
+        score
+    }
+
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        _rng: &mut SmallRng,
+    ) {
+        military::demobilise_weakest(&self.faction, state, result);
+    }
+
+    fn label(&self) -> String {
+        "demobilises an army".to_string()
     }
 }
 
@@ -119,7 +200,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         use crate::model::diplomacy::CasusBelli;
         let motivation = WarMotivation { casus_belli: CasusBelli::ColonialRivalry, reason: "test" };
@@ -141,7 +222,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 2,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 2,
         };
         use crate::model::diplomacy::CasusBelli;
         let motivation = WarMotivation { casus_belli: CasusBelli::ColonialRivalry, reason: "test" };
@@ -161,7 +242,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
         };
         let decision = SueForPeace {
             war_id: crate::model::diplomacy::WarId(1),
@@ -199,6 +280,34 @@ pub fn candidates(ctx: &DecisionContext, rng: &mut SmallRng) -> Vec<Box<dyn Deci
                 war_name: war.name.clone(),
             }));
         }
+    }
+
+    // Raise an army — needs somewhere to muster, funds, and headroom under
+    // the army cap (wartime: scales with realm size; peacetime: one standing army)
+    if !ctx.actor_provinces.is_empty() && ctx.actor.treasury >= crate::simulation::military::GOLD_PER_REGIMENT * 4.0 && !ctx.actor.is_bankrupt {
+        let army_count = ctx.army_count_of(ctx.actor_id);
+        let cap = if ctx.actor_war_count > 0 {
+            (ctx.actor_provinces.len() / 6 + 1).clamp(1, 5)
+        } else {
+            1
+        };
+        if army_count < cap {
+            // Muster at the capital if held, otherwise any owned province
+            let location = ctx
+                .actor_provinces
+                .iter()
+                .find(|p| p.id == ctx.actor.capital)
+                .or_else(|| ctx.actor_provinces.first())
+                .map(|p| p.id.clone());
+            if let Some(location) = location {
+                out.push(Box::new(RaiseArmy { faction: ctx.actor_id.clone(), location }));
+            }
+        }
+    }
+
+    // Demobilise in peacetime when broke or oversized
+    if ctx.army_count_of(ctx.actor_id) > 0 {
+        out.push(Box::new(Demobilise { faction: ctx.actor_id.clone() }));
     }
 
     out

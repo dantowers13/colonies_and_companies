@@ -195,7 +195,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &actor_id, actor: &actor, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         let decision = SeekAlliance { actor: actor_id.clone(), partner: rival_id.clone() };
         assert_eq!(decision.score(&ctx), 0.0, "should never ally with a declared rival");
@@ -219,7 +219,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &actor_id, actor: &actor, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         let decision = SeekAlliance { actor: actor_id.clone(), partner: partner_id.clone() };
         let score = decision.score(&ctx);

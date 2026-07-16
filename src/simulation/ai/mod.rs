@@ -19,6 +19,7 @@ pub mod military;
 use crate::data::adjacency::SubregionAdjacency;
 use crate::model::diplomacy::DiplomacyState;
 use crate::model::faction::{Faction, FactionId};
+use crate::model::military::Army;
 use crate::model::province::{Province, ProvinceId};
 use crate::simulation::turn::TickResult;
 use crate::GameState;
@@ -61,6 +62,8 @@ pub struct DecisionContext<'a> {
     pub factions: &'a BTreeMap<FactionId, Faction>,
     pub diplomacy: &'a DiplomacyState,
     pub adjacency: &'a SubregionAdjacency,
+    /// All standing armies in the world.
+    pub armies: &'a [Army],
     pub tick: u32,
     /// Provinces this actor currently controls (pre-filtered for convenience).
     pub actor_provinces: Vec<&'a Province>,
@@ -93,10 +96,38 @@ impl<'a> DecisionContext<'a> {
             factions: &state.factions,
             diplomacy: &state.diplomacy,
             adjacency: &state.adjacency,
+            armies: &state.armies,
             tick: state.date.absolute_tick(),
             actor_provinces,
             actor_war_count,
         })
+    }
+
+    /// Total field-army power of a faction.
+    pub fn army_power_of(&self, fid: &FactionId) -> f32 {
+        self.armies
+            .iter()
+            .filter(|a| &a.owner == fid)
+            .map(|a| a.total_power())
+            .sum()
+    }
+
+    /// Number of standing armies a faction has.
+    pub fn army_count_of(&self, fid: &FactionId) -> usize {
+        self.armies.iter().filter(|a| &a.owner == fid).count()
+    }
+
+    /// Combined field-army power of all factions currently at war with the actor.
+    pub fn enemy_army_power(&self) -> f32 {
+        let mut enemies = std::collections::BTreeSet::new();
+        for w in self.diplomacy.wars.values() {
+            if w.attackers.contains(self.actor_id) {
+                enemies.extend(w.defenders.iter());
+            } else if w.defenders.contains(self.actor_id) {
+                enemies.extend(w.attackers.iter());
+            }
+        }
+        enemies.into_iter().map(|fid| self.army_power_of(fid)).sum()
     }
 }
 
@@ -111,15 +142,18 @@ pub fn decide(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng
     }
 
     // Advance all active wars (separate from per-faction decisions)
+    let armies = std::mem::take(&mut state.armies);
     crate::simulation::war::tick_wars(
         &mut state.diplomacy,
         &mut state.factions,
         &mut state.provinces,
+        &armies,
         &state.adjacency,
         &mut result.log,
         rng,
         state.date.absolute_tick(),
     );
+    state.armies = armies;
 }
 
 /// Run the full scoring → selection → execution pipeline for one actor.

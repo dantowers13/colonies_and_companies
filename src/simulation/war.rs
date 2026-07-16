@@ -94,6 +94,7 @@ use crate::model::diplomacy::WarId;
 pub fn end_war_status_quo(
     war_id: &WarId,
     diplomacy: &mut DiplomacyState,
+    provinces: &mut BTreeMap<ProvinceId, Province>,
     log: &mut Vec<String>,
 ) {
     if let Some(war) = diplomacy.wars.remove(war_id) {
@@ -107,6 +108,7 @@ pub fn end_war_status_quo(
                 let rel = diplomacy.relations.entry(key).or_default();
                 rel.status = RelationStatus::HostileNeutral;
                 rel.opinion = -20;
+                crate::simulation::military::clear_occupations_between(a, d, provinces);
             }
         }
         log.push(format!("  [PEACE] {} ends — status quo (AI sue for peace).", war.name));
@@ -266,6 +268,7 @@ pub fn tick_wars(
     diplomacy: &mut DiplomacyState,
     factions: &mut BTreeMap<FactionId, Faction>,
     provinces: &mut BTreeMap<ProvinceId, Province>,
+    armies: &[crate::model::military::Army],
     adjacency: &SubregionAdjacency,
     log: &mut Vec<String>,
     rng: &mut SmallRng,
@@ -279,26 +282,44 @@ pub fn tick_wars(
             None => continue,
         };
 
-        // Simplified war progression: drift war score based on relative strength
-        let attacker_strength: f32 = war
-            .attackers
-            .iter()
-            .filter_map(|id| factions.get(id))
-            .map(|f| f.manpower as f32 * f.stability)
-            .sum();
-
-        let defender_strength: f32 = war
-            .defenders
-            .iter()
-            .filter_map(|id| factions.get(id))
-            .map(|f| f.manpower as f32 * f.stability)
-            .sum();
+        // Background drift: raiding, skirmishes, naval pressure. Battles and
+        // occupations (resolved in the military tick) dominate the war score;
+        // this term only breaks stalemates between mismatched powers.
+        let side_strength = |side: &[FactionId]| -> f32 {
+            let base: f32 = side
+                .iter()
+                .filter_map(|id| factions.get(id))
+                .map(|f| f.manpower as f32 * f.stability)
+                .sum();
+            let field: f32 = armies
+                .iter()
+                .filter(|a| side.contains(&a.owner))
+                .map(|a| a.total_power())
+                .sum();
+            base + field * 150.0
+        };
+        let attacker_strength = side_strength(&war.attackers);
+        let defender_strength = side_strength(&war.defenders);
 
         let total = (attacker_strength + defender_strength).max(1.0);
         let balance = (attacker_strength - defender_strength) / total; // -1 to +1
 
-        // War score drifts +/- based on strength balance, with randomness
-        let drift = balance * 3.0 + rng.gen_range(-2.0_f32..2.0);
+        // Occupation pressure: each province one side holds of the other's
+        // territory pulls the score its way.
+        let mut occupation: f32 = 0.0;
+        for p in provinces.values() {
+            let (Some(occ), Some(ctrl)) = (&p.state.occupier, &p.state.controller) else {
+                continue;
+            };
+            if war.attackers.contains(occ) && war.defenders.contains(ctrl) {
+                occupation += 1.2;
+            } else if war.defenders.contains(occ) && war.attackers.contains(ctrl) {
+                occupation -= 1.2;
+            }
+        }
+        occupation = occupation.clamp(-6.0, 6.0);
+
+        let drift = balance * 1.0 + occupation + rng.gen_range(-1.5_f32..1.5);
         war.war_score = (war.war_score as f32 + drift).clamp(-100.0, 100.0) as i32;
 
         // War exhaustion cost
@@ -361,13 +382,14 @@ pub fn tick_wars(
             }
             // Exhaustion peace: status quo — no transfer
 
-            // Normalise relations
+            // Normalise relations and lift military occupations
             for a in &attackers {
                 for d in &defenders {
                     let key = if a <= d { (a.clone(), d.clone()) } else { (d.clone(), a.clone()) };
                     let rel = diplomacy.relations.entry(key).or_default();
                     rel.status = RelationStatus::HostileNeutral;
                     rel.opinion = -30;
+                    crate::simulation::military::clear_occupations_between(a, d, provinces);
                 }
             }
 
@@ -407,8 +429,15 @@ fn transfer_provinces(
         })
     };
 
-    // Score each of loser's provinces as a transfer candidate
-    let mut candidates: Vec<(ProvinceId, u8)> = provinces
+    // Score each of loser's provinces as a transfer candidate.
+    // Provinces the winner's armies already occupy come first ("uti possidetis"),
+    // then by how loosely the loser holds them.
+    let transfer_key = |p: &Province| -> (u8, u8) {
+        let occupied = if p.state.occupier.as_ref() == Some(winner_id) { 0 } else { 1 };
+        (occupied, p.state.governance.transfer_priority())
+    };
+
+    let mut candidates: Vec<(ProvinceId, (u8, u8))> = provinces
         .iter()
         .filter(|(_, p)| p.is_controlled_by(loser_id))
         .filter(|(pid, _)| {
@@ -416,7 +445,7 @@ fn transfer_provinces(
             if decisive { true } else { loser_capital.as_ref() != Some(pid) }
         })
         .filter(|(_, p)| is_reachable(p))
-        .map(|(id, p)| (id.clone(), p.state.governance.transfer_priority()))
+        .map(|(id, p)| (id.clone(), transfer_key(p)))
         .collect();
 
     // If no non-capital provinces are available, fall back to taking the capital
@@ -424,7 +453,7 @@ fn transfer_provinces(
         if let Some(ref cap_id) = loser_capital {
             if let Some(cap_prov) = provinces.get(cap_id) {
                 if is_reachable(cap_prov) {
-                    candidates.push((cap_id.clone(), cap_prov.state.governance.transfer_priority()));
+                    candidates.push((cap_id.clone(), transfer_key(cap_prov)));
                 }
             }
         }
@@ -434,7 +463,7 @@ fn transfer_provinces(
         return;
     }
 
-    // Sort: lowest score (easiest to take) first
+    // Sort: occupied first, then lowest transfer priority (easiest to take)
     candidates.sort_by_key(|(_, s)| *s);
 
     let winner_name = factions.get(winner_id).map(|f| f.name.as_str()).unwrap_or("?");
@@ -452,6 +481,7 @@ fn transfer_provinces(
             };
 
             prov.state.controller = Some(winner_id.clone());
+            prov.state.occupier = None;
             prov.state.governance = new_gov;
             // Conquered province starts restless
             prov.state.loyalty   = 0.35;

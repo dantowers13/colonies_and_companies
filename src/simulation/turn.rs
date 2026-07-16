@@ -102,6 +102,9 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
     // 2. Military attrition
     super::combat::supply_tick(state, &mut result);
 
+    // 2b. Physical military: movement, battles, sieges, occupation
+    super::military::tick(state, &mut result, rng);
+
     // 3. Colonial: loyalty/grievance
     super::colonial::tick(state, &mut result);
 

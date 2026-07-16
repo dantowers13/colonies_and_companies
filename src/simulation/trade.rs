@@ -125,9 +125,12 @@ fn update_prices(state: &mut GameState, production: &ProductionMap, _flows: &[Tr
 fn compute_revenues(state: &GameState, flows: &[TradeFlow]) -> BTreeMap<FactionId, FinancialReport> {
     let mut reports: BTreeMap<FactionId, FinancialReport> = BTreeMap::new();
 
-    // Tax revenue from provinces
+    // Tax revenue from provinces (enemy-occupied provinces yield nothing)
     for province in state.provinces.values() {
         if let Some(owner) = &province.state.controller {
+            if province.state.occupier.is_some() {
+                continue;
+            }
             let report = reports.entry(owner.clone()).or_default();
             report.tax_revenue += province.base_tax();
         }

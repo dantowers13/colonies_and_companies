@@ -190,7 +190,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         let decision = RaiseTariffs { actor: fid.clone(), province_count: 1 };
         let score = decision.score(&ctx);
@@ -209,7 +209,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         let decision = RaiseTariffs { actor: fid.clone(), province_count: 1 };
         assert_eq!(decision.score(&ctx), 0.0, "bankrupt faction cannot raise tariffs");

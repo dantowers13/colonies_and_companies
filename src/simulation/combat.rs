@@ -10,11 +10,15 @@ pub fn supply_tick(state: &mut GameState, result: &mut TickResult) {
     let winter_penalty = if season == crate::simulation::turn::Season::Winter { 0.1 } else { 0.0 };
 
     for army in state.armies.iter_mut() {
-        // Check if province can supply army
+        // Check if province can supply army: home ground, or an enemy
+        // province under this army's occupation (living off the land)
         let can_supply = state
             .provinces
             .get(&army.location)
-            .map(|p| p.is_controlled_by(&army.owner))
+            .map(|p| {
+                p.is_controlled_by(&army.owner)
+                    || p.state.occupier.as_ref() == Some(&army.owner)
+            })
             .unwrap_or(false);
 
         army.supply_level = if can_supply {
@@ -45,13 +49,15 @@ pub fn supply_tick(state: &mut GameState, result: &mut TickResult) {
     state.armies.retain(|a| a.regiments.iter().any(|r| r.strength > 0.05));
 }
 
-/// Resolve a battle between two armies.
+/// Resolve a battle between two armies. `location_name` is the display name
+/// of the battlefield province, used in the narrative report.
 pub fn resolve_battle(
     attacker: &Army,
     defender: &Army,
     attacker_stance: BattleStance,
     defender_stance: BattleStance,
     terrain_modifier: f32,
+    location_name: &str,
     rng: &mut SmallRng,
 ) -> BattleResult {
     let mut attack_power = attacker.total_power();
@@ -84,7 +90,8 @@ pub fn resolve_battle(
         (loser_casualties, winner_casualties)
     };
 
-    let narrative = generate_battle_narrative(attacker, defender, attacker_won, power_ratio, rng);
+    let narrative =
+        generate_battle_narrative(attacker, defender, attacker_won, power_ratio, location_name, rng);
 
     BattleResult {
         attacker: attacker.owner.clone(),
@@ -124,6 +131,7 @@ fn generate_battle_narrative(
     defender: &Army,
     attacker_won: bool,
     power_ratio: f32,
+    location_name: &str,
     rng: &mut SmallRng,
 ) -> String {
     let outcome = if attacker_won { "routed" } else { "repulsed" };
@@ -134,7 +142,7 @@ fn generate_battle_narrative(
     } else {
         "after a hard-fought engagement"
     };
-    let province = &attacker.location;
+    let province = location_name;
 
     if attacker_won {
         format!(

@@ -254,6 +254,7 @@ fn load_provinces(data_dir: &Path) -> Result<BTreeMap<ProvinceId, Province>> {
                     .collect(),
                 state: ProvinceState {
                     controller: p.controller.map(FactionId),
+                    occupier: None,
                     governance: p.governance,
                     population: Tier::new(p.population),
                     development: Tier::new(p.development),
