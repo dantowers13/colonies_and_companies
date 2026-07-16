@@ -122,7 +122,7 @@ fn update_prices(state: &mut GameState, production: &ProductionMap, _flows: &[Tr
 
 // ── Revenue ───────────────────────────────────────────────────────────────────
 
-fn compute_revenues(state: &GameState, flows: &[TradeFlow]) -> Vec<FinancialReport> {
+fn compute_revenues(state: &GameState, flows: &[TradeFlow]) -> BTreeMap<FactionId, FinancialReport> {
     let mut reports: BTreeMap<FactionId, FinancialReport> = BTreeMap::new();
 
     // Tax revenue from provinces
@@ -157,26 +157,22 @@ fn compute_revenues(state: &GameState, flows: &[TradeFlow]) -> Vec<FinancialRepo
         report.military_expenditure += army.regiments.len() as f32 * 1.5;
     }
 
-    reports.into_values().collect()
+    reports
 }
 
-fn apply_finances(state: &mut GameState, reports: &[FinancialReport]) {
-    // Reports are in the same order as the faction iteration (both use BTreeMap so sorted)
-    let faction_ids: Vec<_> = state.factions.keys().cloned().collect();
-    for (i, fid) in faction_ids.iter().enumerate() {
-        if let Some(report) = reports.get(i) {
-            if let Some(faction) = state.factions.get_mut(fid) {
-                faction.treasury += report.net_income();
-                // Debt interest
-                faction.debt *= 1.0 + faction.debt_interest_rate() / 4.0;
-                // Bankruptcy check
-                if faction.treasury < -500.0 && faction.debt > 1000.0 {
-                    faction.is_bankrupt = true;
-                }
-                if faction.is_bankrupt && faction.treasury > 0.0 {
-                    faction.is_bankrupt = false; // recovered
-                }
-            }
+fn apply_finances(state: &mut GameState, reports: &BTreeMap<FactionId, FinancialReport>) {
+    for (fid, faction) in state.factions.iter_mut() {
+        if let Some(report) = reports.get(fid) {
+            faction.treasury += report.net_income();
+        }
+        // Debt interest
+        faction.debt *= 1.0 + faction.debt_interest_rate() / 4.0;
+        // Bankruptcy check
+        if faction.treasury < -500.0 && faction.debt > 1000.0 {
+            faction.is_bankrupt = true;
+        }
+        if faction.is_bankrupt && faction.treasury > 0.0 {
+            faction.is_bankrupt = false; // recovered
         }
     }
 }
