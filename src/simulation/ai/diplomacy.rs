@@ -246,10 +246,22 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
             continue;
         }
 
-        out.push(Box::new(SeekAlliance {
-            actor: ctx.actor_id.clone(),
-            partner: fid.clone(),
-        }));
+        // A mutual-defence pact is only meaningful between powers that could
+        // actually come to each other's aid — land neighbours or navally
+        // connected states. (England–Portugal: shared Atlantic; Portugal–
+        // Mapuche: nothing.)
+        if crate::simulation::war::are_geographic_neighbors(
+            ctx.actor_id,
+            fid,
+            ctx.provinces,
+            ctx.adjacency,
+        ) {
+            out.push(Box::new(SeekAlliance {
+                actor: ctx.actor_id.clone(),
+                partner: fid.clone(),
+            }));
+        }
+
         out.push(Box::new(ImproveRelations {
             actor: ctx.actor_id.clone(),
             target: fid.clone(),

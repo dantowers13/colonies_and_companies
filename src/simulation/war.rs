@@ -122,9 +122,10 @@ pub fn end_war_status_quo(
 ///   with any of b's provinces, OR
 /// - any of a's port provinces shares a sea zone with any of b's port provinces.
 ///
-/// This prevents wars between factions with no plausible way to fight each other
-/// (e.g. Poland vs. Cherokee).
-fn are_geographic_neighbors(
+/// This prevents wars between factions with no plausible way to fight each
+/// other (e.g. Poland vs. Cherokee) — and, used from the diplomacy AI,
+/// alliances between powers that could never assist one another.
+pub(crate) fn are_geographic_neighbors(
     a_id: &FactionId,
     b_id: &FactionId,
     provinces: &BTreeMap<crate::model::province::ProvinceId, Province>,
