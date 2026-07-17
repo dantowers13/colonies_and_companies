@@ -5,3 +5,5 @@ Cargo.lock
 *.xlsx
 *.docx
 design/
+/dist
+/saves

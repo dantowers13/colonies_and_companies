@@ -1,0 +1,65 @@
+name: Build Release Packages
+
+on:
+  # Tag a version (git tag v0.1.0 && git push --tags) to cut a release
+  push:
+    tags: [ 'COLONIES-AND-COMPANIES-CLI-*' ]
+  # Or build packages on demand from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write  # required to attach packages to a GitHub Release
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x64
+            binary: colonies.exe
+          - os: macos-latest
+            name: macos-arm64
+            binary: colonies
+          - os: ubuntu-latest
+            name: linux-x64
+            binary: colonies
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path pkg/ColoniesAndCompanies | Out-Null
+          Copy-Item target/release/colonies.exe pkg/ColoniesAndCompanies/
+          Copy-Item -Recurse data pkg/ColoniesAndCompanies/data
+          Set-Content pkg/ColoniesAndCompanies/Play.bat "@echo off`r`ntitle Colonies & Companies`r`ncd /d `"%~dp0`"`r`ncolonies.exe play`r`npause"
+          Compress-Archive -Path pkg/ColoniesAndCompanies -DestinationPath ColoniesAndCompanies-${{ matrix.name }}.zip
+
+      - name: Package (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p pkg/ColoniesAndCompanies
+          cp target/release/${{ matrix.binary }} pkg/ColoniesAndCompanies/
+          cp -r data pkg/ColoniesAndCompanies/data
+          printf '#!/bin/sh\ncd "$(dirname "$0")"\n./colonies play\n' > pkg/ColoniesAndCompanies/play.sh
+          chmod +x pkg/ColoniesAndCompanies/play.sh
+          (cd pkg && zip -qr ../ColoniesAndCompanies-${{ matrix.name }}.zip ColoniesAndCompanies)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ColoniesAndCompanies-${{ matrix.name }}
+          path: ColoniesAndCompanies-${{ matrix.name }}.zip
+
+      - name: Attach to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ColoniesAndCompanies-${{ matrix.name }}.zip
