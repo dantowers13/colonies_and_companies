@@ -58,11 +58,23 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   manpower until the fleet layer) make routes 10× dearer and starve cut-off
   regions; state revenue = tax + customs + trade-profit share; bankruptcy
   with exponential decay
-- **Military** — AI raises/demobilises armies (treasury + regenerating
+- **Military** — historical unit rosters: 63 templates across 9 military
+  cultures (data/units.toml), era-gated so the European military revolution
+  emerges from the timeline (Qing never drill line infantry; sepoys arrive
+  1745, Nizam-i Cedid 1792); armies muster culturally authentic compositions
+  with named regiments; AI raises/demobilises armies (treasury + regenerating
   manpower); armies move per-province, defend at double speed on home ground,
   are pinned by enemies, fight via `resolve_battle` (terrain/fort modifiers);
-  unopposed armies storm or besiege into occupation; occupation cuts owner tax
-  and drives war score; liberation; territory transfer prefers occupied land
+  unopposed armies storm or besiege into occupation; war resolution weighs
+  fielded quality ~8x over raw manpower pools (the Plassey principle)
+- **Navy** — 20 ship templates (data/ships.toml): the full rating spectrum
+  (First Rate to Sixth Rate, the 74 from 1755), Bomb Ketch, Fireship,
+  Galleon, Fluyt, Kalyon, Xebec, War Junk, Panokseon, war canoes. Fleets
+  built at shipyard towns (gold + naval manpower), squadrons led by a
+  flagship with power-per-gold workhorses; sea battles feed war score;
+  blockades come from fleet dominance; amphibious army hops are barred
+  through enemy-blockaded zones — sea power gates invasion; AI lays up
+  fleets it cannot afford; player commands: army, fleet
 - **Diplomacy** — alliances (geography-gated, but a shared enemy makes
   coalition partners of strangers at any distance); defensive allies and
   protectors join wars at declaration; 10-year truces after every peace;
@@ -104,9 +116,9 @@ with town lists, factions, market, wars) and these player actions: `tariff`,
 
 ### Known follow-ups (post-viability)
 
-- **Agreed roadmap: army movement & composition next, then the naval layer**
-  (fleets built at shipyards replace the naval-manpower blockade abstraction)
 - Congress system for multi-party peace deals (model exists, unused)
+- Convoy/transport mechanic (Armed Fluyt exists; troop transports abstracted)
+- Coastal bombardment for Bomb Ketches (port-assault mechanic)
 - Tuning: uprising frequency for small non-haven states, coalition sizes
   (13-member defensive pile-ons occur), glut frequency in the commodity cycle
 
