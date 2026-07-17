@@ -11,6 +11,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -26,6 +27,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -41,6 +43,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -56,6 +59,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = []
 
 [[factions]]
@@ -71,6 +75,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -86,6 +91,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.1
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -101,6 +107,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -116,6 +123,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -131,6 +139,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -146,6 +155,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -161,6 +171,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -176,6 +187,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -191,6 +203,7 @@ manpower = 1500
 naval_manpower = 450
 aggression = 0.5
 primary_faith = "sunni"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -206,6 +219,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -221,6 +235,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "hindu"
+military_culture = "south_asian"
 rivals = []
 
 [[factions]]
@@ -236,6 +251,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -251,6 +267,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -266,6 +283,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.55
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -281,6 +299,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -296,6 +315,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -311,6 +331,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -326,6 +347,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = ["poland", "russia"]
 
 [[factions]]
@@ -341,6 +363,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.55
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = ["cherokee"]
 
 [[factions]]
@@ -356,6 +379,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.75
 primary_faith = "sunni"
+military_culture = "steppe_nomad"
 rivals = ["russia"]
 
 [[factions]]
@@ -371,6 +395,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -386,6 +411,7 @@ manpower = 1750
 naval_manpower = 525
 aggression = 0.55
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = ["sweden"]
 
 [[factions]]
@@ -401,6 +427,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -416,6 +443,7 @@ manpower = 8000
 naval_manpower = 2400
 aggression = 0.7
 primary_faith = "anglican"
+military_culture = "western_european"
 rivals = ["france", "netherlands", "spain"]
 
 [[factions]]
@@ -431,6 +459,7 @@ manpower = 1000
 naval_manpower = 300
 aggression = 0.6
 primary_faith = "orthodox"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -446,6 +475,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -461,6 +491,7 @@ manpower = 14500
 naval_manpower = 4350
 aggression = 0.75
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["england", "habsburg", "netherlands"]
 
 [[factions]]
@@ -476,6 +507,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["venice"]
 
 [[factions]]
@@ -491,6 +523,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "shia"
+military_culture = "south_asian"
 rivals = ["mughal"]
 
 [[factions]]
@@ -506,6 +539,7 @@ manpower = 700
 naval_manpower = 0
 aggression = 0.35
 primary_faith = "shia"
+military_culture = "south_asian"
 rivals = ["mughal", "maratha"]
 
 [[factions]]
@@ -521,6 +555,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -536,6 +571,7 @@ manpower = 4250
 naval_manpower = 1275
 aggression = 0.6
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["france", "ottoman", "prussia"]
 
 [[factions]]
@@ -551,6 +587,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -566,6 +603,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = []
 
 [[factions]]
@@ -581,6 +619,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.6
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -596,6 +635,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -611,6 +651,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "calvinist"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -626,6 +667,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "anglican"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -641,6 +683,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -656,6 +699,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -671,6 +715,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -686,6 +731,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "hindu"
+military_culture = "south_asian"
 rivals = []
 
 [[factions]]
@@ -701,6 +747,7 @@ manpower = 1000
 naval_manpower = 300
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -716,6 +763,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "orthodox"
+military_culture = "islamic_gunpowder"
 rivals = []
 
 [[factions]]
@@ -731,6 +779,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -746,6 +795,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -761,6 +811,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -776,6 +827,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -791,6 +843,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -806,6 +859,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -821,6 +875,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.5
 primary_faith = "catholic"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -836,6 +891,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -851,6 +907,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -866,6 +923,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -881,6 +939,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -896,6 +955,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -911,6 +971,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -926,6 +987,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "hindu"
+military_culture = "south_asian"
 rivals = []
 
 [[factions]]
@@ -941,6 +1003,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -956,6 +1019,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.75
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = ["spain"]
 
 [[factions]]
@@ -971,6 +1035,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.7
 primary_faith = "hindu"
+military_culture = "south_asian"
 rivals = ["mughal"]
 
 [[factions]]
@@ -986,6 +1051,7 @@ manpower = 1000
 naval_manpower = 300
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1001,6 +1067,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1016,6 +1083,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -1031,6 +1099,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1046,6 +1115,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "orthodox"
+military_culture = "eastern_european"
 rivals = []
 
 [[factions]]
@@ -1061,6 +1131,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.15
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1076,6 +1147,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "steppe_nomad"
 rivals = []
 
 [[factions]]
@@ -1091,6 +1163,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.6
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = ["spain", "portugal"]
 
 [[factions]]
@@ -1106,6 +1179,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "islamic_gunpowder"
 rivals = []
 
 [[factions]]
@@ -1121,6 +1195,7 @@ manpower = 9000
 naval_manpower = 2700
 aggression = 0.65
 primary_faith = "sunni"
+military_culture = "south_asian"
 rivals = ["maratha", "safavid", "bijapur", "golconda"]
 
 [[factions]]
@@ -1136,6 +1211,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "hindu"
+military_culture = "south_asian"
 rivals = []
 
 [[factions]]
@@ -1151,6 +1227,7 @@ manpower = 1500
 naval_manpower = 450
 aggression = 0.55
 primary_faith = "calvinist"
+military_culture = "western_european"
 rivals = ["england", "spain", "france"]
 
 [[factions]]
@@ -1166,6 +1243,7 @@ manpower = 1000
 naval_manpower = 300
 aggression = 0.65
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = ["portugal", "mughal"]
 
 [[factions]]
@@ -1181,6 +1259,7 @@ manpower = 11000
 naval_manpower = 3300
 aggression = 0.8
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = ["habsburg", "safavid", "russia"]
 
 [[factions]]
@@ -1196,6 +1275,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -1211,6 +1291,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "calvinist"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1226,6 +1307,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.3
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1241,6 +1323,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -1256,6 +1339,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.9
 primary_faith = "syncretic"
+military_culture = "western_european"
 rivals = ["spain", "england"]
 
 [[factions]]
@@ -1271,6 +1355,7 @@ manpower = 3500
 naval_manpower = 1050
 aggression = 0.55
 primary_faith = "catholic"
+military_culture = "eastern_european"
 rivals = ["russia", "sweden", "ottoman"]
 
 [[factions]]
@@ -1286,6 +1371,7 @@ manpower = 3500
 naval_manpower = 1050
 aggression = 0.55
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["spain"]
 
 [[factions]]
@@ -1301,6 +1387,7 @@ manpower = 1000
 naval_manpower = 300
 aggression = 0.75
 primary_faith = "calvinist"
+military_culture = "western_european"
 rivals = ["habsburg", "france", "sweden"]
 
 [[factions]]
@@ -1316,6 +1403,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -1331,6 +1419,7 @@ manpower = 8500
 naval_manpower = 2550
 aggression = 0.55
 primary_faith = "confucian"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1346,6 +1435,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.3
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1361,6 +1451,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "hindu"
+military_culture = "south_asian"
 rivals = []
 
 [[factions]]
@@ -1376,6 +1467,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -1391,6 +1483,7 @@ manpower = 4000
 naval_manpower = 1200
 aggression = 0.8
 primary_faith = "orthodox"
+military_culture = "eastern_european"
 rivals = ["ottoman", "sweden", "poland"]
 
 [[factions]]
@@ -1406,6 +1499,7 @@ manpower = 3750
 naval_manpower = 1125
 aggression = 0.6
 primary_faith = "shia"
+military_culture = "islamic_gunpowder"
 rivals = ["ottoman", "mughal"]
 
 [[factions]]
@@ -1421,6 +1515,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -1436,6 +1531,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -1451,6 +1547,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.1
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1466,6 +1563,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.5
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["france"]
 
 [[factions]]
@@ -1481,6 +1579,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1496,6 +1595,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.45
 primary_faith = "calvinist"
+military_culture = "western_european"
 rivals = ["england"]
 
 [[factions]]
@@ -1511,6 +1611,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -1526,6 +1627,7 @@ manpower = 17500
 naval_manpower = 5250
 aggression = 0.6
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["england", "france", "netherlands", "portugal"]
 
 [[factions]]
@@ -1541,6 +1643,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1556,6 +1659,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "african"
 rivals = []
 
 [[factions]]
@@ -1571,6 +1675,7 @@ manpower = 2000
 naval_manpower = 600
 aggression = 0.75
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = ["russia", "denmark", "poland"]
 
 [[factions]]
@@ -1586,6 +1691,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1601,6 +1707,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "syncretic"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1616,6 +1723,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -1631,6 +1739,7 @@ manpower = 2750
 naval_manpower = 825
 aggression = 0.3
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1646,6 +1755,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "oceanian"
 rivals = []
 
 [[factions]]
@@ -1661,6 +1771,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1676,6 +1787,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.4
 primary_faith = "buddhist"
+military_culture = "east_asian"
 rivals = []
 
 [[factions]]
@@ -1691,6 +1803,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "eastern_european"
 rivals = []
 
 [[factions]]
@@ -1706,6 +1819,7 @@ manpower = 250
 naval_manpower = 75
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = []
 
 [[factions]]
@@ -1721,6 +1835,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "sunni"
+military_culture = "islamic_gunpowder"
 rivals = []
 
 [[factions]]
@@ -1736,6 +1851,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "animist"
+military_culture = "indigenous_american"
 rivals = []
 
 [[factions]]
@@ -1751,6 +1867,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1766,6 +1883,7 @@ manpower = 750
 naval_manpower = 225
 aggression = 0.45
 primary_faith = "catholic"
+military_culture = "western_european"
 rivals = ["ottoman", "genoa"]
 
 [[factions]]
@@ -1781,6 +1899,7 @@ manpower = 1500
 naval_manpower = 450
 aggression = 0.65
 primary_faith = "calvinist"
+military_culture = "western_european"
 rivals = ["england", "portugal"]
 
 [[factions]]
@@ -1796,6 +1915,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "orthodox"
+military_culture = "eastern_european"
 rivals = []
 
 [[factions]]
@@ -1811,6 +1931,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1826,6 +1947,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1841,6 +1963,7 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "protestant"
+military_culture = "western_european"
 rivals = []
 
 [[factions]]
@@ -1856,4 +1979,5 @@ manpower = 500
 naval_manpower = 150
 aggression = 0.4
 primary_faith = "shia"
+military_culture = "islamic_gunpowder"
 rivals = []

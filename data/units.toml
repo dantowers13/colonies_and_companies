@@ -1,0 +1,596 @@
+# Historical unit roster, 1680–1820.
+#
+# Each template is gated by military culture and by year (`from`/`until`).
+# The growing European military edge over the century is not scripted — it
+# emerges from this timeline: Europe's roster keeps improving (socket
+# bayonets, light infantry, horse artillery, skirmishers) while the Qing
+# roster, frozen by policy, does not. Westernisation arrives where it
+# historically did: Petrine Russia (~1705), European-drilled sepoys in India
+# (1745), Ottoman Nizam-i Cedid (1792).
+#
+# power ≈ combat value of one full regiment (old Line Infantry = 1.0).
+# men = manpower pool cost. gold_cost = raising cost.
+
+# ── Western European ──────────────────────────────────────────────────────────
+
+[[units]]
+id = "pike_and_shot"
+name = "Pike and Shot Foot"
+role = "line_infantry"
+cultures = ["western_european"]
+until = 1710
+power = 0.85
+gold_cost = 22.0
+men = 500
+
+[[units]]
+id = "line_infantry"
+name = "Line Infantry"
+role = "line_infantry"
+cultures = ["western_european"]
+from = 1700
+power = 1.05
+gold_cost = 28.0
+men = 500
+
+[[units]]
+id = "grenadiers"
+name = "Grenadiers"
+role = "line_infantry"
+cultures = ["western_european"]
+power = 1.25
+gold_cost = 42.0
+men = 450
+
+[[units]]
+id = "light_infantry"
+name = "Light Infantry"
+role = "light_infantry"
+cultures = ["western_european"]
+from = 1750
+power = 0.95
+gold_cost = 30.0
+men = 400
+
+[[units]]
+id = "skirmishers"
+name = "Skirmishers"
+role = "light_infantry"
+cultures = ["western_european"]
+from = 1790
+power = 1.1
+gold_cost = 34.0
+men = 400
+
+[[units]]
+id = "colonial_militia"
+name = "Militia"
+role = "militia"
+cultures = ["western_european", "eastern_european"]
+power = 0.5
+gold_cost = 10.0
+men = 250
+
+[[units]]
+id = "revolutionary_conscripts"
+name = "Revolutionary Conscripts"
+role = "militia"
+cultures = ["western_european"]
+from = 1792
+power = 0.85
+gold_cost = 12.0
+men = 600
+
+[[units]]
+id = "cuirassiers"
+name = "Cuirassiers"
+role = "heavy_cavalry"
+cultures = ["western_european"]
+power = 1.35
+gold_cost = 48.0
+men = 400
+
+[[units]]
+id = "dragoons"
+name = "Dragoons"
+role = "light_cavalry"
+cultures = ["western_european"]
+power = 1.1
+gold_cost = 38.0
+men = 400
+
+[[units]]
+id = "hussars_west"
+name = "Hussars"
+role = "light_cavalry"
+cultures = ["western_european"]
+from = 1720
+power = 1.15
+gold_cost = 40.0
+men = 380
+
+[[units]]
+id = "field_artillery"
+name = "Field Artillery"
+role = "field_artillery"
+cultures = ["western_european", "eastern_european"]
+power = 1.5
+gold_cost = 55.0
+men = 300
+
+[[units]]
+id = "horse_artillery"
+name = "Horse Artillery"
+role = "horse_artillery"
+cultures = ["western_european"]
+from = 1760
+power = 1.7
+gold_cost = 70.0
+men = 300
+
+# ── Eastern European ──────────────────────────────────────────────────────────
+
+[[units]]
+id = "streltsy"
+name = "Streltsy"
+role = "line_infantry"
+cultures = ["eastern_european"]
+until = 1708
+power = 0.8
+gold_cost = 20.0
+men = 500
+
+[[units]]
+id = "winged_hussars"
+name = "Winged Hussars"
+role = "heavy_cavalry"
+cultures = ["eastern_european"]
+until = 1730
+power = 1.5
+gold_cost = 55.0
+men = 380
+
+[[units]]
+id = "pancerni"
+name = "Pancerni Cavalry"
+role = "heavy_cavalry"
+cultures = ["eastern_european"]
+until = 1760
+power = 1.15
+gold_cost = 40.0
+men = 380
+
+[[units]]
+id = "cossacks"
+name = "Cossack Cavalry"
+role = "light_cavalry"
+cultures = ["eastern_european"]
+power = 1.0
+gold_cost = 28.0
+men = 380
+
+[[units]]
+id = "haiduks"
+name = "Haiduk Infantry"
+role = "irregular_infantry"
+cultures = ["eastern_european"]
+until = 1770
+power = 0.75
+gold_cost = 16.0
+men = 400
+
+[[units]]
+id = "western_drilled_line"
+name = "Western-Drilled Line Infantry"
+role = "line_infantry"
+cultures = ["eastern_european"]
+from = 1705
+power = 1.0
+gold_cost = 27.0
+men = 500
+
+[[units]]
+id = "grenadiers_east"
+name = "Grenadiers"
+role = "line_infantry"
+cultures = ["eastern_european"]
+from = 1710
+power = 1.2
+gold_cost = 40.0
+men = 450
+
+[[units]]
+id = "hussars_east"
+name = "Hussars"
+role = "light_cavalry"
+cultures = ["eastern_european"]
+from = 1740
+power = 1.15
+gold_cost = 40.0
+men = 380
+
+# ── Islamic gunpowder (Ottoman, Persia, Barbary, Arabia) ─────────────────────
+
+[[units]]
+id = "janissaries"
+name = "Janissaries"
+role = "melee_infantry"
+cultures = ["islamic_gunpowder"]
+until = 1790
+power = 1.15
+gold_cost = 36.0
+men = 450
+
+[[units]]
+id = "azab_levies"
+name = "Azab Levies"
+role = "irregular_infantry"
+cultures = ["islamic_gunpowder"]
+power = 0.6
+gold_cost = 10.0
+men = 400
+
+[[units]]
+id = "bashi_bazouks"
+name = "Bashi-Bazouks"
+role = "irregular_infantry"
+cultures = ["islamic_gunpowder"]
+power = 0.7
+gold_cost = 12.0
+men = 400
+
+[[units]]
+id = "sipahis"
+name = "Timariot Sipahis"
+role = "heavy_cavalry"
+cultures = ["islamic_gunpowder"]
+power = 1.1
+gold_cost = 38.0
+men = 400
+
+[[units]]
+id = "deli_riders"
+name = "Deli Riders"
+role = "light_cavalry"
+cultures = ["islamic_gunpowder"]
+power = 0.95
+gold_cost = 26.0
+men = 380
+
+[[units]]
+id = "topcu_artillery"
+name = "Topçu Artillery"
+role = "siege_artillery"
+cultures = ["islamic_gunpowder"]
+power = 1.45
+gold_cost = 52.0
+men = 300
+
+[[units]]
+id = "jazayerchi"
+name = "Jazayerchi Heavy Musketeers"
+role = "irregular_infantry"
+cultures = ["islamic_gunpowder"]
+from = 1690
+power = 1.0
+gold_cost = 28.0
+men = 450
+
+[[units]]
+id = "zamburak_gulf"
+name = "Zamburak Camel Guns"
+role = "field_artillery"
+cultures = ["islamic_gunpowder", "south_asian"]
+power = 0.95
+gold_cost = 30.0
+men = 250
+
+[[units]]
+id = "nizam_i_cedid"
+name = "Nizam-i Cedid Infantry"
+role = "line_infantry"
+cultures = ["islamic_gunpowder"]
+from = 1792
+power = 1.05
+gold_cost = 30.0
+men = 500
+
+# ── South Asian (Mughal, Maratha, Deccan, south India) ────────────────────────
+
+[[units]]
+id = "sowars"
+name = "Sowar Cavalry"
+role = "heavy_cavalry"
+cultures = ["south_asian"]
+power = 1.1
+gold_cost = 36.0
+men = 400
+
+[[units]]
+id = "silladar_horse"
+name = "Silladar Light Horse"
+role = "light_cavalry"
+cultures = ["south_asian"]
+power = 0.95
+gold_cost = 24.0
+men = 380
+
+[[units]]
+id = "pindari_raiders"
+name = "Pindari Raiders"
+role = "light_cavalry"
+cultures = ["south_asian"]
+from = 1700
+power = 0.85
+gold_cost = 18.0
+men = 380
+
+[[units]]
+id = "banduqchi"
+name = "Matchlock Banduqchi"
+role = "irregular_infantry"
+cultures = ["south_asian"]
+power = 0.7
+gold_cost = 14.0
+men = 450
+
+[[units]]
+id = "war_elephants"
+name = "War Elephants"
+role = "heavy_cavalry"
+cultures = ["south_asian", "east_asian"]
+until = 1770
+power = 1.4
+gold_cost = 65.0
+men = 200
+
+[[units]]
+id = "mughal_siege_guns"
+name = "Heavy Siege Artillery"
+role = "siege_artillery"
+cultures = ["south_asian"]
+power = 1.45
+gold_cost = 55.0
+men = 350
+
+[[units]]
+id = "sepoys"
+name = "European-Drilled Sepoys"
+role = "line_infantry"
+cultures = ["south_asian"]
+from = 1745
+power = 1.0
+gold_cost = 24.0
+men = 500
+
+[[units]]
+id = "mysorean_rockets"
+name = "Mysorean Rocket Corps"
+role = "field_artillery"
+cultures = ["south_asian"]
+from = 1780
+power = 1.35
+gold_cost = 48.0
+men = 250
+
+# ── East Asian (Qing, Joseon, Tokugawa, Southeast Asia) ───────────────────────
+
+[[units]]
+id = "banner_cavalry"
+name = "Eight Banners Cavalry"
+role = "horse_archer"
+cultures = ["east_asian"]
+power = 1.2
+gold_cost = 40.0
+men = 400
+
+[[units]]
+id = "banner_infantry"
+name = "Manchu Banner Infantry"
+role = "irregular_infantry"
+cultures = ["east_asian"]
+power = 0.9
+gold_cost = 24.0
+men = 450
+
+[[units]]
+id = "green_standard"
+name = "Green Standard Infantry"
+role = "irregular_infantry"
+cultures = ["east_asian"]
+power = 0.65
+gold_cost = 10.0
+men = 500
+
+[[units]]
+id = "tiger_troops"
+name = "Rattan-Shield Tiger Troops"
+role = "melee_infantry"
+cultures = ["east_asian"]
+power = 0.6
+gold_cost = 10.0
+men = 350
+
+[[units]]
+id = "qing_cannon"
+name = "Imperial Cannon Corps"
+role = "field_artillery"
+cultures = ["east_asian"]
+power = 1.2
+gold_cost = 45.0
+men = 300
+
+[[units]]
+id = "ashigaru"
+name = "Ashigaru Matchlockmen"
+role = "irregular_infantry"
+cultures = ["east_asian"]
+power = 0.75
+gold_cost = 16.0
+men = 450
+
+[[units]]
+id = "samurai"
+name = "Samurai Retainers"
+role = "melee_infantry"
+cultures = ["east_asian"]
+power = 1.15
+gold_cost = 40.0
+men = 350
+
+[[units]]
+id = "joseon_musketeers"
+name = "Joseon Musketeers"
+role = "irregular_infantry"
+cultures = ["east_asian"]
+power = 0.85
+gold_cost = 20.0
+men = 450
+
+# ── Steppe nomad (Kazakh, Kalmyk, Dzungar, Crimea, khanates) ─────────────────
+
+[[units]]
+id = "horse_archers"
+name = "Horse Archers"
+role = "horse_archer"
+cultures = ["steppe_nomad"]
+power = 1.05
+gold_cost = 26.0
+men = 380
+
+[[units]]
+id = "tribal_lancers"
+name = "Tribal Lancers"
+role = "heavy_cavalry"
+cultures = ["steppe_nomad"]
+power = 1.1
+gold_cost = 30.0
+men = 380
+
+[[units]]
+id = "steppe_musketeers"
+name = "Steppe Musketeers"
+role = "irregular_infantry"
+cultures = ["steppe_nomad"]
+from = 1690
+power = 0.7
+gold_cost = 14.0
+men = 400
+
+[[units]]
+id = "tribal_levies"
+name = "Tribal Levies"
+role = "militia"
+cultures = ["steppe_nomad"]
+power = 0.5
+gold_cost = 6.0
+men = 300
+
+# ── Indigenous American ───────────────────────────────────────────────────────
+
+[[units]]
+id = "woodland_warriors"
+name = "Woodland Warriors"
+role = "irregular_infantry"
+cultures = ["indigenous_american"]
+power = 0.8
+gold_cost = 12.0
+men = 300
+
+[[units]]
+id = "musket_warriors"
+name = "Musket-Armed Warriors"
+role = "irregular_infantry"
+cultures = ["indigenous_american"]
+from = 1700
+power = 0.9
+gold_cost = 18.0
+men = 300
+
+[[units]]
+id = "plains_horsemen"
+name = "Plains Horse Warriors"
+role = "light_cavalry"
+cultures = ["indigenous_american"]
+from = 1700
+power = 1.1
+gold_cost = 22.0
+men = 320
+
+[[units]]
+id = "war_parties"
+name = "War Parties"
+role = "militia"
+cultures = ["indigenous_american", "oceanian"]
+power = 0.55
+gold_cost = 6.0
+men = 250
+
+# ── African (Ashanti, Dahomey, Oyo, Sahel, Ethiopia, Swahili coast) ──────────
+
+[[units]]
+id = "trade_musket_levies"
+name = "Trade-Musket Levies"
+role = "irregular_infantry"
+cultures = ["african"]
+power = 0.75
+gold_cost = 14.0
+men = 400
+
+[[units]]
+id = "royal_guards_african"
+name = "Royal Guards"
+role = "melee_infantry"
+cultures = ["african"]
+power = 1.0
+gold_cost = 26.0
+men = 350
+
+[[units]]
+id = "agojie"
+name = "Agojie Warriors"
+role = "irregular_infantry"
+cultures = ["african"]
+from = 1720
+power = 1.05
+gold_cost = 28.0
+men = 300
+
+[[units]]
+id = "sahel_cavalry"
+name = "Sahel Heavy Cavalry"
+role = "heavy_cavalry"
+cultures = ["african"]
+power = 1.15
+gold_cost = 34.0
+men = 380
+
+[[units]]
+id = "spear_levies"
+name = "Spear Levies"
+role = "militia"
+cultures = ["african"]
+power = 0.5
+gold_cost = 5.0
+men = 300
+
+# ── Oceanian ──────────────────────────────────────────────────────────────────
+
+[[units]]
+id = "warrior_bands"
+name = "Warrior Bands"
+role = "irregular_infantry"
+cultures = ["oceanian"]
+power = 0.6
+gold_cost = 8.0
+men = 280
+
+[[units]]
+id = "musket_warriors_pacific"
+name = "Musket-Armed Warriors"
+role = "irregular_infantry"
+cultures = ["oceanian"]
+from = 1780
+power = 0.85
+gold_cost = 18.0
+men = 280
