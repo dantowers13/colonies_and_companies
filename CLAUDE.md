@@ -6,7 +6,79 @@ An 18th century grand strategy game (1680–1820) — a spiritual successor to E
 
 **Architecture:** Rust simulation engine + Godot 4 frontend via GDExtension. The Rust engine is a library with a clean API that can run headless (CLI/tests) or be called from Godot.
 
-**Current Phase:** Phase 1 — building the simulation kernel in pure Rust. No visuals yet. The goal is a headless simulation that produces plausible alternate histories when run for 280+ turns.
+**Current Phase:** Phase 1 — building the simulation kernel in pure Rust. No visuals yet. The goal is a headless simulation that produces plausible alternate histories when run for 280+ turns. See **Current Status** below for what is built.
+
+## Current Status (July 2026)
+
+**The simulation kernel is essentially complete and validated.** Full 560-tick
+(140-year) campaigns run headless in ~1 minute and produce plausible 1820
+worlds: France/Qing/Ottomans/Mughals/Spain as great powers, South American
+republics winning independence, coalition wars in the Spanish-Succession
+mould, the triangular trade emerging from price-seeking flows. 78 tests pass,
+including historical-plausibility and emergence tests.
+
+Reference docs (regenerate with `python3 scripts/generate_docs.py`):
+- [docs/PROVINCES.md](docs/PROVINCES.md) — all 291 provinces with 1680 owners, governance, tiers
+- [docs/FACTIONS.md](docs/FACTIONS.md) — all 123 factions with governments and capitals
+
+### Implemented (MVP items 1–8, 10)
+
+- **Data loading** — 291 provinces, 123 factions, 30 sea zones, TOML events;
+  per-province sea zones corrected from geography (`scripts/fix_sea_zones.py`),
+  real demonyms for all factions
+- **Turn loop** — seasonal ticks, deterministic per seed
+- **Economy** — regional markets (one per subregion) linked by a route network
+  where sea legs cost ~1/6th of land carriage; demand derived from
+  population/development/ports/plantations; goods ship to the best net-price
+  market; regional prices respond to delivered supply; state revenue = tax +
+  customs + trade-profit share; bankruptcy with exponential decay
+- **Military** — AI raises/demobilises armies (treasury + regenerating
+  manpower); armies move per-province, defend at double speed on home ground,
+  are pinned by enemies, fight via `resolve_battle` (terrain/fort modifiers);
+  unopposed armies storm or besiege into occupation; occupation cuts owner tax
+  and drives war score; liberation; territory transfer prefers occupied land
+- **Diplomacy** — alliances (geography-gated, but a shared enemy makes
+  coalition partners of strangers at any distance); defensive allies and
+  protectors join wars at declaration; 10-year truces after every peace;
+  capitals only fall in total conquest, otherwise indemnities; war targeting
+  is loot-weighted (reachable colonies tempt far more than fortified cores)
+- **Protectorates** — great powers extend directional Guarantee treaties over
+  micro-states (Russia takes Courland under protection, unscripted)
+- **Haven micro-states** — 1-province, pop-tier-1 states (San Marino, Monaco,
+  Ragusa…) sit outside war and pacts, earn a 2.5× neutral-flag trade premium
+  (a deliberate gameplay-over-realism choice)
+- **Frontier settlement** — any faction settles adjacent ungoverned provinces;
+  same-subregion = new core territory, distant = crown colony
+- **Colonial dynamics** — loyalty/grievance, independence crises spawning new
+  factions, slave-trade grievance accumulating in plantation destinations
+- **Enlightenment** — contagion along land borders and sea zones
+- **Events** — conditional triggers + hard anchors (Spanish succession,
+  Aurangzeb's death, American/French revolution windows)
+- **Faction lifecycle** — landless factions dissolve cleanly; referential
+  integrity tested
+
+### Partial (MVP item 9 — CLI)
+
+`cargo run -- play [--faction id]` gives a full view layer (HUD, provinces,
+factions, market, wars) and these player actions: `tariff`, `garrison`,
+`war`, `army`, `settle`, `peace`.
+
+### Remaining for a viable CLI game (in priority order)
+
+1. **Player army orders** (`move`/`attack`/`hold`) — the military tick
+   currently auto-moves *all* armies, including the player's
+2. **Save/load** — `GameState` is fully serialisable; needs CLI commands
+3. **Player diplomacy commands** — propose alliance, offer protection
+4. **Player economy commands** — invest in development
+5. **Scoring** — end-of-campaign score screen or per-faction goals
+
+### Known follow-ups (post-viability)
+
+- Naval layer: fleets/blockades (model exists, unused; blockade hooks already
+  feed trade-route costs)
+- Congress system for multi-party peace deals (model exists, unused)
+- Tuning: uprising frequency for small non-haven states, settlement volume,
+  protection-treaty volume, coalition sizes
 
 ## Core Design Pillars
 
