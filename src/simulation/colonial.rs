@@ -1,6 +1,63 @@
-use crate::model::province::{GovernanceType, Province};
+use crate::model::faction::FactionId;
+use crate::model::province::{GovernanceType, Province, ProvinceId};
 use crate::simulation::turn::TickResult;
 use crate::GameState;
+
+/// Treasury cost to settle a frontier province (plus 50g per population tier —
+/// absorbing an inhabited land is harder than planting a flag on an empty one).
+pub const SETTLE_BASE_COST: f32 = 150.0;
+/// Settlers drawn from the manpower pool.
+pub const SETTLE_MANPOWER: u32 = 100;
+
+/// Settle an ungoverned (frontier) province for `fid`. It becomes core
+/// territory if the faction already holds land in the same subregion —
+/// natural expansion of the homeland — or a crown colony otherwise.
+/// Returns false if the province is not frontier or the faction can't pay.
+pub fn settle_frontier(
+    fid: &FactionId,
+    pid: &ProvinceId,
+    state: &mut GameState,
+    result: &mut TickResult,
+) -> bool {
+    let Some(province) = state.provinces.get(pid) else { return false };
+    if province.state.controller.is_some() {
+        return false;
+    }
+    let cost = SETTLE_BASE_COST + province.state.population.as_f32() * 50.0;
+    let subregion = province.subregion.clone();
+
+    let same_region_homeland = state
+        .provinces
+        .values()
+        .any(|q| q.is_controlled_by(fid) && q.subregion == subregion);
+
+    let Some(faction) = state.factions.get_mut(fid) else { return false };
+    if faction.treasury < cost || faction.manpower < SETTLE_MANPOWER {
+        return false;
+    }
+    faction.treasury -= cost;
+    faction.manpower -= SETTLE_MANPOWER;
+    let faction_name = faction.name.clone();
+
+    let Some(province) = state.provinces.get_mut(pid) else { return false };
+    province.state.controller = Some(fid.clone());
+    province.state.governance = if same_region_homeland {
+        GovernanceType::CoreTerritory
+    } else {
+        GovernanceType::CrownColony
+    };
+    province.state.loyalty = 0.6;
+    province.state.grievance = 0.1;
+    province.state.garrison = 1;
+
+    result.log(format!(
+        "  [SETTLE] {} settles {} ({}).",
+        faction_name,
+        province.name,
+        if same_region_homeland { "new core territory" } else { "crown colony" }
+    ));
+    true
+}
 
 /// Accumulate colonial loyalty and grievance each tick.
 pub fn tick(state: &mut GameState, result: &mut TickResult) {

@@ -58,6 +58,13 @@ pub fn consider_declaring_war(
         return None;
     }
 
+    // Attacker's reach, computed once: subregions held and sea zones touched.
+    let attacker_reach: Vec<(&str, &[crate::model::sea_zone::SeaZoneId])> = provinces
+        .values()
+        .filter(|p| p.is_controlled_by(attacker_id))
+        .map(|p| (p.subregion.as_str(), p.sea_zone_access.as_slice()))
+        .collect();
+
     // Score each potential target and pick the highest-probability one
     let mut best: Option<(FactionId, f32, WarMotivation)> = None;
 
@@ -67,6 +74,7 @@ pub fn consider_declaring_war(
             || diplomacy.are_at_war(attacker_id, target_id)
             || diplomacy.are_allied(attacker_id, target_id)
             || diplomacy.under_truce(attacker_id, target_id, current_tick)
+            || diplomacy.relation(attacker_id, target_id).status == RelationStatus::Protectorate
         {
             continue;
         }
@@ -85,7 +93,14 @@ pub fn consider_declaring_war(
             continue;
         }
 
-        let (prob, motivation) = war_probability(attacker, attacker_id, target, target_id, diplomacy);
+        let (mut prob, motivation) = war_probability(attacker, attacker_id, target, target_id, diplomacy);
+
+        // Wars are fought for what can actually be taken: a target whose
+        // reachable holdings are peripheral colonies and trading posts is far
+        // more tempting than a fortress heartland. This is what sends Britain
+        // after Spain's colonies rather than into mainland France.
+        let loot = reachable_loot(&attacker_reach, target_id, &target.capital, provinces, adjacency);
+        prob *= (0.4 + 0.25 * loot).clamp(0.4, 1.8);
 
         if best.as_ref().map(|(_, p, _)| prob > *p).unwrap_or(true) {
             best = Some((target_id.clone(), prob, motivation));
@@ -99,6 +114,41 @@ pub fn consider_declaring_war(
     }
 
     Some((attacker_id.clone(), target_id, motivation))
+}
+
+/// Weight of the territory a war against `target_id` could actually win:
+/// reachable peripheral holdings (colonies, trading posts, company land)
+/// count fully, core territory much less, the capital nothing at all.
+fn reachable_loot(
+    attacker_reach: &[(&str, &[crate::model::sea_zone::SeaZoneId])],
+    target_id: &FactionId,
+    target_capital: &ProvinceId,
+    provinces: &BTreeMap<ProvinceId, Province>,
+    adjacency: &SubregionAdjacency,
+) -> f32 {
+    let mut loot = 0.0;
+    for p in provinces.values() {
+        if !p.is_controlled_by(target_id) || p.id == *target_capital {
+            continue;
+        }
+        let reachable = attacker_reach.iter().any(|(subr, zones)| {
+            adjacency.are_adjacent(subr, &p.subregion)
+                || zones.iter().any(|z| p.sea_zone_access.contains(z))
+        });
+        if !reachable {
+            continue;
+        }
+        loot += match p.state.governance {
+            GovernanceType::TradingPost
+            | GovernanceType::CompanyTerritory
+            | GovernanceType::CharterColony
+            | GovernanceType::CrownColony => 1.0,
+            GovernanceType::VassalTributary => 0.6,
+            GovernanceType::CoreTerritory => 0.3,
+            GovernanceType::Frontier => 0.0,
+        };
+    }
+    loot
 }
 
 // ── Peace helpers ─────────────────────────────────────────────────────────────
@@ -268,6 +318,31 @@ pub fn declare_war(
             ally_name, defender_name
         ));
         defenders.push(ally);
+    }
+
+    // Protectors answer for their charges: a Guarantee treaty obliges the
+    // guarantor (parties[0]) to defend the protected state (parties[1]).
+    for treaty in diplomacy.treaties.values() {
+        if treaty.treaty_type != crate::model::diplomacy::TreatyType::Guarantee {
+            continue;
+        }
+        let (Some(protector), Some(protected)) = (treaty.parties.first(), treaty.parties.get(1))
+        else {
+            continue;
+        };
+        if protected != &defender_id
+            || protector == &attacker_id
+            || defenders.contains(protector)
+            || diplomacy.are_allied(protector, &attacker_id)
+        {
+            continue;
+        }
+        let protector_name = factions.get(protector).map(|f| f.name.as_str()).unwrap_or("?");
+        log.push(format!(
+            "      {} answers for its protectorate {} and joins the war.",
+            protector_name, defender_name
+        ));
+        defenders.push(protector.clone());
     }
 
     let war_id = diplomacy.next_war_id();
@@ -652,6 +727,131 @@ mod tests {
         assert!(
             diplomacy.are_at_war(&FactionId("bully".into()), &FactionId("friend".into())),
             "ally and aggressor are now at war"
+        );
+    }
+
+    #[test]
+    fn protector_joins_when_protectorate_attacked() {
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("bully".into()), faction("bully", "b1"));
+        factions.insert(FactionId("courland".into()), faction("courland", "c1"));
+        factions.insert(FactionId("poland".into()), faction("poland", "p1"));
+
+        let mut diplomacy = DiplomacyState::default();
+        let tid = diplomacy.next_treaty_id();
+        diplomacy.treaties.insert(
+            tid.clone(),
+            crate::model::diplomacy::Treaty {
+                id: tid,
+                treaty_type: crate::model::diplomacy::TreatyType::Guarantee,
+                parties: vec![FactionId("poland".into()), FactionId("courland".into())],
+                signed_turn: 0,
+                expires_turn: None,
+                annual_subsidy: 0.0,
+            },
+        );
+
+        let mut log = Vec::new();
+        declare_war(
+            FactionId("bully".into()),
+            FactionId("courland".into()),
+            WarMotivation { casus_belli: CasusBelli::BalanceOfPower, reason: "test" },
+            &mut diplomacy,
+            &factions,
+            &mut log,
+            0,
+        );
+
+        let war = diplomacy.wars.values().next().expect("war exists");
+        assert!(
+            war.defenders.contains(&FactionId("poland".into())),
+            "the guarantor must defend its protectorate: {:?}",
+            war.defenders
+        );
+        // Direction matters: Poland attacking someone does NOT drag Courland in.
+        assert_eq!(war.defenders.len(), 2);
+    }
+
+    #[test]
+    fn guarantee_is_directional_protected_does_not_defend_protector() {
+        let mut factions = BTreeMap::new();
+        factions.insert(FactionId("bully".into()), faction("bully", "b1"));
+        factions.insert(FactionId("courland".into()), faction("courland", "c1"));
+        factions.insert(FactionId("poland".into()), faction("poland", "p1"));
+
+        let mut diplomacy = DiplomacyState::default();
+        let tid = diplomacy.next_treaty_id();
+        diplomacy.treaties.insert(
+            tid.clone(),
+            crate::model::diplomacy::Treaty {
+                id: tid,
+                treaty_type: crate::model::diplomacy::TreatyType::Guarantee,
+                parties: vec![FactionId("poland".into()), FactionId("courland".into())],
+                signed_turn: 0,
+                expires_turn: None,
+                annual_subsidy: 0.0,
+            },
+        );
+
+        let mut log = Vec::new();
+        // Attack the PROTECTOR — the tiny protectorate owes no defence.
+        declare_war(
+            FactionId("bully".into()),
+            FactionId("poland".into()),
+            WarMotivation { casus_belli: CasusBelli::BalanceOfPower, reason: "test" },
+            &mut diplomacy,
+            &factions,
+            &mut log,
+            0,
+        );
+
+        let war = diplomacy.wars.values().next().expect("war exists");
+        assert!(
+            !war.defenders.contains(&FactionId("courland".into())),
+            "a guarantee obliges the protector, not the protected"
+        );
+    }
+
+    #[test]
+    fn loot_prefers_reachable_colonies_over_heartland() {
+        let adjacency = SubregionAdjacency::from_pairs([
+            ("Home".into(), "TheirCore".into()),
+            ("Home".into(), "TheirColonies".into()),
+        ]);
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("mine".into()), province("mine", "Home", "me"));
+
+        // Colonial target: two crown colonies in reach.
+        for id in ["col1", "col2"] {
+            let mut p = province(id, "TheirColonies", "colonial_power");
+            p.state.governance = GovernanceType::CrownColony;
+            provinces.insert(ProvinceId(id.into()), p);
+        }
+        // Continental target: two core provinces in reach.
+        for id in ["core1", "core2"] {
+            provinces.insert(ProvinceId(id.into()), province(id, "TheirCore", "land_power"));
+        }
+
+        let reach: Vec<(&str, &[crate::model::sea_zone::SeaZoneId])> =
+            vec![("Home", &[])];
+
+        let colonial_loot = reachable_loot(
+            &reach,
+            &FactionId("colonial_power".into()),
+            &ProvinceId("nonexistent_capital".into()),
+            &provinces,
+            &adjacency,
+        );
+        let continental_loot = reachable_loot(
+            &reach,
+            &FactionId("land_power".into()),
+            &ProvinceId("nonexistent_capital".into()),
+            &provinces,
+            &adjacency,
+        );
+        assert!(
+            colonial_loot > continental_loot * 2.0,
+            "colonies ({colonial_loot}) must be far more tempting than heartland ({continental_loot})"
         );
     }
 

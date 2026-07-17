@@ -103,6 +103,69 @@ impl Decision for SeekAlliance {
     }
 }
 
+// ── Offer protection ──────────────────────────────────────────────────────────
+
+/// A great power extends a formal guarantee over a neighbouring micro-state
+/// (Poland over Courland, France over Monaco). The protector gains prestige;
+/// anyone attacking the protectorate fights the protector.
+struct OfferProtection {
+    actor: FactionId,
+    target: FactionId,
+}
+
+impl Decision for OfferProtection {
+    fn score(&self, ctx: &DecisionContext) -> f32 {
+        // A background ambition of stable, solvent great powers.
+        if ctx.actor.is_bankrupt || ctx.actor.stability < 0.5 || ctx.actor_war_count > 0 {
+            return 0.0;
+        }
+        0.12 + ctx.actor.prestige * 0.1
+    }
+
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        _rng: &mut SmallRng,
+    ) {
+        let treaty_id = state.diplomacy.next_treaty_id();
+        let treaty = Treaty {
+            id: treaty_id.clone(),
+            treaty_type: TreatyType::Guarantee,
+            // Directional: parties[0] protects parties[1].
+            parties: vec![self.actor.clone(), self.target.clone()],
+            signed_turn: state.date.absolute_tick(),
+            expires_turn: None,
+            annual_subsidy: 0.0,
+        };
+        state.diplomacy.treaties.insert(treaty_id, treaty);
+
+        let key = if self.actor <= self.target {
+            (self.actor.clone(), self.target.clone())
+        } else {
+            (self.target.clone(), self.actor.clone())
+        };
+        let rel = state.diplomacy.relations.entry(key).or_default();
+        rel.status = RelationStatus::Protectorate;
+        rel.opinion = rel.opinion.saturating_add(20).min(100);
+
+        if let Some(f) = state.factions.get_mut(&self.actor) {
+            f.prestige = (f.prestige + 0.03).min(1.0);
+        }
+
+        let actor_name = state.factions.get(&self.actor).map(|f| f.name.as_str()).unwrap_or("?");
+        let target_name = state.factions.get(&self.target).map(|f| f.name.as_str()).unwrap_or("?");
+        result.log(format!(
+            "  [DIPLO] {} takes {} under its protection.",
+            actor_name, target_name
+        ));
+    }
+
+    fn label(&self) -> String {
+        format!("offers protection to {}", self.target)
+    }
+}
+
 // ── Improve relations ─────────────────────────────────────────────────────────
 
 struct ImproveRelations {
@@ -336,12 +399,51 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
     let havens = crate::model::faction::haven_states(ctx.provinces);
     let actor_is_haven = havens.contains(ctx.actor_id);
 
+    // Province counts per faction, for spotting protectable micro-states.
+    let mut province_counts: std::collections::BTreeMap<&FactionId, usize> =
+        std::collections::BTreeMap::new();
+    for p in ctx.provinces.values() {
+        if let Some(c) = &p.state.controller {
+            *province_counts.entry(c).or_insert(0) += 1;
+        }
+    }
+    let actor_provinces = province_counts.get(ctx.actor_id).copied().unwrap_or(0);
+
+    // States already under someone's guarantee.
+    let protected: std::collections::BTreeSet<&FactionId> = ctx
+        .diplomacy
+        .treaties
+        .values()
+        .filter(|t| t.treaty_type == TreatyType::Guarantee)
+        .filter_map(|t| t.parties.get(1))
+        .collect();
+
     for (fid, _faction) in ctx.factions {
         if fid == ctx.actor_id {
             continue;
         }
         if ctx.diplomacy.are_at_war(ctx.actor_id, fid) {
             continue;
+        }
+
+        // Great powers extend protection over unclaimed neighbouring
+        // micro-states (1–2 provinces).
+        let target_provinces = province_counts.get(fid).copied().unwrap_or(0);
+        if actor_provinces >= 5
+            && ctx.actor.treasury > 800.0
+            && (1..=2).contains(&target_provinces)
+            && !protected.contains(fid)
+            && crate::simulation::war::are_geographic_neighbors(
+                ctx.actor_id,
+                fid,
+                ctx.provinces,
+                ctx.adjacency,
+            )
+        {
+            out.push(Box::new(OfferProtection {
+                actor: ctx.actor_id.clone(),
+                target: fid.clone(),
+            }));
         }
 
         // A mutual-defence pact is only meaningful between powers that could

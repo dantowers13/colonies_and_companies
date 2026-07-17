@@ -96,10 +96,72 @@ impl Decision for AppeaseColony {
     }
 }
 
+// ── Settle frontier ───────────────────────────────────────────────────────────
+
+/// Expand into an adjacent ungoverned province — how the Comanche spread
+/// across the plains and how colonial powers plant new colonies.
+struct SettleFrontier {
+    actor: FactionId,
+    province_id: ProvinceId,
+    /// Population tier of the target (richer frontier = more attractive).
+    population: f32,
+}
+
+impl Decision for SettleFrontier {
+    fn score(&self, ctx: &DecisionContext) -> f32 {
+        let cost = crate::simulation::colonial::SETTLE_BASE_COST + self.population * 50.0;
+        if ctx.actor.treasury < cost * 2.0 {
+            return 0.0; // keep a reserve — settlement is discretionary
+        }
+        // Peacetime expansion; wars come first
+        let war_damper = if ctx.actor_war_count > 0 { 0.3 } else { 1.0 };
+        (0.25 + self.population * 0.04) * war_damper
+    }
+
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        _rng: &mut SmallRng,
+    ) {
+        crate::simulation::colonial::settle_frontier(&self.actor, &self.province_id, state, result);
+    }
+
+    fn label(&self) -> String {
+        format!("settles frontier province {}", self.province_id)
+    }
+}
+
 // ── Candidate generation ──────────────────────────────────────────────────────
 
 pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
     let mut out: Vec<Box<dyn Decision>> = Vec::new();
+
+    // Frontier settlement: ungoverned provinces in reach (same subregion,
+    // land-adjacent subregion, or shared sea zone with a held port).
+    let mut settle_targets = 0;
+    for province in ctx.provinces.values() {
+        if province.state.controller.is_some() || settle_targets >= 3 {
+            continue;
+        }
+        let in_reach = ctx.actor_provinces.iter().any(|own| {
+            own.subregion == province.subregion
+                || ctx.adjacency.are_adjacent(&own.subregion, &province.subregion)
+                || own
+                    .sea_zone_access
+                    .iter()
+                    .any(|z| province.sea_zone_access.contains(z))
+        });
+        if !in_reach {
+            continue;
+        }
+        settle_targets += 1;
+        out.push(Box::new(SettleFrontier {
+            actor: ctx.actor_id.clone(),
+            province_id: province.id.clone(),
+            population: province.state.population.as_f32(),
+        }));
+    }
 
     for province in &ctx.actor_provinces {
         if !province.is_colonial() {

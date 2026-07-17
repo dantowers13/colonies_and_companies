@@ -244,6 +244,36 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 print_wars(state);
             }
 
+            "war" => {
+                if let Some(target) = parts.get(1) {
+                    cmd_declare_war(state, &player_fid, target, &mut last_result_log);
+                } else {
+                    println!("Usage: war <faction_id>");
+                }
+            }
+
+            "army" => {
+                cmd_raise_army(state, &player_fid, parts.get(1).copied(), &mut last_result_log);
+            }
+
+            "settle" => {
+                if let Some(pid) = parts.get(1) {
+                    cmd_settle(state, &player_fid, pid, &mut last_result_log);
+                } else {
+                    println!("Usage: settle <province_id>   (frontier provinces only)");
+                    println!("Frontier provinces in reach:");
+                    for (id, p) in &state.provinces {
+                        if p.state.controller.is_none() {
+                            println!("  {} — {} ({})", id.0, p.name, p.subregion);
+                        }
+                    }
+                }
+            }
+
+            "peace" => {
+                cmd_sue_for_peace(state, &player_fid, parts.get(1).copied(), &mut last_result_log);
+            }
+
             "help" | "?" => {
                 println!("  n [N]              — advance N turns (default 1)");
                 println!("  province <id>      — show province details");
@@ -252,6 +282,10 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 println!("  tariff <good> <r>  — set import tariff (0.0 – 1.0)");
                 println!("  garrison <prov> <n>— add N garrison to a province");
                 println!("  wars               — list active wars");
+                println!("  war <faction>      — declare war on a faction");
+                println!("  army [province]    — raise an army (default: capital)");
+                println!("  settle <province>  — settle a frontier province");
+                println!("  peace [war#]       — sue for status-quo peace");
                 println!("  q                  — quit");
             }
 
@@ -472,6 +506,183 @@ fn cmd_garrison(
             p.state.garrison += count;
             log.push(format!("Garrisoned {} troops in {}.", count, p.name));
         }
+    }
+}
+
+fn cmd_declare_war(
+    state: &mut GameState,
+    fid: &FactionId,
+    target_str: &str,
+    log: &mut Vec<String>,
+) {
+    use colonies_and_companies::model::diplomacy::CasusBelli;
+    use colonies_and_companies::simulation::war::{self, WarMotivation};
+
+    let target = FactionId(target_str.to_string());
+    let Some(target_faction) = state.factions.get(&target) else {
+        println!("Unknown faction '{}'.", target_str);
+        return;
+    };
+    let target_name = target_faction.name.clone();
+    let tick = state.date.absolute_tick();
+
+    if target == *fid {
+        println!("You cannot declare war on yourself.");
+        return;
+    }
+    if state.diplomacy.are_at_war(fid, &target) {
+        println!("You are already at war with {}.", target_name);
+        return;
+    }
+    if state.diplomacy.under_truce(fid, &target, tick) {
+        println!("A truce with {} is still in force — honour it or wait it out.", target_name);
+        return;
+    }
+    if state.diplomacy.are_allied(fid, &target) {
+        println!("{} is your ally. Break the alliance first (not yet implemented — choose another target).", target_name);
+        return;
+    }
+
+    // Attacking a neutral haven is possible — but infamous.
+    let havens = colonies_and_companies::model::faction::haven_states(&state.provinces);
+    if havens.contains(&target) {
+        if let Some(f) = state.factions.get_mut(fid) {
+            f.reputation = (f.reputation - 0.2).max(-1.0);
+        }
+        log.push(format!(
+            "Attacking the neutral haven of {} outrages every court in the world. Your reputation suffers.",
+            target_name
+        ));
+    }
+
+    war::declare_war(
+        fid.clone(),
+        target,
+        WarMotivation { casus_belli: CasusBelli::BalanceOfPower, reason: "by royal decree" },
+        &mut state.diplomacy,
+        &state.factions,
+        log,
+        tick,
+    );
+}
+
+fn cmd_raise_army(
+    state: &mut GameState,
+    fid: &FactionId,
+    province_str: Option<&str>,
+    log: &mut Vec<String>,
+) {
+    use colonies_and_companies::simulation::military;
+    use colonies_and_companies::simulation::turn::TickResult;
+
+    let location = match province_str {
+        Some(s) => ProvinceId(s.to_string()),
+        None => match state.factions.get(fid) {
+            Some(f) => f.capital.clone(),
+            None => return,
+        },
+    };
+    match state.provinces.get(&location) {
+        None => {
+            println!("Unknown province '{}'.", location.0);
+            return;
+        }
+        Some(p) if !p.is_controlled_by(fid) => {
+            println!("You don't control {}.", p.name);
+            return;
+        }
+        _ => {}
+    }
+
+    let mut result = TickResult::default();
+    let raised = military::raise_army(fid, location, state, &mut result);
+    if raised == 0 {
+        let f = &state.factions[fid];
+        println!(
+            "Cannot raise an army: need at least {:.0}g and {} manpower (you have {:.0}g, {}).",
+            military::GOLD_PER_REGIMENT * 4.0,
+            1500,
+            f.treasury,
+            f.manpower
+        );
+    }
+    log.extend(result.log);
+}
+
+fn cmd_settle(state: &mut GameState, fid: &FactionId, province_str: &str, log: &mut Vec<String>) {
+    use colonies_and_companies::simulation::colonial;
+    use colonies_and_companies::simulation::turn::TickResult;
+
+    let pid = ProvinceId(province_str.to_string());
+    let Some(p) = state.provinces.get(&pid) else {
+        println!("Unknown province '{}'.", province_str);
+        return;
+    };
+    if p.state.controller.is_some() {
+        println!("{} is already governed — only frontier provinces can be settled.", p.name);
+        return;
+    }
+    let cost = colonial::SETTLE_BASE_COST + p.state.population.as_f32() * 50.0;
+
+    let mut result = TickResult::default();
+    if colonial::settle_frontier(fid, &pid, state, &mut result) {
+        log.extend(result.log);
+    } else {
+        println!(
+            "Settlement failed: it costs {:.0}g and {} manpower.",
+            cost,
+            colonial::SETTLE_MANPOWER
+        );
+    }
+}
+
+fn cmd_sue_for_peace(
+    state: &mut GameState,
+    fid: &FactionId,
+    war_num: Option<&str>,
+    log: &mut Vec<String>,
+) {
+    use colonies_and_companies::simulation::war;
+
+    let my_wars: Vec<_> = state
+        .diplomacy
+        .wars
+        .values()
+        .filter(|w| w.attackers.contains(fid) || w.defenders.contains(fid))
+        .map(|w| (w.id.clone(), w.name.clone()))
+        .collect();
+
+    if my_wars.is_empty() {
+        println!("You are not at war.");
+        return;
+    }
+
+    let choice = match war_num {
+        None if my_wars.len() == 1 => Some(my_wars[0].0.clone()),
+        None => {
+            println!("You are in several wars — pick one:");
+            for (i, (_, name)) in my_wars.iter().enumerate() {
+                println!("  peace {} — {}", i + 1, name);
+            }
+            None
+        }
+        Some(s) => s
+            .parse::<usize>()
+            .ok()
+            .and_then(|n| my_wars.get(n.wrapping_sub(1)))
+            .map(|(id, _)| id.clone()),
+    };
+
+    if let Some(war_id) = choice {
+        war::end_war_status_quo(
+            &war_id,
+            &mut state.diplomacy,
+            &mut state.provinces,
+            state.date.absolute_tick(),
+            log,
+        );
+    } else if war_num.is_some() {
+        println!("No such war. Type 'peace' to list your wars.");
     }
 }
 
