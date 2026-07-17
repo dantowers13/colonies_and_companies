@@ -141,6 +141,12 @@ struct FactionRaw {
     primary_faith: Faith,
     #[serde(default)]
     rivals: Vec<String>,
+    #[serde(default = "default_culture")]
+    military_culture: crate::model::military::MilitaryCulture,
+}
+
+fn default_culture() -> crate::model::military::MilitaryCulture {
+    crate::model::military::MilitaryCulture::WesternEuropean
 }
 
 fn default_aggression() -> f32 { 0.45 }
@@ -334,10 +340,28 @@ fn load_factions(data_dir: &Path) -> Result<BTreeMap<FactionId, Faction>> {
                 aggression: f.aggression,
                 primary_faith: f.primary_faith,
                 rivals: f.rivals.into_iter().map(FactionId).collect(),
+                military_culture: f.military_culture,
             };
             (id, faction)
         })
         .collect())
+}
+
+// ── Unit templates ────────────────────────────────────────────────────────────
+
+#[derive(Deserialize)]
+struct UnitFile {
+    units: Vec<crate::model::military::UnitTemplate>,
+}
+
+/// Load the historical unit roster from data/units.toml.
+pub fn load_units(data_dir: &Path) -> Result<Vec<crate::model::military::UnitTemplate>> {
+    let path = data_dir.join("units.toml");
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: UnitFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(file.units)
 }
 
 // ── Events ────────────────────────────────────────────────────────────────────

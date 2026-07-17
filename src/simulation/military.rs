@@ -563,21 +563,71 @@ pub fn clear_occupations_between(
 
 // ── Recruitment & demobilisation ──────────────────────────────────────────────
 
-/// Standard field-army composition for `n` regiments: mostly line infantry
-/// with supporting cavalry and artillery.
-fn standard_composition(n: usize) -> Vec<UnitType> {
+use crate::model::military::{MilitaryCulture, UnitTemplate};
+
+/// Rough average cost per regiment — used only for AI affordability gates.
+pub const GOLD_PER_REGIMENT: f32 = 25.0;
+
+/// Templates a faction can raise in a given year.
+pub fn available_templates<'a>(
+    templates: &'a [UnitTemplate],
+    culture: MilitaryCulture,
+    year: u16,
+    faction_id: &str,
+) -> Vec<&'a UnitTemplate> {
+    templates
+        .iter()
+        .filter(|t| t.available(culture, year, faction_id))
+        .collect()
+}
+
+/// The cheapest template of the first role that has any — the mass of the
+/// army comes from the affordable standard unit, not the guards.
+fn mass_of<'a>(roster: &[&'a UnitTemplate], roles: &[UnitType]) -> Option<&'a UnitTemplate> {
+    roles.iter().find_map(|role| {
+        roster
+            .iter()
+            .filter(|t| t.role == *role)
+            .min_by(|a, b| {
+                a.gold_cost.partial_cmp(&b.gold_cost).unwrap_or(std::cmp::Ordering::Equal)
+            })
+            .copied()
+    })
+}
+
+/// The most powerful template among the given roles — the elite minority.
+fn elite_of<'a>(roster: &[&'a UnitTemplate], roles: &[UnitType]) -> Option<&'a UnitTemplate> {
+    roles
+        .iter()
+        .flat_map(|role| roster.iter().filter(move |t| t.role == *role))
+        .max_by(|a, b| a.power.partial_cmp(&b.power).unwrap_or(std::cmp::Ordering::Equal))
+        .copied()
+}
+
+/// A culturally authentic field-army composition: a mass of standard foot,
+/// an elite fifth, a fifth of horse, and a fifth of guns — filled from
+/// whatever the culture actually has. A steppe khanate ends up mostly
+/// cavalry because it has no line infantry to slot; no special-casing.
+fn plan_composition<'a>(roster: &[&'a UnitTemplate], n: usize) -> Vec<&'a UnitTemplate> {
+    use UnitType::*;
+    const FOOT: &[UnitType] = &[LineInfantry, IrregularInfantry, MeleeInfantry, LightInfantry, Militia];
+    let mass = mass_of(roster, FOOT);
+    let elite = elite_of(roster, FOOT).or(mass);
+    let horse = mass_of(roster, &[HeavyCavalry, HorseArcher, LightCavalry]);
+    let guns = mass_of(roster, &[HorseArtillery, FieldArtillery, SiegeArtillery]);
+
     (0..n)
-        .map(|i| match i % 5 {
-            3 => UnitType::Cavalry,
-            4 => UnitType::Artillery,
-            _ => UnitType::LineInfantry,
+        .filter_map(|i| match i % 5 {
+            2 => elite.or(mass).or(horse),
+            3 => horse.or(mass),
+            4 => guns.or(horse).or(mass),
+            _ => mass.or(horse),
         })
         .collect()
 }
 
-pub const GOLD_PER_REGIMENT: f32 = 25.0;
-
-/// Raise a new army for `fid` at `location`, sized to treasury and manpower.
+/// Raise a new army for `fid` at `location`, sized to treasury and manpower,
+/// composed from the faction's cultural roster for the current year.
 /// Returns the number of regiments raised (0 if nothing could be afforded).
 pub fn raise_army(
     fid: &FactionId,
@@ -585,32 +635,64 @@ pub fn raise_army(
     state: &mut GameState,
     result: &mut TickResult,
 ) -> usize {
-    let Some(faction) = state.factions.get_mut(fid) else { return 0 };
+    let Some(faction) = state.factions.get(fid) else { return 0 };
+    let roster = available_templates(
+        &state.unit_templates,
+        faction.military_culture,
+        state.date.year,
+        &fid.0,
+    );
+    if roster.is_empty() {
+        return 0;
+    }
 
-    let affordable_gold = (faction.treasury / (GOLD_PER_REGIMENT * 2.0)) as usize;
-    let mut n = affordable_gold.clamp(0, 10);
-
-    // Shrink to what the manpower pool supports.
-    loop {
-        if n == 0 {
-            return 0;
-        }
-        let manpower_cost: u32 = standard_composition(n)
-            .iter()
-            .map(|u| u.recruitment_cost())
-            .sum();
-        if manpower_cost <= faction.manpower {
-            faction.manpower -= manpower_cost;
+    // Plan the largest affordable army up to 10 regiments: half the treasury
+    // is the war chest, the manpower pool is a hard limit.
+    let budget = faction.treasury / 2.0;
+    let manpower = faction.manpower;
+    let mut chosen: Vec<&UnitTemplate> = Vec::new();
+    let (mut gold, mut men) = (0.0_f32, 0_u32);
+    for t in plan_composition(&roster, 10) {
+        if gold + t.gold_cost > budget || men + t.men > manpower {
             break;
         }
-        n -= 1;
+        gold += t.gold_cost;
+        men += t.men;
+        chosen.push(t);
     }
-    if n < 2 {
+    if chosen.len() < 2 {
         return 0; // not worth fielding a single regiment
     }
 
-    faction.treasury -= n as f32 * GOLD_PER_REGIMENT;
+    let regiments: Vec<Regiment> = chosen
+        .iter()
+        .map(|t| Regiment {
+            name: t.name.clone(),
+            unit_type: t.role,
+            power: t.power,
+            men: t.men,
+            strength: 1.0,
+            morale: 0.7,
+            home_province: location.clone(),
+        })
+        .collect();
+
+    // Composition summary for the log: "6× Line Infantry, 2× Cuirassiers…"
+    let mut counts: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
+    for t in &chosen {
+        *counts.entry(t.name.as_str()).or_insert(0) += 1;
+    }
+    let summary = counts
+        .iter()
+        .map(|(name, c)| format!("{c}× {name}"))
+        .collect::<Vec<_>>()
+        .join(", ");
+
+    let Some(faction) = state.factions.get_mut(fid) else { return 0 };
+    faction.treasury -= gold;
+    faction.manpower -= men;
     let adjective = faction.adjective.clone();
+
     let location_name = state
         .provinces
         .get(&location)
@@ -618,16 +700,7 @@ pub fn raise_army(
         .unwrap_or_else(|| location.0.clone());
     let name = format!("{} Army of {}", adjective, location_name);
     let next_id = state.armies.iter().map(|a| a.id).max().map_or(0, |m| m + 1);
-
-    let regiments: Vec<Regiment> = standard_composition(n)
-        .into_iter()
-        .map(|unit_type| Regiment {
-            unit_type,
-            strength: 1.0,
-            morale: 0.7,
-            home_province: location.clone(),
-        })
-        .collect();
+    let n = regiments.len();
 
     state.armies.push(Army {
         id: next_id,
@@ -640,7 +713,7 @@ pub fn raise_army(
         is_besieging: false,
     });
 
-    result.log(format!("  [MUSTER] {} raised ({} regiments).", name, n));
+    result.log(format!("  [MUSTER] {} raised ({}).", name, summary));
     n
 }
 
@@ -663,7 +736,7 @@ pub fn demobilise_weakest(fid: &FactionId, state: &mut GameState, result: &mut T
         let returned: u32 = army
             .regiments
             .iter()
-            .map(|r| (r.unit_type.recruitment_cost() as f32 * r.strength * 0.5) as u32)
+            .map(|r| (r.men as f32 * r.strength * 0.5) as u32)
             .sum();
         if let Some(faction) = state.factions.get_mut(fid) {
             faction.manpower += returned;
@@ -857,15 +930,87 @@ mod tests {
         );
     }
 
+    fn load_roster() -> Vec<UnitTemplate> {
+        crate::data::loader::load_units(std::path::Path::new("data")).expect("units.toml loads")
+    }
+
     #[test]
-    fn standard_composition_is_mostly_infantry() {
-        let comp = standard_composition(10);
-        let infantry = comp.iter().filter(|u| **u == UnitType::LineInfantry).count();
-        let cavalry = comp.iter().filter(|u| **u == UnitType::Cavalry).count();
-        let artillery = comp.iter().filter(|u| **u == UnitType::Artillery).count();
-        assert_eq!(infantry, 6);
-        assert_eq!(cavalry, 2);
-        assert_eq!(artillery, 2);
+    fn qing_cannot_raise_line_infantry_but_france_can() {
+        let templates = load_roster();
+        let qing_1750 = available_templates(&templates, MilitaryCulture::EastAsian, 1750, "qing");
+        let france_1750 = available_templates(&templates, MilitaryCulture::WesternEuropean, 1750, "france");
+
+        assert!(
+            !qing_1750.iter().any(|t| t.role == UnitType::LineInfantry),
+            "the Qing never adopted European line doctrine"
+        );
+        assert!(
+            qing_1750.iter().any(|t| t.name == "Eight Banners Cavalry"),
+            "the Banners are the Qing elite"
+        );
+        assert!(
+            france_1750.iter().any(|t| t.role == UnitType::LineInfantry),
+            "France drills line infantry"
+        );
+    }
+
+    #[test]
+    fn westernisation_arrives_on_historical_schedule() {
+        let templates = load_roster();
+
+        // Petrine Russia: western line from ~1705, streltsy gone by then
+        let russia_1690 = available_templates(&templates, MilitaryCulture::EasternEuropean, 1690, "russia");
+        let russia_1720 = available_templates(&templates, MilitaryCulture::EasternEuropean, 1720, "russia");
+        assert!(russia_1690.iter().any(|t| t.name == "Streltsy"));
+        assert!(!russia_1690.iter().any(|t| t.name == "Western-Drilled Line Infantry"));
+        assert!(russia_1720.iter().any(|t| t.name == "Western-Drilled Line Infantry"));
+        assert!(!russia_1720.iter().any(|t| t.name == "Streltsy"));
+
+        // Ottoman Nizam-i Cedid: 1792, not before
+        let ottoman_1780 = available_templates(&templates, MilitaryCulture::IslamicGunpowder, 1780, "ottoman");
+        let ottoman_1795 = available_templates(&templates, MilitaryCulture::IslamicGunpowder, 1795, "ottoman");
+        assert!(!ottoman_1780.iter().any(|t| t.role == UnitType::LineInfantry));
+        assert!(ottoman_1795.iter().any(|t| t.name == "Nizam-i Cedid Infantry"));
+
+        // European-drilled sepoys from 1745
+        let india_1700 = available_templates(&templates, MilitaryCulture::SouthAsian, 1700, "maratha");
+        let india_1760 = available_templates(&templates, MilitaryCulture::SouthAsian, 1760, "maratha");
+        assert!(!india_1700.iter().any(|t| t.name == "European-Drilled Sepoys"));
+        assert!(india_1760.iter().any(|t| t.name == "European-Drilled Sepoys"));
+    }
+
+    #[test]
+    fn steppe_armies_come_out_mounted() {
+        let templates = load_roster();
+        let roster = available_templates(&templates, MilitaryCulture::SteppeNomad, 1700, "kalmyk");
+        let comp = plan_composition(&roster, 10);
+        let mounted = comp
+            .iter()
+            .filter(|t| {
+                matches!(
+                    t.role,
+                    UnitType::HeavyCavalry | UnitType::LightCavalry | UnitType::HorseArcher
+                )
+            })
+            .count();
+        // With no line infantry, foot slots fall to irregulars but the horse
+        // and gun slots stay mounted/mixed — the army must not be a European
+        // clone.
+        assert!(mounted >= 2, "steppe composition should field cavalry ({comp:?})");
+        assert!(
+            !comp.iter().any(|t| t.role == UnitType::LineInfantry),
+            "no line infantry on the steppe"
+        );
+    }
+
+    #[test]
+    fn western_composition_is_line_horse_and_guns() {
+        let templates = load_roster();
+        let roster = available_templates(&templates, MilitaryCulture::WesternEuropean, 1760, "france");
+        let comp = plan_composition(&roster, 10);
+        assert_eq!(comp.iter().filter(|t| t.role == UnitType::LineInfantry).count(), 6);
+        assert_eq!(comp.iter().filter(|t| t.role == UnitType::HeavyCavalry).count(), 2);
+        assert_eq!(comp.iter().filter(|t| t.role == UnitType::HorseArtillery).count(), 2);
     }
 
     #[test]

@@ -206,8 +206,52 @@ def generate_factions() -> None:
     print(f"docs/FACTIONS.md — {len(factions)} factions")
 
 
+
+def generate_units() -> None:
+    units = parse_blocks(ROOT / "data" / "units.toml", "units")
+    # parse_blocks misses list values; re-scan cultures/factions per block.
+    raw = (ROOT / "data" / "units.toml").read_text(encoding="utf-8")
+    lists = []
+    for b in raw.split("[[units]]")[1:]:
+        m_c = re.search(r'^cultures = \[([^\]]*)\]', b, re.M)
+        m_f = re.search(r'^factions = \[([^\]]*)\]', b, re.M)
+        lists.append((
+            re.findall(r'"([^"]+)"', m_c.group(1)) if m_c else [],
+            re.findall(r'"([^"]+)"', m_f.group(1)) if m_f else [],
+        ))
+
+    lines = [
+        "# Unit Reference",
+        "",
+        "Generated from `data/units.toml` by `scripts/generate_docs.py` — do not edit by hand.",
+        "",
+        f"**{len(units)} unit templates**, gated by military culture and era.",
+        "Units listed with a Factions entry are exclusive to those factions.",
+        "",
+        "| Unit | Role | Cultures | Years | Power | Gold | Men | Factions |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for u, (cultures, factions) in zip(units, lists):
+        years = f"{u.get('from', '1680')}\u2013{u.get('until', '1820')}"
+        lines.append(
+            "| {name} | {role} | {cult} | {years} | {power} | {gold} | {men} | {fac} |".format(
+                name=u.get("name", "?"),
+                role=u.get("role", "?").replace("_", " "),
+                cult=", ".join(c.replace("_", " ") for c in cultures),
+                years=years,
+                power=u.get("power", "?"),
+                gold=u.get("gold_cost", "?"),
+                men=u.get("men", "?"),
+                fac=", ".join(factions) if factions else "\u2014",
+            )
+        )
+    (ROOT / "docs" / "UNITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"docs/UNITS.md \u2014 {len(units)} unit templates")
+
+
 if __name__ == "__main__":
     (ROOT / "docs").mkdir(exist_ok=True)
     generate_provinces()
     generate_factions()
     generate_towns()
+    generate_units()

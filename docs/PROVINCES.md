@@ -45,14 +45,14 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
 | bermuda | Bermuda | Atlantic Islands | england | crown colony | 80k | 2 |
-| barbados | Barbados | Caribbean | england | crown colony | 260k | 3 |
+| barbados | Barbados | Caribbean | england | crown colony | 60k | 3 |
 | cuba | Cuba | Caribbean | spain | crown colony | 300k | 3 |
 | danish_west_indies | Danish West Indies | Caribbean | denmark | crown colony | 100k | 1 |
 | dutch_antilles | Dutch Antilles | Caribbean | wic | charter colony | 110k | 2 |
 | jamaica | Jamaica | Caribbean | england | crown colony | 290k | 3 |
 | leeward_islands_english | Leeward Islands (English) | Caribbean | england | crown colony | 100k | 2 |
 | martinique_guadeloupe | Martinique & Guadeloupe | Caribbean | france | crown colony | 80k | 2 |
-| saint_domingue | Saint-Domingue | Caribbean | france | crown colony | 270k | 3 |
+| saint_domingue | Saint-Domingue | Caribbean | france | crown colony | 20k | 3 |
 | santo_domingo | Santo Domingo | Caribbean | spain | crown colony | 310k | 2 |
 | tortuga | Tortuga | Caribbean | pirate_republic | core territory | 100k | 2 |
 | central_america | Central America | Central America | spain | crown colony | 300k | 2 |
@@ -82,7 +82,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | grao_para_amazon | Grão-Pará / Amazon | South America — Portuguese | portugal | crown colony | 90k | 1 |
 | ne_brazil_bahia_pernambuco | NE Brazil (Bahia/Pernambuco) | South America — Portuguese | portugal | crown colony | 800k | 3 |
 | se_brazil_rio_sao_paulo | SE Brazil (Rio/São Paulo) | South America — Portuguese | portugal | crown colony | 280k | 2 |
-| southern_brazil_colonia | Southern Brazil / Colônia | South America — Portuguese | portugal | crown colony | 100k | 1 |
+| southern_brazil_colonia | Southern Brazil / Colônia | South America — Portuguese | portugal | crown colony | 5k | 1 |
 | chile | Chile | South America — Spanish | spain | crown colony | 270k | 2 |
 | coastal_peru_lima | Coastal Peru & Lima | South America — Spanish | spain | crown colony | 940k | 4 |
 | new_granada | New Granada | South America — Spanish | spain | crown colony | 350k | 3 |
@@ -127,7 +127,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | sichuan | Sichuan | China | qing | core territory | 1.2M | 3 |
 | taiwan | Taiwan | China | qing | core territory | 280k | 2 |
 | yunnan | Yunnan | China | qing | core territory | 340k | 2 |
-| zhili_northern_china | Zhili / Northern China | China | qing | core territory | 10.4M | 5 |
+| zhili_northern_china | Zhili / Northern China | China | qing | core territory | 4.0M | 5 |
 | eastern_japan_kanto | Eastern Japan (Kanto) | East Asia | tokugawa | core territory | 3.7M | 4 |
 | korea | Korea | East Asia | joseon | core territory | 800k | 3 |
 | kyushu | Kyushu | East Asia | tokugawa | core territory | 920k | 3 |
@@ -167,7 +167,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | persian_gulf_coast | Persian Gulf Coast | Persia | safavid | core territory | 110k | 2 |
 | ang_ngoai_tonkin | Đàng Ngoài (Tonkin) | SE Asia — Mainland | tonkin | core territory | 890k | 3 |
 | ang_trong_cochinchina | Đàng Trong (Cochinchina) | SE Asia — Mainland | cochinchina | core territory | 260k | 2 |
-| ayutthaya_siam | Ayutthaya (Siam) | SE Asia — Mainland | ayutthaya | core territory | 840k | 3 |
+| ayutthaya_siam | Ayutthaya (Siam) | SE Asia — Mainland | ayutthaya | core territory | 16.0M | 3 |
 | cambodia | Cambodia | SE Asia — Mainland | cambodia | core territory | 340k | 2 |
 | lan_na | Lan Na | SE Asia — Mainland | lan_na | vassal tributary | 250k | 2 |
 | lan_xang_laos | Lan Xang / Laos | SE Asia — Mainland | lan_xang | core territory | 110k | 1 |
@@ -194,7 +194,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
 | highland_scotland | Highland Scotland | British Isles | scotland | core territory | 100k | 1 |
-| london_southeast_england | London & Southeast England | British Isles | england | core territory | 10.7M | 5 |
+| london_southeast_england | London & Southeast England | British Isles | england | core territory | 2.5M | 5 |
 | lowland_scotland | Lowland Scotland | British Isles | scotland | core territory | 270k | 3 |
 | northern_england | Northern England | British Isles | england | core territory | 930k | 3 |
 | southwest_england | Southwest England | British Isles | england | core territory | 800k | 3 |
@@ -292,21 +292,21 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | novgorod | Novgorod | Russia | russia | core territory | 260k | 2 |
 | smolensk | Smolensk | Russia | russia | core territory | 330k | 2 |
 | denmark | Denmark | Scandinavia | denmark | core territory | 1.0M | 4 |
-| faroe_islands | Faroe Islands | Scandinavia | denmark | core territory | 120k | 1 |
+| faroe_islands | Faroe Islands | Scandinavia | denmark | core territory | 4k | 1 |
 | finland | Finland | Scandinavia | sweden | core territory | 110k | 2 |
-| iceland | Iceland | Scandinavia | denmark | core territory | 100k | 1 |
+| iceland | Iceland | Scandinavia | denmark | core territory | 50k | 1 |
 | norway | Norway | Scandinavia | denmark | core territory | 90k | 2 |
 | scania | Scania | Scandinavia | sweden | core territory | 320k | 3 |
 | sweden | Sweden | Scandinavia | sweden | core territory | 300k | 4 |
 | swedish_baltic_provinces | Swedish Baltic Provinces | Scandinavia | sweden | core territory | 340k | 3 |
-| andorra | Andorra | Small States | andorra | core territory | 120k | 1 |
+| andorra | Andorra | Small States | andorra | core territory | 4k | 1 |
 | liege | Liège | Small States | liege | core territory | 330k | 3 |
 | lorraine | Lorraine | Small States | lorraine | core territory | 310k | 3 |
 | luxembourg | Luxembourg | Small States | spain | core territory | 110k | 2 |
-| malta | Malta | Small States | knights_of_st_john | core territory | 90k | 3 |
-| monaco | Monaco | Small States | monaco | core territory | 90k | 1 |
+| malta | Malta | Small States | knights_of_st_john | core territory | 55k | 3 |
+| monaco | Monaco | Small States | monaco | core territory | 3k | 1 |
 | ragusa | Ragusa | Small States | ragusa | core territory | 110k | 3 |
-| san_marino | San Marino | Small States | san_marino | core territory | 90k | 1 |
+| san_marino | San Marino | Small States | san_marino | core territory | 5k | 1 |
 | swiss_confederation | Swiss Confederation | Switzerland | switzerland | core territory | 260k | 3 |
 
 ## Oceania (9 provinces)
@@ -318,8 +318,8 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | caroline_marshall_islands | Caroline & Marshall Islands | Micronesia | micronesia | core territory | 100k | 2 |
 | mariana_islands | Mariana Islands | Micronesia | spain | crown colony | 80k | 1 |
 | aotearoa_new_zealand | Aotearoa / New Zealand | Polynesia | maori | core territory | 330k | 3 |
-| hawai_i | Hawai'i | Polynesia | hawaii | core territory | 330k | 3 |
-| samoa | Samoa | Polynesia | samoa | core territory | 260k | 2 |
-| tonga | Tonga | Polynesia | tonga | core territory | 350k | 3 |
+| hawai_i | Hawai'i | Polynesia | hawaii | core territory | 80k | 3 |
+| samoa | Samoa | Polynesia | samoa | core territory | 35k | 2 |
+| tonga | Tonga | Polynesia | tonga | core territory | 30k | 3 |
 | fiji | Fiji | Polynesia / Melanesia | fiji | core territory | 280k | 2 |
 

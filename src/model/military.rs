@@ -4,43 +4,117 @@ use serde::{Deserialize, Serialize};
 
 // ── Unit types ────────────────────────────────────────────────────────────────
 
+/// The mechanical class of a unit — how it fights. Historical identity
+/// (Janissaries, Winged Hussars, Green Standard Infantry…) lives in the
+/// data-driven `UnitTemplate`s that reference these roles.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum UnitType {
+    /// Drilled musket-and-bayonet infantry fighting in line.
     LineInfantry,
+    /// Skirmishers, jägers, rangers.
     LightInfantry,
-    Cavalry,
-    Artillery,
+    /// Firearm or spear infantry without European line drill.
+    IrregularInfantry,
+    /// Shock infantry fighting hand-to-hand (samurai, Janissary charges).
+    MeleeInfantry,
     Militia,
-    Irregulars,
-    NavalInfantry,
+    /// Cuirassiers, winged hussars, banner cavalry, war elephants.
+    HeavyCavalry,
+    /// Hussars, Cossacks, deli, pindari, plains horsemen.
+    LightCavalry,
+    /// Composite-bow cavalry of the steppe.
+    HorseArcher,
+    FieldArtillery,
+    SiegeArtillery,
+    HorseArtillery,
 }
 
 impl UnitType {
-    /// Combat power of one regiment of this type.
+    /// Fallback combat power when no template is attached.
     pub fn base_combat_power(self) -> f32 {
         match self {
             UnitType::LineInfantry => 1.0,
-            UnitType::LightInfantry => 0.85,
-            UnitType::Cavalry => 1.3,
-            UnitType::Artillery => 1.5,
+            UnitType::LightInfantry => 0.9,
+            UnitType::IrregularInfantry => 0.7,
+            UnitType::MeleeInfantry => 0.9,
             UnitType::Militia => 0.5,
-            UnitType::Irregulars => 0.6,
-            UnitType::NavalInfantry => 0.9,
+            UnitType::HeavyCavalry => 1.3,
+            UnitType::LightCavalry => 1.0,
+            UnitType::HorseArcher => 1.0,
+            UnitType::FieldArtillery => 1.5,
+            UnitType::SiegeArtillery => 1.4,
+            UnitType::HorseArtillery => 1.7,
         }
     }
+}
 
-    /// Manpower cost to recruit one regiment.
-    pub fn recruitment_cost(self) -> u32 {
-        match self {
-            UnitType::Artillery => 800,
-            UnitType::Cavalry => 600,
-            UnitType::LineInfantry => 500,
-            UnitType::LightInfantry => 450,
-            UnitType::NavalInfantry => 450,
-            UnitType::Irregulars => 300,
-            UnitType::Militia => 200,
-        }
+// ── Military cultures ─────────────────────────────────────────────────────────
+
+/// Which military tradition a faction recruits from. Determines the unit
+/// roster: European colonial powers drill line infantry; the Qing field
+/// banner cavalry and matchlock masses; the steppe fights on horseback.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MilitaryCulture {
+    WesternEuropean,
+    /// Russia, Poland-Lithuania, the Danubian principalities — westernises
+    /// on the Petrine schedule via later-dated templates.
+    EasternEuropean,
+    /// Ottoman, Persian, and Barbary gunpowder traditions.
+    IslamicGunpowder,
+    /// Mughal, Maratha, Deccani, and south Indian warfare.
+    SouthAsian,
+    /// Qing, Joseon, Tokugawa, and mainland/maritime Southeast Asia.
+    EastAsian,
+    /// Kazakh, Kalmyk, Dzungar, Crimean, and Central Asian khanates.
+    SteppeNomad,
+    IndigenousAmerican,
+    African,
+    Oceanian,
+}
+
+// ── Unit templates ────────────────────────────────────────────────────────────
+
+/// A historical unit type loaded from data/units.toml: a named, culture- and
+/// era-gated recruitable with its own power and costs.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UnitTemplate {
+    pub id: String,
+    pub name: String,
+    pub role: UnitType,
+    pub cultures: Vec<MilitaryCulture>,
+    /// First year the unit can be raised.
+    #[serde(default = "default_from")]
+    pub from: u16,
+    /// Last year (inclusive) it remains in service.
+    #[serde(default = "default_until")]
+    pub until: u16,
+    /// Combat power of one full-strength regiment.
+    pub power: f32,
+    /// Gold to raise one regiment.
+    pub gold_cost: f32,
+    /// Men drawn from the manpower pool per regiment.
+    pub men: u32,
+    /// If non-empty, only these faction ids may raise the unit
+    /// (Janissaries are Ottoman, the Eight Banners are Qing).
+    #[serde(default)]
+    pub factions: Vec<String>,
+}
+
+fn default_from() -> u16 {
+    1680
+}
+fn default_until() -> u16 {
+    1820
+}
+
+impl UnitTemplate {
+    pub fn available(&self, culture: MilitaryCulture, year: u16, faction_id: &str) -> bool {
+        self.cultures.contains(&culture)
+            && year >= self.from
+            && year <= self.until
+            && (self.factions.is_empty() || self.factions.iter().any(|f| f == faction_id))
     }
 }
 
@@ -48,7 +122,13 @@ impl UnitType {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Regiment {
+    /// Historical unit name from the template ("Janissaries", "Line Infantry").
+    pub name: String,
     pub unit_type: UnitType,
+    /// Combat power at full strength (from the template).
+    pub power: f32,
+    /// Men in the regiment at full strength.
+    pub men: u32,
     /// Strength 0.0–1.0 (1.0 = full strength).
     pub strength: f32,
     /// Morale 0.0–1.0.
@@ -59,7 +139,7 @@ pub struct Regiment {
 
 impl Regiment {
     pub fn effective_power(&self) -> f32 {
-        self.unit_type.base_combat_power() * self.strength * (0.5 + 0.5 * self.morale)
+        self.power * self.strength * (0.5 + 0.5 * self.morale)
     }
 }
 

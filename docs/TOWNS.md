@@ -202,7 +202,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Spanish Town | town | textiles | 2 |
 |  |  | Kingston | town | *undeveloped* | — |
 |  |  | Jamaica Fisheries | town | *undeveloped* | — |
-| Barbados (`barbados`) | 260k | Bridgetown | capital · port | sugar | 2 |
+| Barbados (`barbados`) | 60k | Bridgetown | capital · port | sugar | 2 |
 |  |  | Speightstown | town | *undeveloped* | — |
 |  |  | Holetown | town | *undeveloped* | — |
 |  |  | Barbados Fisheries | town | *undeveloped* | — |
@@ -210,7 +210,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Basseterre | town | tobacco | 2 |
 |  |  | Charlestown | town | cotton | 2 |
 |  |  | Plymouth | town | *undeveloped* | — |
-| Saint-Domingue (`saint_domingue`) | 270k | Cap-Français | capital · port | sugar | 2 |
+| Saint-Domingue (`saint_domingue`) | 20k | Cap-Français | capital · port | sugar | 2 |
 |  |  | Léogâne | town | cotton | 2 |
 |  |  | Port-au-Prince | town | coffee | 2 |
 |  |  | Les Cayes | town | *undeveloped* | — |
@@ -293,7 +293,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Manaus | town | *undeveloped* | — |
 |  |  | Grão-Pará Fisheries | town | *undeveloped* | — |
 |  |  | Grão-Pará Farmland | town | *undeveloped* | — |
-| Southern Brazil / Colônia (`southern_brazil_colonia`) | 100k | Colônia do Sacramento | capital · port | grain | 2 |
+| Southern Brazil / Colônia (`southern_brazil_colonia`) | 5k | Colônia do Sacramento | capital · port | grain | 2 |
 |  |  | Laguna | town | precious metals | 2 |
 |  |  | Rio Grande | town | furs | 2 |
 |  |  | Curitiba | town | *undeveloped* | — |
@@ -605,7 +605,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Circassian Aouls | town | timber and naval stores | 2 |
 |  |  | Sunzha Forts | town | *undeveloped* | — |
 |  |  | Circassia Fisheries | town | *undeveloped* | — |
-| Zhili / Northern China (`zhili_northern_china`) | 10.4M | Beijing | capital | grain | 2 |
+| Zhili / Northern China (`zhili_northern_china`) | 4.0M | Beijing | capital | grain | 2 |
 |  |  | Tianjin | town · port | cotton | 2 |
 |  |  | Baoding | town | iron and armaments | 2 |
 |  |  | Zhengding | town | *undeveloped* | — |
@@ -707,7 +707,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Shigatse | town | precious metals | 2 |
 |  |  | Gyantse | town | *undeveloped* | — |
 |  |  | Tibet Hill Country | town | *undeveloped* | — |
-| Ayutthaya (Siam) (`ayutthaya_siam`) | 840k | Ayutthaya | capital · port | grain | 2 |
+| Ayutthaya (Siam) (`ayutthaya_siam`) | 16.0M | Ayutthaya | capital · port | grain | 2 |
 |  |  | Thonburi | town | tea | 2 |
 |  |  | Phitsanulok | town | furs | 2 |
 |  |  | Lopburi | town | *undeveloped* | — |
@@ -965,7 +965,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Lagos | town | *undeveloped* | — |
 |  |  | Tavira | town | *undeveloped* | — |
 |  |  | Algarve Fisheries | town | *undeveloped* | — |
-| London & Southeast England (`london_southeast_england`) | 10.7M | London | capital · port | textiles | 3 |
+| London & Southeast England (`london_southeast_england`) | 2.5M | London | capital · port | textiles | 3 |
 |  |  | Canterbury | town | grain | 2 |
 |  |  | Portsmouth | town · shipyard | *naval construction* | — |
 |  |  | Oxford | town | *undeveloped* | — |
@@ -1226,11 +1226,11 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Bergen | town · port | grain | 2 |
 |  |  | Trondheim | town | timber and naval stores | 2 |
 |  |  | Stavanger | town | *undeveloped* | — |
-| Iceland (`iceland`) | 100k | Reykjavík | capital · port | grain | 3 |
+| Iceland (`iceland`) | 50k | Reykjavík | capital · port | grain | 3 |
 |  |  | Akureyri | town | *undeveloped* | — |
 |  |  | Iceland Fisheries | town | *undeveloped* | — |
 |  |  | Iceland Farmland | town | *undeveloped* | — |
-| Faroe Islands (`faroe_islands`) | 120k | Tórshavn | capital · port | grain | 3 |
+| Faroe Islands (`faroe_islands`) | 4k | Tórshavn | capital · port | grain | 3 |
 |  |  | Kirkjubøur | town | *undeveloped* | — |
 |  |  | Faroe Islands Fisheries | town | *undeveloped* | — |
 |  |  | Faroe Islands Hill Country | town | *undeveloped* | — |
@@ -1284,19 +1284,19 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Bern | town | *undeveloped* | — |
 |  |  | Basel | town | *undeveloped* | — |
 |  |  | Geneva | town | *undeveloped* | — |
-| Andorra (`andorra`) | 120k | Andorra la Vella | capital | grain | 2 |
+| Andorra (`andorra`) | 4k | Andorra la Vella | capital | grain | 2 |
 |  |  | Ordino | town | timber and naval stores | 2 |
 |  |  | Sant Julià | town | *undeveloped* | — |
 |  |  | Andorra Hill Country | town | *undeveloped* | — |
-| Monaco (`monaco`) | 90k | Monaco | capital · port | grain | 2 |
+| Monaco (`monaco`) | 3k | Monaco | capital · port | grain | 2 |
 |  |  | Menton | town | *undeveloped* | — |
 |  |  | Monaco Fisheries | town | *undeveloped* | — |
 |  |  | Monaco Hill Country | town | *undeveloped* | — |
-| San Marino (`san_marino`) | 90k | City of San Marino | capital | grain | 2 |
+| San Marino (`san_marino`) | 5k | City of San Marino | capital | grain | 2 |
 |  |  | Borgo Maggiore | town | porcelain and luxury goods | 2 |
 |  |  | Serravalle | town | *undeveloped* | — |
 |  |  | San Marino Hill Country | town | *undeveloped* | — |
-| Malta (`malta`) | 90k | Valletta | capital · port | cotton | 2 |
+| Malta (`malta`) | 55k | Valletta | capital · port | cotton | 2 |
 |  |  | Mdina | town | *undeveloped* | — |
 |  |  | Birgu | town | *undeveloped* | — |
 |  |  | Malta Fisheries | town | *undeveloped* | — |
@@ -1325,11 +1325,11 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 
 | Province | Pop | Town | Role | Trade | Output |
 |---|---|---|---|---|---|
-| Tonga (`tonga`) | 350k | Mu'a | capital · port | grain | 2 |
+| Tonga (`tonga`) | 30k | Mu'a | capital · port | grain | 2 |
 |  |  | Neiafu | town | textiles | 2 |
 |  |  | Nuku'alofa | town | timber and naval stores | 2 |
 |  |  | Hihifo | town | *undeveloped* | — |
-| Samoa (`samoa`) | 260k | Apia | capital · port | timber and naval stores | 3 |
+| Samoa (`samoa`) | 35k | Apia | capital · port | timber and naval stores | 3 |
 |  |  | Leone | town | grain | 2 |
 |  |  | Mulifanua | town | textiles | 2 |
 |  |  | Safotu | town | *undeveloped* | — |
@@ -1337,7 +1337,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Rewa | town | grain | 2 |
 |  |  | Levuka | town | textiles | 2 |
 |  |  | Verata | town | *undeveloped* | — |
-| Hawai'i (`hawai_i`) | 330k | Waipi'o | capital · port | grain | 2 |
+| Hawai'i (`hawai_i`) | 80k | Waipi'o | capital · port | grain | 2 |
 |  |  | Kailua | town | timber and naval stores | 2 |
 |  |  | Honolulu | town | porcelain and luxury goods | 2 |
 |  |  | Lahaina | town | *undeveloped* | — |

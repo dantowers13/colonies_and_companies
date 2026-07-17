@@ -175,6 +175,7 @@ mod tests {
             aggression: 0.3,
             primary_faith: Faith::Catholic,
             rivals: Vec::new(),
+            military_culture: crate::model::military::MilitaryCulture::WesternEuropean,
         }
     }
 

@@ -220,6 +220,16 @@ pub fn check_independence_crises(
                             province.state.enlightenment,
                         );
                         let dev = province.state.development.as_f32();
+                        // A breakaway fights the way its former master drilled it.
+                        let culture = province
+                            .state
+                            .controller
+                            .as_ref()
+                            .and_then(|c| factions.get(c))
+                            .map(|f| f.military_culture)
+                            .unwrap_or(
+                                crate::model::military::MilitaryCulture::WesternEuropean,
+                            );
                         let new_faction = Faction {
                             id: faction_id.clone(),
                             name: emerging.name.clone(),
@@ -240,6 +250,7 @@ pub fn check_independence_crises(
                             aggression: 0.3,
                             primary_faith: province.state.dominant_faith,
                             rivals: Vec::new(),
+                            military_culture: culture,
                         };
                         factions.insert(faction_id.clone(), new_faction);
                     }

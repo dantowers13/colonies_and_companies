@@ -37,6 +37,9 @@ pub struct GameState {
     /// Subregion land-border pairs — used to restrict war declarations to
     /// geographically plausible opponents.
     pub adjacency: SubregionAdjacency,
+    /// Historical unit roster, culture- and era-gated (data/units.toml).
+    #[serde(default)]
+    pub unit_templates: Vec<model::military::UnitTemplate>,
     pub rng_seed: u64,
 }
 
@@ -48,6 +51,7 @@ impl GameState {
         let market = model::economy::GlobalMarket::from_world(&world);
         let event_defs = data::loader::load_events(data_dir)?;
         let adjacency = data::loader::load_adjacency(data_dir)?;
+        let unit_templates = data::loader::load_units(data_dir)?;
 
         log::info!(
             "Loaded {} event definitions, {} subregion borders.",
@@ -67,6 +71,7 @@ impl GameState {
             event_defs,
             fired_event_ids: BTreeSet::new(),
             adjacency,
+            unit_templates,
             rng_seed,
         })
     }

@@ -244,6 +244,13 @@ pub struct Faction {
     pub primary_faith: Faith,
     /// Historical rivals: factions this faction is much more likely to go to war with.
     pub rivals: Vec<FactionId>,
+    /// Which unit roster this faction recruits from.
+    #[serde(default = "default_military_culture")]
+    pub military_culture: crate::model::military::MilitaryCulture,
+}
+
+fn default_military_culture() -> crate::model::military::MilitaryCulture {
+    crate::model::military::MilitaryCulture::WesternEuropean
 }
 
 // ── Haven micro-states ────────────────────────────────────────────────────────

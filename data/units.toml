@@ -80,6 +80,7 @@ from = 1792
 power = 0.85
 gold_cost = 12.0
 men = 600
+factions = ["france"]
 
 [[units]]
 id = "cuirassiers"
@@ -139,6 +140,7 @@ until = 1708
 power = 0.8
 gold_cost = 20.0
 men = 500
+factions = ["russia"]
 
 [[units]]
 id = "winged_hussars"
@@ -149,6 +151,7 @@ until = 1730
 power = 1.5
 gold_cost = 55.0
 men = 380
+factions = ["poland"]
 
 [[units]]
 id = "pancerni"
@@ -168,6 +171,7 @@ cultures = ["eastern_european"]
 power = 1.0
 gold_cost = 28.0
 men = 380
+factions = ["russia", "poland"]
 
 [[units]]
 id = "haiduks"
@@ -220,6 +224,7 @@ until = 1790
 power = 1.15
 gold_cost = 36.0
 men = 450
+factions = ["ottoman"]
 
 [[units]]
 id = "azab_levies"
@@ -247,6 +252,7 @@ cultures = ["islamic_gunpowder"]
 power = 1.1
 gold_cost = 38.0
 men = 400
+factions = ["ottoman", "crimean_khanate"]
 
 [[units]]
 id = "deli_riders"
@@ -256,6 +262,7 @@ cultures = ["islamic_gunpowder"]
 power = 0.95
 gold_cost = 26.0
 men = 380
+factions = ["ottoman", "crimean_khanate", "tunis", "algiers", "tripoli"]
 
 [[units]]
 id = "topcu_artillery"
@@ -265,6 +272,7 @@ cultures = ["islamic_gunpowder"]
 power = 1.45
 gold_cost = 52.0
 men = 300
+factions = ["ottoman"]
 
 [[units]]
 id = "jazayerchi"
@@ -275,6 +283,7 @@ from = 1690
 power = 1.0
 gold_cost = 28.0
 men = 450
+factions = ["safavid"]
 
 [[units]]
 id = "zamburak_gulf"
@@ -294,6 +303,8 @@ from = 1792
 power = 1.05
 gold_cost = 30.0
 men = 500
+
+factions = ["ottoman"]
 
 # ── South Asian (Mughal, Maratha, Deccan, south India) ────────────────────────
 
@@ -343,6 +354,7 @@ until = 1770
 power = 1.4
 gold_cost = 65.0
 men = 200
+factions = ["mughal", "maratha", "mysore", "golconda", "bijapur", "rajputs", "madurai", "calicut", "kandy", "ayutthaya", "toungoo", "cambodia", "lan_na", "lan_xang", "tonkin", "cochinchina"]
 
 [[units]]
 id = "mughal_siege_guns"
@@ -373,6 +385,8 @@ power = 1.35
 gold_cost = 48.0
 men = 250
 
+factions = ["mysore"]
+
 # ── East Asian (Qing, Joseon, Tokugawa, Southeast Asia) ───────────────────────
 
 [[units]]
@@ -383,6 +397,7 @@ cultures = ["east_asian"]
 power = 1.2
 gold_cost = 40.0
 men = 400
+factions = ["qing"]
 
 [[units]]
 id = "banner_infantry"
@@ -392,6 +407,7 @@ cultures = ["east_asian"]
 power = 0.9
 gold_cost = 24.0
 men = 450
+factions = ["qing"]
 
 [[units]]
 id = "green_standard"
@@ -401,6 +417,7 @@ cultures = ["east_asian"]
 power = 0.65
 gold_cost = 10.0
 men = 500
+factions = ["qing"]
 
 [[units]]
 id = "tiger_troops"
@@ -410,6 +427,7 @@ cultures = ["east_asian"]
 power = 0.6
 gold_cost = 10.0
 men = 350
+factions = ["qing"]
 
 [[units]]
 id = "qing_cannon"
@@ -419,6 +437,7 @@ cultures = ["east_asian"]
 power = 1.2
 gold_cost = 45.0
 men = 300
+factions = ["qing", "joseon"]
 
 [[units]]
 id = "ashigaru"
@@ -428,6 +447,7 @@ cultures = ["east_asian"]
 power = 0.75
 gold_cost = 16.0
 men = 450
+factions = ["tokugawa"]
 
 [[units]]
 id = "samurai"
@@ -437,6 +457,7 @@ cultures = ["east_asian"]
 power = 1.15
 gold_cost = 40.0
 men = 350
+factions = ["tokugawa"]
 
 [[units]]
 id = "joseon_musketeers"
@@ -446,6 +467,8 @@ cultures = ["east_asian"]
 power = 0.85
 gold_cost = 20.0
 men = 450
+
+factions = ["joseon"]
 
 # ── Steppe nomad (Kazakh, Kalmyk, Dzungar, Crimea, khanates) ─────────────────
 
@@ -555,6 +578,7 @@ from = 1720
 power = 1.05
 gold_cost = 28.0
 men = 300
+factions = ["allada"]
 
 [[units]]
 id = "sahel_cavalry"
@@ -594,3 +618,30 @@ from = 1780
 power = 0.85
 gold_cost = 18.0
 men = 280
+
+[[units]]
+id = "matchlock_levies_asia"
+name = "Matchlock Levies"
+role = "irregular_infantry"
+cultures = ["east_asian"]
+power = 0.7
+gold_cost = 12.0
+men = 450
+
+[[units]]
+id = "palace_guards_asia"
+name = "Palace Guards"
+role = "melee_infantry"
+cultures = ["east_asian"]
+power = 1.0
+gold_cost = 28.0
+men = 350
+
+[[units]]
+id = "levy_cavalry_asia"
+name = "Levy Cavalry"
+role = "light_cavalry"
+cultures = ["east_asian"]
+power = 0.85
+gold_cost = 22.0
+men = 380
