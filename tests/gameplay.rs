@@ -76,7 +76,7 @@ fn frontier_gets_settled_over_a_long_campaign() {
 fn population_grows_and_towns_rise_over_decades() {
     let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
     let pop_before: u32 = state.provinces.values().map(|p| p.state.population.0 as u32).sum();
-    let slots_before: usize = state.provinces.values().map(|p| p.resources.len()).sum();
+    let slots_before: usize = state.provinces.values().map(|p| p.developed_town_count()).sum();
 
     let mut town_logs = 0;
     let mut growth_logs = 0;
@@ -87,7 +87,7 @@ fn population_grows_and_towns_rise_over_decades() {
     }
 
     let pop_after: u32 = state.provinces.values().map(|p| p.state.population.0 as u32).sum();
-    let slots_after: usize = state.provinces.values().map(|p| p.resources.len()).sum();
+    let slots_after: usize = state.provinces.values().map(|p| p.developed_town_count()).sum();
 
     assert!(growth_logs > 0 && pop_after > pop_before, "well-fed regions should grow ({pop_before} → {pop_after})");
     assert!(town_logs > 0 && slots_after > slots_before, "new towns should rise ({slots_before} → {slots_after} slots)");
@@ -104,12 +104,12 @@ fn player_founds_a_town_with_chosen_output() {
 
     // London: temperate, development 5 — a manufacturing town is suitable.
     let london = ProvinceId("london_southeast_england".into());
-    let before = state.provinces[&london].resources.len();
+    let before = state.provinces[&london].developed_town_count();
 
     let mut result = colonies_and_companies::simulation::turn::TickResult::default();
     population::found_town(&england, &london, TradeGood::IronAndArmaments, &mut state, &mut result)
         .expect("founding should succeed");
-    assert_eq!(state.provinces[&london].resources.len(), before + 1);
+    assert_eq!(state.provinces[&london].developed_town_count(), before + 1);
 
     // Sugar in London must be refused.
     let err = population::found_town(&england, &london, TradeGood::Sugar, &mut state, &mut result);

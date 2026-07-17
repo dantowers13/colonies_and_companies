@@ -79,6 +79,78 @@ def generate_provinces() -> None:
     print(f"docs/PROVINCES.md — {total} provinces")
 
 
+def parse_towns(block: str) -> list[dict]:
+    towns = []
+    for tb in block.split("[[provinces.towns]]")[1:]:
+        entry = {}
+        for line in tb.splitlines():
+            if line.startswith("[") :
+                break
+            m = re.match(r'^(name|good) = "(.*)"$', line)
+            if m:
+                entry[m.group(1)] = m.group(2)
+                continue
+            m = re.match(r"^output = (\d)$", line)
+            if m:
+                entry["output"] = m.group(1)
+            if line == "port = true":
+                entry["port"] = True
+        if entry:
+            towns.append(entry)
+    return towns
+
+
+def generate_towns() -> None:
+    files = sorted((ROOT / "data" / "provinces").glob("*.toml"))
+    lines = [
+        "# Town Reference",
+        "",
+        "Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.",
+        "",
+        "ETW-style pre-seeded towns: the first town in each province is its",
+        "capital; developed towns carry a working trade, undeveloped towns wait",
+        "for population growth (a province works at most `population tier` towns).",
+        "",
+    ]
+    total = developed = 0
+    for path in files:
+        continent = path.stem.replace("_", " ").title()
+        lines.append(f"## {continent}")
+        lines.append("")
+        lines.append("| Province | Pop | Town | Role | Trade | Output |")
+        lines.append("|---|---|---|---|---|---|")
+        text = path.read_text(encoding="utf-8")
+        for b in text.split("[[provinces]]")[1:]:
+            pid = re.search(r'^id = "([^"]+)"', b, re.M).group(1)
+            pname = re.search(r'^name = "([^"]+)"', b, re.M).group(1)
+            pop = re.search(r"^population = (\d)", b, re.M).group(1)
+            for i, t in enumerate(parse_towns(b)):
+                total += 1
+                role = "capital" if i == 0 else "town"
+                if t.get("port"):
+                    role += " · port"
+                if "good" in t:
+                    developed += 1
+                    trade = t["good"].replace("_", " ")
+                    output = t.get("output", "1")
+                else:
+                    trade = "*undeveloped*"
+                    output = "—"
+                province_cell = f"{pname} (`{pid}`)" if i == 0 else ""
+                pop_cell = pop if i == 0 else ""
+                lines.append(
+                    f"| {province_cell} | {pop_cell} | {t['name']} | {role} | {trade} | {output} |"
+                )
+        lines.append("")
+
+    lines.insert(
+        3,
+        f"**{total} towns** ({developed} developed, {total - developed} undeveloped).",
+    )
+    (ROOT / "docs" / "TOWNS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"docs/TOWNS.md — {total} towns ({developed} developed)")
+
+
 def generate_factions() -> None:
     factions = parse_blocks(ROOT / "data" / "factions.toml", "factions")
 
@@ -121,3 +193,4 @@ if __name__ == "__main__":
     (ROOT / "docs").mkdir(exist_ok=True)
     generate_provinces()
     generate_factions()
+    generate_towns()

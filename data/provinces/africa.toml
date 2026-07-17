@@ -16,18 +16,27 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Fez"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Salé"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Marrakesh"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Meknes"
 [[provinces.emerging_nations]]
 name = "Moroccan stability"
 transformation_type = "national_liberation"
@@ -55,14 +64,24 @@ loyalty = 0.6
 grievance = 0.23
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Algiers"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Oran"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Constantine"
+
+[[provinces.towns]]
+name = "Algiers Fisheries"
 [[provinces.emerging_nations]]
 name = "Independent Algiers"
 transformation_type = "national_liberation"
@@ -90,14 +109,24 @@ loyalty = 0.6
 grievance = 0.23
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Tunis"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kairouan"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Sousse"
+
+[[provinces.towns]]
+name = "Tunis Fisheries"
 [[provinces.emerging_nations]]
 name = "Independent Tunis"
 transformation_type = "national_liberation"
@@ -125,10 +154,21 @@ loyalty = 0.6
 grievance = 0.26
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Tripoli"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Benghazi"
+
+[[provinces.towns]]
+name = "Tripoli Fisheries"
+
+[[provinces.towns]]
+name = "Tripoli Farmland"
 [[provinces.emerging_nations]]
 name = "Independent Tripoli"
 transformation_type = "national_liberation"
@@ -157,18 +197,30 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Cairo"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Alexandria"
 good = "spices"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Rosetta"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Asyut"
+
+[[provinces.towns]]
+name = "Damietta"
 [[provinces.emerging_nations]]
 name = "Independent Egypt"
 transformation_type = "national_liberation"
@@ -196,18 +248,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Saint-Louis"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Gorée"
 good = "cotton"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cacheu"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Albreda"
 [[provinces.emerging_nations]]
 name = "Islamic Imamate of Futa Toro"
 transformation_type = "frontier_consolidation"
@@ -235,18 +296,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Timbo"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Labé"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kankan"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Falaba"
 [[provinces.emerging_nations]]
 name = "Imamate of Futa Jallon"
 transformation_type = "frontier_consolidation"
@@ -270,18 +340,27 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kumasi"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Elmina"
 good = "textiles"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cape Coast"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Accra"
 [[provinces.emerging_nations]]
 name = "Ashanti Empire"
 transformation_type = "national_liberation"
@@ -304,14 +383,24 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Allada"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ouidah"
 good = "textiles"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Abomey"
+
+[[provinces.towns]]
+name = "Aja Coast Fisheries"
 [[provinces.emerging_nations]]
 name = "Kingdom of Dahomey"
 transformation_type = "frontier_consolidation"
@@ -335,18 +424,27 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Benin City"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ughoton"
 good = "textiles"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Owo"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Agbor"
 [[provinces.emerging_nations]]
 name = "Benin persists"
 transformation_type = "national_liberation"
@@ -374,10 +472,21 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Bonny"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Calabar"
+
+[[provinces.towns]]
+name = "Brass"
+
+[[provinces.towns]]
+name = "Niger Delta Fisheries"
 [[provinces.emerging_nations]]
 name = "Bonny/Calabar trading states consolidate"
 transformation_type = "frontier_consolidation"
@@ -401,18 +510,26 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Oyo-Ile"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ilorin"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ijebu-Ode"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Ife"
 [[provinces.emerging_nations]]
 name = "Oyo persists then fragments"
 transformation_type = "separatist_fragmentation"
@@ -435,14 +552,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Ngazargamu"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dikwa"
 good = "enslaved_people"
 output = 3
 
+[[provinces.towns]]
+name = "Mongonu"
+
+[[provinces.towns]]
+name = "Bornu Farmland"
 [[provinces.emerging_nations]]
 name = "Bornu persists"
 transformation_type = "national_liberation"
@@ -471,18 +597,29 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kano"
 good = "textiles"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Katsina"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Zaria"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Gobir"
+
+[[provinces.towns]]
+name = "Daura"
 [[provinces.emerging_nations]]
 name = "Sokoto Caliphate"
 transformation_type = "national_liberation"
@@ -505,18 +642,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Ségou"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Djenné"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Timbuktu"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Mopti"
 [[provinces.emerging_nations]]
 name = "Bambara Kingdom of Ségou"
 transformation_type = "frontier_consolidation"
@@ -539,18 +684,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mbanza-Kongo"
 good = "enslaved_people"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Soyo"
 good = "iron_and_armaments"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mbamba"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Nkondo"
 [[provinces.emerging_nations]]
 name = "Kongo fragments further"
 transformation_type = "separatist_fragmentation"
@@ -578,18 +732,27 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Luanda"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Massangano"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Benguela"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Pungo Andongo"
 [[provinces.emerging_nations]]
 name = "Portuguese Angola expands"
 transformation_type = "colonial_independence"
@@ -617,18 +780,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Loango"
 good = "textiles"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cabinda"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Malemba"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Mayumba"
 [[provinces.emerging_nations]]
 name = "Loango persists"
 transformation_type = "national_liberation"
@@ -656,18 +828,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Musumba"
 good = "enslaved_people"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kabongo"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mulundu"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Katanga Camps"
 [[provinces.emerging_nations]]
 name = "Lunda expansion continues"
 transformation_type = "frontier_consolidation"
@@ -696,18 +876,29 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Gondar"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Axum"
 good = "coffee"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Debre Berhan"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Lalibela"
+
+[[provinces.towns]]
+name = "Adwa"
 [[provinces.emerging_nations]]
 name = "Ethiopian stability"
 transformation_type = "separatist_fragmentation"
@@ -735,18 +926,27 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Zeila"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Berbera"
 good = "coffee"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mogadishu"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Barawa"
 [[provinces.emerging_nations]]
 name = "Omani consolidation"
 transformation_type = "frontier_consolidation"
@@ -775,14 +975,24 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Mombasa"
 good = "precious_metals"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Malindi"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Lamu"
+
+[[provinces.towns]]
+name = "Swahili Coast Fisheries"
 [[provinces.emerging_nations]]
 name = "Omani Zanzibar Sultanate"
 transformation_type = "colonial_independence"
@@ -806,18 +1016,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mengo"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mparo"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Karagwe"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Rubaga"
 [[provinces.emerging_nations]]
 name = "Kingdom of Buganda dominance"
 transformation_type = "national_liberation"
@@ -845,18 +1063,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kilwa Kisiwani"
 good = "enslaved_people"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Songo Mnara"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mikindani"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Lindi"
 [[provinces.emerging_nations]]
 name = "Omani Kilwa"
 transformation_type = "conquest"
@@ -884,18 +1111,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Zvongombe"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Great Zimbabwe"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Khami"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Dande"
 [[provinces.emerging_nations]]
 name = "Rozvi decline"
 transformation_type = "separatist_fragmentation"
@@ -923,18 +1158,27 @@ loyalty = 0.72
 grievance = 0.18
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mozambique Island"
 good = "enslaved_people"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Quelimane"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sofala"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Angoche"
 [[provinces.emerging_nations]]
 name = "Portuguese Mozambique expands slowly"
 transformation_type = "colonial_independence"
@@ -957,14 +1201,24 @@ loyalty = 0.58
 grievance = 0.31
 dominant_faith = "calvinist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Cape Town"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Stellenbosch"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Saldanha"
+
+[[provinces.towns]]
+name = "Khoikhoi Lands Fisheries"
 [[provinces.emerging_nations]]
 name = "Cape Colony expands"
 transformation_type = "colonial_independence"
@@ -992,18 +1246,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Antananarivo"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Toamasina"
 good = "textiles"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Fort-Dauphin"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Mahajanga"
 [[provinces.emerging_nations]]
 name = "Merina Kingdom dominance"
 transformation_type = "frontier_consolidation"

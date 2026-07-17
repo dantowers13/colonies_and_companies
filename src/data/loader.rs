@@ -34,7 +34,7 @@ struct ProvinceRaw {
     #[serde(default)]
     sea_zone_access: Vec<String>,
     #[serde(default)]
-    resources: Vec<ResourceRaw>,
+    towns: Vec<TownRaw>,
     #[serde(default)]
     emerging_nations: Vec<EmergingNationRaw>,
     // Initial state
@@ -54,9 +54,15 @@ struct ProvinceRaw {
 }
 
 #[derive(Debug, Deserialize)]
-struct ResourceRaw {
-    good: TradeGood,
-    output: u8,
+struct TownRaw {
+    name: String,
+    /// Developed towns have a good (and optionally an output tier, default 1).
+    #[serde(default)]
+    good: Option<TradeGood>,
+    #[serde(default)]
+    output: Option<u8>,
+    #[serde(default)]
+    port: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -235,10 +241,17 @@ fn load_provinces(data_dir: &Path) -> Result<BTreeMap<ProvinceId, Province>> {
                 subregion: p.subregion,
                 terrain: p.terrain,
                 climate: p.climate,
-                resources: p
-                    .resources
+                towns: p
+                    .towns
                     .into_iter()
-                    .map(|r| ResourceProduction { good: r.good, output: Tier::new(r.output) })
+                    .map(|t| crate::model::province::Town {
+                        name: t.name,
+                        production: t.good.map(|good| ResourceProduction {
+                            good,
+                            output: Tier::new(t.output.unwrap_or(1)),
+                        }),
+                        is_port: t.port,
+                    })
                     .collect(),
                 has_coastline: p.has_coastline,
                 has_port: p.has_port,

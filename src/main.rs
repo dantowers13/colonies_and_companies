@@ -391,10 +391,26 @@ fn print_province(state: &GameState, id: &str) {
                 p.state.loyalty * 100.0, p.state.grievance * 100.0, p.state.enlightenment * 100.0);
             println!("  Garrison:    {}  Fortification: {}", p.state.garrison, p.state.fortification_level);
             println!("  Indep. Risk: {:.0}%", p.independence_risk() * 100.0);
-            println!("  Resources:");
-            for r in &p.resources {
-                println!("    {:35} output {} (price {:.1}g)",
-                    r.good.display_name(), r.output.0, state.market.price_of(r.good));
+            println!("  Towns:");
+            for (i, t) in p.towns.iter().enumerate() {
+                let mut role = String::new();
+                if i == 0 {
+                    role.push_str(" (capital");
+                }
+                if t.is_port {
+                    role.push_str(if i == 0 { ", port" } else { " (port" });
+                }
+                if !role.is_empty() {
+                    role.push(')');
+                }
+                match &t.production {
+                    Some(r) => println!(
+                        "    {:22}{:16} {:28} output {} (price {:.1}g)",
+                        t.name, role, r.good.display_name(), r.output.0,
+                        state.market.price_of(r.good)
+                    ),
+                    None => println!("    {:22}{:16} — undeveloped", t.name, role),
+                }
             }
             if !p.emerging_nations.is_empty() {
                 println!("  Emerging nations:");

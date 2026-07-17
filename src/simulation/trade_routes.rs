@@ -17,8 +17,11 @@ use std::collections::{BTreeMap, BinaryHeap};
 
 /// Cost of moving goods one land border between subregions.
 const LAND_LEG: f32 = 3.0;
-/// Cost of loading/unloading between a port subregion and its sea zone.
+/// Cost of loading/unloading through a developed port town (proper harbour).
 const PORT_LEG: f32 = 0.5;
+/// Cost through an undeveloped port town — a rough anchorage: lighters,
+/// open beaches, no warehouses. Develop the town to earn the proper rate.
+const ANCHORAGE_LEG: f32 = 1.2;
 /// Cost of sailing between two adjacent sea zones.
 const SEA_LEG: f32 = 1.0;
 /// Distance assigned to unreachable market pairs (effectively "don't ship").
@@ -83,20 +86,25 @@ impl TradeRoutes {
         }
 
         // Ports: subregion ↔ sea zone, if any port province in the subregion
-        // has access to the zone.
-        let mut seen: std::collections::BTreeSet<(usize, usize)> = std::collections::BTreeSet::new();
+        // has access to the zone. A developed port town gives the proper
+        // harbour rate; an undeveloped port only a rough anchorage. The best
+        // harbour in the subregion sets the cost.
+        let mut port_edges: BTreeMap<(usize, usize), f32> = BTreeMap::new();
         for p in provinces.values() {
             if !p.has_port {
                 continue;
             }
+            let leg = if p.has_active_port() { PORT_LEG } else { ANCHORAGE_LEG };
             let Some(&ri) = region_index.get(&p.subregion) else { continue };
             for z in &p.sea_zone_access {
                 let Some(&zi) = zone_index.get(z) else { continue };
-                if seen.insert((ri, zi)) {
-                    let cost = PORT_LEG * sea_zones[z].trade_cost_multiplier();
-                    add_edge(Node::Subregion(ri), Node::Zone(zi), cost);
-                }
+                let cost = leg * sea_zones[z].trade_cost_multiplier();
+                let entry = port_edges.entry((ri, zi)).or_insert(f32::INFINITY);
+                *entry = entry.min(cost);
             }
+        }
+        for ((ri, zi), cost) in port_edges {
+            add_edge(Node::Subregion(ri), Node::Zone(zi), cost);
         }
 
         // Open water: zone ↔ adjacent zone.
@@ -185,17 +193,31 @@ fn dijkstra(start: Node, edges: &BTreeMap<Node, Vec<(Node, f32)>>) -> BTreeMap<N
 mod tests {
     use super::*;
     use crate::data::adjacency::SubregionAdjacency;
-    use crate::model::province::{Climate, GovernanceType, ProvinceState, Terrain, Tier};
+    use crate::model::economy::TradeGood;
+    use crate::model::province::{Climate, GovernanceType, ProvinceState, Terrain, Tier, Town};
     use crate::model::religion::Faith;
 
     fn province(id: &str, subregion: &str, port_zone: Option<&str>) -> Province {
+        // Coastal test provinces get a developed port town (proper harbour).
+        let towns = if port_zone.is_some() {
+            vec![Town {
+                name: format!("{id} Harbour"),
+                production: Some(crate::model::province::ResourceProduction {
+                    good: TradeGood::Grain,
+                    output: Tier::new(1),
+                }),
+                is_port: true,
+            }]
+        } else {
+            vec![]
+        };
         Province {
             id: ProvinceId(id.into()),
             name: id.into(),
             subregion: subregion.into(),
             terrain: Terrain::Plains,
             climate: Climate::Temperate,
-            resources: vec![],
+            towns,
             has_coastline: port_zone.is_some(),
             has_port: port_zone.is_some(),
             sea_zone_access: port_zone.map(|z| vec![SeaZoneId(z.into())]).unwrap_or_default(),
@@ -253,6 +275,26 @@ mod tests {
         );
         // And it must beat the 9.0 land route (which Dijkstra would otherwise pick).
         assert!(sea < 3.0 * 3.0);
+    }
+
+    #[test]
+    fn undeveloped_port_is_a_dearer_anchorage() {
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("a".into()), province("a", "A", Some("z")));
+        let mut rough = province("b", "B", Some("z"));
+        rough.towns[0].production = None; // port town not yet developed
+        provinces.insert(ProvinceId("b".into()), rough);
+        let mut zones = BTreeMap::new();
+        zones.insert(SeaZoneId("z".into()), zone("z", &[]));
+
+        let routes = TradeRoutes::build(&provinces, &zones, &SubregionAdjacency::default());
+        let cost = routes.distance("A", "B");
+        // One proper harbour (0.5) + one rough anchorage (1.2) = 1.7,
+        // vs 1.0 if both were developed.
+        assert!(
+            (cost - 1.7).abs() < 1e-5,
+            "undeveloped port should cost the anchorage rate, got {cost}"
+        );
     }
 
     #[test]

@@ -16,18 +16,27 @@ grievance = 0.08
 enlightenment = 0.04
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Smyrna"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Bursa"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Manisa"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Aydın"
 [[provinces.emerging_nations]]
 name = "Ottoman core (stable)"
 transformation_type = "national_liberation"
@@ -56,10 +65,20 @@ grievance = 0.11
 enlightenment = 0.03
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Ankara"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Konya"
+
+[[provinces.towns]]
+name = "Kayseri"
+
+[[provinces.towns]]
+name = "Central Anatolia Farmland"
 [[provinces.emerging_nations]]
 name = "Ottoman core (stable)"
 transformation_type = "national_liberation"
@@ -83,14 +102,23 @@ grievance = 0.14
 enlightenment = 0.03
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Erzurum"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Van"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Kars"
+
+[[provinces.towns]]
+name = "Eastern Anatolia Hill Country"
 [[provinces.emerging_nations]]
 name = "Kurdish autonomy"
 transformation_type = "national_liberation"
@@ -119,18 +147,27 @@ grievance = 0.11
 enlightenment = 0.03
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Adana"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tarsus"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Antalya"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Alanya"
 [[provinces.emerging_nations]]
 name = "Ottoman core (stable)"
 transformation_type = "national_liberation"
@@ -154,18 +191,26 @@ grievance = 0.08
 enlightenment = 0.04
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Damascus"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Homs"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Hama"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Palmyra"
 [[provinces.emerging_nations]]
 name = "Arab revolt"
 transformation_type = "national_liberation"
@@ -194,18 +239,27 @@ grievance = 0.08
 enlightenment = 0.05
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Aleppo"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Antioch"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Alexandretta"
 good = "cotton"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Urfa"
 [[provinces.emerging_nations]]
 name = "Follows Syria"
 transformation_type = "national_liberation"
@@ -234,14 +288,24 @@ grievance = 0.11
 enlightenment = 0.03
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Jerusalem"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Jaffa"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Gaza"
+
+[[provinces.towns]]
+name = "Acre"
 [[provinces.emerging_nations]]
 name = "Ottoman core"
 transformation_type = "national_liberation"
@@ -270,14 +334,24 @@ grievance = 0.23
 enlightenment = 0.03
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Beirut"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sidon"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Tyre"
+
+[[provinces.towns]]
+name = "Lebanon Fisheries"
 [[provinces.emerging_nations]]
 name = "Lebanese autonomy strengthens"
 transformation_type = "national_liberation"
@@ -305,14 +379,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Baghdad"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mosul"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Kirkuk"
+
+[[provinces.towns]]
+name = "Iraq Farmland"
 [[provinces.emerging_nations]]
 name = "Independent Iraq"
 transformation_type = "national_liberation"
@@ -340,10 +423,21 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Basra"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Qurna"
+
+[[provinces.towns]]
+name = "Zubair"
+
+[[provinces.towns]]
+name = "Basra Fisheries"
 [[provinces.emerging_nations]]
 name = "Independent Basra"
 transformation_type = "national_liberation"
@@ -372,10 +466,21 @@ grievance = 0.11
 enlightenment = 0.02
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Mecca"
 good = "coffee"
 output = 2
 
+[[provinces.towns]]
+name = "Medina"
+
+[[provinces.towns]]
+name = "Jeddah"
+port = true
+
+[[provinces.towns]]
+name = "Hejaz Fisheries"
 [[provinces.emerging_nations]]
 name = "Hashemite independence"
 transformation_type = "national_liberation"
@@ -404,14 +509,24 @@ grievance = 0.23
 enlightenment = 0.02
 dominant_faith = "shia"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Sana'a"
 good = "coffee"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mocha"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Aden"
+
+[[provinces.towns]]
+name = "Taiz"
 [[provinces.emerging_nations]]
 name = "Zaidi Yemen fully independent"
 transformation_type = "national_liberation"
@@ -435,14 +550,24 @@ grievance = 0.08
 enlightenment = 0.03
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Muscat"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nizwa"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Sohar"
+
+[[provinces.towns]]
+name = "Oman Fisheries"
 [[provinces.emerging_nations]]
 name = "Omani Empire expands (East Africa)"
 transformation_type = "colonial_independence"
@@ -465,14 +590,23 @@ grievance = 0.14
 enlightenment = 0.02
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Diriyah"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Riyadh"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Ha'il"
+
+[[provinces.towns]]
+name = "Inner Arabia Farmland"
 [[provinces.emerging_nations]]
 name = "First Saudi State (Wahhabi)"
 transformation_type = "frontier_consolidation"
@@ -496,18 +630,26 @@ grievance = 0.08
 enlightenment = 0.04
 dominant_faith = "shia"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Tabriz"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ardabil"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Urmia"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Ganja"
 [[provinces.emerging_nations]]
 name = "Afghan conquest"
 transformation_type = "conquest"
@@ -536,18 +678,26 @@ grievance = 0.08
 enlightenment = 0.05
 dominant_faith = "shia"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Isfahan"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kashan"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Qom"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Yazd"
 [[provinces.emerging_nations]]
 name = "Afghan conquest destroys Isfahan"
 transformation_type = "conquest"
@@ -576,14 +726,23 @@ grievance = 0.08
 enlightenment = 0.04
 dominant_faith = "shia"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Shiraz"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Lar"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Fasa"
+
+[[provinces.towns]]
+name = "Fars Hill Country"
 [[provinces.emerging_nations]]
 name = "Follows Persian succession"
 transformation_type = "succession_crisis"
@@ -607,14 +766,23 @@ grievance = 0.11
 enlightenment = 0.03
 dominant_faith = "shia"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Mashhad"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nishapur"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Sabzevar"
+
+[[provinces.towns]]
+name = "Khorasan Hill Country"
 [[provinces.emerging_nations]]
 name = "Afsharid power base"
 transformation_type = "frontier_consolidation"
@@ -643,10 +811,21 @@ grievance = 0.11
 enlightenment = 0.03
 dominant_faith = "shia"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Bandar Abbas"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Hormuz"
+
+[[provinces.towns]]
+name = "Persian Gulf Coast Fisheries"
+
+[[provinces.towns]]
+name = "Persian Gulf Coast Farmland"
 [[provinces.emerging_nations]]
 name = "Follows Persian succession"
 transformation_type = "succession_crisis"
@@ -675,18 +854,26 @@ grievance = 0.11
 enlightenment = 0.03
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Shushtar"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dezful"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ahvaz"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Hawiza"
 [[provinces.emerging_nations]]
 name = "Follows Persian succession"
 transformation_type = "succession_crisis"
@@ -715,18 +902,29 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Delhi"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Agra"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mathura"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Meerut"
+
+[[provinces.towns]]
+name = "Aligarh"
 [[provinces.emerging_nations]]
 name = "Mughal rump state"
 transformation_type = "separatist_fragmentation"
@@ -755,14 +953,23 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Patna"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Gaya"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Munger"
+
+[[provinces.towns]]
+name = "Bhagalpur"
 [[provinces.emerging_nations]]
 name = "Nawab of Bihar"
 transformation_type = "separatist_fragmentation"
@@ -791,18 +998,29 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Hooghly"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Murshidabad"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Burdwan"
 good = "sugar"
 output = 2
 
+[[provinces.towns]]
+name = "Calcutta"
+
+[[provinces.towns]]
+name = "Nadia"
 [[provinces.emerging_nations]]
 name = "Nawabate of Bengal"
 transformation_type = "separatist_fragmentation"
@@ -831,14 +1049,27 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Dhaka"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chittagong"
 good = "textiles"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Sylhet"
+
+[[provinces.towns]]
+name = "Barisal"
+
+[[provinces.towns]]
+name = "Rajshahi"
 [[provinces.emerging_nations]]
 name = "Nawabate of Bengal (joins)"
 transformation_type = "separatist_fragmentation"
@@ -867,18 +1098,29 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Lucknow"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Faizabad"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ayodhya"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Banaras"
+
+[[provinces.towns]]
+name = "Bareilly"
 [[provinces.emerging_nations]]
 name = "Nawabate of Awadh"
 transformation_type = "separatist_fragmentation"
@@ -902,18 +1144,29 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Lahore"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Multan"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Amritsar"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Sialkot"
+
+[[provinces.towns]]
+name = "Peshawar"
 [[provinces.emerging_nations]]
 name = "Sikh Empire"
 transformation_type = "national_liberation"
@@ -942,18 +1195,26 @@ grievance = 0.2
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Amber"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Jodhpur"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Udaipur"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Bikaner"
 [[provinces.emerging_nations]]
 name = "Rajput independence"
 transformation_type = "national_liberation"
@@ -982,18 +1243,30 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Surat"
 good = "textiles"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ahmedabad"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cambay"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Baroda"
+
+[[provinces.towns]]
+name = "Bharuch"
 [[provinces.emerging_nations]]
 name = "Gujarat Nawabate"
 transformation_type = "separatist_fragmentation"
@@ -1021,18 +1294,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Thatta"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sehwan"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sukkur"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Shikarpur"
 [[provinces.emerging_nations]]
 name = "Sindhi independence"
 transformation_type = "separatist_fragmentation"
@@ -1061,14 +1343,23 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Srinagar"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Jammu"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Baramulla"
+
+[[provinces.towns]]
+name = "Kashmir Hill Country"
 [[provinces.emerging_nations]]
 name = "Durrani Afghan conquest"
 transformation_type = "conquest"
@@ -1097,18 +1388,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Bijapur"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Belgaum"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Raichur"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Gulbarga"
 [[provinces.emerging_nations]]
 name = "Maratha conquest"
 transformation_type = "conquest"
@@ -1137,18 +1436,27 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Hyderabad"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Golconda"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Machilipatnam"
 good = "iron_and_armaments"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Warangal"
 [[provinces.emerging_nations]]
 name = "Nizam of Hyderabad"
 transformation_type = "separatist_fragmentation"
@@ -1172,18 +1480,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Raigad"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pune"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chaul"
 good = "cotton"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Satara"
 [[provinces.emerging_nations]]
 name = "Maratha Confederacy"
 transformation_type = "frontier_consolidation"
@@ -1212,18 +1529,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Seringapatam"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mysore"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Bangalore"
 good = "spices"
 output = 2
 
+[[provinces.towns]]
+name = "Chitradurga"
 [[provinces.emerging_nations]]
 name = "Kingdom of Mysore"
 transformation_type = "frontier_consolidation"
@@ -1252,14 +1577,24 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Calicut"
 good = "spices"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cochin"
 good = "coffee"
 output = 2
 
+[[provinces.towns]]
+name = "Cannanore"
+
+[[provinces.towns]]
+name = "Quilon"
 [[provinces.emerging_nations]]
 name = "EIC Malabar"
 transformation_type = "conquest"
@@ -1287,14 +1622,24 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Madras"
 good = "textiles"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pondicherry"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "San Thome"
+
+[[provinces.towns]]
+name = "Pulicat"
 [[provinces.emerging_nations]]
 name = "EIC Madras Presidency"
 transformation_type = "company_breakaway"
@@ -1317,14 +1662,24 @@ loyalty = 0.6
 grievance = 0.23
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Kandy"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Colombo"
 good = "precious_metals"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Galle"
+
+[[provinces.towns]]
+name = "Jaffna"
 [[provinces.emerging_nations]]
 name = "British Ceylon"
 transformation_type = "conquest"
@@ -1353,14 +1708,24 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "hindu"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Madurai"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tanjore"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Tirunelveli"
+
+[[provinces.towns]]
+name = "Madurai Fisheries"
 [[provinces.emerging_nations]]
 name = "Follows Madras/EIC expansion"
 transformation_type = "company_breakaway"
@@ -1389,18 +1754,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Bukhara"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Qarshi"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Termez"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Kerki"
 [[provinces.emerging_nations]]
 name = "Bukhara persists"
 transformation_type = "national_liberation"
@@ -1429,18 +1802,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Samarkand"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Shahrisabz"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Jizzakh"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Panjakent"
 [[provinces.emerging_nations]]
 name = "Follows Bukhara"
 transformation_type = "national_liberation"
@@ -1468,18 +1849,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kokand"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Andijan"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Margilan"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Namangan"
 [[provinces.emerging_nations]]
 name = "Khanate of Kokand (independent)"
 transformation_type = "frontier_consolidation"
@@ -1502,18 +1891,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Khiva"
 good = "enslaved_people"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Urgench"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Hazarasp"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Kungrat"
 [[provinces.emerging_nations]]
 name = "Khiva persists"
 transformation_type = "national_liberation"
@@ -1541,14 +1938,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Saraychik"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Lesser Horde Ordas"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Aral Camps"
+
+[[provinces.towns]]
+name = "Kazakh Lesser Horde Farmland"
 [[provinces.emerging_nations]]
 name = "Russian protectorate"
 transformation_type = "conquest"
@@ -1576,14 +1982,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Turkestan"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Middle Horde Ordas"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Sygnak"
+
+[[provinces.towns]]
+name = "Kazakh Middle Horde Farmland"
 [[provinces.emerging_nations]]
 name = "Russian protectorate"
 transformation_type = "conquest"
@@ -1611,14 +2026,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Sayram"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Great Horde Ordas"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Taraz"
+
+[[provinces.towns]]
+name = "Kazakh Great Horde Hill Country"
 [[provinces.emerging_nations]]
 name = "Russian protectorate"
 transformation_type = "conquest"
@@ -1645,14 +2069,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Merv"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Konye-Urgench"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Akhal Oases"
+
+[[provinces.towns]]
+name = "Turkmen Lands Fisheries"
 [[provinces.emerging_nations]]
 name = "Turkmen independence persists"
 transformation_type = "national_liberation"
@@ -1680,14 +2113,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Kabul"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Jalalabad"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Ghazni"
+
+[[provinces.towns]]
+name = "Kabul Hill Country"
 [[provinces.emerging_nations]]
 name = "Durrani Afghan Empire"
 transformation_type = "national_liberation"
@@ -1715,14 +2157,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Kandahar"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Qalat"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Girishk"
+
+[[provinces.towns]]
+name = "Kandahar Hill Country"
 [[provinces.emerging_nations]]
 name = "Afghan Hotaki dynasty"
 transformation_type = "national_liberation"
@@ -1750,14 +2201,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Herat"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Farah"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Sabzawar"
+
+[[provinces.towns]]
+name = "Herat Hill Country"
 [[provinces.emerging_nations]]
 name = "Durrani power base"
 transformation_type = "frontier_consolidation"
@@ -1784,14 +2244,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Kalat"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Quetta"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Gwadar"
+
+[[provinces.towns]]
+name = "Baluchistan Fisheries"
 [[provinces.emerging_nations]]
 name = "Khanate of Kalat consolidates"
 transformation_type = "frontier_consolidation"
@@ -1819,18 +2288,26 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Tobolsk"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tyumen"
 good = "furs"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tomsk"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Surgut"
 [[provinces.emerging_nations]]
 name = "Russian Siberia (stable)"
 transformation_type = "national_liberation"
@@ -1858,18 +2335,26 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Krasnoyarsk"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Yeniseysk"
 good = "furs"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Irkutsk"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Bratsk"
 [[provinces.emerging_nations]]
 name = "Russian Siberia (stable)"
 transformation_type = "national_liberation"
@@ -1892,18 +2377,26 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Yakutsk"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Vilyuysk"
 good = "furs"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Olyokminsk"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Zhigansk"
 [[provinces.emerging_nations]]
 name = "Russian Siberia (stable)"
 transformation_type = "national_liberation"
@@ -1926,18 +2419,26 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Nerchinsk"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chita"
 good = "furs"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Selenginsk"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Barguzin"
 [[provinces.emerging_nations]]
 name = "Russian Transbaikal (stable)"
 transformation_type = "national_liberation"
@@ -1965,18 +2466,26 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Okhotsk"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Anadyrsk"
 good = "furs"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Petropavlovsk"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Bolsheretsk"
 [[provinces.emerging_nations]]
 name = "Russian Alaska expansion"
 transformation_type = "colonial_independence"
@@ -2004,10 +2513,20 @@ loyalty = 0.6
 grievance = 0.26
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Torghut Ordas"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Dörbet Camps"
+
+[[provinces.towns]]
+name = "Kalmyk Steppe Farmland"
+
+[[provinces.towns]]
+name = "Kalmyk Steppe Pastures"
 [[provinces.emerging_nations]]
 name = "Kalmyk exodus to China"
 transformation_type = "national_liberation"
@@ -2035,18 +2554,26 @@ loyalty = 0.6
 grievance = 0.23
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Tbilisi"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kutaisi"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Gori"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Telavi"
 [[provinces.emerging_nations]]
 name = "United Georgian Kingdom"
 transformation_type = "national_liberation"
@@ -2073,18 +2600,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Yerevan"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Etchmiadzin"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Gyumri"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Nakhichevan"
 [[provinces.emerging_nations]]
 name = "Armenian diaspora persists"
 transformation_type = "conquest"
@@ -2111,14 +2646,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Derbent"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tarki"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Endirey"
+
+[[provinces.towns]]
+name = "Dagestan Fisheries"
 [[provinces.emerging_nations]]
 name = "Imamate of Dagestan"
 transformation_type = "frontier_consolidation"
@@ -2145,14 +2689,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Taman"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Circassian Aouls"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Sunzha Forts"
+
+[[provinces.towns]]
+name = "Circassia Fisheries"
 [[provinces.emerging_nations]]
 name = "Circassian resistance"
 transformation_type = "national_liberation"
@@ -2181,18 +2734,30 @@ grievance = 0.08
 enlightenment = 0.04
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Beijing"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tianjin"
 good = "cotton"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Baoding"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Zhengding"
+
+[[provinces.towns]]
+name = "Xuanhua"
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -2221,18 +2786,30 @@ grievance = 0.08
 enlightenment = 0.04
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Nanjing"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Shanghai"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Suzhou"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Hangzhou"
+
+[[provinces.towns]]
+name = "Yangzhou"
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -2261,18 +2838,30 @@ grievance = 0.08
 enlightenment = 0.03
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Fuzhou"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Amoy"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Quanzhou"
 good = "tea"
 output = 2
 
+[[provinces.towns]]
+name = "Zhangzhou"
+
+[[provinces.towns]]
+name = "Ningbo"
 [[provinces.emerging_nations]]
 name = "Qing core"
 transformation_type = "national_liberation"
@@ -2301,18 +2890,30 @@ grievance = 0.08
 enlightenment = 0.03
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Canton"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Foshan"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Macau"
 good = "tea"
 output = 2
 
+[[provinces.towns]]
+name = "Chaozhou"
+
+[[provinces.towns]]
+name = "Zhaoqing"
 [[provinces.emerging_nations]]
 name = "Qing core"
 transformation_type = "national_liberation"
@@ -2341,18 +2942,26 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Chengdu"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chongqing"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Luzhou"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Mianyang"
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -2376,18 +2985,26 @@ grievance = 0.11
 enlightenment = 0.01
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kunming"
 good = "iron_and_armaments"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dali"
 good = "tea"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Lijiang"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Tengchong"
 [[provinces.emerging_nations]]
 name = "Qing core"
 transformation_type = "national_liberation"
@@ -2416,18 +3033,29 @@ grievance = 0.08
 enlightenment = 0.03
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Wuchang"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Hankou"
 good = "tea"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Changsha"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Jingzhou"
+
+[[provinces.towns]]
+name = "Xiangyang"
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -2451,18 +3079,30 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "confucian"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Jinan"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dengzhou"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Linqing"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Yanzhou"
+
+[[provinces.towns]]
+name = "Qingdao"
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -2486,18 +3126,26 @@ grievance = 0.11
 enlightenment = 0.01
 dominant_faith = "confucian"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mukden"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ningguta"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Jilin"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Aigun"
 [[provinces.emerging_nations]]
 name = "Manchu homeland (stable)"
 transformation_type = "national_liberation"
@@ -2526,18 +3174,27 @@ grievance = 0.11
 enlightenment = 0.01
 dominant_faith = "confucian"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Tainan"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tamsui"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Keelung"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Changhua"
 [[provinces.emerging_nations]]
 name = "Qing Taiwan"
 transformation_type = "national_liberation"
@@ -2566,18 +3223,30 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Edo"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Odawara"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mito"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Utsunomiya"
+
+[[provinces.towns]]
+name = "Kamakura"
 [[provinces.emerging_nations]]
 name = "Tokugawa stability"
 transformation_type = "national_liberation"
@@ -2606,18 +3275,30 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kyoto"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Osaka"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sakai"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Nara"
+
+[[provinces.towns]]
+name = "Hyogo"
 [[provinces.emerging_nations]]
 name = "Follows Edo"
 transformation_type = "national_liberation"
@@ -2646,18 +3327,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Nagasaki"
 good = "precious_metals"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Hakata"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kagoshima"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Kumamoto"
 [[provinces.emerging_nations]]
 name = "Satsuma/Chōshū reform"
 transformation_type = "national_liberation"
@@ -2686,18 +3376,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Hanyang"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Busan"
 good = "cotton"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pyongyang"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Kaesong"
 [[provinces.emerging_nations]]
 name = "Joseon persists"
 transformation_type = "national_liberation"
@@ -2725,14 +3424,23 @@ loyalty = 0.6
 grievance = 0.26
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Urga"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Uliastai"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Khovd"
+
+[[provinces.towns]]
+name = "Mongolia Hill Country"
 [[provinces.emerging_nations]]
 name = "Qing Mongolia"
 transformation_type = "conquest"
@@ -2760,14 +3468,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Ghulja"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chuguchak"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Turfan"
+
+[[provinces.towns]]
+name = "Dzungaria Hill Country"
 [[provinces.emerging_nations]]
 name = "Qing genocide"
 transformation_type = "conquest"
@@ -2795,14 +3512,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Lhasa"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Shigatse"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Gyantse"
+
+[[provinces.towns]]
+name = "Tibet Hill Country"
 [[provinces.emerging_nations]]
 name = "Qing protectorate"
 transformation_type = "conquest"
@@ -2831,18 +3557,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Ayutthaya"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Thonburi"
 good = "tea"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Phitsanulok"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Lopburi"
 [[provinces.emerging_nations]]
 name = "Ayutthaya persists"
 transformation_type = "succession_crisis"
@@ -2870,18 +3605,26 @@ loyalty = 0.6
 grievance = 0.23
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Chiang Mai"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chiang Rai"
 good = "tea"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Lampang"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Nan"
 [[provinces.emerging_nations]]
 name = "Siamese absorption"
 transformation_type = "conquest"
@@ -2909,14 +3652,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Vientiane"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Luang Prabang"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Champasak"
+
+[[provinces.towns]]
+name = "Lan Xang Hill Country"
 [[provinces.emerging_nations]]
 name = "Splits into three kingdoms"
 transformation_type = "separatist_fragmentation"
@@ -2945,18 +3697,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Ava"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pegu"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Syriam"
 good = "tea"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Toungoo"
 [[provinces.emerging_nations]]
 name = "Konbaung Burma"
 transformation_type = "succession_crisis"
@@ -2985,18 +3746,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Thăng Long"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Phố Hiến"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nam Định"
 good = "silk"
 output = 2
 
+[[provinces.towns]]
+name = "Thanh Hóa"
 [[provinces.emerging_nations]]
 name = "Unified Vietnam"
 transformation_type = "national_liberation"
@@ -3024,18 +3794,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Phú Xuân"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Hội An"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Quy Nhơn"
 good = "spices"
 output = 2
 
+[[provinces.towns]]
+name = "Saigon"
 [[provinces.emerging_nations]]
 name = "Unified Vietnam"
 transformation_type = "national_liberation"
@@ -3063,10 +3842,21 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "buddhist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Oudong"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Phnom Penh"
+port = true
+
+[[provinces.towns]]
+name = "Battambang"
+
+[[provinces.towns]]
+name = "Cambodia Fisheries"
 [[provinces.emerging_nations]]
 name = "Vietnamese absorption"
 transformation_type = "conquest"
@@ -3095,18 +3885,30 @@ grievance = 0.28
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Batavia"
 good = "spices"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Semarang"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Surabaya"
 good = "sugar"
 output = 2
 
+[[provinces.towns]]
+name = "Cirebon"
+
+[[provinces.towns]]
+name = "Tegal"
 [[provinces.emerging_nations]]
 name = "VOC empire persists"
 transformation_type = "company_breakaway"
@@ -3135,18 +3937,29 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Kartasura"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kediri"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Yogyakarta"
 good = "coffee"
 output = 2
 
+[[provinces.towns]]
+name = "Surakarta"
+
+[[provinces.towns]]
+name = "Malang"
 [[provinces.emerging_nations]]
 name = "Mataram splits"
 transformation_type = "separatist_fragmentation"
@@ -3174,10 +3987,21 @@ loyalty = 0.58
 grievance = 0.31
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Ambon"
 good = "spices"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Ternate"
+
+[[provinces.towns]]
+name = "Banda Neira"
+
+[[provinces.towns]]
+name = "Maluku Fisheries"
 [[provinces.emerging_nations]]
 name = "Dutch colonial control deepens"
 transformation_type = "national_liberation"
@@ -3200,14 +4024,24 @@ loyalty = 0.6
 grievance = 0.23
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Makassar"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Manado"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Palopo"
+
+[[provinces.towns]]
+name = "Makassar Fisheries"
 [[provinces.emerging_nations]]
 name = "Bugis expansion"
 transformation_type = "frontier_consolidation"
@@ -3235,18 +4069,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Banda Aceh"
 good = "spices"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pidie"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Meulaboh"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Langsa"
 [[provinces.emerging_nations]]
 name = "Acehnese resistance"
 transformation_type = "national_liberation"
@@ -3274,18 +4117,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Johor Lama"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Malacca"
 good = "precious_metals"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Terengganu"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Patani"
 [[provinces.emerging_nations]]
 name = "Bugis Johor"
 transformation_type = "conquest"
@@ -3313,14 +4165,24 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Banten"
 good = "spices"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Serang"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Lampung"
+
+[[provinces.towns]]
+name = "Banten Fisheries"
 [[provinces.emerging_nations]]
 name = "VOC vassal"
 transformation_type = "conquest"
@@ -3347,18 +4209,27 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Brunei"
 good = "precious_metals"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Banjarmasin"
 good = "spices"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pontianak"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Kutai"
 [[provinces.emerging_nations]]
 name = "Brooke Sarawak"
 transformation_type = "conquest"
@@ -3386,18 +4257,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Manila"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cebu"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Vigan"
 good = "tobacco"
 output = 2
 
+[[provinces.towns]]
+name = "Iloilo"
 [[provinces.emerging_nations]]
 name = "Philippine independence"
 transformation_type = "national_liberation"
@@ -3425,10 +4305,21 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Jolo"
 good = "enslaved_people"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Cotabato"
+
+[[provinces.towns]]
+name = "Sulu Fisheries"
+
+[[provinces.towns]]
+name = "Sulu Farmland"
 [[provinces.emerging_nations]]
 name = "Sulu persists"
 transformation_type = "national_liberation"

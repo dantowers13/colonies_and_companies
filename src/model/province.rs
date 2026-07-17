@@ -100,6 +100,23 @@ pub struct ResourceProduction {
     pub output: Tier,
 }
 
+/// A named settlement in a province — ETW-style: pre-seeded at campaign
+/// start, some already working a trade, the rest waiting for enough
+/// population to develop them. The first town is the provincial capital.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Town {
+    pub name: String,
+    /// The town's working trade; None = undeveloped.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub production: Option<ResourceProduction>,
+    /// Port towns anchor the province's sea-trade connection — a developed
+    /// port is a proper harbour, an undeveloped one a rough anchorage that
+    /// costs more to ship through. Naval units will be built here once the
+    /// fleet layer lands.
+    #[serde(default)]
+    pub is_port: bool,
+}
+
 /// The nation or polity this province could become under the right conditions.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EmergingNation {
@@ -163,7 +180,8 @@ pub struct Province {
     pub subregion: String,
     pub terrain: Terrain,
     pub climate: Climate,
-    pub resources: Vec<ResourceProduction>,
+    /// Named towns, capital first. Developed towns carry the production.
+    pub towns: Vec<Town>,
     pub has_coastline: bool,
     pub has_port: bool,
     pub sea_zone_access: Vec<SeaZoneId>,
@@ -183,7 +201,7 @@ mod tests {
             subregion: "Test".into(),
             terrain: Terrain::Plains,
             climate: Climate::Temperate,
-            resources: vec![],
+            towns: vec![],
             has_coastline: false,
             has_port: false,
             sea_zone_access: vec![],
@@ -280,6 +298,33 @@ impl Province {
     /// True if `id` is the current controller of this province.
     pub fn is_controlled_by(&self, id: &FactionId) -> bool {
         self.state.controller.as_ref() == Some(id)
+    }
+
+    /// Active productions: every developed town's trade.
+    pub fn productions(&self) -> impl Iterator<Item = &ResourceProduction> {
+        self.towns.iter().filter_map(|t| t.production.as_ref())
+    }
+
+    pub fn productions_mut(&mut self) -> impl Iterator<Item = &mut ResourceProduction> {
+        self.towns.iter_mut().filter_map(|t| t.production.as_mut())
+    }
+
+    pub fn developed_town_count(&self) -> usize {
+        self.towns.iter().filter(|t| t.production.is_some()).count()
+    }
+
+    pub fn produces(&self, good: TradeGood) -> bool {
+        self.productions().any(|r| r.good == good)
+    }
+
+    /// Index of the next undeveloped town, if any.
+    pub fn undeveloped_town_index(&self) -> Option<usize> {
+        self.towns.iter().position(|t| t.production.is_none())
+    }
+
+    /// A developed port town: a proper working harbour.
+    pub fn has_active_port(&self) -> bool {
+        self.towns.iter().any(|t| t.is_port && t.production.is_some())
     }
 
     /// Base tax income in gold per season (before modifiers).

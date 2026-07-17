@@ -87,12 +87,13 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) 
             }
         }
 
-        // Towns: a fed, populous province with spare capacity may sprout a
-        // new town (a fresh production slot; its output chosen by market).
-        let slots = p.state.population.0 as usize;
+        // Towns: a fed, populous province with an undeveloped town and
+        // population to spare may bring it into production, its trade
+        // chosen by the market.
         if security >= 1.0
             && p.state.population.0 >= 2
-            && p.resources.len() < slots
+            && p.developed_town_count() < p.state.population.0 as usize
+            && p.undeveloped_town_index().is_some()
             && rng.gen::<f32>() < 0.001
         {
             towns.push(pid.clone());
@@ -178,7 +179,7 @@ fn best_town_good(pid: &ProvinceId, state: &GameState) -> Option<TradeGood> {
         .iter()
         .copied()
         .filter(|&g| good_suits_province(g, p.terrain, p.climate, p.state.development.0))
-        .filter(|&g| !p.resources.iter().any(|r| r.good == g))
+        .filter(|&g| !p.produces(g))
         .max_by(|&a, &b| {
             let ra = state.market.regional_price(&p.subregion, a) / state.market.base_price_of(a);
             let rb = state.market.regional_price(&p.subregion, b) / state.market.base_price_of(b);
@@ -196,9 +197,11 @@ fn found_town_internal(
 ) {
     use crate::model::province::ResourceProduction;
     if let Some(p) = state.provinces.get_mut(pid) {
-        p.resources.push(ResourceProduction { good, output: Tier::new(1) });
+        let Some(idx) = p.undeveloped_town_index() else { return };
+        p.towns[idx].production = Some(ResourceProduction { good, output: Tier::new(1) });
         result.log(format!(
-            "  [TOWN] A new town rises in {}, trading in {}.",
+            "  [TOWN] {} in {} develops, trading in {}.",
+            p.towns[idx].name,
             p.name,
             good.display_name()
         ));
@@ -225,14 +228,17 @@ pub fn found_town(
     if p.state.governance == GovernanceType::Frontier {
         return Err("Settle the frontier first.".to_string());
     }
+    if p.undeveloped_town_index().is_none() {
+        return Err(format!("Every town in {} is already developed.", p.name));
+    }
     let slots = p.state.population.0 as usize;
-    if p.resources.len() >= slots {
+    if p.developed_town_count() >= slots {
         return Err(format!(
-            "{} has no room for another town (population tier {} supports {} productions).",
+            "{} lacks the population to work another town (tier {} supports {}).",
             p.name, p.state.population.0, slots
         ));
     }
-    if p.resources.iter().any(|r| r.good == good) {
+    if p.produces(good) {
         return Err(format!("{} already produces {}.", p.name, good.display_name()));
     }
     if !good_suits_province(good, p.terrain, p.climate, p.state.development.0) {

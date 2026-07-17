@@ -689,7 +689,7 @@ mod tests {
             subregion: subregion.into(),
             terrain: Terrain::Plains,
             climate: Climate::Temperate,
-            resources: vec![],
+            towns: vec![],
             has_coastline: false,
             has_port: false,
             sea_zone_access: vec![],

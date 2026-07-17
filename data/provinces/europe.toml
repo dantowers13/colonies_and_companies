@@ -16,18 +16,29 @@ grievance = 0.08
 enlightenment = 0.18
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Paris"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Versailles"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Saint-Denis"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Orléans"
+
+[[provinces.towns]]
+name = "Chartres"
 [[provinces.emerging_nations]]
 name = "French Republic"
 transformation_type = "republican_revolution"
@@ -56,18 +67,30 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Rouen"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Le Havre"
 good = "textiles"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Caen"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Cherbourg"
+
+[[provinces.towns]]
+name = "Dieppe"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -96,14 +119,24 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Rennes"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nantes"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Brest"
+
+[[provinces.towns]]
+name = "Saint-Malo"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -132,14 +165,24 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Amiens"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Calais"
 good = "textiles"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Abbeville"
+
+[[provinces.towns]]
+name = "Saint-Quentin"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -163,14 +206,23 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Reims"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Troyes"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Châlons"
+
+[[provinces.towns]]
+name = "Épernay"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -194,18 +246,26 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Dijon"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Auxerre"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Beaune"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Mâcon"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -229,18 +289,30 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Toulouse"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Montpellier"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nîmes"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Narbonne"
+
+[[provinces.towns]]
+name = "Béziers"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -269,14 +341,24 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Aix-en-Provence"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Marseille"
 good = "grain"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Toulon"
+
+[[provinces.towns]]
+name = "Arles"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -300,18 +382,30 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Bordeaux"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Bayonne"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Périgueux"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Agen"
+
+[[provinces.towns]]
+name = "Libourne"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -340,14 +434,23 @@ grievance = 0.11
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Grenoble"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Valence"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Vienne"
+
+[[provinces.towns]]
+name = "Dauphiné Hill Country"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -371,18 +474,26 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Strasbourg"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Colmar"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mulhouse"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Haguenau"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -411,18 +522,26 @@ grievance = 0.11
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Besançon"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dole"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Vesoul"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Salins"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -446,14 +565,23 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Arras"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Béthune"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Saint-Omer"
+
+[[provinces.towns]]
+name = "Lens"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -482,14 +610,23 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Lille"
 good = "textiles"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dunkirk"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Douai"
+
+[[provinces.towns]]
+name = "Valenciennes"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -518,14 +655,23 @@ grievance = 0.11
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Perpignan"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Collioure"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Prades"
+
+[[provinces.towns]]
+name = "Roussillon Fisheries"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -554,10 +700,20 @@ grievance = 0.11
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Clermont-Ferrand"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Aurillac"
+
+[[provinces.towns]]
+name = "Le Puy"
+
+[[provinces.towns]]
+name = "Auvergne Hill Country"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -581,10 +737,21 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Poitiers"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "La Rochelle"
+port = true
+
+[[provinces.towns]]
+name = "Niort"
+
+[[provinces.towns]]
+name = "Fontenay"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -613,10 +780,20 @@ grievance = 0.08
 enlightenment = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Valladolid"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Burgos"
+
+[[provinces.towns]]
+name = "Salamanca"
+
+[[provinces.towns]]
+name = "Segovia"
 [[provinces.emerging_nations]]
 name = "Spanish Republic"
 transformation_type = "republican_revolution"
@@ -645,18 +822,26 @@ grievance = 0.08
 enlightenment = 0.12
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Madrid"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Toledo"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cuenca"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Ciudad Real"
 [[provinces.emerging_nations]]
 name = "Spanish Republic"
 transformation_type = "republican_revolution"
@@ -680,14 +865,27 @@ grievance = 0.08
 enlightenment = 0.12
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Seville"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cádiz"
 good = "grain"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Granada"
+
+[[provinces.towns]]
+name = "Córdoba"
+
+[[provinces.towns]]
+name = "Málaga"
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
@@ -716,10 +914,20 @@ grievance = 0.08
 enlightenment = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Zaragoza"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Huesca"
+
+[[provinces.towns]]
+name = "Teruel"
+
+[[provinces.towns]]
+name = "Aragon Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Aragon (restored)"
 transformation_type = "national_liberation"
@@ -743,14 +951,24 @@ grievance = 0.08
 enlightenment = 0.12
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Barcelona"
 good = "textiles"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tarragona"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Girona"
+
+[[provinces.towns]]
+name = "Lleida"
 [[provinces.emerging_nations]]
 name = "Catalan Republic"
 transformation_type = "national_liberation"
@@ -779,18 +997,27 @@ grievance = 0.08
 enlightenment = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Valencia"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Alicante"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Castellón"
 good = "silk"
 output = 2
 
+[[provinces.towns]]
+name = "Orihuela"
 [[provinces.emerging_nations]]
 name = "Kingdom of Valencia (restored)"
 transformation_type = "national_liberation"
@@ -814,14 +1041,24 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Santiago de Compostela"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "A Coruña"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Vigo"
+
+[[provinces.towns]]
+name = "Ourense"
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
@@ -850,14 +1087,23 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Pamplona"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tudela"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Estella"
+
+[[provinces.towns]]
+name = "Navarre Hill Country"
 [[provinces.emerging_nations]]
 name = "Basque State"
 transformation_type = "national_liberation"
@@ -881,14 +1127,24 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Palma"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mahón"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Ibiza"
+
+[[provinces.towns]]
+name = "Balearic Islands Fisheries"
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
@@ -912,14 +1168,24 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Murcia"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cartagena"
 good = "silk"
 output = 2
 
+[[provinces.towns]]
+name = "Lorca"
+
+[[provinces.towns]]
+name = "Murcia Fisheries"
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
@@ -943,14 +1209,24 @@ grievance = 0.08
 enlightenment = 0.2
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Brussels"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Antwerp"
 good = "textiles"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Ghent"
+
+[[provinces.towns]]
+name = "Bruges"
 [[provinces.emerging_nations]]
 name = "Austrian Netherlands"
 transformation_type = "succession_crisis"
@@ -979,18 +1255,26 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Milan"
 good = "textiles"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pavia"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Como"
 good = "silk"
 output = 2
 
+[[provinces.towns]]
+name = "Cremona"
 [[provinces.emerging_nations]]
 name = "Austrian Milan"
 transformation_type = "succession_crisis"
@@ -1019,18 +1303,30 @@ grievance = 0.08
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Naples"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Bari"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Salerno"
 good = "silk"
 output = 2
 
+[[provinces.towns]]
+name = "Foggia"
+
+[[provinces.towns]]
+name = "Taranto"
 [[provinces.emerging_nations]]
 name = "Austrian Naples"
 transformation_type = "succession_crisis"
@@ -1059,10 +1355,21 @@ grievance = 0.11
 enlightenment = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Palermo"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Messina"
+port = true
+
+[[provinces.towns]]
+name = "Catania"
+
+[[provinces.towns]]
+name = "Syracuse"
 [[provinces.emerging_nations]]
 name = "Austrian Sicily"
 transformation_type = "succession_crisis"
@@ -1091,10 +1398,21 @@ grievance = 0.14
 enlightenment = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Cagliari"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Sassari"
+
+[[provinces.towns]]
+name = "Sardinia Fisheries"
+
+[[provinces.towns]]
+name = "Sardinia Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Sardinia-Piedmont (Savoyard)"
 transformation_type = "succession_crisis"
@@ -1118,14 +1436,24 @@ grievance = 0.08
 enlightenment = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Lisbon"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Porto"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Coimbra"
+
+[[provinces.towns]]
+name = "Braga"
 [[provinces.emerging_nations]]
 name = "Portuguese Republic"
 transformation_type = "republican_revolution"
@@ -1149,10 +1477,21 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Faro"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Lagos"
+
+[[provinces.towns]]
+name = "Tavira"
+
+[[provinces.towns]]
+name = "Algarve Fisheries"
 [[provinces.emerging_nations]]
 name = "Portuguese Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1176,14 +1515,27 @@ grievance = 0.08
 enlightenment = 0.19
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "London"
 good = "textiles"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Canterbury"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Portsmouth"
+
+[[provinces.towns]]
+name = "Oxford"
+
+[[provinces.towns]]
+name = "Dover"
 [[provinces.emerging_nations]]
 name = "English Republic (restored)"
 transformation_type = "republican_revolution"
@@ -1212,18 +1564,27 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Bristol"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Exeter"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Plymouth"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Bath"
 [[provinces.emerging_nations]]
 name = "English Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1252,14 +1613,24 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "York"
 good = "iron_and_armaments"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Newcastle"
 good = "grain"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Liverpool"
+
+[[provinces.towns]]
+name = "Manchester"
 [[provinces.emerging_nations]]
 name = "English Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1288,14 +1659,24 @@ grievance = 0.11
 enlightenment = 0.16
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Cardiff"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Swansea"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Caernarfon"
+
+[[provinces.towns]]
+name = "Wales Fisheries"
 [[provinces.emerging_nations]]
 name = "English Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1324,18 +1705,27 @@ grievance = 0.08
 enlightenment = 0.17
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Edinburgh"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Glasgow"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Dundee"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Stirling"
 [[provinces.emerging_nations]]
 name = "Kingdom of Scotland (independent)"
 transformation_type = "national_liberation"
@@ -1364,14 +1754,23 @@ grievance = 0.14
 enlightenment = 0.16
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Inverness"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Elgin"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Dunvegan"
+
+[[provinces.towns]]
+name = "Highland Scotland Fisheries"
 [[provinces.emerging_nations]]
 name = "Jacobite Scotland"
 transformation_type = "national_liberation"
@@ -1400,14 +1799,24 @@ grievance = 0.22
 enlightenment = 0.17
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Dublin"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Drogheda"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Kilkenny"
+
+[[provinces.towns]]
+name = "Wexford"
 [[provinces.emerging_nations]]
 name = "Kingdom of Ireland"
 transformation_type = "national_liberation"
@@ -1436,10 +1845,21 @@ grievance = 0.28
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Galway"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Limerick"
+
+[[provinces.towns]]
+name = "Sligo"
+
+[[provinces.towns]]
+name = "Western Ireland Fisheries"
 [[provinces.emerging_nations]]
 name = "Kingdom of Ireland (joins)"
 transformation_type = "national_liberation"
@@ -1468,14 +1888,27 @@ grievance = 0.08
 enlightenment = 0.21
 dominant_faith = "calvinist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Amsterdam"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Rotterdam"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "The Hague"
+
+[[provinces.towns]]
+name = "Leiden"
+
+[[provinces.towns]]
+name = "Haarlem"
 [[provinces.emerging_nations]]
 name = "Batavian Republic"
 transformation_type = "republican_revolution"
@@ -1504,14 +1937,23 @@ grievance = 0.08
 enlightenment = 0.19
 dominant_faith = "calvinist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Utrecht"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Groningen"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Arnhem"
+
+[[provinces.towns]]
+name = "Zwolle"
 [[provinces.emerging_nations]]
 name = "Batavian Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1535,14 +1977,23 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "calvinist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Berlin"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Potsdam"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Frankfurt an der Oder"
+
+[[provinces.towns]]
+name = "Brandenburg Farmland"
 [[provinces.emerging_nations]]
 name = "Kingdom of Prussia"
 transformation_type = "national_liberation"
@@ -1566,18 +2017,27 @@ grievance = 0.11
 enlightenment = 0.13
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Königsberg"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Memel"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tilsit"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Insterburg"
 [[provinces.emerging_nations]]
 name = "Kingdom of Prussia (joins)"
 transformation_type = "national_liberation"
@@ -1601,14 +2061,24 @@ grievance = 0.11
 enlightenment = 0.13
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Stettin"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Stralsund"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Greifswald"
+
+[[provinces.towns]]
+name = "Pomerania Fisheries"
 [[provinces.emerging_nations]]
 name = "Prussian annexation"
 transformation_type = "conquest"
@@ -1637,18 +2107,26 @@ grievance = 0.08
 enlightenment = 0.15
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Dresden"
 good = "iron_and_armaments"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Leipzig"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chemnitz"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Freiberg"
 [[provinces.emerging_nations]]
 name = "Kingdom of Saxony"
 transformation_type = "national_liberation"
@@ -1677,14 +2155,23 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Munich"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Regensburg"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Landshut"
+
+[[provinces.towns]]
+name = "Ingolstadt"
 [[provinces.emerging_nations]]
 name = "Kingdom of Bavaria"
 transformation_type = "national_liberation"
@@ -1708,14 +2195,23 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Hanover"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Brunswick"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Göttingen"
+
+[[provinces.towns]]
+name = "Celle"
 [[provinces.emerging_nations]]
 name = "Kingdom of Hanover"
 transformation_type = "national_liberation"
@@ -1744,14 +2240,23 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "calvinist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Heidelberg"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mannheim"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Speyer"
+
+[[provinces.towns]]
+name = "Palatinate Hill Country"
 [[provinces.emerging_nations]]
 name = "Palatinate restoration"
 transformation_type = "succession_crisis"
@@ -1780,18 +2285,26 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Stuttgart"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tübingen"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ulm"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Heilbronn"
 [[provinces.emerging_nations]]
 name = "Kingdom of Württemberg"
 transformation_type = "national_liberation"
@@ -1815,14 +2328,23 @@ grievance = 0.11
 enlightenment = 0.13
 dominant_faith = "calvinist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Kassel"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Marburg"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Fulda"
+
+[[provinces.towns]]
+name = "Hesse Hill Country"
 [[provinces.emerging_nations]]
 name = "Hessian Republic"
 transformation_type = "national_liberation"
@@ -1851,14 +2373,23 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Cologne"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Aachen"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Koblenz"
+
+[[provinces.towns]]
+name = "Bonn"
 [[provinces.emerging_nations]]
 name = "Rhenish Republic"
 transformation_type = "republican_revolution"
@@ -1887,14 +2418,24 @@ grievance = 0.11
 enlightenment = 0.13
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Schwerin"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Rostock"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Wismar"
+
+[[provinces.towns]]
+name = "Mecklenburg Fisheries"
 [[provinces.emerging_nations]]
 name = "Absorbed by Prussia or Sweden"
 transformation_type = "conquest"
@@ -1918,14 +2459,23 @@ grievance = 0.08
 enlightenment = 0.14
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Nuremberg"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Würzburg"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Bamberg"
+
+[[provinces.towns]]
+name = "Franconia Hill Country"
 [[provinces.emerging_nations]]
 name = "Franconian consolidation"
 transformation_type = "conquest"
@@ -1954,18 +2504,26 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Vienna"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Linz"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Wiener Neustadt"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Krems"
 [[provinces.emerging_nations]]
 name = "Austrian Republic (very late)"
 transformation_type = "republican_revolution"
@@ -1994,18 +2552,26 @@ grievance = 0.08
 enlightenment = 0.02
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Prague"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Plzeň"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "České Budějovice"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Kutná Hora"
 [[provinces.emerging_nations]]
 name = "Kingdom of Bohemia (restored independence)"
 transformation_type = "national_liberation"
@@ -2034,18 +2600,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Brno"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Olomouc"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Znojmo"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Jihlava"
 [[provinces.emerging_nations]]
 name = "Follows Bohemia"
 transformation_type = "national_liberation"
@@ -2069,14 +2643,23 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Breslau"
 good = "iron_and_armaments"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Oppeln"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Glogau"
+
+[[provinces.towns]]
+name = "Silesia Hill Country"
 [[provinces.emerging_nations]]
 name = "Prussian Silesia"
 transformation_type = "conquest"
@@ -2105,18 +2688,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Innsbruck"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Bozen"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Trent"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Brixen"
 [[provinces.emerging_nations]]
 name = "Austrian core (stable)"
 transformation_type = "national_liberation"
@@ -2144,14 +2735,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Graz"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Leoben"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Maribor"
+
+[[provinces.towns]]
+name = "Styria Hill Country"
 [[provinces.emerging_nations]]
 name = "Austrian core (stable)"
 transformation_type = "national_liberation"
@@ -2174,14 +2774,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Ljubljana"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Novo Mesto"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Kranj"
+
+[[provinces.towns]]
+name = "Carniola Hill Country"
 [[provinces.emerging_nations]]
 name = "Austrian core"
 transformation_type = "national_liberation"
@@ -2209,18 +2818,26 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Pressburg"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kaschau"
 good = "iron_and_armaments"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sopron"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Trencsén"
 [[provinces.emerging_nations]]
 name = "Kingdom of Hungary (independent)"
 transformation_type = "national_liberation"
@@ -2243,14 +2860,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Zagreb"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Karlovac"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Varaždin"
+
+[[provinces.towns]]
+name = "Croatia Fisheries"
 [[provinces.emerging_nations]]
 name = "Kingdom of Croatia"
 transformation_type = "national_liberation"
@@ -2279,14 +2905,27 @@ grievance = 0.08
 enlightenment = 0.07
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Constantinople"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Adrianople"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Gallipoli"
+
+[[provinces.towns]]
+name = "Plovdiv"
+
+[[provinces.towns]]
+name = "Burgas"
 [[provinces.emerging_nations]]
 name = "Ottoman core (stable)"
 transformation_type = "national_liberation"
@@ -2315,14 +2954,24 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Athens"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Larissa"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Thebes"
+
+[[provinces.towns]]
+name = "Greece Fisheries"
 [[provinces.emerging_nations]]
 name = "Kingdom of Greece"
 transformation_type = "national_liberation"
@@ -2351,10 +3000,20 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Belgrade"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Niš"
+
+[[provinces.towns]]
+name = "Smederevo"
+
+[[provinces.towns]]
+name = "Serbia Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Serbia"
 transformation_type = "national_liberation"
@@ -2378,14 +3037,23 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Sarajevo"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Banja Luka"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Mostar"
+
+[[provinces.towns]]
+name = "Bosnia Hill Country"
 [[provinces.emerging_nations]]
 name = "Bosnian autonomy"
 transformation_type = "national_liberation"
@@ -2414,10 +3082,20 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "syncretic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Buda"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Pécs"
+
+[[provinces.towns]]
+name = "Szeged"
+
+[[provinces.towns]]
+name = "Ottoman Hungary Farmland"
 [[provinces.emerging_nations]]
 name = "Habsburg Hungary (reconquest)"
 transformation_type = "conquest"
@@ -2446,14 +3124,23 @@ grievance = 0.23
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Bucharest"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Craiova"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Târgoviște"
+
+[[provinces.towns]]
+name = "Wallachia Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Romania (with Moldavia)"
 transformation_type = "national_liberation"
@@ -2482,10 +3169,20 @@ grievance = 0.23
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Iași"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Galați"
+
+[[provinces.towns]]
+name = "Suceava"
+
+[[provinces.towns]]
+name = "Moldavia Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Romania (with Wallachia)"
 transformation_type = "national_liberation"
@@ -2514,14 +3211,23 @@ grievance = 0.23
 enlightenment = 0.05
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Hermannstadt"
 good = "precious_metals"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Klausenburg"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Kronstadt"
+
+[[provinces.towns]]
+name = "Transylvania Hill Country"
 [[provinces.emerging_nations]]
 name = "Habsburg Transylvania"
 transformation_type = "conquest"
@@ -2550,14 +3256,24 @@ grievance = 0.14
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Shkodër"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Durrës"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Vlorë"
+
+[[provinces.towns]]
+name = "Albania Fisheries"
 [[provinces.emerging_nations]]
 name = "Albanian state"
 transformation_type = "national_liberation"
@@ -2586,14 +3302,24 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Salonica"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Skopje"
 good = "tobacco"
 output = 2
 
+[[provinces.towns]]
+name = "Bitola"
+
+[[provinces.towns]]
+name = "Macedonia Fisheries"
 [[provinces.emerging_nations]]
 name = "Greek Macedonia"
 transformation_type = "national_liberation"
@@ -2622,10 +3348,21 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Candia"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Chania"
+
+[[provinces.towns]]
+name = "Rethymno"
+
+[[provinces.towns]]
+name = "Crete Fisheries"
 [[provinces.emerging_nations]]
 name = "Greek Crete"
 transformation_type = "national_liberation"
@@ -2654,18 +3391,27 @@ grievance = 0.11
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Nauplia"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Patras"
 good = "silk"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mistra"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Corinth"
 [[provinces.emerging_nations]]
 name = "Venetian Morea"
 transformation_type = "conquest"
@@ -2694,14 +3440,23 @@ grievance = 0.08
 enlightenment = 0.08
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Poznań"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kalisz"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Gniezno"
+
+[[provinces.towns]]
+name = "Greater Poland Farmland"
 [[provinces.emerging_nations]]
 name = "Prussian partition"
 transformation_type = "conquest"
@@ -2730,14 +3485,23 @@ grievance = 0.08
 enlightenment = 0.08
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Kraków"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Lublin"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Sandomierz"
+
+[[provinces.towns]]
+name = "Częstochowa"
 [[provinces.emerging_nations]]
 name = "Austrian partition"
 transformation_type = "conquest"
@@ -2766,14 +3530,23 @@ grievance = 0.08
 enlightenment = 0.08
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Warsaw"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Płock"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Łomża"
+
+[[provinces.towns]]
+name = "Radom"
 [[provinces.emerging_nations]]
 name = "Prussian/Russian partition"
 transformation_type = "conquest"
@@ -2802,18 +3575,27 @@ grievance = 0.08
 enlightenment = 0.08
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Danzig"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Thorn"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Elbing"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Marienburg"
 [[provinces.emerging_nations]]
 name = "Prussian annexation"
 transformation_type = "conquest"
@@ -2842,18 +3624,26 @@ grievance = 0.11
 enlightenment = 0.07
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Vilnius"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kaunas"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Grodno"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Minsk"
 [[provinces.emerging_nations]]
 name = "Russian annexation"
 transformation_type = "conquest"
@@ -2882,10 +3672,20 @@ grievance = 0.11
 enlightenment = 0.07
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Lviv"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Kamianets"
+
+[[provinces.towns]]
+name = "Lutsk"
+
+[[provinces.towns]]
+name = "Ruthenia Hill Country"
 [[provinces.emerging_nations]]
 name = "Russian/Austrian partition"
 transformation_type = "conquest"
@@ -2914,18 +3714,27 @@ grievance = 0.23
 enlightenment = 0.07
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mitau"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Libau"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Windau"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Goldingen"
 [[provinces.emerging_nations]]
 name = "Russian annexation"
 transformation_type = "conquest"
@@ -2954,18 +3763,29 @@ grievance = 0.08
 enlightenment = 0.05
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Moscow"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tula"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Yaroslavl"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Vladimir"
+
+[[provinces.towns]]
+name = "Tver"
 [[provinces.emerging_nations]]
 name = "Russian Republic (very late)"
 transformation_type = "republican_revolution"
@@ -2994,14 +3814,23 @@ grievance = 0.11
 enlightenment = 0.04
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Novgorod"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Pskov"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Tikhvin"
+
+[[provinces.towns]]
+name = "Novgorod Farmland"
 [[provinces.emerging_nations]]
 name = "Russian core (stable)"
 transformation_type = "national_liberation"
@@ -3025,14 +3854,24 @@ grievance = 0.14
 enlightenment = 0.04
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Archangel"
 good = "timber_and_naval_stores"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kholmogory"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Mezen"
+
+[[provinces.towns]]
+name = "Archangelsk Fisheries"
 [[provinces.emerging_nations]]
 name = "Russian core (stable)"
 transformation_type = "national_liberation"
@@ -3056,10 +3895,20 @@ grievance = 0.14
 enlightenment = 0.04
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Cherkassk"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Azov"
+
+[[provinces.towns]]
+name = "Don Region Farmland"
+
+[[provinces.towns]]
+name = "Don Region Pastures"
 [[provinces.emerging_nations]]
 name = "Don Cossack revolt"
 transformation_type = "separatist_fragmentation"
@@ -3088,10 +3937,20 @@ grievance = 0.14
 enlightenment = 0.04
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Astrakhan"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Tsaritsyn"
+
+[[provinces.towns]]
+name = "Astrakhan Farmland"
+
+[[provinces.towns]]
+name = "Astrakhan Pastures"
 [[provinces.emerging_nations]]
 name = "Russian core"
 transformation_type = "separatist_fragmentation"
@@ -3120,14 +3979,23 @@ grievance = 0.11
 enlightenment = 0.04
 dominant_faith = "orthodox"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Smolensk"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Vyazma"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Bryansk"
+
+[[provinces.towns]]
+name = "Smolensk Forests"
 [[provinces.emerging_nations]]
 name = "Russian core (stable)"
 transformation_type = "conquest"
@@ -3156,10 +4024,21 @@ grievance = 0.08
 enlightenment = 0.12
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Copenhagen"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Odense"
+
+[[provinces.towns]]
+name = "Aarhus"
+
+[[provinces.towns]]
+name = "Aalborg"
 [[provinces.emerging_nations]]
 name = "Danish Republic"
 transformation_type = "republican_revolution"
@@ -3188,18 +4067,27 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Christiania"
 good = "iron_and_armaments"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Bergen"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Trondheim"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Stavanger"
 [[provinces.emerging_nations]]
 name = "Kingdom of Norway (independent)"
 transformation_type = "national_liberation"
@@ -3223,10 +4111,21 @@ grievance = 0.14
 enlightenment = 0.1
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Reykjavík"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Akureyri"
+
+[[provinces.towns]]
+name = "Iceland Fisheries"
+
+[[provinces.towns]]
+name = "Iceland Farmland"
 [[provinces.emerging_nations]]
 name = "Icelandic autonomy"
 transformation_type = "national_liberation"
@@ -3255,10 +4154,21 @@ grievance = 0.14
 enlightenment = 0.1
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Tórshavn"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Kirkjubøur"
+
+[[provinces.towns]]
+name = "Faroe Islands Fisheries"
+
+[[provinces.towns]]
+name = "Faroe Islands Hill Country"
 [[provinces.emerging_nations]]
 name = "Faroese autonomy"
 transformation_type = "national_liberation"
@@ -3287,14 +4197,24 @@ grievance = 0.08
 enlightenment = 0.12
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Stockholm"
 good = "timber_and_naval_stores"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Gothenburg"
 good = "iron_and_armaments"
 output = 3
 
+[[provinces.towns]]
+name = "Uppsala"
+
+[[provinces.towns]]
+name = "Norrköping"
 [[provinces.emerging_nations]]
 name = "Swedish Republic"
 transformation_type = "republican_revolution"
@@ -3323,10 +4243,21 @@ grievance = 0.08
 enlightenment = 0.11
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Malmö"
 good = "grain"
 output = 3
+port = true
 
+[[provinces.towns]]
+name = "Lund"
+
+[[provinces.towns]]
+name = "Helsingborg"
+
+[[provinces.towns]]
+name = "Scania Fisheries"
 [[provinces.emerging_nations]]
 name = "Danish reconquest"
 transformation_type = "conquest"
@@ -3355,18 +4286,27 @@ grievance = 0.11
 enlightenment = 0.1
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Åbo"
 good = "timber_and_naval_stores"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Helsingfors"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Viborg"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Uleåborg"
 [[provinces.emerging_nations]]
 name = "Grand Duchy of Finland"
 transformation_type = "national_liberation"
@@ -3395,14 +4335,24 @@ grievance = 0.08
 enlightenment = 0.11
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Riga"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Reval"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Dorpat"
+
+[[provinces.towns]]
+name = "Narva"
 [[provinces.emerging_nations]]
 name = "Russian Baltic provinces"
 transformation_type = "conquest"
@@ -3431,10 +4381,21 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Venice"
 good = "silk"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Verona"
+
+[[provinces.towns]]
+name = "Padua"
+
+[[provinces.towns]]
+name = "Brescia"
 [[provinces.emerging_nations]]
 name = "Venetian Republic persists"
 transformation_type = "conquest"
@@ -3463,10 +4424,21 @@ grievance = 0.08
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Rome"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Bologna"
+
+[[provinces.towns]]
+name = "Ancona"
+port = true
+
+[[provinces.towns]]
+name = "Ferrara"
 [[provinces.emerging_nations]]
 name = "Papal States persist"
 transformation_type = "republican_revolution"
@@ -3495,14 +4467,24 @@ grievance = 0.08
 enlightenment = 0.16
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Florence"
 good = "porcelain_and_luxury_goods"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Livorno"
 good = "textiles"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Pisa"
+
+[[provinces.towns]]
+name = "Siena"
 [[provinces.emerging_nations]]
 name = "Tuscan Republic"
 transformation_type = "republican_revolution"
@@ -3531,6 +4513,18 @@ grievance = 0.08
 enlightenment = 0.15
 dominant_faith = "catholic"
 
+[[provinces.towns]]
+name = "Genoa"
+port = true
+
+[[provinces.towns]]
+name = "Savona"
+
+[[provinces.towns]]
+name = "La Spezia"
+
+[[provinces.towns]]
+name = "Republic of Genoa Fisheries"
 [[provinces.emerging_nations]]
 name = "Genoese Republic persists"
 transformation_type = "republican_revolution"
@@ -3559,18 +4553,27 @@ grievance = 0.08
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Turin"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chambéry"
 good = "silk"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nice"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Asti"
 [[provinces.emerging_nations]]
 name = "Kingdom of Sardinia-Piedmont"
 transformation_type = "national_liberation"
@@ -3599,10 +4602,21 @@ grievance = 0.14
 enlightenment = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Bastia"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Ajaccio"
+
+[[provinces.towns]]
+name = "Corsica Fisheries"
+
+[[provinces.towns]]
+name = "Corsica Hill Country"
 [[provinces.emerging_nations]]
 name = "Corsican Republic"
 transformation_type = "national_liberation"
@@ -3631,14 +4645,23 @@ grievance = 0.08
 enlightenment = 0.15
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Modena"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Parma"
 good = "silk"
 output = 2
 
+[[provinces.towns]]
+name = "Reggio"
+
+[[provinces.towns]]
+name = "Piacenza"
 [[provinces.emerging_nations]]
 name = "Austrian absorption"
 transformation_type = "conquest"
@@ -3667,10 +4690,20 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Zurich"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Bern"
+
+[[provinces.towns]]
+name = "Basel"
+
+[[provinces.towns]]
+name = "Geneva"
 [[provinces.emerging_nations]]
 name = "Helvetic Republic"
 transformation_type = "republican_revolution"
@@ -3698,14 +4731,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Andorra la Vella"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ordino"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Sant Julià"
+
+[[provinces.towns]]
+name = "Andorra Hill Country"
 [[provinces.emerging_nations]]
 name = "Andorra persists (remarkably stable)"
 transformation_type = "national_liberation"
@@ -3728,10 +4770,21 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Monaco"
 good = "grain"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Menton"
+
+[[provinces.towns]]
+name = "Monaco Fisheries"
+
+[[provinces.towns]]
+name = "Monaco Hill Country"
 [[provinces.emerging_nations]]
 name = "French annexation"
 transformation_type = "conquest"
@@ -3759,14 +4812,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "City of San Marino"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Borgo Maggiore"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Serravalle"
+
+[[provinces.towns]]
+name = "San Marino Hill Country"
 [[provinces.emerging_nations]]
 name = "San Marino persists"
 transformation_type = "national_liberation"
@@ -3790,10 +4852,21 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Valletta"
 good = "cotton"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Mdina"
+
+[[provinces.towns]]
+name = "Birgu"
+
+[[provinces.towns]]
+name = "Malta Fisheries"
 [[provinces.emerging_nations]]
 name = "French annexation"
 transformation_type = "conquest"
@@ -3822,10 +4895,21 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Ragusa"
 good = "grain"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Cavtat"
+
+[[provinces.towns]]
+name = "Ston"
+
+[[provinces.towns]]
+name = "Ragusa Fisheries"
 [[provinces.emerging_nations]]
 name = "French annexation"
 transformation_type = "conquest"
@@ -3853,14 +4937,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Luxembourg"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Echternach"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Diekirch"
+
+[[provinces.towns]]
+name = "Luxembourg Hill Country"
 [[provinces.emerging_nations]]
 name = "Austrian Luxembourg"
 transformation_type = "conquest"
@@ -3889,14 +4982,23 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Nancy"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Metz"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Verdun"
+
+[[provinces.towns]]
+name = "Lorraine Hill Country"
 [[provinces.emerging_nations]]
 name = "French annexation"
 transformation_type = "conquest"
@@ -3925,10 +5027,20 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Liège"
 good = "iron_and_armaments"
 output = 3
 
+[[provinces.towns]]
+name = "Verviers"
+
+[[provinces.towns]]
+name = "Huy"
+
+[[provinces.towns]]
+name = "Liège Hill Country"
 [[provinces.emerging_nations]]
 name = "French annexation"
 transformation_type = "conquest"
@@ -3957,14 +5069,24 @@ grievance = 0.23
 enlightenment = 0.06
 dominant_faith = "sunni"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Bakhchisarai"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kaffa"
 good = "enslaved_people"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Yevpatoria"
+
+[[provinces.towns]]
+name = "Crimea Fisheries"
 [[provinces.emerging_nations]]
 name = "Russian Crimea"
 transformation_type = "conquest"

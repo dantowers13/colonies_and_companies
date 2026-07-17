@@ -16,18 +16,27 @@ grievance = 0.28
 enlightenment = 0.01
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Boston"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Salem"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Newport"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Hartford"
 [[provinces.emerging_nations]]
 name = "United States of America"
 transformation_type = "colonial_independence"
@@ -55,18 +64,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "New York"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Albany"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Newark"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Kingston-upon-Hudson"
 [[provinces.emerging_nations]]
 name = "United States (joins)"
 transformation_type = "colonial_independence"
@@ -94,18 +112,27 @@ loyalty = 0.58
 grievance = 0.31
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Philadelphia"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chester"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "New Castle"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Germantown"
 [[provinces.emerging_nations]]
 name = "United States (joins)"
 transformation_type = "colonial_independence"
@@ -129,18 +156,27 @@ grievance = 0.22
 enlightenment = 0.01
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Jamestown"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "St. Mary's City"
 good = "tobacco"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Norfolk"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Annapolis"
 [[provinces.emerging_nations]]
 name = "United States (joins)"
 transformation_type = "colonial_independence"
@@ -168,14 +204,24 @@ loyalty = 0.58
 grievance = 0.31
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Charles Town"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Albemarle"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Port Royal Sound"
+
+[[provinces.towns]]
+name = "Carolinas Fisheries"
 [[provinces.emerging_nations]]
 name = "United States (joins)"
 transformation_type = "colonial_independence"
@@ -203,14 +249,24 @@ loyalty = 0.58
 grievance = 0.34
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "York Factory"
 good = "furs"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Fort Albany"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Moose Factory"
+
+[[provinces.towns]]
+name = "Hudson Bay Territory Fisheries"
 [[provinces.emerging_nations]]
 name = "HBC persists"
 transformation_type = "national_liberation"
@@ -238,18 +294,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Quebec"
 good = "furs"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Montreal"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Trois-Rivières"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Tadoussac"
 [[provinces.emerging_nations]]
 name = "British Canada"
 transformation_type = "conquest"
@@ -277,18 +342,27 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Port Royal"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Canso"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Beaubassin"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Grand-Pré"
 [[provinces.emerging_nations]]
 name = "British Acadia"
 transformation_type = "conquest"
@@ -316,18 +390,27 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Fort Saint-Louis"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kaskaskia"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "New Orleans"
 good = "furs"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Biloxi"
 [[provinces.emerging_nations]]
 name = "French Louisiana"
 transformation_type = "conquest"
@@ -356,18 +439,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Onondaga"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Ganondagan"
 good = "tobacco"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Oneida"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Tiononderoge"
 [[provinces.emerging_nations]]
 name = "Six Nations (Tuscarora join ~1722)"
 transformation_type = "national_liberation"
@@ -396,10 +487,20 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Chota"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Tanasi"
+
+[[provinces.towns]]
+name = "Keowee"
+
+[[provinces.towns]]
+name = "Cherokee Hill Country"
 [[provinces.emerging_nations]]
 name = "Cherokee Nation: extraordinary cultural adaptation including Sequoyah's syllabary (1821), Cherokee Phoenix newspaper, written constitution, Supreme Court victory (Worcester v. Georgia 1832)"
 transformation_type = "national_liberation"
@@ -428,10 +529,20 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Coweta"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Tuckabatchee"
+
+[[provinces.towns]]
+name = "Okmulgee"
+
+[[provinces.towns]]
+name = "Creek Confederacy Forests"
 [[provinces.emerging_nations]]
 name = "Creek Nation persists"
 transformation_type = "national_liberation"
@@ -459,14 +570,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Pawnee Villages"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mandan Villages"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Osage Towns"
+
+[[provinces.towns]]
+name = "Great Plains Nations Farmland"
 [[provinces.emerging_nations]]
 name = "Comanche Empire: hegemonic power controlling vast territory for 150+ years"
 transformation_type = "frontier_consolidation"
@@ -495,18 +615,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Yuquot"
 good = "furs"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Sitka"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Skidegate"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Kitwanga"
 [[provinces.emerging_nations]]
 name = "Thriving maritime civilisations prior to contact"
 transformation_type = "national_liberation"
@@ -535,14 +663,24 @@ grievance = 0.22
 enlightenment = 0.05
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Port Royal"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Spanish Town"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Kingston"
+
+[[provinces.towns]]
+name = "Jamaica Fisheries"
 [[provinces.emerging_nations]]
 name = "Jamaican slave revolt"
 transformation_type = "national_liberation"
@@ -571,10 +709,21 @@ grievance = 0.22
 enlightenment = 0.05
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Bridgetown"
 good = "sugar"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Speightstown"
+
+[[provinces.towns]]
+name = "Holetown"
+
+[[provinces.towns]]
+name = "Barbados Fisheries"
 [[provinces.emerging_nations]]
 name = "Barbadian slave revolt"
 transformation_type = "national_liberation"
@@ -603,18 +752,27 @@ grievance = 0.25
 enlightenment = 0.04
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "St. John's"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Basseterre"
 good = "tobacco"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Charlestown"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Plymouth"
 [[provinces.emerging_nations]]
 name = "Slave revolts"
 transformation_type = "national_liberation"
@@ -643,18 +801,27 @@ grievance = 0.22
 enlightenment = 0.05
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Cap-Français"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Léogâne"
 good = "cotton"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Port-au-Prince"
 good = "coffee"
 output = 2
 
+[[provinces.towns]]
+name = "Les Cayes"
 [[provinces.emerging_nations]]
 name = "Republic of Haiti"
 transformation_type = "colonial_independence"
@@ -678,14 +845,24 @@ grievance = 0.25
 enlightenment = 0.04
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Fort-Royal"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Saint-Pierre"
 good = "coffee"
 output = 2
 
+[[provinces.towns]]
+name = "Basse-Terre"
+
+[[provinces.towns]]
+name = "Martinique Fisheries"
 [[provinces.emerging_nations]]
 name = "French revolutionary departments"
 transformation_type = "republican_revolution"
@@ -714,18 +891,27 @@ grievance = 0.25
 enlightenment = 0.04
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Santo Domingo"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Santiago de los Caballeros"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Azua"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "La Vega"
 [[provinces.emerging_nations]]
 name = "Dominican Republic"
 transformation_type = "colonial_independence"
@@ -754,18 +940,27 @@ grievance = 0.22
 enlightenment = 0.05
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Havana"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Santiago de Cuba"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Trinidad"
 good = "tobacco"
 output = 2
 
+[[provinces.towns]]
+name = "Camagüey"
 [[provinces.emerging_nations]]
 name = "Republic of Cuba"
 transformation_type = "colonial_independence"
@@ -794,14 +989,24 @@ grievance = 0.31
 enlightenment = 0.04
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Willemstad"
 good = "enslaved_people"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Oranjestad"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Kralendijk"
+
+[[provinces.towns]]
+name = "Dutch Antilles Fisheries"
 [[provinces.emerging_nations]]
 name = "Dutch Antilles persist"
 transformation_type = "national_liberation"
@@ -830,18 +1035,27 @@ grievance = 0.28
 enlightenment = 0.04
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Charlotte Amalie"
 good = "enslaved_people"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Christiansted"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Frederiksted"
 good = "cotton"
 output = 2
 
+[[provinces.towns]]
+name = "Coral Bay"
 [[provinces.emerging_nations]]
 name = "Danish West Indies persist"
 transformation_type = "national_liberation"
@@ -870,18 +1084,30 @@ grievance = 0.22
 enlightenment = 0.02
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mexico City"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Puebla"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Veracruz"
 good = "precious_metals"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Guadalajara"
+
+[[provinces.towns]]
+name = "Oaxaca"
 [[provinces.emerging_nations]]
 name = "Republic of Mexico"
 transformation_type = "colonial_independence"
@@ -910,18 +1136,26 @@ grievance = 0.22
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Zacatecas"
 good = "precious_metals"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Durango"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Chihuahua"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "San Luis Potosí"
 [[provinces.emerging_nations]]
 name = "Republic of Mexico (joins)"
 transformation_type = "colonial_independence"
@@ -949,18 +1183,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Santiago de Guatemala"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "León"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Granada"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Comayagua"
 [[provinces.emerging_nations]]
 name = "Central American Federation"
 transformation_type = "colonial_independence"
@@ -988,10 +1231,21 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Panama City"
 good = "precious_metals"
 output = 3
 
+[[provinces.towns]]
+name = "Portobelo"
+port = true
+
+[[provinces.towns]]
+name = "Panama Fisheries"
+
+[[provinces.towns]]
+name = "Panama Hill Country"
 [[provinces.emerging_nations]]
 name = "Republic of Panama"
 transformation_type = "colonial_independence"
@@ -1020,14 +1274,24 @@ grievance = 0.22
 enlightenment = 0.02
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Lima"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Callao"
 good = "cotton"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Trujillo"
+
+[[provinces.towns]]
+name = "Arequipa"
 [[provinces.emerging_nations]]
 name = "Republic of Peru"
 transformation_type = "colonial_independence"
@@ -1051,18 +1315,26 @@ grievance = 0.22
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Potosí"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "La Paz"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "La Plata"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "Oruro"
 [[provinces.emerging_nations]]
 name = "Republic of Bolivia"
 transformation_type = "colonial_independence"
@@ -1085,18 +1357,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Buenos Aires"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Córdoba"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Santa Fe"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Corrientes"
 [[provinces.emerging_nations]]
 name = "Argentine Republic"
 transformation_type = "colonial_independence"
@@ -1124,18 +1405,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Santiago"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Valparaíso"
 good = "precious_metals"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Concepción"
 good = "iron_and_armaments"
 output = 2
 
+[[provinces.towns]]
+name = "La Serena"
 [[provinces.emerging_nations]]
 name = "Republic of Chile"
 transformation_type = "colonial_independence"
@@ -1159,14 +1449,24 @@ grievance = 0.22
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Bogotá"
 good = "precious_metals"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cartagena"
 good = "sugar"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Popayán"
+
+[[provinces.towns]]
+name = "New Granada Fisheries"
 [[provinces.emerging_nations]]
 name = "Gran Colombia"
 transformation_type = "colonial_independence"
@@ -1194,14 +1494,24 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Quito"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Guayaquil"
 good = "textiles"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Cuenca"
+
+[[provinces.towns]]
+name = "Quito Hill Country"
 [[provinces.emerging_nations]]
 name = "Republic of Ecuador"
 transformation_type = "colonial_independence"
@@ -1230,18 +1540,27 @@ grievance = 0.22
 enlightenment = 0.01
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Salvador"
 good = "enslaved_people"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Recife"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Olinda"
 good = "tobacco"
 output = 2
 
+[[provinces.towns]]
+name = "São Luís"
 [[provinces.emerging_nations]]
 name = "Empire of Brazil"
 transformation_type = "colonial_independence"
@@ -1269,18 +1588,27 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Rio de Janeiro"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "São Paulo"
 good = "sugar"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Santos"
 good = "precious_metals"
 output = 2
 
+[[provinces.towns]]
+name = "Paraty"
 [[provinces.emerging_nations]]
 name = "Empire of Brazil (joins)"
 transformation_type = "colonial_independence"
@@ -1303,10 +1631,21 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Belém"
 good = "timber_and_naval_stores"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "Manaus"
+
+[[provinces.towns]]
+name = "Grão-Pará Fisheries"
+
+[[provinces.towns]]
+name = "Grão-Pará Farmland"
 [[provinces.emerging_nations]]
 name = "Empire of Brazil (joins)"
 transformation_type = "colonial_independence"
@@ -1334,18 +1673,27 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Colônia do Sacramento"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Laguna"
 good = "precious_metals"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Rio Grande"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Curitiba"
 [[provinces.emerging_nations]]
 name = "Empire of Brazil (joins)"
 transformation_type = "colonial_independence"
@@ -1374,18 +1722,26 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Arauco"
 good = "grain"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Tucapel"
 good = "precious_metals"
 output = 3
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Villarrica"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Purén"
 [[provinces.emerging_nations]]
 name = "Mapuche independence persists"
 transformation_type = "national_liberation"
@@ -1413,14 +1769,23 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Comanche Rancherías"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Llano Estacado Camps"
 good = "furs"
 output = 2
 
+[[provinces.towns]]
+name = "Wichita Villages"
+
+[[provinces.towns]]
+name = "Comanchería Farmland"
 [[provinces.emerging_nations]]
 name = "Comanche Empire dominance"
 transformation_type = "frontier_consolidation"
@@ -1448,10 +1813,20 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Omagua Villages"
 good = "grain"
 output = 3
 
+[[provinces.towns]]
+name = "Tapajós Villages"
+
+[[provinces.towns]]
+name = "Marajó Villages"
+
+[[provinces.towns]]
+name = "Amazon Basin Peoples Farmland"
 [[provinces.emerging_nations]]
 name = "Indigenous autonomy persists"
 transformation_type = "national_liberation"
@@ -1479,10 +1854,21 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "St. Augustine"
 good = "grain"
 output = 2
+port = true
 
+[[provinces.towns]]
+name = "San Luis de Apalachee"
+
+[[provinces.towns]]
+name = "Timucua Fisheries"
+
+[[provinces.towns]]
+name = "Timucua Farmland"
 [[provinces.emerging_nations]]
 name = "British Florida"
 transformation_type = "conquest"
@@ -1510,10 +1896,20 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Santa Fe"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Taos"
+
+[[provinces.towns]]
+name = "Spanish New Mexico Hill Country"
+
+[[provinces.towns]]
+name = "Spanish New Mexico Farmland"
 [[provinces.emerging_nations]]
 name = "Spanish reconquest (1692)"
 transformation_type = "conquest"
@@ -1541,14 +1937,24 @@ loyalty = 0.62
 grievance = 0.25
 dominant_faith = "anglican"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "St. George's"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Hamilton"
 good = "tobacco"
 output = 2
 
+[[provinces.towns]]
+name = "Somerset"
+
+[[provinces.towns]]
+name = "Bermuda Fisheries"
 [[provinces.emerging_nations]]
 name = "Bermuda persists"
 transformation_type = "national_liberation"
@@ -1576,18 +1982,27 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "protestant"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Paramaribo"
 good = "sugar"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Cayenne"
 good = "coffee"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Berbice"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Georgetown"
 [[provinces.emerging_nations]]
 name = "Dutch Suriname"
 transformation_type = "national_liberation"
@@ -1616,6 +2031,18 @@ grievance = 0.11
 enlightenment = 0.04
 dominant_faith = "catholic"
 
+[[provinces.towns]]
+name = "Cayona"
+port = true
+
+[[provinces.towns]]
+name = "Basse-Terre"
+
+[[provinces.towns]]
+name = "Tortuga Fisheries"
+
+[[provinces.towns]]
+name = "Tortuga Farmland"
 [[provinces.emerging_nations]]
 name = "Republic of Pirates (Nassau)"
 transformation_type = "frontier_consolidation"

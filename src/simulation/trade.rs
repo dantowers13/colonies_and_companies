@@ -93,7 +93,7 @@ fn compute_production(state: &GameState, season_mod: f32) -> ProductionMap {
         }
         let mut goods = BTreeMap::new();
         let base_mult = province.production_multiplier() * season_mod;
-        for res in &province.resources {
+        for res in province.productions() {
             let output = res.output.as_f32() * base_mult;
             goods.insert(res.good, output);
         }
@@ -174,8 +174,7 @@ fn compute_demand(
         }
         if p.is_colonial() {
             agg.plantations += p
-                .resources
-                .iter()
+                .productions()
                 .filter(|r| {
                     matches!(r.good, TradeGood::Sugar | TradeGood::Tobacco | TradeGood::Cotton)
                 })
@@ -599,7 +598,7 @@ fn adjust_production_capacity(
         if p.state.occupier.is_some() {
             continue;
         }
-        let Some(res) = p.resources.iter().find(|r| r.good == good) else { continue };
+        let Some(res) = p.productions().find(|r| r.good == good) else { continue };
 
         let base = state.market.base_price_of(good);
         let unit = (value / volume) / base;
@@ -614,7 +613,7 @@ fn adjust_production_capacity(
     for (pid, good, expand) in changes {
         let Some(p) = state.provinces.get_mut(&pid) else { continue };
         let name = p.name.clone();
-        if let Some(res) = p.resources.iter_mut().find(|r| r.good == good) {
+        if let Some(res) = p.productions_mut().find(|r| r.good == good) {
             if expand {
                 res.output = Tier::new((res.output.0 + 1).min(5));
                 result.log(format!(

@@ -16,18 +16,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Mu'a"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Neiafu"
 good = "textiles"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Nuku'alofa"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Hihifo"
 [[provinces.emerging_nations]]
 name = "United Tongan Kingdom (Tupou dynasty)"
 transformation_type = "frontier_consolidation"
@@ -55,18 +64,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Apia"
 good = "timber_and_naval_stores"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Leone"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Mulifanua"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Safotu"
 [[provinces.emerging_nations]]
 name = "Samoan civil wars"
 transformation_type = "national_liberation"
@@ -94,18 +112,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Bau"
 good = "timber_and_naval_stores"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Rewa"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Levuka"
 good = "textiles"
 output = 2
 
+[[provinces.towns]]
+name = "Verata"
 [[provinces.emerging_nations]]
 name = "Kingdom of Fiji under Cakobau"
 transformation_type = "frontier_consolidation"
@@ -134,18 +161,27 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Waipi'o"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kailua"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Honolulu"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Lahaina"
 [[provinces.emerging_nations]]
 name = "Kingdom of Hawai'i under Kamehameha (unified 1795-1810)"
 transformation_type = "national_liberation"
@@ -174,14 +210,24 @@ grievance = 0.08
 enlightenment = 0.01
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Tāmaki Pā"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kaiapoi Pā"
 good = "timber_and_naval_stores"
 output = 2
 
+[[provinces.towns]]
+name = "Ōtākou"
+
+[[provinces.towns]]
+name = "Aotearoa Fisheries"
 [[provinces.emerging_nations]]
 name = "Musket Wars transform Māori society"
 transformation_type = "national_liberation"
@@ -209,14 +255,23 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+[[provinces.towns]]
+name = "Warrane"
 good = "grain"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Kamay"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Burramatta"
+
+[[provinces.towns]]
+name = "Eora Fisheries"
 [[provinces.emerging_nations]]
 name = "British colonisation (1788)"
 transformation_type = "colonial_independence"
@@ -244,10 +299,20 @@ loyalty = 0.78
 grievance = 0.14
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+[[provinces.towns]]
+name = "Yirrkala"
 good = "grain"
 output = 2
 
+[[provinces.towns]]
+name = "Galiwin'ku"
+
+[[provinces.towns]]
+name = "Yolngu Fisheries"
+
+[[provinces.towns]]
+name = "Yolngu Farmland"
 [[provinces.emerging_nations]]
 name = "Macassan trade continues"
 transformation_type = "colonial_independence"
@@ -275,18 +340,27 @@ loyalty = 0.62
 grievance = 0.28
 dominant_faith = "catholic"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Hagåtña"
 good = "grain"
 output = 3
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Umatac"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Rota"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Tinian"
 [[provinces.emerging_nations]]
 name = "Spanish colonial control consolidated"
 transformation_type = "colonial_independence"
@@ -314,18 +388,27 @@ loyalty = 0.78
 grievance = 0.11
 dominant_faith = "animist"
 
-[[provinces.resources]]
+
+
+
+[[provinces.towns]]
+name = "Nan Madol"
 good = "grain"
 output = 2
+port = true
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Yap Villages"
 good = "timber_and_naval_stores"
 output = 2
 
-[[provinces.resources]]
+[[provinces.towns]]
+name = "Palau Villages"
 good = "porcelain_and_luxury_goods"
 output = 2
 
+[[provinces.towns]]
+name = "Kosrae"
 [[provinces.emerging_nations]]
 name = "Spanish, then German, then Japanese, then US colonial control"
 transformation_type = "colonial_independence"
