@@ -58,6 +58,9 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) 
     // 4. Regional prices respond to delivered supply vs. demand.
     update_prices(state, &demand, &delivered);
 
+    // 4b. Food security: grain reaching each region vs. its mouths.
+    crate::simulation::population::update_food_security(state, &delivered);
+
     // 5. State revenue from taxes, customs, and trade profit.
     let havens = crate::model::faction::haven_states(&state.provinces);
     let reports = compute_revenues(state, &flows, &havens);

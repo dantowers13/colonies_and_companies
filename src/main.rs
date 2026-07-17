@@ -274,6 +274,16 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 cmd_sue_for_peace(state, &player_fid, parts.get(1).copied(), &mut last_result_log);
             }
 
+            "develop" => {
+                if parts.len() < 3 {
+                    println!("Usage: develop <province_id> <good>");
+                    println!("Founds a new town producing the chosen good (cost {:.0}g).",
+                        colonies_and_companies::simulation::population::FOUND_TOWN_COST);
+                } else {
+                    cmd_develop(state, &player_fid, parts[1], parts[2], &mut last_result_log);
+                }
+            }
+
             "help" | "?" => {
                 println!("  n [N]              — advance N turns (default 1)");
                 println!("  province <id>      — show province details");
@@ -285,6 +295,7 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 println!("  war <faction>      — declare war on a faction");
                 println!("  army [province]    — raise an army (default: capital)");
                 println!("  settle <province>  — settle a frontier province");
+                println!("  develop <prov> <good> — found a new town with chosen output");
                 println!("  peace [war#]       — sue for status-quo peace");
                 println!("  q                  — quit");
             }
@@ -683,6 +694,28 @@ fn cmd_sue_for_peace(
         );
     } else if war_num.is_some() {
         println!("No such war. Type 'peace' to list your wars.");
+    }
+}
+
+fn cmd_develop(
+    state: &mut GameState,
+    fid: &FactionId,
+    province_str: &str,
+    good_str: &str,
+    log: &mut Vec<String>,
+) {
+    use colonies_and_companies::simulation::population;
+    use colonies_and_companies::simulation::turn::TickResult;
+
+    let Some(good) = parse_good(good_str) else {
+        println!("Unknown good '{}'.", good_str);
+        return;
+    };
+    let pid = ProvinceId(province_str.to_string());
+    let mut result = TickResult::default();
+    match population::found_town(fid, &pid, good, state, &mut result) {
+        Ok(()) => log.extend(result.log),
+        Err(msg) => println!("{}", msg),
     }
 }
 

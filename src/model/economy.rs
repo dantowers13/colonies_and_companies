@@ -145,6 +145,10 @@ pub struct RegionalMarket {
     pub demand: BTreeMap<TradeGood, f32>,
     /// Goods delivered here last tick.
     pub delivered: BTreeMap<TradeGood, f32>,
+    /// Grain available vs. population need (1.0 = exactly fed). Drives
+    /// population growth, famine, and town founding.
+    #[serde(default)]
+    pub food_security: f32,
 }
 
 // ── Global market ─────────────────────────────────────────────────────────────

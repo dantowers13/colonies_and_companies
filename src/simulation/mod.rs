@@ -3,6 +3,7 @@ pub mod colonial;
 pub mod combat;
 pub mod events;
 pub mod military;
+pub mod population;
 pub mod trade;
 pub mod trade_routes;
 pub mod turn;

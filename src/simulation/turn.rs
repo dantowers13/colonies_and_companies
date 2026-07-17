@@ -112,6 +112,9 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
     // 3. Colonial: loyalty/grievance
     super::colonial::tick(state, &mut result);
 
+    // 3b. Population: growth on plenty, famine on want, towns on prosperity
+    super::population::tick(state, &mut result, rng);
+
     // 4. Enlightenment spread
     enlightenment_tick(state);
 

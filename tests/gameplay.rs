@@ -73,6 +73,50 @@ fn frontier_gets_settled_over_a_long_campaign() {
 }
 
 #[test]
+fn population_grows_and_towns_rise_over_decades() {
+    let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
+    let pop_before: u32 = state.provinces.values().map(|p| p.state.population.0 as u32).sum();
+    let slots_before: usize = state.provinces.values().map(|p| p.resources.len()).sum();
+
+    let mut town_logs = 0;
+    let mut growth_logs = 0;
+    for _ in 0..200 {
+        let result = state.advance_tick().unwrap();
+        town_logs += result.log.iter().filter(|l| l.contains("[TOWN]")).count();
+        growth_logs += result.log.iter().filter(|l| l.contains("[GROWTH]")).count();
+    }
+
+    let pop_after: u32 = state.provinces.values().map(|p| p.state.population.0 as u32).sum();
+    let slots_after: usize = state.provinces.values().map(|p| p.resources.len()).sum();
+
+    assert!(growth_logs > 0 && pop_after > pop_before, "well-fed regions should grow ({pop_before} → {pop_after})");
+    assert!(town_logs > 0 && slots_after > slots_before, "new towns should rise ({slots_before} → {slots_after} slots)");
+}
+
+#[test]
+fn player_founds_a_town_with_chosen_output() {
+    use colonies_and_companies::simulation::population;
+    use colonies_and_companies::TradeGood;
+
+    let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
+    let england = FactionId("england".into());
+    state.factions.get_mut(&england).unwrap().treasury = 1000.0;
+
+    // London: temperate, development 5 — a manufacturing town is suitable.
+    let london = ProvinceId("london_southeast_england".into());
+    let before = state.provinces[&london].resources.len();
+
+    let mut result = colonies_and_companies::simulation::turn::TickResult::default();
+    population::found_town(&england, &london, TradeGood::IronAndArmaments, &mut state, &mut result)
+        .expect("founding should succeed");
+    assert_eq!(state.provinces[&london].resources.len(), before + 1);
+
+    // Sugar in London must be refused.
+    let err = population::found_town(&england, &london, TradeGood::Sugar, &mut state, &mut result);
+    assert!(err.is_err(), "sugar cannot grow in England");
+}
+
+#[test]
 fn protectorates_form_over_a_long_campaign() {
     use colonies_and_companies::model::diplomacy::TreatyType;
     let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
