@@ -1,0 +1,68 @@
+name: Regenerate Documentation
+
+on:
+  push:
+    # This repository's default/working branch is `dev`
+    branches: [ dev, main ]
+    paths:
+      # Trigger when the script itself or any source data files are modified
+      - 'scripts/generate_docs.py'
+      - 'data/**'
+  pull_request:
+    branches: [ dev, main ]
+    paths:
+      - 'scripts/generate_docs.py'
+      - 'data/**'
+  # Allows you to trigger this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Serialise runs so two quick pushes don't race each other's git push
+concurrency:
+  group: generate-docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-generate:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write  # Required to commit generated doc files back to the repo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run documentation generator
+        run: python scripts/generate_docs.py
+
+      - name: Check for changed documentation files
+        id: git-check
+        run: |
+          git status --porcelain
+          if [ -n "$(git status --porcelain docs/)" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Fail pull requests with stale docs
+        if: steps.git-check.outputs.changed == 'true' && github.event_name == 'pull_request'
+        run: |
+          echo "::error::docs/ are out of date with data/ — run 'python3 scripts/generate_docs.py' and commit the result"
+          git diff --stat docs/
+          exit 1
+
+      - name: Commit and push updated docs (Push event only)
+        if: steps.git-check.outputs.changed == 'true' && github.event_name == 'push'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/*.md
+          git commit -m "docs: auto-regenerate PROVINCES, TOWNS, FACTIONS, and UNITS reference files"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
