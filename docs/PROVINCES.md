@@ -40,7 +40,7 @@ Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.
 | oyo | Oyo | West Africa | oyo | core territory | 3 | 4 |
 | senegambia | Senegambia | West Africa | cayor | core territory | 2 | 2 |
 
-## Americas (44 provinces)
+## Americas (45 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
@@ -54,6 +54,7 @@ Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.
 | martinique_guadeloupe | Martinique & Guadeloupe | Caribbean | france | crown colony | 1 | 2 |
 | saint_domingue | Saint-Domingue | Caribbean | france | crown colony | 2 | 3 |
 | santo_domingo | Santo Domingo | Caribbean | spain | crown colony | 2 | 2 |
+| tortuga | Tortuga | Caribbean | pirate_republic | core territory | 1 | 2 |
 | central_america | Central America | Central America | spain | crown colony | 2 | 2 |
 | central_mexico | Central Mexico | Central America | spain | crown colony | 4 | 4 |
 | northern_mexico_mining_frontier | Northern Mexico / Mining Frontier | Central America | spain | crown colony | 2 | 3 |
@@ -89,7 +90,7 @@ Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.
 | rio_de_la_plata | Río de la Plata | South America — Spanish | spain | crown colony | 1 | 2 |
 | upper_peru_potosi | Upper Peru & Potosí | South America — Spanish | spain | crown colony | 3 | 3 |
 
-## Asia (95 provinces)
+## Asia (94 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
@@ -105,7 +106,6 @@ Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.
 | inner_arabia_najd | Inner Arabia / Najd | Arabia | — | core territory | 1 | 1 |
 | oman | Oman | Arabia | oman | core territory | 2 | 3 |
 | yemen | Yemen | Arabia | zaidi_imamate | vassal tributary | 2 | 2 |
-| tortuga | Tortuga | Caribbean | pirate_republic | core territory | 1 | 2 |
 | armenia | Armenia | Caucasus | — | core territory | 1 | 2 |
 | circassia | Circassia | Caucasus | — | core territory | 1 | 1 |
 | dagestan_north_caucasus | Dagestan / North Caucasus | Caucasus | — | core territory | 1 | 1 |

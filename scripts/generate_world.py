@@ -722,7 +722,13 @@ def main():
         'AS': 'asia', 'OC': 'oceania', 'PA': 'oceania'
     }
     for pd_ in all_province_data:
-        key = prefix_to_file.get(pd_['region'], 'asia')
+        key = prefix_to_file.get(pd_['region'])
+        if key is None:
+            # Never silently misfile a province (this once put Tortuga in
+            # asia.toml). Warn and fall back by subregion keyword.
+            print(f"WARNING: unknown region prefix {pd_['region']!r} for "
+                  f"{pd_.get('id', '?')} — check prefix_to_file mapping")
+            key = 'americas' if 'caribbean' in pd_['entry'].lower() else 'asia'
         groups[key].append(pd_['entry'])
 
     for continent, entries in groups.items():

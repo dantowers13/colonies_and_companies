@@ -3438,31 +3438,3 @@ key_triggers = ["Sulu maintains independence into 19th century; ceded to Spain o
 name = "resists all colonisers"
 transformation_type = "national_liberation"
 key_triggers = ["Sulu maintains independence into 19th century; ceded to Spain on paper but never truly conquered"]
-
-[[provinces]]
-id = "tortuga"
-name = "Tortuga"
-subregion = "Caribbean"
-terrain = "coast"
-climate = "tropical"
-has_coastline = true
-has_port = true
-sea_zone_access = ["caribbean_sea"]
-controller = "pirate_republic"
-governance = "core_territory"
-population = 1
-development = 2
-loyalty = 0.78
-grievance = 0.11
-enlightenment = 0.04
-dominant_faith = "catholic"
-
-[[provinces.emerging_nations]]
-name = "Republic of Pirates (Nassau)"
-transformation_type = "frontier_consolidation"
-key_triggers = ["Golden Age peaks ~1690-1730; Republic of Pirates at Nassau ~1706-1718; Madagascar pirate haven; Woodes Rogers suppresses Nassau (1718); pirate victory = survive and thrive beyond historical suppressio"]
-
-[[provinces.emerging_nations]]
-name = "Pirate Madagascar"
-transformation_type = "conquest"
-key_triggers = ["Golden Age peaks ~1690-1730; Republic of Pirates at Nassau ~1706-1718; Madagascar pirate haven; Woodes Rogers suppresses Nassau (1718); pirate victory = survive and thrive beyond historical suppressio"]
