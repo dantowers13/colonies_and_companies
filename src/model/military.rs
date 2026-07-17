@@ -145,6 +145,17 @@ impl Regiment {
 
 // ── Army ──────────────────────────────────────────────────────────────────────
 
+/// A standing player order. `None` means the army follows the automatic
+/// campaign logic (defend the realm, carry the war to the enemy).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ArmyOrder {
+    /// Stand fast (still fights if attacked; still pinned by enemies).
+    Hold,
+    /// March toward the given province, then hold there.
+    MoveTo(ProvinceId),
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Army {
     pub id: u32,
@@ -157,6 +168,9 @@ pub struct Army {
     /// Accumulated attrition this season.
     pub attrition: f32,
     pub is_besieging: bool,
+    /// Player order; None = automatic behaviour.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub order: Option<ArmyOrder>,
 }
 
 impl Army {
@@ -231,6 +245,16 @@ pub struct Vessel {
     pub strength: f32,
 }
 
+/// A standing player order for a fleet. `None` = automatic cruising.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FleetOrder {
+    /// Stay on station in the current zone.
+    Hold,
+    /// Sail toward the given zone, then hold station there.
+    MoveTo(crate::model::sea_zone::SeaZoneId),
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Fleet {
     pub id: u32,
@@ -239,6 +263,9 @@ pub struct Fleet {
     pub location: crate::model::sea_zone::SeaZoneId,
     pub vessels: Vec<Vessel>,
     pub transporting: Option<u32>,
+    /// Player order; None = automatic behaviour.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub order: Option<FleetOrder>,
 }
 
 impl Fleet {

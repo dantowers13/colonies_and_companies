@@ -9,7 +9,8 @@ pub struct SubregionAdjacency {
     borders: BTreeSet<(String, String)>,
     /// Inverse index: subregion → sorted list of its neighbours.
     /// Built eagerly in `from_pairs`; `adjacent_to` is O(1) after that.
-    #[serde(skip)]
+    /// Serialized (not skipped!) so a loaded save keeps its land adjacency —
+    /// a skip here once made loaded campaigns silently diverge.
     index: BTreeMap<String, Vec<String>>,
 }
 

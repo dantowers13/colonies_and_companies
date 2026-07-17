@@ -132,6 +132,78 @@ fn player_founds_a_town_with_chosen_output() {
 }
 
 #[test]
+fn held_armies_stand_fast_and_marches_are_obeyed() {
+    use colonies_and_companies::model::military::ArmyOrder;
+    use colonies_and_companies::simulation::military;
+    use colonies_and_companies::simulation::turn::TickResult;
+
+    let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
+    let england = FactionId("england".into());
+    state.factions.get_mut(&england).unwrap().treasury = 5000.0;
+    state.factions.get_mut(&england).unwrap().manpower = 20_000;
+
+    let mut result = TickResult::default();
+    let london = ProvinceId("london_southeast_england".into());
+    assert!(military::raise_army(&england, london.clone(), &mut state, &mut result) > 0);
+    let id = state.armies.last().unwrap().id;
+
+    // Held: stays put across seasons.
+    state.armies.iter_mut().find(|a| a.id == id).unwrap().order = Some(ArmyOrder::Hold);
+    for _ in 0..4 {
+        state.advance_tick().unwrap();
+    }
+    let army = state.armies.iter().find(|a| a.id == id).expect("army survives");
+    assert_eq!(army.location, london, "a held army does not wander");
+
+    // Ordered march: reaches Northern England and converts to Hold.
+    state.armies.iter_mut().find(|a| a.id == id).unwrap().order =
+        Some(ArmyOrder::MoveTo(ProvinceId("northern_england".into())));
+    for _ in 0..6 {
+        state.advance_tick().unwrap();
+        if state
+            .armies
+            .iter()
+            .find(|a| a.id == id)
+            .map_or(true, |a| a.location.0 == "northern_england")
+        {
+            break;
+        }
+    }
+    let army = state.armies.iter().find(|a| a.id == id).expect("army survives");
+    assert_eq!(army.location.0, "northern_england", "the march is obeyed");
+    assert_eq!(army.order, Some(ArmyOrder::Hold), "arrival converts to hold");
+}
+
+#[test]
+fn save_load_roundtrip_preserves_determinism() {
+    let dir = std::env::temp_dir().join("cc_save_test");
+    let file = dir.join("roundtrip.ron");
+
+    let mut original = GameState::new_campaign(data_dir(), 21).expect("campaign loads");
+    for _ in 0..5 {
+        original.advance_tick().unwrap();
+    }
+    original.save(&file).expect("save succeeds");
+    let mut restored = GameState::load(&file).expect("load succeeds");
+
+    assert_eq!(original.date.display(), restored.date.display());
+    assert_eq!(original.factions.len(), restored.factions.len());
+
+    // The acid test: both timelines must continue identically.
+    for _ in 0..5 {
+        original.advance_tick().unwrap();
+        restored.advance_tick().unwrap();
+    }
+    let england = FactionId("england".into());
+    assert_eq!(
+        (original.factions[&england].treasury * 100.0) as i64,
+        (restored.factions[&england].treasury * 100.0) as i64,
+        "a loaded campaign continues the exact same history"
+    );
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
 fn protectorates_form_over_a_long_campaign() {
     use colonies_and_companies::model::diplomacy::TreatyType;
     let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");

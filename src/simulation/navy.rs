@@ -165,6 +165,7 @@ pub fn build_fleet(
         location: home_zone,
         vessels,
         transporting: None,
+        order: None,
     });
     result.log(format!("  [LAUNCH] {} Fleet puts to sea in the {} ({}).", adjective, zone_name, summary));
     n
@@ -266,6 +267,19 @@ fn move_fleets(state: &mut GameState) {
         .iter()
         .enumerate()
         .filter_map(|(i, fleet)| {
+            // Player orders override automatic cruising.
+            match &fleet.order {
+                Some(crate::model::military::FleetOrder::Hold) => return None,
+                Some(crate::model::military::FleetOrder::MoveTo(dest)) => {
+                    if &fleet.location == dest {
+                        return None;
+                    }
+                    let dest = dest.clone();
+                    let step = first_zone_step(state, &fleet.location, |z| z == &dest, 12)?;
+                    return Some((i, step));
+                }
+                None => {}
+            }
             let enemies = state.diplomacy.enemies_of(&fleet.owner);
             if !enemies.is_empty() {
                 // At war: seek the enemy's home waters (to blockade) or
@@ -297,6 +311,9 @@ fn move_fleets(state: &mut GameState) {
     for (i, dest) in moves {
         if let Some(fleet) = state.fleets.get_mut(i) {
             fleet.location = dest;
+            if fleet.order == Some(crate::model::military::FleetOrder::MoveTo(fleet.location.clone())) {
+                fleet.order = Some(crate::model::military::FleetOrder::Hold);
+            }
         }
     }
 }

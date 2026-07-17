@@ -1,6 +1,7 @@
 pub mod ai;
 pub mod colonial;
 pub mod combat;
+pub mod diplomacy_actions;
 pub mod events;
 pub mod military;
 pub mod navy;

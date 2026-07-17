@@ -196,6 +196,26 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
                 return None;
             }
 
+            // Player orders override the automatic campaign logic.
+            match &army.order {
+                Some(crate::model::military::ArmyOrder::Hold) => return None,
+                Some(crate::model::military::ArmyOrder::MoveTo(dest)) => {
+                    if &army.location == dest {
+                        return None; // arrived — handled below by converting to Hold
+                    }
+                    let dest = dest.clone();
+                    let step = first_step_towards(
+                        &army.location,
+                        |p| p.id == dest,
+                        &state.provinces,
+                        graph,
+                        50,
+                    )?;
+                    return Some((i, step));
+                }
+                None => {}
+            }
+
             if !enemies.is_empty() {
                 let threatened = |p: &Province| {
                     p.is_controlled_by(&owner)
@@ -309,6 +329,10 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
             army.location = dest;
             army.is_besieging = false;
             moved.insert(army.id);
+            // Ordered marches convert to Hold on arrival.
+            if army.order == Some(crate::model::military::ArmyOrder::MoveTo(army.location.clone())) {
+                army.order = Some(crate::model::military::ArmyOrder::Hold);
+            }
         }
     }
     let _ = result;
@@ -743,6 +767,7 @@ pub fn raise_army(
         supply_level: 1.0,
         attrition: 0.0,
         is_besieging: false,
+        order: None,
     });
 
     result.log(format!("  [MUSTER] {} raised ({}).", name, summary));

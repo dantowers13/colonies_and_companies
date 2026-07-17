@@ -244,6 +244,47 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 print_wars(state);
             }
 
+            "armies" => {
+                use colonies_and_companies::model::military::ArmyOrder;
+                println!("Your armies:");
+                for a in state.armies.iter().filter(|a| a.owner == player_fid) {
+                    let orders = match &a.order {
+                        None => "auto".to_string(),
+                        Some(ArmyOrder::Hold) => "holding".to_string(),
+                        Some(ArmyOrder::MoveTo(d)) => format!("marching to {}", d.0),
+                    };
+                    println!(
+                        "  #{:<3} {:30} at {:24} {} regts, power {:.1}, supply {:.0}% — {}",
+                        a.id, a.name, a.location.0, a.regiments.len(),
+                        a.total_power(), a.supply_level * 100.0, orders
+                    );
+                }
+            }
+
+            "fleets" => {
+                use colonies_and_companies::model::military::FleetOrder;
+                println!("Your fleets:");
+                for f in state.fleets.iter().filter(|f| f.owner == player_fid) {
+                    let orders = match &f.order {
+                        None => "cruising".to_string(),
+                        Some(FleetOrder::Hold) => "on station".to_string(),
+                        Some(FleetOrder::MoveTo(d)) => format!("sailing to {}", d.0),
+                    };
+                    println!(
+                        "  #{:<3} {:24} in {:24} {} ships, power {:.1} — {}",
+                        f.id, f.name, f.location.0, f.vessels.len(), f.total_power(), orders
+                    );
+                }
+            }
+
+            "move" | "hold" | "auto" => {
+                cmd_army_order(state, &player_fid, &cmd, parts.get(1).copied(), parts.get(2).copied());
+            }
+
+            "sail" | "anchor" | "cruise" => {
+                cmd_fleet_order(state, &player_fid, &cmd, parts.get(1).copied(), parts.get(2).copied());
+            }
+
             "war" => {
                 if let Some(target) = parts.get(1) {
                     cmd_declare_war(state, &player_fid, target, &mut last_result_log);
@@ -300,6 +341,24 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 cmd_sue_for_peace(state, &player_fid, parts.get(1).copied(), &mut last_result_log);
             }
 
+            "ally" | "protect" | "renounce" => {
+                use colonies_and_companies::simulation::diplomacy_actions as dip;
+                match parts.get(1) {
+                    None => println!("Usage: {} <faction_id>", cmd),
+                    Some(t) => {
+                        let target = FactionId(t.to_string());
+                        let outcome = match cmd.as_str() {
+                            "ally" => dip::propose_alliance(&player_fid, &target, state),
+                            "protect" => dip::offer_protection(&player_fid, &target, state),
+                            _ => dip::renounce(&player_fid, &target, state),
+                        };
+                        match outcome {
+                            Ok(msg) | Err(msg) => println!("{}", msg),
+                        }
+                    }
+                }
+            }
+
             "develop" => {
                 if parts.len() < 3 {
                     println!("Usage: develop <province_id> <good|fishery|shipyard>");
@@ -308,6 +367,25 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                     println!("trading harbours (pick a good), fisheries, or naval shipyards.");
                 } else {
                     cmd_develop(state, &player_fid, parts[1], parts[2], &mut last_result_log);
+                }
+            }
+
+            "save" => {
+                let file = parts.get(1).copied().unwrap_or("saves/campaign.ron");
+                match state.save(std::path::Path::new(file)) {
+                    Ok(()) => println!("Campaign saved to {} ({}).", file, state.date.display()),
+                    Err(e) => println!("Save failed: {}", e),
+                }
+            }
+
+            "load" => {
+                let file = parts.get(1).copied().unwrap_or("saves/campaign.ron");
+                match GameState::load(std::path::Path::new(file)) {
+                    Ok(loaded) => {
+                        *state = loaded;
+                        println!("Campaign restored from {} — it is {}.", file, state.date.display());
+                    }
+                    Err(e) => println!("Load failed: {}", e),
                 }
             }
 
@@ -325,6 +403,13 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 println!("  settle <province>  — settle a frontier province");
                 println!("  develop <prov> <good|fishery|shipyard> — develop a town");
                 println!("  peace [war#]       — sue for status-quo peace");
+                println!("  armies / fleets    — list your forces with ids and orders");
+                println!("  move <a#> <prov>   — march an army; hold <a#>; auto <a#>");
+                println!("  sail <f#> <zone>   — sail a fleet; anchor <f#>; cruise <f#>");
+                println!("  ally <faction>     — propose a defensive alliance");
+                println!("  protect <faction>  — offer protection to a micro-state");
+                println!("  renounce <faction> — break an alliance or guarantee");
+                println!("  save [file] / load [file] — default saves/campaign.ron");
                 println!("  q                  — quit");
             }
 
@@ -571,6 +656,95 @@ fn cmd_garrison(
             p.state.garrison += count;
             log.push(format!("Garrisoned {} troops in {}.", count, p.name));
         }
+    }
+}
+
+fn cmd_army_order(
+    state: &mut GameState,
+    fid: &FactionId,
+    cmd: &str,
+    id_str: Option<&str>,
+    dest_str: Option<&str>,
+) {
+    use colonies_and_companies::model::military::ArmyOrder;
+    let Some(id) = id_str.and_then(|s| s.trim_start_matches('#').parse::<u32>().ok()) else {
+        println!("Usage: {} <army#> {}(see 'armies' for ids)", cmd,
+            if cmd == "move" { "<province_id> " } else { "" });
+        return;
+    };
+    let Some(army) = state.armies.iter_mut().find(|a| a.id == id && &a.owner == fid) else {
+        println!("No army #{} under your command.", id);
+        return;
+    };
+    match cmd {
+        "hold" => {
+            army.order = Some(ArmyOrder::Hold);
+            println!("{} will hold at {}.", army.name, army.location.0);
+        }
+        "auto" => {
+            army.order = None;
+            println!("{} returns to the campaign's discretion.", army.name);
+        }
+        "move" => {
+            let Some(dest) = dest_str else {
+                println!("Usage: move <army#> <province_id>");
+                return;
+            };
+            let dest = ProvinceId(dest.to_string());
+            if !state.provinces.contains_key(&dest) {
+                println!("Unknown province '{}'.", dest.0);
+                return;
+            }
+            println!("{} will march for {}.", army.name, dest.0);
+            state.armies.iter_mut().find(|a| a.id == id).unwrap().order =
+                Some(ArmyOrder::MoveTo(dest));
+        }
+        _ => unreachable!(),
+    }
+}
+
+fn cmd_fleet_order(
+    state: &mut GameState,
+    fid: &FactionId,
+    cmd: &str,
+    id_str: Option<&str>,
+    dest_str: Option<&str>,
+) {
+    use colonies_and_companies::model::military::FleetOrder;
+    use colonies_and_companies::SeaZoneId;
+    let Some(id) = id_str.and_then(|s| s.trim_start_matches('#').parse::<u32>().ok()) else {
+        println!("Usage: {} <fleet#> {}(see 'fleets' for ids)", cmd,
+            if cmd == "sail" { "<sea_zone_id> " } else { "" });
+        return;
+    };
+    let Some(fleet) = state.fleets.iter_mut().find(|f| f.id == id && &f.owner == fid) else {
+        println!("No fleet #{} under your flag.", id);
+        return;
+    };
+    match cmd {
+        "anchor" => {
+            fleet.order = Some(FleetOrder::Hold);
+            println!("{} holds station in {}.", fleet.name, fleet.location.0);
+        }
+        "cruise" => {
+            fleet.order = None;
+            println!("{} resumes independent cruising.", fleet.name);
+        }
+        "sail" => {
+            let Some(dest) = dest_str else {
+                println!("Usage: sail <fleet#> <sea_zone_id>");
+                return;
+            };
+            let dest = SeaZoneId(dest.to_string());
+            if !state.sea_zones.contains_key(&dest) {
+                println!("Unknown sea zone '{}'.", dest.0);
+                return;
+            }
+            println!("{} makes sail for {}.", fleet.name, dest.0);
+            state.fleets.iter_mut().find(|f| f.id == id).unwrap().order =
+                Some(FleetOrder::MoveTo(dest));
+        }
+        _ => unreachable!(),
     }
 }
 

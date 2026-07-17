@@ -86,6 +86,23 @@ impl GameState {
         simulation::turn::advance(self, &mut rng)
     }
 
+    /// Save the full campaign state to a RON file (human-readable; RON is
+    /// used because our maps have tuple and enum keys JSON cannot express).
+    pub fn save(&self, path: &Path) -> Result<()> {
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        let text = ron::ser::to_string(self)?;
+        std::fs::write(path, text)?;
+        Ok(())
+    }
+
+    /// Load a campaign saved with [`GameState::save`].
+    pub fn load(path: &Path) -> Result<Self> {
+        let text = std::fs::read_to_string(path)?;
+        Ok(ron::de::from_str(&text)?)
+    }
+
     pub fn rng_for_tick(&self) -> SmallRng {
         SmallRng::seed_from_u64(self.rng_seed ^ self.date.absolute_tick() as u64)
     }

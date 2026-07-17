@@ -128,6 +128,7 @@ fn blockade_raises_route_costs_and_gets_imposed_by_naval_dominance() {
             })
             .collect(),
         transporting: None,
+        order: None,
     });
     let mut result = TickResult::default();
     let mut rng = state.rng_for_tick();
