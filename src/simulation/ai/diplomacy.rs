@@ -44,6 +44,12 @@ impl Decision for SeekAlliance {
             return 0.0;
         }
 
+        // Alliances are commitments, not collectibles: past four, the court
+        // has no more promises to give.
+        if ctx.diplomacy.allies_of(ctx.actor_id).len() >= 4 {
+            return 0.0;
+        }
+
         // Urgency scales with number of shared rivals
         let shared_rivals = ctx
             .actor

@@ -109,6 +109,10 @@ struct SettleFrontier {
 
 impl Decision for SettleFrontier {
     fn score(&self, ctx: &DecisionContext) -> f32 {
+        // An unstable realm consolidates before it expands.
+        if ctx.actor.stability < 0.4 {
+            return 0.0;
+        }
         let cost = crate::simulation::colonial::SETTLE_BASE_COST + self.population * 50.0;
         if ctx.actor.treasury < cost * 2.0 {
             return 0.0; // keep a reserve — settlement is discretionary

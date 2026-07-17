@@ -23,7 +23,17 @@ pub fn settle_frontier(
     if province.state.controller.is_some() {
         return false;
     }
-    let cost = SETTLE_BASE_COST + province.population_index() * 50.0;
+    // An ungovernable state cannot organise new settlements — this is what
+    // stops a zero-stability empire from hoovering up every revolted
+    // province the moment it goes frontier.
+    if state.factions.get(fid).map_or(true, |f| f.stability < 0.4) {
+        return false;
+    }
+    // Imperial overhead: each additional holding makes the next settlement
+    // dearer to administer.
+    let held = state.province_count(fid) as f32;
+    let overhead = 1.0 + held / 12.0;
+    let cost = (SETTLE_BASE_COST + province.population_index() * 50.0) * overhead;
     let subregion = province.subregion.clone();
 
     let same_region_homeland = state

@@ -35,6 +35,23 @@ fn settling_nearby_frontier_creates_core_territory() {
 }
 
 #[test]
+fn unstable_states_cannot_settle_frontier() {
+    let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
+    let johor = FactionId("johor".into());
+    let borneo = ProvinceId("borneo".into());
+    let f = state.factions.get_mut(&johor).unwrap();
+    f.treasury = 5000.0;
+    f.manpower = 5000;
+    f.stability = 0.2; // ungovernable — no new settlements
+
+    let mut result = TickResult::default();
+    assert!(
+        !colonial::settle_frontier(&johor, &borneo, &mut state, &mut result),
+        "a collapsing state must consolidate, not expand"
+    );
+}
+
+#[test]
 fn settling_governed_land_is_refused() {
     let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
     let johor = FactionId("johor".into());

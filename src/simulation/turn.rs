@@ -147,6 +147,10 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
     // 6c. Factions that hold no territory cease to exist
     remove_landless_factions(state, &mut result);
 
+    // 6d. Stability slowly mends in peacetime — order returns unless war,
+    //     bankruptcy, or fresh revolts keep tearing it down
+    stability_recovery(state);
+
     // 7. AI decisions (including war)
     super::ai::decide(state, &mut result, rng);
 
@@ -211,6 +215,23 @@ fn remove_landless_factions(state: &mut GameState, result: &mut TickResult) {
         // Void treaties and relations involving it.
         state.diplomacy.treaties.retain(|_, t| !t.parties.contains(fid));
         state.diplomacy.relations.retain(|(a, b), _| a != fid && b != fid);
+    }
+}
+
+/// At peace and solvent, a state's administration slowly restores order:
+/// stability climbs toward 0.7. Without this, one bad decade left empires
+/// pinned at zero stability forever — ungovernable but immortal.
+fn stability_recovery(state: &mut GameState) {
+    use std::collections::BTreeSet;
+    let mut at_war: BTreeSet<crate::model::faction::FactionId> = BTreeSet::new();
+    for war in state.diplomacy.wars.values() {
+        at_war.extend(war.attackers.iter().cloned());
+        at_war.extend(war.defenders.iter().cloned());
+    }
+    for (fid, faction) in state.factions.iter_mut() {
+        if !at_war.contains(fid) && !faction.is_bankrupt && faction.stability < 0.7 {
+            faction.stability = (faction.stability + 0.0015).min(0.7);
+        }
     }
 }
 
