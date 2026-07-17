@@ -83,7 +83,7 @@ Units listed with a Factions entry are exclusive to those factions.
 | Sloop | light craft | western european, eastern european | 1680–1820 | 1.2 | 35.0 | 100 | — |
 | Sixth-Rate Post Ship | frigate | western european, eastern european | 1700–1820 | 2.0 | 55.0 | 160 | — |
 | Bomb Ketch | light craft | western european, islamic gunpowder | 1682–1820 | 1.5 | 50.0 | 60 | — |
-| Fireship | light craft | western european, eastern european, islamic gunpowder | 1680–1780 | 2.2 | 30.0 | 45 | — |
+| Fireship | light craft | western european, eastern european, islamic gunpowder | 1680–1780 | 1.0 | 30.0 | 45 | — |
 | Galleon | ship of the line | western european | 1680–1710 | 4.0 | 100.0 | 400 | spain, portugal |
 | Armed Fluyt | light craft | western european | 1680–1820 | 0.8 | 20.0 | 40 | netherlands, voc, wic, denmark, sweden |
 | War Galley | galley | western european, islamic gunpowder | 1680–1770 | 1.5 | 40.0 | 200 | — |

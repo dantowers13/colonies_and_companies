@@ -88,7 +88,9 @@ name = "Fireship"
 role = "light_craft"
 cultures = ["western_european", "eastern_european", "islamic_gunpowder"]
 until = 1780
-power = 2.2
+# Devastating once, then spent — sustained line value is low, which keeps
+# the squadron planner from filling fleets with them.
+power = 1.0
 gold_cost = 30.0
 crew = 45
 
