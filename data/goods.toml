@@ -34,9 +34,16 @@ is_luxury = true
 is_strategic = false
 
 [[goods]]
-good = "tea_and_coffee"
+good = "tea"
 base_price = 14.0
-description = "Chinese tea and Yemeni/Ethiopian coffee; demand explodes across Europe after 1700."
+description = "Chinese tea, shipped through Canton; demand explodes across Europe after 1700."
+is_luxury = false
+is_strategic = false
+
+[[goods]]
+good = "coffee"
+base_price = 12.0
+description = "Yemeni and Ethiopian coffee via Mocha, later planted in Java and the Caribbean; fuel of the coffee-house Enlightenment."
 is_luxury = false
 is_strategic = false
 

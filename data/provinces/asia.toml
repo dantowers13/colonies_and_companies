@@ -373,7 +373,7 @@ enlightenment = 0.02
 dominant_faith = "sunni"
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -405,7 +405,7 @@ enlightenment = 0.02
 dominant_faith = "shia"
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.resources]]
@@ -1257,7 +1257,7 @@ good = "spices"
 output = 3
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -2270,7 +2270,7 @@ good = "sugar"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -2310,7 +2310,7 @@ good = "sugar"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -2381,7 +2381,7 @@ good = "iron_and_armaments"
 output = 3
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.resources]]
@@ -2421,7 +2421,7 @@ good = "grain"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.resources]]
@@ -2836,7 +2836,7 @@ good = "grain"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.resources]]
@@ -2875,7 +2875,7 @@ good = "grain"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.resources]]
@@ -2954,7 +2954,7 @@ good = "cotton"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "tea"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -3144,7 +3144,7 @@ good = "sugar"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.emerging_nations]]

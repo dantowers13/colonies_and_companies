@@ -652,7 +652,7 @@ good = "cotton"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -683,7 +683,7 @@ good = "sugar"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.emerging_nations]]
@@ -1581,7 +1581,7 @@ good = "sugar"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.resources]]

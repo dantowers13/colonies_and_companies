@@ -114,7 +114,7 @@ fn seasonal_demand_modifier(good: TradeGood, season: crate::simulation::turn::Se
         (TradeGood::Grain, Winter) => 1.25,
         (TradeGood::Grain, Autumn) => 0.9,
         (TradeGood::TimberAndNavalStores, Spring | Summer) => 1.25,
-        (TradeGood::TeaAndCoffee | TradeGood::Sugar, Winter) => 1.15,
+        (TradeGood::Tea | TradeGood::Coffee | TradeGood::Sugar, Winter) => 1.15,
         _ => 1.0,
     }
 }
@@ -125,7 +125,8 @@ fn seasonal_demand_modifier(good: TradeGood, season: crate::simulation::turn::Se
 /// but the spread of the culture that consumes them.
 fn fashion_multiplier(good: TradeGood, region_enlightenment: f32) -> f32 {
     let appetite = match good {
-        TradeGood::TeaAndCoffee => 2.5,
+        TradeGood::Tea => 2.5,
+        TradeGood::Coffee => 2.5,
         TradeGood::PorcelainAndLuxuryGoods => 1.5,
         TradeGood::Sugar => 1.2,
         TradeGood::Cotton | TradeGood::Textiles => 1.0,
@@ -188,7 +189,7 @@ fn compute_demand(
                 let base = match good {
                     TradeGood::Grain => a.population * 0.8,
                     TradeGood::Textiles => a.population * 0.3 + a.development * 0.3,
-                    TradeGood::Sugar | TradeGood::Tobacco | TradeGood::TeaAndCoffee => {
+                    TradeGood::Sugar | TradeGood::Tobacco | TradeGood::Tea | TradeGood::Coffee => {
                         a.development * 0.35
                     }
                     TradeGood::Silk
@@ -220,7 +221,7 @@ fn compute_demand(
 /// that pulls plantations, and everything they imply, into existence.
 fn target_scarcity(good: TradeGood, world_enlightenment: f32) -> f32 {
     match good {
-        TradeGood::Sugar | TradeGood::Tobacco | TradeGood::TeaAndCoffee | TradeGood::Cotton => {
+        TradeGood::Sugar | TradeGood::Tobacco | TradeGood::Tea | TradeGood::Coffee | TradeGood::Cotton => {
             1.15 + world_enlightenment.clamp(0.0, 1.0) * 0.5
         }
         TradeGood::Silk
@@ -657,8 +658,8 @@ mod tests {
 
     #[test]
     fn coffee_house_culture_multiplies_tea_demand() {
-        let sleepy = fashion_multiplier(TradeGood::TeaAndCoffee, 0.05);
-        let enlightened = fashion_multiplier(TradeGood::TeaAndCoffee, 0.6);
+        let sleepy = fashion_multiplier(TradeGood::Tea, 0.05);
+        let enlightened = fashion_multiplier(TradeGood::Tea, 0.6);
         assert!(enlightened > 2.0, "high-Enlightenment regions drink deep: {enlightened}");
         assert!(enlightened > sleepy * 2.0);
         // Staples are fashion-proof.

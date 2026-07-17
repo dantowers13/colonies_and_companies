@@ -13,7 +13,8 @@ pub enum TradeGood {
     Cotton,
     Silk,
     Spices,
-    TeaAndCoffee,
+    Tea,
+    Coffee,
     PreciousMetals,
     /// Manufactured cloth and textiles.
     Textiles,
@@ -30,7 +31,7 @@ impl TradeGood {
     pub fn all() -> &'static [TradeGood] {
         use TradeGood::*;
         &[
-            Sugar, Tobacco, Cotton, Silk, Spices, TeaAndCoffee, PreciousMetals,
+            Sugar, Tobacco, Cotton, Silk, Spices, Tea, Coffee, PreciousMetals,
             Textiles, Grain, TimberAndNavalStores, Furs, EnslavedPeople,
             IronAndArmaments, PorcelainAndLuxuryGoods,
         ]
@@ -44,7 +45,8 @@ impl TradeGood {
             Cotton => "Cotton",
             Silk => "Silk",
             Spices => "Spices",
-            TeaAndCoffee => "Tea & Coffee",
+            Tea => "Tea",
+            Coffee => "Coffee",
             PreciousMetals => "Precious Metals",
             Textiles => "Textiles (Manufactured)",
             Grain => "Grain",

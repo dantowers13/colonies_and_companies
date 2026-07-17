@@ -701,7 +701,7 @@ good = "grain"
 output = 3
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.resources]]
@@ -740,7 +740,7 @@ good = "grain"
 output = 2
 
 [[provinces.resources]]
-good = "tea_and_coffee"
+good = "coffee"
 output = 2
 
 [[provinces.resources]]
