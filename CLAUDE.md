@@ -99,20 +99,17 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
 - **Faction lifecycle** — landless factions dissolve cleanly; referential
   integrity tested
 
-### Partial (MVP item 9 — CLI)
+### The CLI game is viable (MVP item 9 — complete)
 
-`cargo run -- play [--faction id]` gives a full view layer (HUD, provinces
-with town lists, factions, market, wars) and these player actions: `tariff`,
-`garrison`, `war`, `army`, `settle`, `peace`, and
-`develop <province> <good|fishery|shipyard>`.
-
-### Remaining for a viable CLI game (in priority order)
-
-1. **Player army orders** (`move`/`attack`/`hold`) — the military tick
-   currently auto-moves *all* armies, including the player's
-2. **Save/load** — `GameState` is fully serialisable; needs CLI commands
-3. **Player diplomacy commands** — propose alliance, offer protection
-4. **Scoring** — end-of-campaign score screen or per-faction goals
+`cargo run --release -- play [--faction id]` is a playable campaign:
+full view layer (HUD, provinces with town lists, factions, market, wars,
+`armies`/`fleets` force lists) and player actions covering every system —
+`tariff`, `garrison`, `war`, `peace`, `army`, `fleet`, `settle`,
+`develop <province> <good|fishery|shipyard>`, standing orders
+(`move`/`hold`/`auto` for armies, `sail`/`anchor`/`cruise` for fleets),
+diplomacy (`ally`/`protect`/`renounce` with explained AI acceptance), and
+`save`/`load` (RON, deterministic continuation verified by test).
+Scoring was deliberately skipped — these games are played for the story.
 
 ### Known follow-ups (post-viability)
 
