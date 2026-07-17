@@ -1,7 +1,7 @@
 # Town Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**1330 towns** (672 developed, 658 undeveloped).
+**1331 towns** (672 developed, 659 undeveloped).
 
 ETW-style pre-seeded towns: the first town in each province is its
 capital; developed towns carry a working trade, undeveloped towns wait
@@ -142,35 +142,35 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 
 | Province | Pop | Town | Role | Trade | Output |
 |---|---|---|---|---|---|
-| New England (`new_england`) | 360k | Boston | capital · port | grain | 2 |
+| New England (`new_england`) | 70k | Boston | capital · port | grain | 2 |
 |  |  | Salem | town · port | timber and naval stores | 2 |
 |  |  | Newport | town · port | furs | 2 |
 |  |  | Hartford | town | *undeveloped* | — |
-| New York & New Jersey (`new_york_new_jersey`) | 340k | New York | capital · port | grain | 2 |
+| New York & New Jersey (`new_york_new_jersey`) | 15k | New York | capital · port | grain | 2 |
 |  |  | Albany | town | timber and naval stores | 2 |
 |  |  | Newark | town | furs | 2 |
 |  |  | Kingston-upon-Hudson | town | *undeveloped* | — |
-| Pennsylvania & Delaware (`pennsylvania_delaware`) | 260k | Philadelphia | capital · port | grain | 2 |
+| Pennsylvania & Delaware (`pennsylvania_delaware`) | 5k | Philadelphia | capital · port | grain | 2 |
 |  |  | Chester | town | timber and naval stores | 2 |
 |  |  | New Castle | town | furs | 2 |
 |  |  | Germantown | town | *undeveloped* | — |
-| Virginia & Maryland (`virginia_maryland`) | 280k | Jamestown | capital · port | grain | 2 |
+| Virginia & Maryland (`virginia_maryland`) | 60k | Jamestown | capital · port | grain | 2 |
 |  |  | St. Mary's City | town | tobacco | 2 |
 |  |  | Norfolk | town · port | textiles | 2 |
 |  |  | Annapolis | town · port | *undeveloped* | — |
-| Carolinas (`carolinas`) | 100k | Charles Town | capital · port | grain | 2 |
+| Carolinas (`carolinas`) | 8k | Charles Town | capital · port | grain | 2 |
 |  |  | Albemarle | town | timber and naval stores | 2 |
 |  |  | Port Royal Sound | town | *undeveloped* | — |
 |  |  | Carolinas Fisheries | town | *undeveloped* | — |
-| Hudson Bay Territory (`hudson_bay_territory`) | 120k | York Factory | capital · port | furs | 3 |
+| Hudson Bay Territory (`hudson_bay_territory`) | 2k | York Factory | capital · port | furs | 3 |
 |  |  | Fort Albany | town | porcelain and luxury goods | 2 |
 |  |  | Moose Factory | town | *undeveloped* | — |
 |  |  | Hudson Bay Territory Fisheries | town | *undeveloped* | — |
-| Canada (New France) (`canada_new_france`) | 100k | Quebec | capital · port | furs | 3 |
+| Canada (New France) (`canada_new_france`) | 10k | Quebec | capital · port | furs | 3 |
 |  |  | Montreal | town | grain | 2 |
 |  |  | Trois-Rivières | town | timber and naval stores | 2 |
 |  |  | Tadoussac | town | *undeveloped* | — |
-| Acadia (`acadia`) | 80k | Port Royal | capital · port | grain | 2 |
+| Acadia (`acadia`) | 5k | Port Royal | capital · port | grain | 2 |
 |  |  | Canso | town | timber and naval stores | 2 |
 |  |  | Beaubassin | town | furs | 2 |
 |  |  | Grand-Pré | town | *undeveloped* | — |
@@ -309,7 +309,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Tapajós Villages | town | *undeveloped* | — |
 |  |  | Marajó Villages | town | *undeveloped* | — |
 |  |  | Amazon Basin Peoples Farmland | town | *undeveloped* | — |
-| Timucua / La Florida (`timucua_la_florida`) | 80k | St. Augustine | capital · port | grain | 2 |
+| Timucua / La Florida (`timucua_la_florida`) | 10k | St. Augustine | capital · port | grain | 2 |
 |  |  | San Luis de Apalachee | town | *undeveloped* | — |
 |  |  | Timucua Fisheries | town | *undeveloped* | — |
 |  |  | Timucua Farmland | town | *undeveloped* | — |
@@ -317,7 +317,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Taos | town | *undeveloped* | — |
 |  |  | Spanish New Mexico Hill Country | town | *undeveloped* | — |
 |  |  | Spanish New Mexico Farmland | town | *undeveloped* | — |
-| Bermuda (`bermuda`) | 80k | St. George's | capital · port | grain | 2 |
+| Bermuda (`bermuda`) | 8k | St. George's | capital · port | grain | 2 |
 |  |  | Hamilton | town | tobacco | 2 |
 |  |  | Somerset | town | *undeveloped* | — |
 |  |  | Bermuda Fisheries | town | *undeveloped* | — |
@@ -419,33 +419,33 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Dezful | town | sugar | 2 |
 |  |  | Ahvaz | town | porcelain and luxury goods | 2 |
 |  |  | Hawiza | town | *undeveloped* | — |
-| Delhi & Upper Doab (`delhi_upper_doab`) | 4.3M | Delhi | capital | grain | 2 |
+| Delhi & Upper Doab (`delhi_upper_doab`) | 17.2M | Delhi | capital | grain | 2 |
 |  |  | Agra | town | sugar | 2 |
 |  |  | Mathura | town | cotton | 2 |
 |  |  | Meerut | town | *undeveloped* | — |
 |  |  | Aligarh | town | *undeveloped* | — |
 |  |  | Rohtak | town | *undeveloped* | — |
 |  |  | Saharanpur | town | *undeveloped* | — |
-| Bihar (`bihar`) | 960k | Patna | capital | grain | 3 |
+| Bihar (`bihar`) | 3.8M | Patna | capital | grain | 3 |
 |  |  | Gaya | town | porcelain and luxury goods | 2 |
 |  |  | Munger | town | *undeveloped* | — |
 |  |  | Bhagalpur | town | *undeveloped* | — |
 |  |  | Bihar Farmland | town | *undeveloped* | — |
-| Western Bengal (`western_bengal`) | 4.4M | Hooghly | capital | grain | 3 |
+| Western Bengal (`western_bengal`) | 17.6M | Hooghly | capital | grain | 3 |
 |  |  | Murshidabad | town | silk | 2 |
 |  |  | Burdwan | town | sugar | 2 |
 |  |  | Calcutta | town | *undeveloped* | — |
 |  |  | Nadia | town | *undeveloped* | — |
 |  |  | Midnapore | town | *undeveloped* | — |
 |  |  | Cossimbazar | town | *undeveloped* | — |
-| Eastern Bengal & Dhaka (`eastern_bengal_dhaka`) | 4.3M | Dhaka | capital | grain | 2 |
+| Eastern Bengal & Dhaka (`eastern_bengal_dhaka`) | 17.2M | Dhaka | capital | grain | 2 |
 |  |  | Chittagong | town · port | textiles | 2 |
 |  |  | Sylhet | town | *undeveloped* | — |
 |  |  | Barisal | town | *undeveloped* | — |
 |  |  | Rajshahi | town | *undeveloped* | — |
 |  |  | Comilla | town | *undeveloped* | — |
 |  |  | Mymensingh | town | *undeveloped* | — |
-| Awadh (`awadh`) | 4.0M | Lucknow | capital | grain | 2 |
+| Awadh (`awadh`) | 16.0M | Lucknow | capital | grain | 2 |
 |  |  | Faizabad | town | sugar | 2 |
 |  |  | Ayodhya | town | cotton | 2 |
 |  |  | Banaras | town | *undeveloped* | — |
@@ -707,7 +707,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Shigatse | town | precious metals | 2 |
 |  |  | Gyantse | town | *undeveloped* | — |
 |  |  | Tibet Hill Country | town | *undeveloped* | — |
-| Ayutthaya (Siam) (`ayutthaya_siam`) | 16.0M | Ayutthaya | capital · port | grain | 2 |
+| Ayutthaya (Siam) (`ayutthaya_siam`) | 2.0M | Ayutthaya | capital · port | grain | 2 |
 |  |  | Thonburi | town | tea | 2 |
 |  |  | Phitsanulok | town | furs | 2 |
 |  |  | Lopburi | town | *undeveloped* | — |
@@ -898,6 +898,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Málaga | town · port | *undeveloped* | — |
 |  |  | Jerez | town | *undeveloped* | — |
 |  |  | Almería | town | *undeveloped* | — |
+|  |  | Gibraltar | town · port | *undeveloped* | — |
 | Aragon (`aragon`) | 330k | Zaragoza | capital | grain | 3 |
 |  |  | Huesca | town | *undeveloped* | — |
 |  |  | Teruel | town | *undeveloped* | — |
@@ -1333,7 +1334,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Leone | town | grain | 2 |
 |  |  | Mulifanua | town | textiles | 2 |
 |  |  | Safotu | town | *undeveloped* | — |
-| Fiji (`fiji`) | 280k | Bau | capital · port | timber and naval stores | 3 |
+| Fiji (`fiji`) | 80k | Bau | capital · port | timber and naval stores | 3 |
 |  |  | Rewa | town | grain | 2 |
 |  |  | Levuka | town | textiles | 2 |
 |  |  | Verata | town | *undeveloped* | — |
@@ -1357,7 +1358,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Umatac | town | timber and naval stores | 2 |
 |  |  | Rota | town | porcelain and luxury goods | 2 |
 |  |  | Tinian | town | *undeveloped* | — |
-| Caroline & Marshall Islands (`caroline_marshall_islands`) | 100k | Nan Madol | capital · port | grain | 2 |
+| Caroline & Marshall Islands (`caroline_marshall_islands`) | 80k | Nan Madol | capital · port | grain | 2 |
 |  |  | Yap Villages | town | timber and naval stores | 2 |
 |  |  | Palau Villages | town | porcelain and luxury goods | 2 |
 |  |  | Kosrae | town | *undeveloped* | — |

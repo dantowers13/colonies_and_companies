@@ -44,7 +44,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
-| bermuda | Bermuda | Atlantic Islands | england | crown colony | 80k | 2 |
+| bermuda | Bermuda | Atlantic Islands | england | crown colony | 8k | 2 |
 | barbados | Barbados | Caribbean | england | crown colony | 60k | 3 |
 | cuba | Cuba | Caribbean | spain | crown colony | 300k | 3 |
 | danish_west_indies | Danish West Indies | Caribbean | denmark | crown colony | 100k | 1 |
@@ -59,14 +59,14 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | central_mexico | Central Mexico | Central America | spain | crown colony | 4.6M | 4 |
 | northern_mexico_mining_frontier | Northern Mexico / Mining Frontier | Central America | spain | crown colony | 280k | 3 |
 | panama | Panama | Central America | spain | crown colony | 90k | 2 |
-| carolinas | Carolinas | North America — English | england | charter colony | 100k | 2 |
-| hudson_bay_territory | Hudson Bay Territory | North America — English | hudsons_bay_company | charter colony | 120k | 1 |
-| new_england | New England | North America — English | england | charter colony | 360k | 3 |
-| new_york_new_jersey | New York & New Jersey | North America — English | england | crown colony | 340k | 2 |
-| pennsylvania_delaware | Pennsylvania & Delaware | North America — English | england | charter colony | 260k | 2 |
-| virginia_maryland | Virginia & Maryland | North America — English | england | crown colony | 280k | 3 |
-| acadia | Acadia | North America — French | france | crown colony | 80k | 1 |
-| canada_new_france | Canada (New France) | North America — French | france | crown colony | 100k | 2 |
+| carolinas | Carolinas | North America — English | england | charter colony | 8k | 2 |
+| hudson_bay_territory | Hudson Bay Territory | North America — English | hudsons_bay_company | charter colony | 2k | 1 |
+| new_england | New England | North America — English | england | charter colony | 70k | 3 |
+| new_york_new_jersey | New York & New Jersey | North America — English | england | crown colony | 15k | 2 |
+| pennsylvania_delaware | Pennsylvania & Delaware | North America — English | england | charter colony | 5k | 2 |
+| virginia_maryland | Virginia & Maryland | North America — English | england | crown colony | 60k | 3 |
+| acadia | Acadia | North America — French | france | crown colony | 5k | 1 |
+| canada_new_france | Canada (New France) | North America — French | france | crown colony | 10k | 2 |
 | louisiana_illinois_country | Louisiana / Illinois Country | North America — French | france | crown colony | 80k | 1 |
 | cherokee_s_appalachia | Cherokee / S. Appalachia | North America — Indigenous | cherokee | core territory | 340k | 3 |
 | comancheria | Comanchería | North America — Indigenous | comanche | core territory | 90k | 1 |
@@ -75,7 +75,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | haudenosaunee_confederacy | Haudenosaunee Confederacy | North America — Indigenous | haudenosaunee | core territory | 280k | 3 |
 | pacific_northwest_nations | Pacific Northwest Nations | North America — Indigenous | tlingit | core territory | 270k | 3 |
 | spanish_new_mexico | Spanish New Mexico | North America — Spanish | pueblo | core territory | 110k | 1 |
-| timucua_la_florida | Timucua / La Florida | North America — Spanish | spain | crown colony | 80k | 1 |
+| timucua_la_florida | Timucua / La Florida | North America — Spanish | spain | crown colony | 10k | 1 |
 | guiana_coast | Guiana Coast | South America — European | wic | crown colony | 110k | 1 |
 | amazon_basin_peoples | Amazon Basin Peoples | South America — Indigenous | tupi | core territory | 240k | 1 |
 | mapuche_araucania | Mapuche Araucanía | South America — Indigenous | mapuche | core territory | 280k | 3 |
@@ -136,16 +136,16 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | golconda_hyderabad | Golconda / Hyderabad | India — Deccan | golconda | core territory | 800k | 4 |
 | maratha_homeland | Maratha Homeland | India — Deccan | maratha | core territory | 880k | 3 |
 | mysore | Mysore | India — Deccan | mysore | core territory | 320k | 3 |
-| awadh | Awadh | India — Mughal Core | mughal | core territory | 4.0M | 3 |
-| bihar | Bihar | India — Mughal Core | mughal | core territory | 960k | 3 |
-| delhi_upper_doab | Delhi & Upper Doab | India — Mughal Core | mughal | core territory | 4.3M | 4 |
-| eastern_bengal_dhaka | Eastern Bengal & Dhaka | India — Mughal Core | mughal | core territory | 4.3M | 4 |
+| awadh | Awadh | India — Mughal Core | mughal | core territory | 16.0M | 3 |
+| bihar | Bihar | India — Mughal Core | mughal | core territory | 3.8M | 3 |
+| delhi_upper_doab | Delhi & Upper Doab | India — Mughal Core | mughal | core territory | 17.2M | 4 |
+| eastern_bengal_dhaka | Eastern Bengal & Dhaka | India — Mughal Core | mughal | core territory | 17.2M | 4 |
 | gujarat | Gujarat | India — Mughal Core | mughal | core territory | 3.7M | 4 |
 | kashmir | Kashmir | India — Mughal Core | mughal | core territory | 290k | 3 |
 | punjab | Punjab | India — Mughal Core | mughal | core territory | 4.7M | 3 |
 | rajputana | Rajputana | India — Mughal Core | rajputs | vassal tributary | 1.2M | 3 |
 | sindh | Sindh | India — Mughal Core | mughal | core territory | 350k | 2 |
-| western_bengal | Western Bengal | India — Mughal Core | mughal | core territory | 4.4M | 4 |
+| western_bengal | Western Bengal | India — Mughal Core | mughal | core territory | 17.6M | 4 |
 | ceylon | Ceylon | India — South | kandy | core territory | 280k | 2 |
 | coromandel_coast | Coromandel Coast | India — South | — | core territory | 1.2M | 3 |
 | madurai_deep_south | Madurai / Deep South | India — South | madurai | core territory | 240k | 3 |
@@ -167,7 +167,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | persian_gulf_coast | Persian Gulf Coast | Persia | safavid | core territory | 110k | 2 |
 | ang_ngoai_tonkin | Đàng Ngoài (Tonkin) | SE Asia — Mainland | tonkin | core territory | 890k | 3 |
 | ang_trong_cochinchina | Đàng Trong (Cochinchina) | SE Asia — Mainland | cochinchina | core territory | 260k | 2 |
-| ayutthaya_siam | Ayutthaya (Siam) | SE Asia — Mainland | ayutthaya | core territory | 16.0M | 3 |
+| ayutthaya_siam | Ayutthaya (Siam) | SE Asia — Mainland | ayutthaya | core territory | 2.0M | 3 |
 | cambodia | Cambodia | SE Asia — Mainland | cambodia | core territory | 340k | 2 |
 | lan_na | Lan Na | SE Asia — Mainland | lan_na | vassal tributary | 250k | 2 |
 | lan_xang_laos | Lan Xang / Laos | SE Asia — Mainland | lan_xang | core territory | 110k | 1 |
@@ -315,11 +315,11 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 |---|---|---|---|---|---|---|
 | eora_eastern_nations | Eora & Eastern Nations | Australasia | aboriginal_eastern | core territory | 260k | 2 |
 | yolngu_western_nations | Yolngu & Western Nations | Australasia | aboriginal_western | core territory | 90k | 1 |
-| caroline_marshall_islands | Caroline & Marshall Islands | Micronesia | micronesia | core territory | 100k | 2 |
+| caroline_marshall_islands | Caroline & Marshall Islands | Micronesia | micronesia | core territory | 80k | 2 |
 | mariana_islands | Mariana Islands | Micronesia | spain | crown colony | 80k | 1 |
 | aotearoa_new_zealand | Aotearoa / New Zealand | Polynesia | maori | core territory | 330k | 3 |
 | hawai_i | Hawai'i | Polynesia | hawaii | core territory | 80k | 3 |
 | samoa | Samoa | Polynesia | samoa | core territory | 35k | 2 |
 | tonga | Tonga | Polynesia | tonga | core territory | 30k | 3 |
-| fiji | Fiji | Polynesia / Melanesia | fiji | core territory | 280k | 2 |
+| fiji | Fiji | Polynesia / Melanesia | fiji | core territory | 80k | 2 |
 

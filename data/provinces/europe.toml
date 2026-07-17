@@ -967,6 +967,10 @@ name = "Jerez"
 
 [[provinces.towns]]
 name = "Almería"
+
+[[provinces.towns]]
+name = "Gibraltar"
+port = true
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
