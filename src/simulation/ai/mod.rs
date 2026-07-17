@@ -64,6 +64,8 @@ pub struct DecisionContext<'a> {
     pub adjacency: &'a SubregionAdjacency,
     /// All standing armies in the world.
     pub armies: &'a [Army],
+    /// All fleets at sea.
+    pub fleets: &'a [crate::model::military::Fleet],
     pub tick: u32,
     /// Provinces this actor currently controls (pre-filtered for convenience).
     pub actor_provinces: Vec<&'a Province>,
@@ -97,6 +99,7 @@ impl<'a> DecisionContext<'a> {
             diplomacy: &state.diplomacy,
             adjacency: &state.adjacency,
             armies: &state.armies,
+            fleets: &state.fleets,
             tick: state.date.absolute_tick(),
             actor_provinces,
             actor_war_count,

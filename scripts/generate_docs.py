@@ -245,8 +245,40 @@ def generate_units() -> None:
                 fac=", ".join(factions) if factions else "\u2014",
             )
         )
+    # Naval roster appended from ships.toml
+    ships = parse_blocks(ROOT / "data" / "ships.toml", "ships")
+    raw_s = (ROOT / "data" / "ships.toml").read_text(encoding="utf-8")
+    ship_lists = []
+    for b in raw_s.split("[[ships]]")[1:]:
+        m_c = re.search(r'^cultures = \[([^\]]*)\]', b, re.M)
+        m_f = re.search(r'^factions = \[([^\]]*)\]', b, re.M)
+        ship_lists.append((
+            re.findall(r'"([^"]+)"', m_c.group(1)) if m_c else [],
+            re.findall(r'"([^"]+)"', m_f.group(1)) if m_f else [],
+        ))
+    lines += [
+        "",
+        f"## Naval roster ({len(ships)} ship templates)",
+        "",
+        "| Ship | Role | Cultures | Years | Power | Gold | Crew | Factions |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for u, (cultures, factions) in zip(ships, ship_lists):
+        years = f"{u.get('from', '1680')}\u2013{u.get('until', '1820')}"
+        lines.append(
+            "| {name} | {role} | {cult} | {years} | {power} | {gold} | {crew} | {fac} |".format(
+                name=u.get("name", "?"),
+                role=u.get("role", "?").replace("_", " "),
+                cult=", ".join(c.replace("_", " ") for c in cultures),
+                years=years,
+                power=u.get("power", "?"),
+                gold=u.get("gold_cost", "?"),
+                crew=u.get("crew", "?"),
+                fac=", ".join(factions) if factions else "\u2014",
+            )
+        )
     (ROOT / "docs" / "UNITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"docs/UNITS.md \u2014 {len(units)} unit templates")
+    print(f"docs/UNITS.md \u2014 {len(units)} unit + {len(ships)} ship templates")
 
 
 if __name__ == "__main__":

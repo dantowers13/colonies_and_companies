@@ -364,6 +364,21 @@ pub fn load_units(data_dir: &Path) -> Result<Vec<crate::model::military::UnitTem
     Ok(file.units)
 }
 
+#[derive(Deserialize)]
+struct ShipFile {
+    ships: Vec<crate::model::military::ShipTemplate>,
+}
+
+/// Load the naval roster from data/ships.toml.
+pub fn load_ships(data_dir: &Path) -> Result<Vec<crate::model::military::ShipTemplate>> {
+    let path = data_dir.join("ships.toml");
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: ShipFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(file.ships)
+}
+
 // ── Events ────────────────────────────────────────────────────────────────────
 
 #[derive(Deserialize)]

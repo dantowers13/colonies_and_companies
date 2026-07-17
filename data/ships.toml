@@ -1,0 +1,206 @@
+# Naval roster, 1680–1820. Same gating as land units: culture, era, and
+# optional faction exclusivity. Fleets are built at shipyard towns and crewed
+# from naval manpower. The 74-gun third rate arriving in 1755 is the
+# workhorse revolution of the age of sail.
+
+# ── Blue-water sailing navies (Western/Eastern Europe) ───────────────────────
+
+[[ships]]
+id = "ship_of_the_line"
+name = "Ship of the Line"
+role = "ship_of_the_line"
+cultures = ["western_european", "eastern_european"]
+power = 8.0
+gold_cost = 180.0
+crew = 600
+
+[[ships]]
+id = "seventy_four"
+name = "74-Gun Ship of the Line"
+role = "ship_of_the_line"
+cultures = ["western_european", "eastern_european"]
+from = 1755
+power = 10.0
+gold_cost = 220.0
+crew = 650
+
+[[ships]]
+id = "first_rate"
+name = "First-Rate Ship of the Line"
+role = "ship_of_the_line"
+cultures = ["western_european", "eastern_european"]
+power = 12.0
+gold_cost = 320.0
+crew = 850
+
+[[ships]]
+id = "fourth_rate"
+name = "Fourth-Rate Ship"
+role = "ship_of_the_line"
+cultures = ["western_european", "eastern_european"]
+until = 1770
+power = 5.0
+gold_cost = 120.0
+crew = 350
+
+[[ships]]
+id = "frigate"
+name = "Frigate"
+role = "frigate"
+cultures = ["western_european", "eastern_european"]
+from = 1700
+power = 3.0
+gold_cost = 80.0
+crew = 250
+
+[[ships]]
+id = "sloop"
+name = "Sloop"
+role = "light_craft"
+cultures = ["western_european", "eastern_european"]
+power = 1.2
+gold_cost = 35.0
+crew = 100
+
+[[ships]]
+id = "sixth_rate"
+name = "Sixth-Rate Post Ship"
+role = "frigate"
+cultures = ["western_european", "eastern_european"]
+from = 1700
+power = 2.0
+gold_cost = 55.0
+crew = 160
+
+[[ships]]
+id = "bomb_ketch"
+name = "Bomb Ketch"
+role = "light_craft"
+cultures = ["western_european", "islamic_gunpowder"]
+from = 1682
+power = 1.5
+gold_cost = 50.0
+crew = 60
+
+[[ships]]
+id = "fireship"
+name = "Fireship"
+role = "light_craft"
+cultures = ["western_european", "eastern_european", "islamic_gunpowder"]
+until = 1780
+power = 2.2
+gold_cost = 30.0
+crew = 45
+
+[[ships]]
+id = "galleon"
+name = "Galleon"
+role = "ship_of_the_line"
+cultures = ["western_european"]
+until = 1710
+power = 4.0
+gold_cost = 100.0
+crew = 400
+factions = ["spain", "portugal"]
+
+[[ships]]
+id = "armed_fluyt"
+name = "Armed Fluyt"
+role = "light_craft"
+cultures = ["western_european"]
+power = 0.8
+gold_cost = 20.0
+crew = 40
+factions = ["netherlands", "voc", "wic", "denmark", "sweden"]
+
+[[ships]]
+id = "war_galley"
+name = "War Galley"
+role = "galley"
+cultures = ["western_european", "islamic_gunpowder"]
+until = 1770
+power = 1.5
+gold_cost = 40.0
+crew = 200
+
+# ── Islamic gunpowder navies ─────────────────────────────────────────────────
+
+[[ships]]
+id = "kalyon"
+name = "Kalyon"
+role = "ship_of_the_line"
+cultures = ["islamic_gunpowder"]
+power = 6.0
+gold_cost = 150.0
+crew = 500
+factions = ["ottoman"]
+
+[[ships]]
+id = "xebec"
+name = "Xebec"
+role = "light_craft"
+cultures = ["islamic_gunpowder"]
+power = 2.0
+gold_cost = 45.0
+crew = 150
+
+# ── Indian Ocean ─────────────────────────────────────────────────────────────
+
+[[ships]]
+id = "ghurab"
+name = "Ghurab"
+role = "frigate"
+cultures = ["south_asian"]
+power = 2.0
+gold_cost = 50.0
+crew = 180
+
+[[ships]]
+id = "omani_dhow"
+name = "War Dhow"
+role = "light_craft"
+cultures = ["islamic_gunpowder", "african"]
+power = 1.2
+gold_cost = 30.0
+crew = 100
+
+# ── East Asian ───────────────────────────────────────────────────────────────
+
+[[ships]]
+id = "war_junk"
+name = "War Junk"
+role = "frigate"
+cultures = ["east_asian"]
+power = 2.5
+gold_cost = 55.0
+crew = 200
+
+[[ships]]
+id = "panokseon"
+name = "Panokseon"
+role = "frigate"
+cultures = ["east_asian"]
+power = 2.8
+gold_cost = 60.0
+crew = 200
+factions = ["joseon"]
+
+# ── Canoe and raiding traditions ─────────────────────────────────────────────
+
+[[ships]]
+id = "war_canoes"
+name = "War Canoes"
+role = "light_craft"
+cultures = ["indigenous_american", "african"]
+power = 0.7
+gold_cost = 12.0
+crew = 60
+
+[[ships]]
+id = "drua"
+name = "Drua War Canoes"
+role = "light_craft"
+cultures = ["oceanian"]
+power = 1.0
+gold_cost = 15.0
+crew = 80

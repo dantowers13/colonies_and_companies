@@ -515,6 +515,12 @@ fn compute_revenues(
         let report = reports.entry(army.owner.clone()).or_default();
         report.military_expenditure += army.regiments.len() as f32 * 1.5;
     }
+    // Naval upkeep per vessel
+    for fleet in &state.fleets {
+        let report = reports.entry(fleet.owner.clone()).or_default();
+        report.naval_expenditure +=
+            fleet.vessels.len() as f32 * crate::simulation::navy::VESSEL_UPKEEP;
+    }
 
     reports
 }

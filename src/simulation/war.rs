@@ -371,146 +371,6 @@ pub fn declare_war(
     diplomacy.wars.insert(war_id, war);
 }
 
-// ── Blockades ─────────────────────────────────────────────────────────────────
-
-/// Recompute naval blockades from the current wars (stateless — lifting at
-/// peace is automatic). A side with crushing naval superiority (≥2× the
-/// enemy's naval manpower) blockades the enemy's busiest home sea zone,
-/// straits preferred. Blockaded zones multiply trade-route costs 10×, so the
-/// cut-off regions starve of imports and their prices spike — the economic
-/// warfare the age was famous for.
-///
-/// This is an abstraction over naval manpower until the fleet layer exists;
-/// real squadrons will replace it.
-pub fn update_blockades(
-    state: &mut crate::GameState,
-    result: &mut crate::simulation::turn::TickResult,
-) {
-    use crate::model::sea_zone::SeaZoneId;
-
-    let previous: BTreeMap<SeaZoneId, FactionId> = state
-        .sea_zones
-        .iter()
-        .filter_map(|(id, z)| z.blockaded_by.clone().map(|f| (id.clone(), f)))
-        .collect();
-
-    // Plan blockades with read-only borrows.
-    let mut planned: BTreeMap<SeaZoneId, FactionId> = BTreeMap::new();
-    for war in state.diplomacy.wars.values() {
-        let naval_strength = |side: &[FactionId]| -> u32 {
-            side.iter()
-                .filter_map(|f| state.factions.get(f))
-                .map(|f| f.naval_manpower)
-                .sum()
-        };
-        let attackers_naval = naval_strength(&war.attackers);
-        let defenders_naval = naval_strength(&war.defenders);
-
-        let (blockaders, blockaded) = if attackers_naval >= defenders_naval * 2
-            && attackers_naval >= 200
-        {
-            (&war.attackers, &war.defenders)
-        } else if defenders_naval >= attackers_naval * 2 && defenders_naval >= 200 {
-            (&war.defenders, &war.attackers)
-        } else {
-            continue; // no side dominates the sea
-        };
-
-        // Zones the blockading side can actually project power into: within
-        // a few voyages of its own ports. No Ottoman squadrons off Guinea.
-        let reachable = zones_within_reach(blockaders, 3, state);
-
-        // The victim's busiest home zone: most enemy ports, straits preferred.
-        let mut zone_score: BTreeMap<&SeaZoneId, u32> = BTreeMap::new();
-        for p in state.provinces.values() {
-            let Some(c) = &p.state.controller else { continue };
-            if !p.has_port || !blockaded.contains(c) {
-                continue;
-            }
-            for z in &p.sea_zone_access {
-                if !reachable.contains(z) {
-                    continue;
-                }
-                let strait_bonus = state.sea_zones.get(z).map_or(0, |sz| sz.has_strait as u32);
-                *zone_score.entry(z).or_insert(0) += 2 + strait_bonus;
-            }
-        }
-        let Some((zone, _)) = zone_score.iter().max_by_key(|(_, s)| **s) else {
-            continue; // victim landlocked, or beyond the blockader's reach
-        };
-
-        let Some(lead) = blockaders
-            .iter()
-            .max_by_key(|f| state.factions.get(f).map_or(0, |x| x.naval_manpower))
-        else {
-            continue;
-        };
-        planned.entry((*zone).clone()).or_insert_with(|| lead.clone());
-    }
-
-    // Apply and log the diff.
-    for z in state.sea_zones.values_mut() {
-        z.blockaded_by = None;
-    }
-    for (zone_id, faction_id) in &planned {
-        if let Some(z) = state.sea_zones.get_mut(zone_id) {
-            z.blockaded_by = Some(faction_id.clone());
-        }
-        if previous.get(zone_id) != Some(faction_id) {
-            let fname = state
-                .factions
-                .get(faction_id)
-                .map(|f| f.name.as_str())
-                .unwrap_or("?");
-            let zname = state.sea_zones.get(zone_id).map(|z| z.name.as_str()).unwrap_or("?");
-            result.log(format!("  [BLOCKADE] {} blockades the {}.", fname, zname));
-        }
-    }
-    for (zone_id, _) in previous {
-        if !planned.contains_key(&zone_id) {
-            let zname = state.sea_zones.get(&zone_id).map(|z| z.name.as_str()).unwrap_or("?");
-            result.log(format!("  [BLOCKADE] The blockade of the {} is lifted.", zname));
-        }
-    }
-}
-
-/// All sea zones within `max_hops` zone-to-zone voyages of any port belonging
-/// to the given factions.
-fn zones_within_reach(
-    factions: &[FactionId],
-    max_hops: u32,
-    state: &crate::GameState,
-) -> std::collections::BTreeSet<crate::model::sea_zone::SeaZoneId> {
-    use std::collections::{BTreeSet, VecDeque};
-
-    let mut reachable = BTreeSet::new();
-    let mut queue = VecDeque::new();
-    for p in state.provinces.values() {
-        let Some(c) = &p.state.controller else { continue };
-        if !p.has_port || !factions.contains(c) {
-            continue;
-        }
-        for z in &p.sea_zone_access {
-            if reachable.insert(z.clone()) {
-                queue.push_back((z.clone(), 0u32));
-            }
-        }
-    }
-    while let Some((zone, hops)) = queue.pop_front() {
-        if hops >= max_hops {
-            continue;
-        }
-        if let Some(z) = state.sea_zones.get(&zone) {
-            for adj in &z.adjacent_zones {
-                if reachable.insert(adj.clone()) {
-                    queue.push_back((adj.clone(), hops + 1));
-                }
-            }
-        }
-    }
-    reachable
-}
-
 // ── War tick ──────────────────────────────────────────────────────────────────
 
 /// Advance all active wars: update war scores and check for peace.
@@ -536,18 +396,22 @@ pub fn tick_wars(
         // Background drift: raiding, skirmishes, naval pressure. Battles and
         // occupations (resolved in the military tick) dominate the war score;
         // this term only breaks stalemates between mismatched powers.
+        //
+        // Quality over mass: fielded army power (drill, doctrine, guns)
+        // weighs far more than the raw manpower pool — three thousand
+        // Company regulars really could beat fifty thousand at Plassey.
         let side_strength = |side: &[FactionId]| -> f32 {
             let base: f32 = side
                 .iter()
                 .filter_map(|id| factions.get(id))
-                .map(|f| f.manpower as f32 * f.stability)
+                .map(|f| f.manpower as f32 * f.stability * 0.3)
                 .sum();
             let field: f32 = armies
                 .iter()
                 .filter(|a| side.contains(&a.owner))
                 .map(|a| a.total_power())
                 .sum();
-            base + field * 150.0
+            base + field * 250.0
         };
         let attacker_strength = side_strength(&war.attackers);
         let defender_strength = side_strength(&war.defenders);

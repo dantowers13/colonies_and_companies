@@ -70,3 +70,28 @@ Units listed with a Factions entry are exclusive to those factions.
 | Matchlock Levies | irregular infantry | east asian | 1680–1820 | 0.7 | 12.0 | 450 | — |
 | Palace Guards | melee infantry | east asian | 1680–1820 | 1.0 | 28.0 | 350 | — |
 | Levy Cavalry | light cavalry | east asian | 1680–1820 | 0.85 | 22.0 | 380 | — |
+
+## Naval roster (20 ship templates)
+
+| Ship | Role | Cultures | Years | Power | Gold | Crew | Factions |
+|---|---|---|---|---|---|---|---|
+| Ship of the Line | ship of the line | western european, eastern european | 1680–1820 | 8.0 | 180.0 | 600 | — |
+| 74-Gun Ship of the Line | ship of the line | western european, eastern european | 1755–1820 | 10.0 | 220.0 | 650 | — |
+| First-Rate Ship of the Line | ship of the line | western european, eastern european | 1680–1820 | 12.0 | 320.0 | 850 | — |
+| Fourth-Rate Ship | ship of the line | western european, eastern european | 1680–1770 | 5.0 | 120.0 | 350 | — |
+| Frigate | frigate | western european, eastern european | 1700–1820 | 3.0 | 80.0 | 250 | — |
+| Sloop | light craft | western european, eastern european | 1680–1820 | 1.2 | 35.0 | 100 | — |
+| Sixth-Rate Post Ship | frigate | western european, eastern european | 1700–1820 | 2.0 | 55.0 | 160 | — |
+| Bomb Ketch | light craft | western european, islamic gunpowder | 1682–1820 | 1.5 | 50.0 | 60 | — |
+| Fireship | light craft | western european, eastern european, islamic gunpowder | 1680–1780 | 2.2 | 30.0 | 45 | — |
+| Galleon | ship of the line | western european | 1680–1710 | 4.0 | 100.0 | 400 | spain, portugal |
+| Armed Fluyt | light craft | western european | 1680–1820 | 0.8 | 20.0 | 40 | netherlands, voc, wic, denmark, sweden |
+| War Galley | galley | western european, islamic gunpowder | 1680–1770 | 1.5 | 40.0 | 200 | — |
+| Kalyon | ship of the line | islamic gunpowder | 1680–1820 | 6.0 | 150.0 | 500 | ottoman |
+| Xebec | light craft | islamic gunpowder | 1680–1820 | 2.0 | 45.0 | 150 | — |
+| Ghurab | frigate | south asian | 1680–1820 | 2.0 | 50.0 | 180 | — |
+| War Dhow | light craft | islamic gunpowder, african | 1680–1820 | 1.2 | 30.0 | 100 | — |
+| War Junk | frigate | east asian | 1680–1820 | 2.5 | 55.0 | 200 | — |
+| Panokseon | frigate | east asian | 1680–1820 | 2.8 | 60.0 | 200 | joseon |
+| War Canoes | light craft | indigenous american, african | 1680–1820 | 0.7 | 12.0 | 60 | — |
+| Drua War Canoes | light craft | oceanian | 1680–1820 | 1.0 | 15.0 | 80 | — |

@@ -40,6 +40,9 @@ pub struct GameState {
     /// Historical unit roster, culture- and era-gated (data/units.toml).
     #[serde(default)]
     pub unit_templates: Vec<model::military::UnitTemplate>,
+    /// Naval roster (data/ships.toml).
+    #[serde(default)]
+    pub ship_templates: Vec<model::military::ShipTemplate>,
     pub rng_seed: u64,
 }
 
@@ -52,6 +55,7 @@ impl GameState {
         let event_defs = data::loader::load_events(data_dir)?;
         let adjacency = data::loader::load_adjacency(data_dir)?;
         let unit_templates = data::loader::load_units(data_dir)?;
+        let ship_templates = data::loader::load_ships(data_dir)?;
 
         log::info!(
             "Loaded {} event definitions, {} subregion borders.",
@@ -72,6 +76,7 @@ impl GameState {
             fired_event_ids: BTreeSet::new(),
             adjacency,
             unit_templates,
+            ship_templates,
             rng_seed,
         })
     }

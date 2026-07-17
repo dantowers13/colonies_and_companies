@@ -273,7 +273,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &actor_id, actor: &actor, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         let decision = SeekAlliance { actor: actor_id.clone(), partner: rival_id.clone() };
         assert_eq!(decision.score(&ctx), 0.0, "should never ally with a declared rival");
@@ -319,7 +319,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &actor_id, actor: &actor, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
         };
         let decision = SeekAlliance { actor: actor_id.clone(), partner: partner_id.clone() };
         let score = decision.score(&ctx);
@@ -352,7 +352,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &actor_id, actor: &actor, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
         };
         let candidates = candidates(&ctx);
         let has_mapuche_alliance = candidates
@@ -382,7 +382,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &actor_id, actor: &actor, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         let decision = SeekAlliance { actor: actor_id.clone(), partner: partner_id.clone() };
         let score = decision.score(&ctx);

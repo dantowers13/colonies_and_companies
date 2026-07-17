@@ -273,6 +273,38 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
 
     let mut moved = BTreeSet::new();
     for (i, dest) in moves {
+        // Amphibious hops require sea control: a hop that only exists via a
+        // shared sea zone is barred if any such zone is blockaded by an
+        // enemy fleet. No navy, no invasion across hostile waters.
+        let allowed = {
+            let army = &state.armies[i];
+            let here = state.provinces.get(&army.location);
+            let there = state.provinces.get(&dest);
+            match (here, there) {
+                (Some(a), Some(b)) => {
+                    let by_land = a.subregion == b.subregion
+                        || state.adjacency.are_adjacent(&a.subregion, &b.subregion);
+                    if by_land {
+                        true
+                    } else {
+                        // Any shared sea lane not blockaded by an enemy will do.
+                        let enemies = state.diplomacy.enemies_of(&army.owner);
+                        a.sea_zone_access.iter().any(|z| {
+                            b.sea_zone_access.contains(z)
+                                && state
+                                    .sea_zones
+                                    .get(z)
+                                    .and_then(|sz| sz.blockaded_by.as_ref())
+                                    .map_or(true, |blocker| !enemies.contains(blocker))
+                        })
+                    }
+                }
+                _ => true,
+            }
+        };
+        if !allowed {
+            continue; // the convoy waits for the sea lane to clear
+        }
         if let Some(army) = state.armies.get_mut(i) {
             army.location = dest;
             army.is_besieging = false;

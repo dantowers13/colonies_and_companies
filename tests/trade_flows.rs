@@ -96,12 +96,11 @@ fn blockade_raises_route_costs_and_gets_imposed_by_naval_dominance() {
         "blockade must sharply raise the crossing cost ({before} → {after})"
     );
 
-    // Imposition: crushing naval superiority blockades the enemy's home zone.
+    // Imposition: a dominant fleet parked in the enemy's home waters
+    // blockades them — blockades come from real ships now.
     for z in state.sea_zones.values_mut() {
         z.blockaded_by = None;
     }
-    state.factions.get_mut(&FactionId("england".into())).unwrap().naval_manpower = 5000;
-    state.factions.get_mut(&FactionId("portugal".into())).unwrap().naval_manpower = 100;
     let mut log = Vec::new();
     war::declare_war(
         FactionId("england".into()),
@@ -112,17 +111,33 @@ fn blockade_raises_route_costs_and_gets_imposed_by_naval_dominance() {
         &mut log,
         0,
     );
+    // A Royal Navy squadron in Portugal's home waters (North Atlantic).
+    use colonies_and_companies::model::military::{Fleet, ShipRole, Vessel};
+    state.fleets.push(Fleet {
+        id: 99,
+        owner: FactionId("england".into()),
+        name: "Royal Navy Test Squadron".into(),
+        location: colonies_and_companies::SeaZoneId("north_atlantic".into()),
+        vessels: (0..3)
+            .map(|_| Vessel {
+                name: "Ship of the Line".into(),
+                role: ShipRole::ShipOfTheLine,
+                power: 8.0,
+                crew: 600,
+                strength: 1.0,
+            })
+            .collect(),
+        transporting: None,
+    });
     let mut result = TickResult::default();
-    war::update_blockades(&mut state, &mut result);
-    let blockaded: Vec<_> = state
-        .sea_zones
-        .values()
-        .filter(|z| z.blockaded_by == Some(FactionId("england".into())))
-        .map(|z| z.name.clone())
-        .collect();
+    let mut rng = state.rng_for_tick();
+    colonies_and_companies::simulation::navy::tick(&mut state, &mut result, &mut rng);
     assert!(
-        !blockaded.is_empty(),
-        "dominant navy should blockade Portugal's home waters"
+        state
+            .sea_zones
+            .values()
+            .any(|z| z.blockaded_by == Some(FactionId("england".into()))),
+        "a dominant fleet in enemy home waters should impose a blockade"
     );
 }
 

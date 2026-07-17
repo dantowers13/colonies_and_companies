@@ -256,6 +256,32 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 cmd_raise_army(state, &player_fid, parts.get(1).copied(), &mut last_result_log);
             }
 
+            "fleet" => {
+                if let Some(pid) = parts.get(1) {
+                    use colonies_and_companies::simulation::navy;
+                    use colonies_and_companies::simulation::turn::TickResult;
+                    let mut result = TickResult::default();
+                    let built = navy::build_fleet(
+                        &player_fid,
+                        &ProvinceId(pid.to_string()),
+                        state,
+                        &mut result,
+                    );
+                    if built == 0 {
+                        println!("Cannot build a fleet there: needs your province with a working shipyard, funds, and naval crews.");
+                    }
+                    last_result_log.extend(result.log);
+                } else {
+                    println!("Usage: fleet <province_with_shipyard>");
+                    println!("Your shipyards:");
+                    for (id, p) in &state.provinces {
+                        if p.is_controlled_by(&player_fid) && p.shipyard_count() > 0 {
+                            println!("  {} — {}", id.0, p.name);
+                        }
+                    }
+                }
+            }
+
             "settle" => {
                 if let Some(pid) = parts.get(1) {
                     cmd_settle(state, &player_fid, pid, &mut last_result_log);
@@ -295,6 +321,7 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 println!("  wars               — list active wars");
                 println!("  war <faction>      — declare war on a faction");
                 println!("  army [province]    — raise an army (default: capital)");
+                println!("  fleet <province>   — build a fleet at a shipyard town");
                 println!("  settle <province>  — settle a frontier province");
                 println!("  develop <prov> <good|fishery|shipyard> — develop a town");
                 println!("  peace [war#]       — sue for status-quo peace");

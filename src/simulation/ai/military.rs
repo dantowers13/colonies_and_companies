@@ -116,6 +116,58 @@ impl Decision for RaiseArmy {
     }
 }
 
+// ── Build fleet ───────────────────────────────────────────────────────────────
+
+struct BuildFleet {
+    faction: FactionId,
+    shipyard_province: ProvinceId,
+}
+
+impl Decision for BuildFleet {
+    fn score(&self, ctx: &DecisionContext) -> f32 {
+        let own_fleets = ctx.fleets.iter().filter(|f| &f.owner == ctx.actor_id).count();
+        if ctx.actor_war_count > 0 {
+            // At war: naval power decides blockades and invasion lanes
+            let enemy_fleet_power: f32 = ctx
+                .diplomacy
+                .enemies_of(ctx.actor_id)
+                .iter()
+                .flat_map(|e| ctx.fleets.iter().filter(move |f| &f.owner == e))
+                .map(|f| f.total_power())
+                .sum();
+            let own_power: f32 = ctx
+                .fleets
+                .iter()
+                .filter(|f| &f.owner == ctx.actor_id)
+                .map(|f| f.total_power())
+                .sum();
+            if own_fleets < 3 || own_power < enemy_fleet_power {
+                0.55
+            } else {
+                0.1
+            }
+        } else if own_fleets == 0 {
+            // Peacetime standing squadron for maritime powers
+            0.15
+        } else {
+            0.0
+        }
+    }
+
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        _rng: &mut SmallRng,
+    ) {
+        crate::simulation::navy::build_fleet(&self.faction, &self.shipyard_province, state, result);
+    }
+
+    fn label(&self) -> String {
+        format!("lays down a fleet at {}", self.shipyard_province)
+    }
+}
+
 // ── Demobilise ────────────────────────────────────────────────────────────────
 
 struct Demobilise {
@@ -152,6 +204,50 @@ impl Decision for Demobilise {
 
     fn label(&self) -> String {
         "demobilises an army".to_string()
+    }
+}
+
+// ── Lay up the fleet ──────────────────────────────────────────────────────────
+
+struct DecommissionFleet {
+    faction: FactionId,
+}
+
+impl Decision for DecommissionFleet {
+    fn score(&self, ctx: &DecisionContext) -> f32 {
+        if ctx.actor_war_count > 0 {
+            return 0.0; // the fleet is needed
+        }
+        let fleet_count = ctx.fleets.iter().filter(|f| &f.owner == ctx.actor_id).count();
+        if fleet_count == 0 {
+            return 0.0;
+        }
+        // A navy the treasury cannot carry rots at anchor anyway — lay it up
+        // before it drags the crown into bankruptcy (looking at you, Sweden).
+        let mut score = 0.0;
+        if ctx.actor.is_bankrupt {
+            score += 0.8;
+        }
+        if ctx.actor.treasury < 250.0 {
+            score += 0.4;
+        }
+        if fleet_count > 1 && ctx.actor.treasury < 600.0 {
+            score += 0.25;
+        }
+        score
+    }
+
+    fn execute(
+        self: Box<Self>,
+        state: &mut GameState,
+        result: &mut TickResult,
+        _rng: &mut SmallRng,
+    ) {
+        crate::simulation::navy::decommission_weakest(&self.faction, state, result);
+    }
+
+    fn label(&self) -> String {
+        "lays up a fleet".to_string()
     }
 }
 
@@ -202,7 +298,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
         };
         use crate::model::diplomacy::CasusBelli;
         let motivation = WarMotivation { casus_belli: CasusBelli::ColonialRivalry, reason: "test" };
@@ -224,7 +320,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 2,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 2,
         };
         use crate::model::diplomacy::CasusBelli;
         let motivation = WarMotivation { casus_belli: CasusBelli::ColonialRivalry, reason: "test" };
@@ -244,7 +340,7 @@ mod tests {
         let ctx = DecisionContext {
             actor_id: &fid, actor: &faction, provinces: &provinces,
             factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
-            armies: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 1,
         };
         let decision = SueForPeace {
             war_id: crate::model::diplomacy::WarId(1),
@@ -311,6 +407,25 @@ pub fn candidates(ctx: &DecisionContext, rng: &mut SmallRng) -> Vec<Box<dyn Deci
     // Demobilise in peacetime when broke or oversized
     if ctx.army_count_of(ctx.actor_id) > 0 {
         out.push(Box::new(Demobilise { faction: ctx.actor_id.clone() }));
+    }
+
+    // Lay up fleets the treasury cannot carry
+    if ctx.fleets.iter().any(|f| &f.owner == ctx.actor_id) {
+        out.push(Box::new(DecommissionFleet { faction: ctx.actor_id.clone() }));
+    }
+
+    // Lay down a fleet at a shipyard, funds and crews permitting
+    if ctx.actor.treasury >= 300.0 && ctx.actor.naval_manpower >= 200 && !ctx.actor.is_bankrupt {
+        if let Some(yard) = ctx
+            .actor_provinces
+            .iter()
+            .find(|p| p.shipyard_count() > 0 && !p.sea_zone_access.is_empty())
+        {
+            out.push(Box::new(BuildFleet {
+                faction: ctx.actor_id.clone(),
+                shipyard_province: yard.id.clone(),
+            }));
+        }
     }
 
     out

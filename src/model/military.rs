@@ -179,33 +179,55 @@ impl Army {
 
 // ── Naval vessels ─────────────────────────────────────────────────────────────
 
+/// Mechanical class of a warship; historical identity lives in ShipTemplates.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum ShipType {
-    FirstRate,
-    ThirdRate,
+pub enum ShipRole {
+    /// Capital ships fighting in the line of battle.
+    ShipOfTheLine,
+    /// Cruisers: frigates, ghurabs, war junks.
     Frigate,
-    Sloop,
-    Transport,
-    FireShip,
+    /// Sloops, xebecs, dhows, war canoes.
+    LightCraft,
+    /// Oared Mediterranean/Baltic craft — obsolete by the 1770s.
+    Galley,
 }
 
-impl ShipType {
-    pub fn combat_power(self) -> f32 {
-        match self {
-            ShipType::FirstRate => 10.0,
-            ShipType::ThirdRate => 6.0,
-            ShipType::Frigate => 2.5,
-            ShipType::Sloop => 1.0,
-            ShipType::Transport => 0.1,
-            ShipType::FireShip => 3.0,
-        }
+/// A historical warship type from data/ships.toml, gated like land units.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ShipTemplate {
+    pub id: String,
+    pub name: String,
+    pub role: ShipRole,
+    pub cultures: Vec<MilitaryCulture>,
+    #[serde(default = "default_from")]
+    pub from: u16,
+    #[serde(default = "default_until")]
+    pub until: u16,
+    pub power: f32,
+    pub gold_cost: f32,
+    /// Sailors drawn from the naval manpower pool.
+    pub crew: u32,
+    #[serde(default)]
+    pub factions: Vec<String>,
+}
+
+impl ShipTemplate {
+    pub fn available(&self, culture: MilitaryCulture, year: u16, faction_id: &str) -> bool {
+        self.cultures.contains(&culture)
+            && year >= self.from
+            && year <= self.until
+            && (self.factions.is_empty() || self.factions.iter().any(|f| f == faction_id))
     }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Vessel {
-    pub ship_type: ShipType,
+    /// Historical type name from the template ("74-Gun Ship of the Line").
+    pub name: String,
+    pub role: ShipRole,
+    pub power: f32,
+    pub crew: u32,
     pub strength: f32,
 }
 
@@ -221,7 +243,7 @@ pub struct Fleet {
 
 impl Fleet {
     pub fn total_power(&self) -> f32 {
-        self.vessels.iter().map(|v| v.ship_type.combat_power() * v.strength).sum()
+        self.vessels.iter().map(|v| v.power * v.strength).sum()
     }
 }
 

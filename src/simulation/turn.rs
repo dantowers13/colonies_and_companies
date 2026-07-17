@@ -96,9 +96,10 @@ pub fn advance(state: &mut GameState, rng: &mut SmallRng) -> Result<TickResult> 
 
     let tick = state.date.absolute_tick();
 
-    // 0. Naval blockades from active wars — must precede trade so the
-    //    route network sees blocked zones.
-    super::war::update_blockades(state, &mut result);
+    // 0. The navy: fleet movement, sea battles, and blockades — must precede
+    //    trade (blocked zones raise route costs) and army movement
+    //    (amphibious hops need sea control).
+    super::navy::tick(state, &mut result, rng);
 
     // 1. Economic: production → trade flow → prices → revenue
     super::trade::tick(state, &mut result, rng);
