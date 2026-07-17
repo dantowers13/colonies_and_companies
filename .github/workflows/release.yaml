@@ -1,14 +1,11 @@
 name: Build Release Packages
 
 on:
-  # Tag a version (git tag v0.1.0 && git push --tags) to cut a release
+  # Trigger when a tag is pushed
   push:
     tags: [ 'COLONIES-AND-COMPANIES-CLI-*' ]
-  # Or build packages on demand from the Actions tab
+  # Allow manual runs from the Actions tab
   workflow_dispatch:
-
-permissions:
-  contents: write  # required to attach packages to a GitHub Release
 
 jobs:
   build:
@@ -27,9 +24,10 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout private repository
+        uses: actions/checkout@v4
 
-      - name: Build
+      - name: Build Rust binary
         run: cargo build --release
 
       - name: Package (Windows)
@@ -58,8 +56,13 @@ jobs:
           name: ColoniesAndCompanies-${{ matrix.name }}
           path: ColoniesAndCompanies-${{ matrix.name }}.zip
 
-      - name: Attach to release (tags only)
+      - name: Publish to Public Releases Repo
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: svenstaro/upload-release-action@v2
         with:
-          files: ColoniesAndCompanies-${{ matrix.name }}.zip
+          repo_token: ${{ secrets.PUBLIC_RELEASE_PAT }}
+          repo_name: dantowers13/colonies_and_companies_releases
+          tag: ${{ github.ref_name }}
+          file: ColoniesAndCompanies-${{ matrix.name }}.zip
+          overwrite: true
+          body: "Official pre-compiled binaries for Colonies & Companies."
