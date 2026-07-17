@@ -40,7 +40,8 @@ struct ProvinceRaw {
     // Initial state
     controller: Option<String>,
     governance: GovernanceType,
-    population: u8,
+    /// Thousands of people.
+    population: u32,
     development: u8,
     loyalty: f32,
     grievance: f32,
@@ -63,6 +64,9 @@ struct TownRaw {
     output: Option<u8>,
     #[serde(default)]
     port: bool,
+    /// Port specialisation: "trading", "fishery", or "shipyard".
+    #[serde(default)]
+    kind: Option<crate::model::province::PortKind>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -244,13 +248,24 @@ fn load_provinces(data_dir: &Path) -> Result<BTreeMap<ProvinceId, Province>> {
                 towns: p
                     .towns
                     .into_iter()
-                    .map(|t| crate::model::province::Town {
-                        name: t.name,
-                        production: t.good.map(|good| ResourceProduction {
+                    .map(|t| {
+                        use crate::model::province::PortKind;
+                        let production = t.good.map(|good| ResourceProduction {
                             good,
                             output: Tier::new(t.output.unwrap_or(1)),
-                        }),
-                        is_port: t.port,
+                        });
+                        // A developed port defaults to a trading harbour.
+                        let port_kind = if t.port {
+                            t.kind.or(production.as_ref().map(|_| PortKind::Trading))
+                        } else {
+                            None
+                        };
+                        crate::model::province::Town {
+                            name: t.name,
+                            production,
+                            is_port: t.port,
+                            port_kind,
+                        }
                     })
                     .collect(),
                 has_coastline: p.has_coastline,
@@ -269,7 +284,7 @@ fn load_provinces(data_dir: &Path) -> Result<BTreeMap<ProvinceId, Province>> {
                     controller: p.controller.map(FactionId),
                     occupier: None,
                     governance: p.governance,
-                    population: Tier::new(p.population),
+                    population: p.population,
                     development: Tier::new(p.development),
                     loyalty: p.loyalty,
                     grievance: p.grievance,

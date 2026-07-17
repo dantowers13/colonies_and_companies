@@ -9,7 +9,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "north_atlantic"]
 controller = "morocco"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -37,6 +37,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Meknes"
+
+[[provinces.towns]]
+name = "Morocco Fisheries"
 [[provinces.emerging_nations]]
 name = "Moroccan stability"
 transformation_type = "national_liberation"
@@ -58,7 +61,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "algiers"
 governance = "vassal_tributary"
-population = 2
+population = 310
 development = 2
 loyalty = 0.6
 grievance = 0.23
@@ -103,7 +106,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "tunis"
 governance = "vassal_tributary"
-population = 2
+population = 310
 development = 2
 loyalty = 0.6
 grievance = 0.23
@@ -148,7 +151,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "eastern_mediterranean"]
 controller = "tripoli"
 governance = "vassal_tributary"
-population = 1
+population = 80
 development = 1
 loyalty = 0.6
 grievance = 0.26
@@ -190,7 +193,7 @@ has_port = true
 sea_zone_access = ["eastern_mediterranean", "red_sea"]
 controller = "ottoman"
 governance = "core_territory"
-population = 4
+population = 4300
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -221,6 +224,12 @@ name = "Asyut"
 
 [[provinces.towns]]
 name = "Damietta"
+
+[[provinces.towns]]
+name = "Suez"
+
+[[provinces.towns]]
+name = "Minya"
 [[provinces.emerging_nations]]
 name = "Independent Egypt"
 transformation_type = "national_liberation"
@@ -242,7 +251,7 @@ has_port = true
 sea_zone_access = ["west_africa_coast"]
 controller = "cayor"
 governance = "core_territory"
-population = 2
+population = 240
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -290,7 +299,7 @@ has_port = true
 sea_zone_access = ["west_africa_coast"]
 controller = "susu"
 governance = "core_territory"
-population = 2
+population = 360
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -333,7 +342,7 @@ has_port = true
 sea_zone_access = ["gulf_of_guinea"]
 controller = "denkyira"
 governance = "core_territory"
-population = 3
+population = 900
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -361,6 +370,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Accra"
+
+[[provinces.towns]]
+name = "Akan Coast Fisheries"
 [[provinces.emerging_nations]]
 name = "Ashanti Empire"
 transformation_type = "national_liberation"
@@ -377,7 +389,7 @@ has_port = true
 sea_zone_access = ["gulf_of_guinea"]
 controller = "allada"
 governance = "core_territory"
-population = 2
+population = 320
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -417,7 +429,7 @@ has_port = true
 sea_zone_access = ["gulf_of_guinea"]
 controller = "benin"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -445,6 +457,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Agbor"
+
+[[provinces.towns]]
+name = "Benin Fisheries"
 [[provinces.emerging_nations]]
 name = "Benin persists"
 transformation_type = "national_liberation"
@@ -466,7 +481,7 @@ has_port = true
 sea_zone_access = ["gulf_of_guinea"]
 controller = "bonny"
 governance = "core_territory"
-population = 2
+population = 350
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -503,7 +518,7 @@ has_port = false
 sea_zone_access = []
 controller = "oyo"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -530,6 +545,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Ife"
+
+[[provinces.towns]]
+name = "Oyo Farmland"
 [[provinces.emerging_nations]]
 name = "Oyo persists then fragments"
 transformation_type = "separatist_fragmentation"
@@ -546,7 +564,7 @@ has_port = false
 sea_zone_access = []
 controller = "bornu"
 governance = "core_territory"
-population = 2
+population = 320
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -590,7 +608,7 @@ has_port = false
 sea_zone_access = []
 controller = "kano"
 governance = "core_territory"
-population = 4
+population = 4200
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -620,6 +638,12 @@ name = "Gobir"
 
 [[provinces.towns]]
 name = "Daura"
+
+[[provinces.towns]]
+name = "Rano"
+
+[[provinces.towns]]
+name = "Zamfara"
 [[provinces.emerging_nations]]
 name = "Sokoto Caliphate"
 transformation_type = "national_liberation"
@@ -636,7 +660,7 @@ has_port = false
 sea_zone_access = []
 controller = "segou"
 governance = "core_territory"
-population = 2
+population = 280
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -678,7 +702,7 @@ has_port = true
 sea_zone_access = ["south_atlantic"]
 controller = "kongo"
 governance = "core_territory"
-population = 2
+population = 320
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -726,7 +750,7 @@ has_port = true
 sea_zone_access = ["south_atlantic"]
 controller = "portugal"
 governance = "crown_colony"
-population = 2
+population = 300
 development = 1
 loyalty = 0.62
 grievance = 0.28
@@ -774,7 +798,7 @@ has_port = true
 sea_zone_access = ["south_atlantic", "gulf_of_guinea"]
 controller = "loango"
 governance = "core_territory"
-population = 2
+population = 270
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -822,7 +846,7 @@ has_port = false
 sea_zone_access = []
 controller = "lunda"
 governance = "core_territory"
-population = 2
+population = 310
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -869,7 +893,7 @@ has_port = false
 sea_zone_access = []
 controller = "ethiopia"
 governance = "core_territory"
-population = 4
+population = 3500
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -899,6 +923,12 @@ name = "Lalibela"
 
 [[provinces.towns]]
 name = "Adwa"
+
+[[provinces.towns]]
+name = "Debre Tabor"
+
+[[provinces.towns]]
+name = "Ankober"
 [[provinces.emerging_nations]]
 name = "Ethiopian stability"
 transformation_type = "separatist_fragmentation"
@@ -920,7 +950,7 @@ has_port = true
 sea_zone_access = ["red_sea", "east_africa_coast"]
 controller = "harar"
 governance = "core_territory"
-population = 2
+population = 320
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -968,7 +998,7 @@ has_port = true
 sea_zone_access = ["east_africa_coast"]
 controller = "oman"
 governance = "core_territory"
-population = 2
+population = 290
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1009,7 +1039,7 @@ has_port = false
 sea_zone_access = []
 controller = "bunyoro"
 governance = "core_territory"
-population = 3
+population = 1200
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1036,6 +1066,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Rubaga"
+
+[[provinces.towns]]
+name = "Great Lakes Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Buganda dominance"
 transformation_type = "national_liberation"
@@ -1057,7 +1090,7 @@ has_port = true
 sea_zone_access = ["east_africa_coast"]
 controller = "kilwa"
 governance = "core_territory"
-population = 1
+population = 120
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1105,7 +1138,7 @@ has_port = false
 sea_zone_access = []
 controller = "rozvi"
 governance = "core_territory"
-population = 2
+population = 310
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1152,7 +1185,7 @@ has_port = true
 sea_zone_access = ["east_africa_coast", "indian_ocean_west"]
 controller = "portugal"
 governance = "trading_post"
-population = 1
+population = 110
 development = 1
 loyalty = 0.72
 grievance = 0.18
@@ -1195,7 +1228,7 @@ has_port = true
 sea_zone_access = ["south_africa_cape"]
 controller = "voc"
 governance = "charter_colony"
-population = 1
+population = 110
 development = 2
 loyalty = 0.58
 grievance = 0.31
@@ -1240,7 +1273,7 @@ has_port = true
 sea_zone_access = ["indian_ocean_west", "east_africa_coast"]
 controller = "sakalava"
 governance = "core_territory"
-population = 2
+population = 280
 development = 2
 loyalty = 0.78
 grievance = 0.11

@@ -313,9 +313,75 @@ TOWNS = {
     "caroline_marshall_islands": ["Nan Madol", "Yap Villages", "Palau Villages", "Kosrae"],
 }
 
-# The town that anchors each coastal province's sea trade. Curated where the
-# historical port is not the capital; provinces with has_port and no entry
-# here default to the capital (first town). Names must be in TOWNS.
+# Extra towns for the great provinces (pop tiers 4-5 support 7-10 towns).
+EXTEND = {
+    "ile_de_france": ["Fontainebleau", "Meaux", "Melun", "Pontoise", "Étampes"],
+    "london_southeast_england": ["Southampton", "Windsor", "Rochester", "Reading", "Guildford"],
+    "rumelia_thrace": ["Sofia", "Silistra", "Varna", "Üsküdar", "Tekirdağ"],
+    "zhili_northern_china": ["Shanhaiguan", "Datong", "Kalgan", "Tongzhou", "Cangzhou"],
+    "jiangnan_lower_yangtze": ["Songjiang", "Wuxi", "Changzhou", "Zhenjiang", "Nantong"],
+    "normandy": ["Bayeux", "Honfleur"],
+    "languedoc": ["Carcassonne", "Albi"],
+    "guyenne": ["Bergerac", "Dax"],
+    "andalusia": ["Jerez", "Almería"],
+    "kingdom_of_naples": ["Lecce", "Reggio Calabria"],
+    "holland": ["Delft", "Dordrecht"],
+    "muscovy": ["Ryazan", "Kaluga"],
+    "egypt": ["Suez", "Minya"],
+    "hausaland": ["Rano", "Zamfara"],
+    "ethiopia": ["Debre Tabor", "Ankober"],
+    "central_mexico": ["Querétaro", "Valladolid de Michoacán"],
+    "delhi_upper_doab": ["Rohtak", "Saharanpur"],
+    "western_bengal": ["Midnapore", "Cossimbazar"],
+    "eastern_bengal_dhaka": ["Comilla", "Mymensingh"],
+    "awadh": ["Gorakhpur", "Jaunpur"],
+    "punjab": ["Gujranwala", "Jalandhar"],
+    "gujarat": ["Navsari", "Patan"],
+    "fujian_south_coast": ["Putian", "Longyan"],
+    "guangdong_canton": ["Huizhou", "Leizhou"],
+    "huguang_central_china": ["Yuezhou", "Hengyang"],
+    "shandong": ["Jining", "Tai'an"],
+    "eastern_japan_kanto": ["Kawagoe", "Chōshi"],
+    "western_japan_kansai": ["Wakayama", "Ōtsu"],
+    "java_dutch_voc": ["Pekalongan", "Rembang"],
+    "mataram_java_interior": ["Ponorogo", "Madiun"],
+    "northern_england": ["Hull", "Durham"],
+    "sweden": ["Karlskrona"],
+}
+
+# Historical naval bases seeded as working shipyards (developed, no trade
+# good — their business is the fleet). Karlskrona was founded in exactly 1680.
+SHIPYARDS = {
+    "london_southeast_england": "Portsmouth",
+    "brittany": "Brest",
+    "provence": "Toulon",
+    "murcia": "Cartagena",
+    "sweden": "Karlskrona",
+    "rumelia_thrace": "Gallipoli",
+}
+
+# Real-population conversion: tier → thousands, with a deterministic
+# per-province jitter so the world doesn't look quantised.
+POP_BASELINE = {1: 100, 2: 300, 3: 1000, 4: 4000, 5: 12000}
+
+
+def convert_population(pid: str, tier: int) -> int:
+    import zlib
+
+    jitter = 0.8 + (zlib.crc32(pid.encode()) % 41) / 100.0  # 0.80–1.20
+    value = POP_BASELINE[tier] * jitter
+    step = 10 if value < 1000 else 100
+    return int(round(value / step) * step)
+
+
+def population_index(thousands: int) -> float:
+    return min(max((thousands / 100.0) ** 0.45, 0.5), 10.0)
+
+
+# The towns that anchor each coastal province's sea trade — coastal provinces
+# can have several working ports (Northern England: Newcastle, Liverpool,
+# Hull). Curated; provinces with has_port and no entry default to the
+# capital. Names must be in TOWNS (after EXTEND).
 PORTS = {
     "normandy": "Le Havre",
     "brittany": "Nantes",
@@ -373,6 +439,37 @@ PORTS = {
     "johor_malay_peninsula": "Malacca",
 }
 
+# Multi-port provinces (overrides the single entries above where present).
+PORTS.update({
+    "northern_england": ["Newcastle", "Liverpool", "Hull"],
+    "london_southeast_england": ["London", "Portsmouth", "Dover"],
+    "southwest_england": ["Bristol", "Plymouth"],
+    "brittany": ["Nantes", "Saint-Malo", "Brest"],
+    "normandy": ["Le Havre", "Cherbourg", "Dieppe"],
+    "provence": ["Marseille", "Toulon"],
+    "holland": ["Amsterdam", "Rotterdam"],
+    "andalusia": ["Cádiz", "Seville", "Málaga"],
+    "portugal": ["Lisbon", "Porto"],
+    "murcia": ["Cartagena"],
+    "guangdong_canton": ["Canton", "Macau"],
+    "fujian_south_coast": ["Amoy", "Fuzhou", "Quanzhou"],
+    "western_japan_kansai": ["Osaka", "Sakai", "Hyogo"],
+    "kyushu": ["Nagasaki", "Kagoshima", "Hakata"],
+    "kingdom_of_naples": ["Naples", "Bari", "Taranto"],
+    "sweden": ["Stockholm", "Gothenburg", "Karlskrona"],
+    "denmark": ["Copenhagen", "Aalborg"],
+    "ne_brazil_bahia_pernambuco": ["Salvador", "Recife", "São Luís"],
+    "cuba": ["Havana", "Santiago de Cuba"],
+    "new_england": ["Boston", "Salem", "Newport"],
+    "virginia_maryland": ["Jamestown", "Norfolk", "Annapolis"],
+    "rumelia_thrace": ["Constantinople", "Gallipoli", "Varna"],
+    "java_dutch_voc": ["Batavia", "Semarang", "Surabaya"],
+    "gujarat": ["Surat", "Cambay", "Bharuch"],
+    "malabar_coast": ["Calicut", "Cochin", "Cannanore"],
+    "coromandel_coast": ["Madras", "Pondicherry", "Pulicat"],
+    "ceylon": ["Colombo", "Galle", "Jaffna"],
+})
+
 RES_RE = re.compile(r'\[\[provinces\.resources\]\]\ngood = "(\w+)"\noutput = (\d)\n?')
 
 
@@ -401,18 +498,26 @@ def filler_names(province_name: str, terrain: str, coastal: bool, count: int) ->
     return out[:count]
 
 
-def build_towns_text(names, resources, target, port_name):
+def build_towns_text(names, resources, target, port_names, shipyard):
+    """Emit town blocks: productions fill non-shipyard towns in order."""
     lines = []
+    res = list(resources)
     for i in range(target):
+        name = names[i]
         lines.append("[[provinces.towns]]")
-        lines.append(f'name = "{names[i]}"')
-        if i < len(resources):
-            good, output = resources[i]
-            lines.append(f'good = "{good}"')
-            lines.append(f"output = {output}")
-        if names[i] == port_name:
+        lines.append(f'name = "{name}"')
+        if name == shipyard:
             lines.append("port = true")
+            lines.append('kind = "shipyard"')
+        else:
+            if res:
+                good, output = res.pop(0)
+                lines.append(f'good = "{good}"')
+                lines.append(f"output = {output}")
+            if name in port_names:
+                lines.append("port = true")
         lines.append("")
+    assert not res, f"productions left unassigned: {res}"
     return "\n".join(lines)
 
 
@@ -429,37 +534,58 @@ def main() -> None:
         for b in blocks[1:]:
             pid = re.search(r'^id = "([^"]+)"', b, re.M).group(1)
             pname = re.search(r'^name = "([^"]+)"', b, re.M).group(1)
-            pop = int(re.search(r"^population = (\d)", b, re.M).group(1))
+            pop_raw = int(re.search(r"^population = (\d+)", b, re.M).group(1))
             terrain = re.search(r'^terrain = "([^"]+)"', b, re.M).group(1)
             has_port = 'has_port = true' in b
             coastal = 'has_coastline = true' in b
             resources = RES_RE.findall(b)
-            names = list(TOWNS.get(pid) or [])
+            names = list(TOWNS.get(pid) or []) + list(EXTEND.get(pid, []))
             assert names, f"no towns curated for {pid}"
             seen.add(pid)
 
-            # Every province seeds at least 4 towns (the smallest regions get
-            # farmland/fisheries hamlets), at most 5.
-            target = max(len(resources), min(max(pop, len(resources)) + 1, 5), 4)
+            # Convert tier populations (1-5) to real thousands; leave already
+            # converted values untouched so the script is re-runnable.
+            pop_k = convert_population(pid, pop_raw) if pop_raw <= 5 else pop_raw
+            b = re.sub(r"^population = \d+$", f"population = {pop_k}", b, count=1, flags=re.M)
+
+            shipyard = SHIPYARDS.get(pid)
+            n_developed = len(resources) + (1 if shipyard else 0)
+
+            # Town count: 4 minimum everywhere, up to 10 for the great
+            # provinces, never fewer than the towns already working.
+            index = population_index(pop_k)
+            target = max(n_developed, min(round(index) + 2, 10), 4)
+            target = min(target, 10)
             if len(names) < target:
                 names += filler_names(pname, terrain, coastal, target - len(names))
             assert len(names) >= target, f"{pid}: still short of names"
 
-            # Port designation: curated port, else the capital of any
-            # has_port province. Reorder so the port town is developed at
-            # start whenever the province has 2+ productions.
-            port_name = PORTS.get(pid) or (names[0] if has_port else None)
-            if port_name is not None:
-                assert port_name in names[:target] or port_name in names, (
-                    f"{pid}: port town {port_name!r} not in town list"
-                )
-                idx = names.index(port_name)
-                if idx >= len(resources) and len(resources) >= 2:
-                    names.insert(1, names.pop(idx))
+            # Ports: curated list, else the capital of any has_port province.
+            port_names = PORTS.get(pid) or ([names[0]] if has_port else [])
+            if isinstance(port_names, str):
+                port_names = [port_names]
+            for port in port_names:
+                assert port in names, f"{pid}: port town {port!r} not in town list"
+            if shipyard:
+                assert shipyard in names, f"{pid}: shipyard {shipyard!r} not in town list"
 
-            towns_text = build_towns_text(names, resources, target, port_name)
+            # The principal port must be developed at start whenever the
+            # province has 2+ productions (trade topology depends on it).
+            main_port = next((p for p in port_names if p != shipyard), None)
+            if main_port is not None and len(resources) >= 2:
+                idx = names.index(main_port)
+                non_shipyard_prefix = [n for n in names[: len(resources)] if n != shipyard]
+                if main_port not in non_shipyard_prefix:
+                    names.insert(1, names.pop(idx))
+            # Shipyard towns must sit inside the emitted range.
+            if shipyard:
+                idx = names.index(shipyard)
+                if idx >= target:
+                    names.insert(min(2, target - 1), names.pop(idx))
+
+            towns_text = build_towns_text(names, resources, target, set(port_names), shipyard)
             total_towns += target
-            total_undeveloped += target - len(resources)
+            total_undeveloped += target - n_developed
 
             # Strip old resources blocks, then insert towns before the first
             # emerging_nations block (or at the end of the province block).

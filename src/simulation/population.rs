@@ -32,10 +32,10 @@ pub fn update_food_security(
     state: &mut GameState,
     delivered: &BTreeMap<String, BTreeMap<TradeGood, f32>>,
 ) {
-    // Population per region.
+    // Population per region (index scale — matches production magnitudes).
     let mut population: BTreeMap<&str, f32> = BTreeMap::new();
     for p in state.provinces.values() {
-        *population.entry(p.subregion.as_str()).or_insert(0.0) += p.state.population.as_f32();
+        *population.entry(p.subregion.as_str()).or_insert(0.0) += p.population_index();
     }
 
     for (region, pop) in population {
@@ -57,81 +57,79 @@ pub fn update_food_security(
 
 // ── Population & towns tick ───────────────────────────────────────────────────
 
+/// How many towns a province's population can work (1–10).
+pub fn workable_towns(p: &crate::model::province::Province) -> usize {
+    (p.population_index().round() as usize).clamp(1, 10)
+}
+
 pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) {
-    let mut grow: Vec<ProvinceId> = Vec::new();
-    let mut famine: Vec<ProvinceId> = Vec::new();
-    let mut unrest: Vec<(ProvinceId, f32)> = Vec::new();
+    // Snapshot food security per region (read-only borrow of the market).
+    let security_by_region: BTreeMap<String, f32> = state
+        .market
+        .regions
+        .iter()
+        .map(|(r, m)| (r.clone(), m.food_security))
+        .collect();
+
+    let mut famines: Vec<String> = Vec::new();
     let mut towns: Vec<ProvinceId> = Vec::new();
 
-    for (pid, p) in &state.provinces {
+    for p in state.provinces.values_mut() {
         if p.state.controller.is_none() || p.state.occupier.is_some() {
             continue;
         }
-        let security = state
-            .market
-            .regions
-            .get(&p.subregion)
-            .map(|m| m.food_security)
-            .unwrap_or(1.0);
+        let security = security_by_region.get(&p.subregion).copied().unwrap_or(1.0);
 
-        if security > 1.15 && p.state.population.0 < 5 {
-            // Abundance draws settlers and fills cradles — slowly.
-            let chance = (security - 1.15) * 0.004;
-            if rng.gen::<f32>() < chance {
-                grow.push(pid.clone());
-            }
+        if security > 1.05 {
+            // Abundance draws settlers and fills cradles: up to ~0.3%/season.
+            let rate = ((security - 1.05) * 0.006).min(0.003);
+            let grown = (p.state.population as f32 * (1.0 + rate)).round() as u32;
+            p.state.population = grown.max(p.state.population + 1).min(30_000); // 30M cap
         } else if security < 0.75 {
-            unrest.push((pid.clone(), 0.75 - security));
-            if security < 0.55 && p.state.population.0 > 1 && rng.gen::<f32>() < 0.005 {
-                famine.push(pid.clone());
-            }
-        }
-
-        // Towns: a fed, populous province with an undeveloped town and
-        // population to spare may bring it into production, its trade
-        // chosen by the market.
-        if security >= 1.0
-            && p.state.population.0 >= 2
-            && p.developed_town_count() < p.state.population.0 as usize
-            && p.undeveloped_town_index().is_some()
-            && rng.gen::<f32>() < 0.001
-        {
-            towns.push(pid.clone());
-        }
-    }
-
-    for pid in grow {
-        if let Some(p) = state.provinces.get_mut(&pid) {
-            p.state.population = Tier::new((p.state.population.0 + 1).min(5));
-            result.log(format!(
-                "  [GROWTH] {} swells with people (population tier {}).",
-                p.name, p.state.population.0
-            ));
-        }
-    }
-    for (pid, severity) in unrest {
-        if let Some(p) = state.provinces.get_mut(&pid) {
+            let severity = 0.75 - security;
             p.state.grievance = (p.state.grievance + severity * 0.05).min(1.0);
             p.state.loyalty = (p.state.loyalty - severity * 0.025).max(0.0);
+            if security < 0.55 && p.state.population > 50 && rng.gen::<f32>() < 0.005 {
+                // A mortal famine year: 7% of the province perishes or flees.
+                p.state.population = (p.state.population as f32 * 0.93) as u32;
+                p.state.grievance = (p.state.grievance + 0.15).min(1.0);
+                famines.push(format!(
+                    "  [FAMINE] Hunger empties {} ({} souls remain).",
+                    p.name,
+                    format_population(p.state.population)
+                ));
+            }
+        }
+
+        // Towns: a fed province with an undeveloped town and population to
+        // spare may bring it into production.
+        if security >= 1.0
+            && p.state.population >= 200
+            && p.developed_town_count() < workable_towns(p)
+            && p.undeveloped_town_index().is_some()
+            && rng.gen::<f32>() < 0.0015
+        {
+            towns.push(p.id.clone());
         }
     }
-    for pid in famine {
-        if let Some(p) = state.provinces.get_mut(&pid) {
-            p.state.population = Tier::new((p.state.population.0 - 1).max(1));
-            p.state.grievance = (p.state.grievance + 0.15).min(1.0);
-            result.log(format!(
-                "  [FAMINE] Hunger empties {} (population tier {}).",
-                p.name, p.state.population.0
-            ));
-        }
+    for line in famines {
+        result.log(line);
     }
+
     for pid in towns {
-        // The market picks the town's trade: the most valuable suitable good
-        // the province doesn't already produce.
-        let choice = best_town_good(&pid, state);
-        if let Some(good) = choice {
-            found_town_internal(&pid, good, state, result);
+        let choice = choose_development(&pid, state, rng);
+        if let Some(plan) = choice {
+            develop_town_internal(&pid, plan, state, result);
         }
+    }
+}
+
+/// Format thousands as a human number: 850 → "850k", 4200 → "4.2M".
+pub fn format_population(thousands: u32) -> String {
+    if thousands >= 1000 {
+        format!("{:.1}M", thousands as f32 / 1000.0)
+    } else {
+        format!("{}k", thousands)
     }
 }
 
@@ -187,34 +185,94 @@ fn best_town_good(pid: &ProvinceId, state: &GameState) -> Option<TradeGood> {
         })
 }
 
+// ── Development plans ─────────────────────────────────────────────────────────
+
+/// What to make of an undeveloped town — the ETW development choice.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TownPlan {
+    /// A working land town or trading port, with the chosen good.
+    Trade(TradeGood),
+    /// A fishing port (port towns only): produces food into the market.
+    Fishery,
+    /// A naval shipyard (port towns only): naval manpower and, later, fleets.
+    Shipyard,
+}
+
+/// The AI's development choice: a hungry region builds a fishery, a power
+/// without shipyards lays one down, otherwise trade follows the best price.
+fn choose_development(pid: &ProvinceId, state: &GameState, rng: &mut SmallRng) -> Option<TownPlan> {
+    let p = state.provinces.get(pid)?;
+    if p.undeveloped_port_index().is_some() {
+        let security = state
+            .market
+            .regions
+            .get(&p.subregion)
+            .map(|m| m.food_security)
+            .unwrap_or(1.0);
+        if security < 1.0 {
+            return Some(TownPlan::Fishery);
+        }
+        // Does the owner have any shipyard at all?
+        let owner = p.state.controller.as_ref()?;
+        let has_shipyard = state
+            .provinces
+            .values()
+            .any(|q| q.is_controlled_by(owner) && q.shipyard_count() > 0);
+        if !has_shipyard || rng.gen::<f32>() < 0.2 {
+            return Some(TownPlan::Shipyard);
+        }
+    }
+    best_town_good(pid, state).map(TownPlan::Trade)
+}
+
 // ── Founding towns ────────────────────────────────────────────────────────────
 
-fn found_town_internal(
+fn develop_town_internal(
     pid: &ProvinceId,
-    good: TradeGood,
+    plan: TownPlan,
     state: &mut GameState,
     result: &mut TickResult,
 ) {
-    use crate::model::province::ResourceProduction;
-    if let Some(p) = state.provinces.get_mut(pid) {
-        let Some(idx) = p.undeveloped_town_index() else { return };
-        p.towns[idx].production = Some(ResourceProduction { good, output: Tier::new(1) });
-        result.log(format!(
-            "  [TOWN] {} in {} develops, trading in {}.",
-            p.towns[idx].name,
-            p.name,
-            good.display_name()
-        ));
-    }
+    use crate::model::province::{PortKind, ResourceProduction};
+    let Some(p) = state.provinces.get_mut(pid) else { return };
+
+    // Fisheries and shipyards need a port slot; trade takes any slot
+    // (a port developed for trade becomes a trading harbour).
+    let idx = match plan {
+        TownPlan::Fishery | TownPlan::Shipyard => p.undeveloped_port_index(),
+        TownPlan::Trade(_) => p.undeveloped_town_index(),
+    };
+    let Some(idx) = idx else { return };
+
+    let (description, production, port_kind) = match plan {
+        TownPlan::Trade(good) => (
+            format!("trading in {}", good.display_name()),
+            Some(ResourceProduction { good, output: Tier::new(1) }),
+            p.towns[idx].is_port.then_some(PortKind::Trading),
+        ),
+        TownPlan::Fishery => (
+            "as a fishing port".to_string(),
+            Some(ResourceProduction { good: TradeGood::Grain, output: Tier::new(1) }),
+            Some(PortKind::Fishery),
+        ),
+        TownPlan::Shipyard => ("as a naval shipyard".to_string(), None, Some(PortKind::Shipyard)),
+    };
+
+    p.towns[idx].production = production;
+    p.towns[idx].port_kind = port_kind;
+    result.log(format!(
+        "  [TOWN] {} in {} develops {}.",
+        p.towns[idx].name, p.name, description
+    ));
 }
 
-/// Deliberately found a town with a chosen output (player command or AI).
+/// Deliberately develop a town with a chosen plan (player command or AI).
 /// Checks slots, suitability, duplicates, and treasury. Returns an error
 /// message on failure so the CLI can explain itself.
 pub fn found_town(
     fid: &FactionId,
     pid: &ProvinceId,
-    good: TradeGood,
+    plan: TownPlan,
     state: &mut GameState,
     result: &mut TickResult,
 ) -> Result<(), String> {
@@ -228,28 +286,42 @@ pub fn found_town(
     if p.state.governance == GovernanceType::Frontier {
         return Err("Settle the frontier first.".to_string());
     }
-    if p.undeveloped_town_index().is_none() {
-        return Err(format!("Every town in {} is already developed.", p.name));
-    }
-    let slots = p.state.population.0 as usize;
+    let slots = workable_towns(p);
     if p.developed_town_count() >= slots {
         return Err(format!(
-            "{} lacks the population to work another town (tier {} supports {}).",
-            p.name, p.state.population.0, slots
-        ));
-    }
-    if p.produces(good) {
-        return Err(format!("{} already produces {}.", p.name, good.display_name()));
-    }
-    if !good_suits_province(good, p.terrain, p.climate, p.state.development.0) {
-        return Err(format!(
-            "{} cannot support {} (terrain {:?}, climate {:?}, development {}).",
+            "{} lacks the population to work another town ({} supports {}).",
             p.name,
-            good.display_name(),
-            p.terrain,
-            p.climate,
-            p.state.development.0
+            format_population(p.state.population),
+            slots
         ));
+    }
+    match plan {
+        TownPlan::Trade(good) => {
+            if p.undeveloped_town_index().is_none() {
+                return Err(format!("Every town in {} is already developed.", p.name));
+            }
+            if p.produces(good) {
+                return Err(format!("{} already produces {}.", p.name, good.display_name()));
+            }
+            if !good_suits_province(good, p.terrain, p.climate, p.state.development.0) {
+                return Err(format!(
+                    "{} cannot support {} (terrain {:?}, climate {:?}, development {}).",
+                    p.name,
+                    good.display_name(),
+                    p.terrain,
+                    p.climate,
+                    p.state.development.0
+                ));
+            }
+        }
+        TownPlan::Fishery | TownPlan::Shipyard => {
+            if p.undeveloped_port_index().is_none() {
+                return Err(format!(
+                    "{} has no undeveloped port town for that.",
+                    p.name
+                ));
+            }
+        }
     }
     let faction = state
         .factions
@@ -257,13 +329,13 @@ pub fn found_town(
         .ok_or_else(|| "No such faction.".to_string())?;
     if faction.treasury < FOUND_TOWN_COST {
         return Err(format!(
-            "Founding a town costs {:.0}g (treasury {:.0}g).",
+            "Developing a town costs {:.0}g (treasury {:.0}g).",
             FOUND_TOWN_COST, faction.treasury
         ));
     }
     faction.treasury -= FOUND_TOWN_COST;
 
-    found_town_internal(pid, good, state, result);
+    develop_town_internal(pid, plan, state, result);
     Ok(())
 }
 

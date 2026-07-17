@@ -159,7 +159,7 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
         out.push(Box::new(SettleFrontier {
             actor: ctx.actor_id.clone(),
             province_id: province.id.clone(),
-            population: province.state.population.as_f32(),
+            population: province.population_index(),
         }));
     }
 

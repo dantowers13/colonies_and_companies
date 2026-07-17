@@ -103,18 +103,42 @@ pub struct ResourceProduction {
 /// A named settlement in a province — ETW-style: pre-seeded at campaign
 /// start, some already working a trade, the rest waiting for enough
 /// population to develop them. The first town is the provincial capital.
+/// What a developed port town specialises in — the ETW triad.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PortKind {
+    /// Commercial harbour: carries a trade good and gives the proper
+    /// harbour rate on sea routes.
+    Trading,
+    /// Fishing port: produces food (grain-equivalent) into the market,
+    /// feeding the region.
+    Fishery,
+    /// Naval shipyard: no trade good; grows naval manpower and — once the
+    /// fleet layer lands — builds warships.
+    Shipyard,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Town {
     pub name: String,
-    /// The town's working trade; None = undeveloped.
+    /// The town's working trade; None = undeveloped (or a shipyard).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub production: Option<ResourceProduction>,
     /// Port towns anchor the province's sea-trade connection — a developed
     /// port is a proper harbour, an undeveloped one a rough anchorage that
-    /// costs more to ship through. Naval units will be built here once the
-    /// fleet layer lands.
+    /// costs more to ship through. Coastal provinces can have several.
     #[serde(default)]
     pub is_port: bool,
+    /// Specialisation chosen when a port town develops.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub port_kind: Option<PortKind>,
+}
+
+impl Town {
+    /// Developed = working a trade, or operating as a shipyard.
+    pub fn is_developed(&self) -> bool {
+        self.production.is_some() || self.port_kind == Some(PortKind::Shipyard)
+    }
 }
 
 /// The nation or polity this province could become under the right conditions.
@@ -150,8 +174,8 @@ pub struct ProvinceState {
     #[serde(default)]
     pub occupier: Option<FactionId>,
     pub governance: GovernanceType,
-    /// Population scale 1–5.
-    pub population: Tier,
+    /// Population in thousands of people.
+    pub population: u32,
     /// Economic development 1–5.
     pub development: Tier,
     /// 0.0 = total disloyalty, 1.0 = perfectly loyal.
@@ -210,7 +234,7 @@ mod tests {
                 controller: None,
                 occupier: None,
                 governance: GovernanceType::CoreTerritory,
-                population: Tier::new(3),
+                population: 1000,
                 development: Tier::new(3),
                 loyalty,
                 grievance,
@@ -310,21 +334,43 @@ impl Province {
     }
 
     pub fn developed_town_count(&self) -> usize {
-        self.towns.iter().filter(|t| t.production.is_some()).count()
+        self.towns.iter().filter(|t| t.is_developed()).count()
     }
 
     pub fn produces(&self, good: TradeGood) -> bool {
         self.productions().any(|r| r.good == good)
     }
 
-    /// Index of the next undeveloped town, if any.
+    /// Index of the next undeveloped town, if any. Prefers land towns; use
+    /// `undeveloped_port_index` to target a port slot.
     pub fn undeveloped_town_index(&self) -> Option<usize> {
-        self.towns.iter().position(|t| t.production.is_none())
+        self.towns.iter().position(|t| !t.is_developed())
+    }
+
+    /// Index of the next undeveloped port town, if any.
+    pub fn undeveloped_port_index(&self) -> Option<usize> {
+        self.towns.iter().position(|t| t.is_port && !t.is_developed())
     }
 
     /// A developed port town: a proper working harbour.
     pub fn has_active_port(&self) -> bool {
-        self.towns.iter().any(|t| t.is_port && t.production.is_some())
+        self.towns.iter().any(|t| t.is_port && t.is_developed())
+    }
+
+    /// Number of working shipyards (naval construction capacity).
+    pub fn shipyard_count(&self) -> usize {
+        self.towns
+            .iter()
+            .filter(|t| t.port_kind == Some(PortKind::Shipyard))
+            .count()
+    }
+
+    /// Population expressed on the classic 1–10 index scale used by the
+    /// simulation formulas. Population is stored in thousands; the power
+    /// curve keeps small provinces near the old tier values while letting
+    /// the great Asian provinces weigh what they truly weighed.
+    pub fn population_index(&self) -> f32 {
+        (self.state.population as f32 / 100.0).powf(0.45).clamp(0.5, 10.0)
     }
 
     /// Base tax income in gold per season (before modifiers).
@@ -334,7 +380,7 @@ impl Province {
 
     /// Effective production multiplier accounting for population and development.
     pub fn production_multiplier(&self) -> f32 {
-        (self.state.population.as_f32() * self.state.development.as_f32()) / 25.0
+        (self.population_index() * self.state.development.as_f32()) / 25.0
     }
 
     /// Whether independence conditions are approaching.

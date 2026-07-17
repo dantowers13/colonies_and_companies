@@ -698,7 +698,7 @@ mod tests {
                 controller: Some(FactionId(controller.into())),
                 occupier: None,
                 governance: GovernanceType::CoreTerritory,
-                population: Tier::new(3),
+                population: 1000,
                 development: Tier::new(3),
                 loyalty: 0.8,
                 grievance: 0.1,

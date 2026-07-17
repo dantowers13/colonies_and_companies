@@ -276,9 +276,10 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
 
             "develop" => {
                 if parts.len() < 3 {
-                    println!("Usage: develop <province_id> <good>");
-                    println!("Founds a new town producing the chosen good (cost {:.0}g).",
+                    println!("Usage: develop <province_id> <good|fishery|shipyard>");
+                    println!("Develops an undeveloped town (cost {:.0}g). Ports may become",
                         colonies_and_companies::simulation::population::FOUND_TOWN_COST);
+                    println!("trading harbours (pick a good), fisheries, or naval shipyards.");
                 } else {
                     cmd_develop(state, &player_fid, parts[1], parts[2], &mut last_result_log);
                 }
@@ -295,7 +296,7 @@ fn play(state: &mut GameState, faction_arg: Option<String>) -> Result<()> {
                 println!("  war <faction>      — declare war on a faction");
                 println!("  army [province]    — raise an army (default: capital)");
                 println!("  settle <province>  — settle a frontier province");
-                println!("  develop <prov> <good> — found a new town with chosen output");
+                println!("  develop <prov> <good|fishery|shipyard> — develop a town");
                 println!("  peace [war#]       — sue for status-quo peace");
                 println!("  q                  — quit");
             }
@@ -386,30 +387,40 @@ fn print_province(state: &GameState, id: &str) {
             println!("  Terrain:     {:?}  Climate: {:?}", p.terrain, p.climate);
             println!("  Controller:  {}", p.state.controller.as_ref().map(|f| f.0.as_str()).unwrap_or("Frontier"));
             println!("  Governance:  {:?}", p.state.governance);
-            println!("  Population:  {}  Development: {}", p.state.population.0, p.state.development.0);
+            println!(
+                "  Population:  {}  Development: {}",
+                colonies_and_companies::simulation::population::format_population(p.state.population),
+                p.state.development.0
+            );
             println!("  Loyalty:     {:.0}%  Grievance: {:.0}%  Enlightenment: {:.0}%",
                 p.state.loyalty * 100.0, p.state.grievance * 100.0, p.state.enlightenment * 100.0);
             println!("  Garrison:    {}  Fortification: {}", p.state.garrison, p.state.fortification_level);
             println!("  Indep. Risk: {:.0}%", p.independence_risk() * 100.0);
             println!("  Towns:");
             for (i, t) in p.towns.iter().enumerate() {
-                let mut role = String::new();
+                use colonies_and_companies::model::province::PortKind;
+                let mut tags: Vec<&str> = Vec::new();
                 if i == 0 {
-                    role.push_str(" (capital");
+                    tags.push("capital");
                 }
-                if t.is_port {
-                    role.push_str(if i == 0 { ", port" } else { " (port" });
+                match (t.is_port, t.port_kind) {
+                    (_, Some(PortKind::Trading)) => tags.push("trading port"),
+                    (_, Some(PortKind::Fishery)) => tags.push("fishery"),
+                    (_, Some(PortKind::Shipyard)) => tags.push("shipyard"),
+                    (true, None) => tags.push("port"),
+                    (false, None) => {}
                 }
-                if !role.is_empty() {
-                    role.push(')');
-                }
+                let role = if tags.is_empty() { String::new() } else { format!("({})", tags.join(", ")) };
                 match &t.production {
                     Some(r) => println!(
-                        "    {:22}{:16} {:28} output {} (price {:.1}g)",
+                        "    {:22}{:24} {:28} output {} (price {:.1}g)",
                         t.name, role, r.good.display_name(), r.output.0,
                         state.market.price_of(r.good)
                     ),
-                    None => println!("    {:22}{:16} — undeveloped", t.name, role),
+                    None if t.port_kind == Some(PortKind::Shipyard) => {
+                        println!("    {:22}{:24} — naval construction", t.name, role)
+                    }
+                    None => println!("    {:22}{:24} — undeveloped", t.name, role),
                 }
             }
             if !p.emerging_nations.is_empty() {
@@ -649,7 +660,7 @@ fn cmd_settle(state: &mut GameState, fid: &FactionId, province_str: &str, log: &
         println!("{} is already governed — only frontier provinces can be settled.", p.name);
         return;
     }
-    let cost = colonial::SETTLE_BASE_COST + p.state.population.as_f32() * 50.0;
+    let cost = colonial::SETTLE_BASE_COST + p.population_index() * 50.0;
 
     let mut result = TickResult::default();
     if colonial::settle_frontier(fid, &pid, state, &mut result) {
@@ -717,19 +728,26 @@ fn cmd_develop(
     state: &mut GameState,
     fid: &FactionId,
     province_str: &str,
-    good_str: &str,
+    plan_str: &str,
     log: &mut Vec<String>,
 ) {
-    use colonies_and_companies::simulation::population;
+    use colonies_and_companies::simulation::population::{self, TownPlan};
     use colonies_and_companies::simulation::turn::TickResult;
 
-    let Some(good) = parse_good(good_str) else {
-        println!("Unknown good '{}'.", good_str);
-        return;
+    let plan = match plan_str.to_lowercase().as_str() {
+        "fishery" | "fishing" => TownPlan::Fishery,
+        "shipyard" | "navy" | "naval" => TownPlan::Shipyard,
+        other => match parse_good(other) {
+            Some(good) => TownPlan::Trade(good),
+            None => {
+                println!("Unknown development '{}': use a trade good, 'fishery', or 'shipyard'.", other);
+                return;
+            }
+        },
     };
     let pid = ProvinceId(province_str.to_string());
     let mut result = TickResult::default();
-    match population::found_town(fid, &pid, good, state, &mut result) {
+    match population::found_town(fid, &pid, plan, state, &mut result) {
         Ok(()) => log.extend(result.log),
         Err(msg) => println!("{}", msg),
     }

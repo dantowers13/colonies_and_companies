@@ -3,7 +3,7 @@
 Generated from `data/factions.toml` by `scripts/generate_docs.py` — do not edit by hand.
 
 **124 factions.** Provinces = starting count in 1680.
-Haven micro-states (single province, population tier 1) sit outside
+Haven micro-states (single province, under 150k people) sit outside
 great-power war and diplomacy and earn a neutral-flag trade premium.
 
 | ID | Name | Adjective | Government | Capital | Provinces (1680) |

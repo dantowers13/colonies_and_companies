@@ -23,7 +23,7 @@ pub fn settle_frontier(
     if province.state.controller.is_some() {
         return false;
     }
-    let cost = SETTLE_BASE_COST + province.state.population.as_f32() * 50.0;
+    let cost = SETTLE_BASE_COST + province.population_index() * 50.0;
     let subregion = province.subregion.clone();
 
     let same_region_homeland = state

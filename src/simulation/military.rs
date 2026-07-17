@@ -38,13 +38,34 @@ fn regenerate_manpower(state: &mut GameState) {
             if p.state.occupier.is_some() {
                 continue; // occupied provinces yield no recruits
             }
-            *caps.entry(owner.clone()).or_insert(0) += p.state.population.as_f32() as u32 * 300;
+            *caps.entry(owner.clone()).or_insert(0) += (p.population_index() * 300.0) as u32;
         }
     }
+    // Naval manpower: shipyards train and hold crews; ordinary working
+    // ports contribute a little.
+    let mut naval_caps: BTreeMap<FactionId, u32> = BTreeMap::new();
+    for p in state.provinces.values() {
+        if let Some(owner) = &p.state.controller {
+            if p.state.occupier.is_some() {
+                continue;
+            }
+            let cap = p.shipyard_count() as u32 * 800
+                + if p.has_active_port() { 200 } else { 0 };
+            if cap > 0 {
+                *naval_caps.entry(owner.clone()).or_insert(0) += cap;
+            }
+        }
+    }
+
     for (fid, faction) in state.factions.iter_mut() {
         let cap = caps.get(fid).copied().unwrap_or(0);
         if faction.manpower < cap {
             faction.manpower = (faction.manpower + (cap / 50).max(10)).min(cap);
+        }
+        let naval_cap = naval_caps.get(fid).copied().unwrap_or(0);
+        if faction.naval_manpower < naval_cap {
+            faction.naval_manpower =
+                (faction.naval_manpower + (naval_cap / 50).max(5)).min(naval_cap);
         }
     }
 }
@@ -675,7 +696,7 @@ mod tests {
                 controller: controller.map(|c| FactionId(c.into())),
                 occupier: None,
                 governance: GovernanceType::CoreTerritory,
-                population: Tier::new(3),
+                population: 1000,
                 development: Tier::new(3),
                 loyalty: 0.8,
                 grievance: 0.1,

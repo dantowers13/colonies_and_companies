@@ -207,6 +207,7 @@ mod tests {
                     output: Tier::new(1),
                 }),
                 is_port: true,
+                port_kind: Some(crate::model::province::PortKind::Trading),
             }]
         } else {
             vec![]
@@ -226,7 +227,7 @@ mod tests {
                 controller: None,
                 occupier: None,
                 governance: GovernanceType::CoreTerritory,
-                population: Tier::new(3),
+                population: 1000,
                 development: Tier::new(3),
                 loyalty: 0.8,
                 grievance: 0.0,

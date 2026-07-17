@@ -9,7 +9,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 5
+population = 13700
 development = 5
 loyalty = 0.78
 grievance = 0.08
@@ -39,6 +39,21 @@ name = "Orléans"
 
 [[provinces.towns]]
 name = "Chartres"
+
+[[provinces.towns]]
+name = "Fontainebleau"
+
+[[provinces.towns]]
+name = "Meaux"
+
+[[provinces.towns]]
+name = "Melun"
+
+[[provinces.towns]]
+name = "Pontoise"
+
+[[provinces.towns]]
+name = "Étampes"
 [[provinces.emerging_nations]]
 name = "French Republic"
 transformation_type = "republican_revolution"
@@ -60,7 +75,7 @@ has_port = true
 sea_zone_access = ["english_channel"]
 controller = "france"
 governance = "core_territory"
-population = 4
+population = 3400
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -88,9 +103,17 @@ output = 2
 
 [[provinces.towns]]
 name = "Cherbourg"
+port = true
 
 [[provinces.towns]]
 name = "Dieppe"
+port = true
+
+[[provinces.towns]]
+name = "Bayeux"
+
+[[provinces.towns]]
+name = "Honfleur"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -112,7 +135,7 @@ has_port = true
 sea_zone_access = ["english_channel", "bay_of_biscay"]
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 860
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -134,9 +157,15 @@ port = true
 
 [[provinces.towns]]
 name = "Brest"
+port = true
+kind = "shipyard"
 
 [[provinces.towns]]
 name = "Saint-Malo"
+port = true
+
+[[provinces.towns]]
+name = "Brittany Fisheries"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -158,7 +187,7 @@ has_port = false
 sea_zone_access = ["english_channel", "north_sea"]
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 830
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -183,6 +212,9 @@ name = "Abbeville"
 
 [[provinces.towns]]
 name = "Saint-Quentin"
+
+[[provinces.towns]]
+name = "Picardy Fisheries"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -199,7 +231,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 960
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -223,6 +255,9 @@ name = "Châlons"
 
 [[provinces.towns]]
 name = "Épernay"
+
+[[provinces.towns]]
+name = "Champagne Farmland"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -239,7 +274,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 820
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -266,6 +301,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Mâcon"
+
+[[provinces.towns]]
+name = "Burgundy Hill Country"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -282,7 +320,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "france"
 governance = "core_territory"
-population = 4
+population = 3600
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -313,6 +351,12 @@ name = "Narbonne"
 
 [[provinces.towns]]
 name = "Béziers"
+
+[[provinces.towns]]
+name = "Carcassonne"
+
+[[provinces.towns]]
+name = "Albi"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -334,7 +378,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -356,9 +400,14 @@ port = true
 
 [[provinces.towns]]
 name = "Toulon"
+port = true
+kind = "shipyard"
 
 [[provinces.towns]]
 name = "Arles"
+
+[[provinces.towns]]
+name = "Provence Fisheries"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -375,7 +424,7 @@ has_port = true
 sea_zone_access = ["bay_of_biscay"]
 controller = "france"
 governance = "core_territory"
-population = 4
+population = 3700
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -406,6 +455,12 @@ name = "Agen"
 
 [[provinces.towns]]
 name = "Libourne"
+
+[[provinces.towns]]
+name = "Bergerac"
+
+[[provinces.towns]]
+name = "Dax"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -427,7 +482,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 2
+population = 300
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -467,7 +522,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -494,6 +549,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Haguenau"
+
+[[provinces.towns]]
+name = "Alsace Hill Country"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -515,7 +573,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 2
+population = 300
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -558,7 +616,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 810
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -582,6 +640,9 @@ name = "Saint-Omer"
 
 [[provinces.towns]]
 name = "Lens"
+
+[[provinces.towns]]
+name = "Artois Farmland"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -603,7 +664,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 860
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -627,6 +688,9 @@ name = "Douai"
 
 [[provinces.towns]]
 name = "Valenciennes"
+
+[[provinces.towns]]
+name = "French Flanders Farmland"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -648,7 +712,7 @@ has_port = false
 sea_zone_access = ["western_mediterranean"]
 controller = "france"
 governance = "core_territory"
-population = 2
+population = 300
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -693,7 +757,7 @@ has_port = false
 sea_zone_access = []
 controller = "france"
 governance = "core_territory"
-population = 2
+population = 320
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -730,7 +794,7 @@ has_port = true
 sea_zone_access = ["bay_of_biscay"]
 controller = "france"
 governance = "core_territory"
-population = 3
+population = 960
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -752,6 +816,9 @@ name = "Niort"
 
 [[provinces.towns]]
 name = "Fontenay"
+
+[[provinces.towns]]
+name = "Poitou Fisheries"
 [[provinces.emerging_nations]]
 name = "French Republic (joins)"
 transformation_type = "republican_revolution"
@@ -773,7 +840,7 @@ has_port = false
 sea_zone_access = []
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -794,6 +861,9 @@ name = "Salamanca"
 
 [[provinces.towns]]
 name = "Segovia"
+
+[[provinces.towns]]
+name = "Old Castile Hill Country"
 [[provinces.emerging_nations]]
 name = "Spanish Republic"
 transformation_type = "republican_revolution"
@@ -815,7 +885,7 @@ has_port = false
 sea_zone_access = []
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 1200
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -842,6 +912,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Ciudad Real"
+
+[[provinces.towns]]
+name = "New Castile Hill Country"
 [[provinces.emerging_nations]]
 name = "Spanish Republic"
 transformation_type = "republican_revolution"
@@ -858,7 +931,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "north_atlantic"]
 controller = "spain"
 governance = "core_territory"
-population = 4
+population = 4400
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -871,6 +944,7 @@ dominant_faith = "catholic"
 name = "Seville"
 good = "porcelain_and_luxury_goods"
 output = 3
+port = true
 
 [[provinces.towns]]
 name = "Cádiz"
@@ -886,6 +960,13 @@ name = "Córdoba"
 
 [[provinces.towns]]
 name = "Málaga"
+port = true
+
+[[provinces.towns]]
+name = "Jerez"
+
+[[provinces.towns]]
+name = "Almería"
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
@@ -907,7 +988,7 @@ has_port = false
 sea_zone_access = []
 controller = "spain"
 governance = "core_territory"
-population = 2
+population = 330
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -944,7 +1025,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 870
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -969,6 +1050,9 @@ name = "Girona"
 
 [[provinces.towns]]
 name = "Lleida"
+
+[[provinces.towns]]
+name = "Catalonia Fisheries"
 [[provinces.emerging_nations]]
 name = "Catalan Republic"
 transformation_type = "national_liberation"
@@ -990,7 +1074,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1018,6 +1102,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Orihuela"
+
+[[provinces.towns]]
+name = "Valencia Fisheries"
 [[provinces.emerging_nations]]
 name = "Kingdom of Valencia (restored)"
 transformation_type = "national_liberation"
@@ -1034,7 +1121,7 @@ has_port = true
 sea_zone_access = ["north_atlantic", "bay_of_biscay"]
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 1200
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1059,6 +1146,9 @@ name = "Vigo"
 
 [[provinces.towns]]
 name = "Ourense"
+
+[[provinces.towns]]
+name = "Galicia Fisheries"
 [[provinces.emerging_nations]]
 name = "Spanish Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1080,7 +1170,7 @@ has_port = false
 sea_zone_access = []
 controller = "spain"
 governance = "core_territory"
-population = 1
+population = 110
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1120,7 +1210,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "spain"
 governance = "core_territory"
-population = 1
+population = 120
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1161,7 +1251,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "spain"
 governance = "core_territory"
-population = 2
+population = 330
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1174,15 +1264,16 @@ dominant_faith = "catholic"
 name = "Murcia"
 good = "porcelain_and_luxury_goods"
 output = 3
-port = true
 
 [[provinces.towns]]
 name = "Cartagena"
-good = "silk"
-output = 2
+port = true
+kind = "shipyard"
 
 [[provinces.towns]]
 name = "Lorca"
+good = "silk"
+output = 2
 
 [[provinces.towns]]
 name = "Murcia Fisheries"
@@ -1202,7 +1293,7 @@ has_port = true
 sea_zone_access = ["north_sea", "english_channel"]
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 830
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -1227,6 +1318,9 @@ name = "Ghent"
 
 [[provinces.towns]]
 name = "Bruges"
+
+[[provinces.towns]]
+name = "Spanish Netherlands Fisheries"
 [[provinces.emerging_nations]]
 name = "Austrian Netherlands"
 transformation_type = "succession_crisis"
@@ -1248,7 +1342,7 @@ has_port = false
 sea_zone_access = []
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 5
 loyalty = 0.78
 grievance = 0.08
@@ -1275,6 +1369,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Cremona"
+
+[[provinces.towns]]
+name = "Duchy of Milan Farmland"
 [[provinces.emerging_nations]]
 name = "Austrian Milan"
 transformation_type = "succession_crisis"
@@ -1296,7 +1393,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "adriatic_sea"]
 controller = "spain"
 governance = "core_territory"
-population = 4
+population = 4600
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1316,6 +1413,7 @@ port = true
 name = "Bari"
 good = "grain"
 output = 2
+port = true
 
 [[provinces.towns]]
 name = "Salerno"
@@ -1327,6 +1425,16 @@ name = "Foggia"
 
 [[provinces.towns]]
 name = "Taranto"
+port = true
+
+[[provinces.towns]]
+name = "Lecce"
+
+[[provinces.towns]]
+name = "Reggio Calabria"
+
+[[provinces.towns]]
+name = "Kingdom of Naples Fisheries"
 [[provinces.emerging_nations]]
 name = "Austrian Naples"
 transformation_type = "succession_crisis"
@@ -1348,7 +1456,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "eastern_mediterranean"]
 controller = "spain"
 governance = "core_territory"
-population = 3
+population = 1000
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1370,6 +1478,9 @@ name = "Catania"
 
 [[provinces.towns]]
 name = "Syracuse"
+
+[[provinces.towns]]
+name = "Kingdom of Sicily Fisheries"
 [[provinces.emerging_nations]]
 name = "Austrian Sicily"
 transformation_type = "succession_crisis"
@@ -1391,7 +1502,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "spain"
 governance = "core_territory"
-population = 1
+population = 100
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -1429,7 +1540,7 @@ has_port = true
 sea_zone_access = ["north_atlantic"]
 controller = "portugal"
 governance = "core_territory"
-population = 3
+population = 1200
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1448,12 +1559,16 @@ port = true
 name = "Porto"
 good = "porcelain_and_luxury_goods"
 output = 2
+port = true
 
 [[provinces.towns]]
 name = "Coimbra"
 
 [[provinces.towns]]
 name = "Braga"
+
+[[provinces.towns]]
+name = "Portugal Fisheries"
 [[provinces.emerging_nations]]
 name = "Portuguese Republic"
 transformation_type = "republican_revolution"
@@ -1470,7 +1585,7 @@ has_port = true
 sea_zone_access = ["north_atlantic"]
 controller = "portugal"
 governance = "core_territory"
-population = 1
+population = 100
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1508,7 +1623,7 @@ has_port = true
 sea_zone_access = ["english_channel", "north_sea"]
 controller = "england"
 governance = "core_territory"
-population = 5
+population = 10700
 development = 5
 loyalty = 0.78
 grievance = 0.08
@@ -1530,12 +1645,30 @@ output = 2
 
 [[provinces.towns]]
 name = "Portsmouth"
+port = true
+kind = "shipyard"
 
 [[provinces.towns]]
 name = "Oxford"
 
 [[provinces.towns]]
 name = "Dover"
+port = true
+
+[[provinces.towns]]
+name = "Southampton"
+
+[[provinces.towns]]
+name = "Windsor"
+
+[[provinces.towns]]
+name = "Rochester"
+
+[[provinces.towns]]
+name = "Reading"
+
+[[provinces.towns]]
+name = "Guildford"
 [[provinces.emerging_nations]]
 name = "English Republic (restored)"
 transformation_type = "republican_revolution"
@@ -1557,7 +1690,7 @@ has_port = true
 sea_zone_access = ["english_channel", "irish_sea", "north_atlantic"]
 controller = "england"
 governance = "core_territory"
-population = 3
+population = 800
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1582,9 +1715,13 @@ output = 2
 name = "Plymouth"
 good = "iron_and_armaments"
 output = 2
+port = true
 
 [[provinces.towns]]
 name = "Bath"
+
+[[provinces.towns]]
+name = "Southwest England Fisheries"
 [[provinces.emerging_nations]]
 name = "English Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1606,7 +1743,7 @@ has_port = true
 sea_zone_access = ["north_sea", "irish_sea"]
 controller = "england"
 governance = "core_territory"
-population = 3
+population = 930
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1628,9 +1765,14 @@ port = true
 
 [[provinces.towns]]
 name = "Liverpool"
+port = true
 
 [[provinces.towns]]
 name = "Manchester"
+
+[[provinces.towns]]
+name = "Hull"
+port = true
 [[provinces.emerging_nations]]
 name = "English Republic (joins)"
 transformation_type = "republican_revolution"
@@ -1652,7 +1794,7 @@ has_port = true
 sea_zone_access = ["irish_sea"]
 controller = "england"
 governance = "core_territory"
-population = 2
+population = 300
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -1698,7 +1840,7 @@ has_port = true
 sea_zone_access = ["north_sea", "irish_sea"]
 controller = "scotland"
 governance = "core_territory"
-population = 2
+population = 270
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1747,7 +1889,7 @@ has_port = false
 sea_zone_access = ["north_atlantic", "north_sea"]
 controller = "scotland"
 governance = "core_territory"
-population = 1
+population = 100
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -1792,7 +1934,7 @@ has_port = true
 sea_zone_access = ["irish_sea"]
 controller = "england"
 governance = "crown_colony"
-population = 2
+population = 250
 development = 3
 loyalty = 0.62
 grievance = 0.22
@@ -1838,7 +1980,7 @@ has_port = true
 sea_zone_access = ["north_atlantic", "irish_sea"]
 controller = "england"
 governance = "crown_colony"
-population = 2
+population = 350
 development = 1
 loyalty = 0.62
 grievance = 0.28
@@ -1881,7 +2023,7 @@ has_port = true
 sea_zone_access = ["north_sea"]
 controller = "netherlands"
 governance = "core_territory"
-population = 4
+population = 4200
 development = 5
 loyalty = 0.78
 grievance = 0.08
@@ -1900,6 +2042,7 @@ port = true
 name = "Rotterdam"
 good = "textiles"
 output = 2
+port = true
 
 [[provinces.towns]]
 name = "The Hague"
@@ -1909,6 +2052,12 @@ name = "Leiden"
 
 [[provinces.towns]]
 name = "Haarlem"
+
+[[provinces.towns]]
+name = "Delft"
+
+[[provinces.towns]]
+name = "Dordrecht"
 [[provinces.emerging_nations]]
 name = "Batavian Republic"
 transformation_type = "republican_revolution"
@@ -1930,7 +2079,7 @@ has_port = false
 sea_zone_access = []
 controller = "netherlands"
 governance = "core_territory"
-population = 2
+population = 270
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -1970,7 +2119,7 @@ has_port = false
 sea_zone_access = []
 controller = "prussia"
 governance = "core_territory"
-population = 2
+population = 340
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2010,7 +2159,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "prussia"
 governance = "core_territory"
-population = 2
+population = 330
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2054,7 +2203,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "sweden"
 governance = "core_territory"
-population = 1
+population = 120
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2100,7 +2249,7 @@ has_port = false
 sea_zone_access = []
 controller = "saxony"
 governance = "core_territory"
-population = 3
+population = 920
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -2127,6 +2276,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Freiberg"
+
+[[provinces.towns]]
+name = "Saxony Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Saxony"
 transformation_type = "national_liberation"
@@ -2148,7 +2300,7 @@ has_port = false
 sea_zone_access = []
 controller = "bavaria"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2172,6 +2324,9 @@ name = "Landshut"
 
 [[provinces.towns]]
 name = "Ingolstadt"
+
+[[provinces.towns]]
+name = "Bavaria Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Bavaria"
 transformation_type = "national_liberation"
@@ -2188,7 +2343,7 @@ has_port = false
 sea_zone_access = []
 controller = "hanover"
 governance = "core_territory"
-population = 2
+population = 340
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2233,7 +2388,7 @@ has_port = false
 sea_zone_access = []
 controller = "palatinate"
 governance = "core_territory"
-population = 2
+population = 350
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2278,7 +2433,7 @@ has_port = false
 sea_zone_access = []
 controller = "wurttemberg"
 governance = "core_territory"
-population = 2
+population = 320
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2321,7 +2476,7 @@ has_port = false
 sea_zone_access = []
 controller = "hesse_kassel"
 governance = "core_territory"
-population = 2
+population = 280
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2366,7 +2521,7 @@ has_port = false
 sea_zone_access = []
 controller = "cologne"
 governance = "core_territory"
-population = 3
+population = 830
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2390,6 +2545,9 @@ name = "Koblenz"
 
 [[provinces.towns]]
 name = "Bonn"
+
+[[provinces.towns]]
+name = "Rhineland Hill Country"
 [[provinces.emerging_nations]]
 name = "Rhenish Republic"
 transformation_type = "republican_revolution"
@@ -2411,7 +2569,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "mecklenburg"
 governance = "core_territory"
-population = 1
+population = 110
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2452,7 +2610,7 @@ has_port = false
 sea_zone_access = []
 controller = "wurzburg"
 governance = "core_territory"
-population = 2
+population = 240
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2497,7 +2655,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 3
+population = 990
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -2524,6 +2682,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Krems"
+
+[[provinces.towns]]
+name = "Austria Hill Country"
 [[provinces.emerging_nations]]
 name = "Austrian Republic (very late)"
 transformation_type = "republican_revolution"
@@ -2545,7 +2706,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 3
+population = 920
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -2572,6 +2733,9 @@ output = 2
 
 [[provinces.towns]]
 name = "Kutná Hora"
+
+[[provinces.towns]]
+name = "Bohemia Hill Country"
 [[provinces.emerging_nations]]
 name = "Kingdom of Bohemia (restored independence)"
 transformation_type = "national_liberation"
@@ -2593,7 +2757,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 2
+population = 260
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2636,7 +2800,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 2
+population = 360
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2681,7 +2845,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 1
+population = 110
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2729,7 +2893,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 2
+population = 240
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2768,7 +2932,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 1
+population = 100
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2812,7 +2976,7 @@ has_port = false
 sea_zone_access = []
 controller = "habsburg"
 governance = "core_territory"
-population = 2
+population = 250
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2854,7 +3018,7 @@ has_port = false
 sea_zone_access = ["adriatic_sea"]
 controller = "habsburg"
 governance = "core_territory"
-population = 1
+population = 110
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2898,7 +3062,7 @@ has_port = true
 sea_zone_access = ["black_sea", "eastern_mediterranean"]
 controller = "ottoman"
 governance = "core_territory"
-population = 5
+population = 12000
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -2920,12 +3084,30 @@ output = 2
 
 [[provinces.towns]]
 name = "Gallipoli"
+port = true
+kind = "shipyard"
 
 [[provinces.towns]]
 name = "Plovdiv"
 
 [[provinces.towns]]
 name = "Burgas"
+
+[[provinces.towns]]
+name = "Sofia"
+
+[[provinces.towns]]
+name = "Silistra"
+
+[[provinces.towns]]
+name = "Varna"
+port = true
+
+[[provinces.towns]]
+name = "Üsküdar"
+
+[[provinces.towns]]
+name = "Tekirdağ"
 [[provinces.emerging_nations]]
 name = "Ottoman core (stable)"
 transformation_type = "national_liberation"
@@ -2947,7 +3129,7 @@ has_port = true
 sea_zone_access = ["eastern_mediterranean", "adriatic_sea"]
 controller = "ottoman"
 governance = "core_territory"
-population = 2
+population = 280
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -2993,7 +3175,7 @@ has_port = false
 sea_zone_access = []
 controller = "ottoman"
 governance = "core_territory"
-population = 2
+population = 250
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3030,7 +3212,7 @@ has_port = false
 sea_zone_access = []
 controller = "ottoman"
 governance = "core_territory"
-population = 1
+population = 80
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3075,7 +3257,7 @@ has_port = false
 sea_zone_access = []
 controller = "ottoman"
 governance = "core_territory"
-population = 2
+population = 280
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3117,7 +3299,7 @@ has_port = false
 sea_zone_access = []
 controller = "wallachia"
 governance = "vassal_tributary"
-population = 2
+population = 260
 development = 2
 loyalty = 0.6
 grievance = 0.23
@@ -3162,7 +3344,7 @@ has_port = false
 sea_zone_access = []
 controller = "moldavia"
 governance = "vassal_tributary"
-population = 2
+population = 360
 development = 2
 loyalty = 0.6
 grievance = 0.23
@@ -3204,7 +3386,7 @@ has_port = false
 sea_zone_access = []
 controller = "transylvania"
 governance = "vassal_tributary"
-population = 2
+population = 240
 development = 2
 loyalty = 0.6
 grievance = 0.23
@@ -3249,7 +3431,7 @@ has_port = true
 sea_zone_access = ["adriatic_sea"]
 controller = "ottoman"
 governance = "core_territory"
-population = 1
+population = 110
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -3295,7 +3477,7 @@ has_port = true
 sea_zone_access = ["eastern_mediterranean"]
 controller = "ottoman"
 governance = "core_territory"
-population = 2
+population = 350
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3341,7 +3523,7 @@ has_port = true
 sea_zone_access = ["eastern_mediterranean"]
 controller = "ottoman"
 governance = "core_territory"
-population = 1
+population = 110
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3384,7 +3566,7 @@ has_port = true
 sea_zone_access = ["eastern_mediterranean", "adriatic_sea"]
 controller = "ottoman"
 governance = "core_territory"
-population = 2
+population = 330
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3433,7 +3615,7 @@ has_port = false
 sea_zone_access = []
 controller = "poland"
 governance = "core_territory"
-population = 2
+population = 250
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -3478,7 +3660,7 @@ has_port = false
 sea_zone_access = []
 controller = "poland"
 governance = "core_territory"
-population = 3
+population = 980
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -3502,6 +3684,9 @@ name = "Sandomierz"
 
 [[provinces.towns]]
 name = "Częstochowa"
+
+[[provinces.towns]]
+name = "Lesser Poland Hill Country"
 [[provinces.emerging_nations]]
 name = "Austrian partition"
 transformation_type = "conquest"
@@ -3523,7 +3708,7 @@ has_port = false
 sea_zone_access = []
 controller = "poland"
 governance = "core_territory"
-population = 3
+population = 1100
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -3547,6 +3732,9 @@ name = "Łomża"
 
 [[provinces.towns]]
 name = "Radom"
+
+[[provinces.towns]]
+name = "Masovia Farmland"
 [[provinces.emerging_nations]]
 name = "Prussian/Russian partition"
 transformation_type = "conquest"
@@ -3568,7 +3756,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "poland"
 governance = "core_territory"
-population = 2
+population = 280
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -3617,7 +3805,7 @@ has_port = false
 sea_zone_access = []
 controller = "poland"
 governance = "core_territory"
-population = 2
+population = 330
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3665,7 +3853,7 @@ has_port = false
 sea_zone_access = []
 controller = "poland"
 governance = "core_territory"
-population = 2
+population = 290
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3707,7 +3895,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "courland"
 governance = "vassal_tributary"
-population = 1
+population = 120
 development = 2
 loyalty = 0.6
 grievance = 0.23
@@ -3756,7 +3944,7 @@ has_port = false
 sea_zone_access = []
 controller = "russia"
 governance = "core_territory"
-population = 4
+population = 4700
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -3786,6 +3974,15 @@ name = "Vladimir"
 
 [[provinces.towns]]
 name = "Tver"
+
+[[provinces.towns]]
+name = "Ryazan"
+
+[[provinces.towns]]
+name = "Kaluga"
+
+[[provinces.towns]]
+name = "Muscovy Forests"
 [[provinces.emerging_nations]]
 name = "Russian Republic (very late)"
 transformation_type = "republican_revolution"
@@ -3807,7 +4004,7 @@ has_port = false
 sea_zone_access = []
 controller = "russia"
 governance = "core_territory"
-population = 2
+population = 260
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -3847,7 +4044,7 @@ has_port = true
 sea_zone_access = ["arctic_ocean"]
 controller = "russia"
 governance = "core_territory"
-population = 1
+population = 110
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -3888,7 +4085,7 @@ has_port = false
 sea_zone_access = []
 controller = "russia"
 governance = "core_territory"
-population = 1
+population = 100
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -3930,7 +4127,7 @@ has_port = false
 sea_zone_access = []
 controller = "russia"
 governance = "core_territory"
-population = 1
+population = 90
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -3972,7 +4169,7 @@ has_port = false
 sea_zone_access = []
 controller = "russia"
 governance = "core_territory"
-population = 2
+population = 330
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -4017,7 +4214,7 @@ has_port = true
 sea_zone_access = ["north_sea", "baltic_sea"]
 controller = "denmark"
 governance = "core_territory"
-population = 3
+population = 1000
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -4039,6 +4236,10 @@ name = "Aarhus"
 
 [[provinces.towns]]
 name = "Aalborg"
+port = true
+
+[[provinces.towns]]
+name = "Denmark Fisheries"
 [[provinces.emerging_nations]]
 name = "Danish Republic"
 transformation_type = "republican_revolution"
@@ -4060,7 +4261,7 @@ has_port = true
 sea_zone_access = ["north_sea", "north_atlantic", "arctic_ocean"]
 controller = "denmark"
 governance = "core_territory"
-population = 1
+population = 90
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -4104,7 +4305,7 @@ has_port = true
 sea_zone_access = ["north_atlantic", "arctic_ocean"]
 controller = "denmark"
 governance = "core_territory"
-population = 1
+population = 100
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -4147,7 +4348,7 @@ has_port = true
 sea_zone_access = ["north_atlantic"]
 controller = "denmark"
 governance = "core_territory"
-population = 1
+population = 120
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -4190,7 +4391,7 @@ has_port = true
 sea_zone_access = ["baltic_sea", "north_sea"]
 controller = "sweden"
 governance = "core_territory"
-population = 2
+population = 300
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -4209,12 +4410,15 @@ port = true
 name = "Gothenburg"
 good = "iron_and_armaments"
 output = 3
+port = true
+
+[[provinces.towns]]
+name = "Karlskrona"
+port = true
+kind = "shipyard"
 
 [[provinces.towns]]
 name = "Uppsala"
-
-[[provinces.towns]]
-name = "Norrköping"
 [[provinces.emerging_nations]]
 name = "Swedish Republic"
 transformation_type = "republican_revolution"
@@ -4236,7 +4440,7 @@ has_port = true
 sea_zone_access = ["baltic_sea", "north_sea"]
 controller = "sweden"
 governance = "core_territory"
-population = 2
+population = 320
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4279,7 +4483,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "sweden"
 governance = "core_territory"
-population = 1
+population = 110
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -4328,7 +4532,7 @@ has_port = true
 sea_zone_access = ["baltic_sea"]
 controller = "sweden"
 governance = "core_territory"
-population = 2
+population = 340
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4374,7 +4578,7 @@ has_port = true
 sea_zone_access = ["adriatic_sea"]
 controller = "venice"
 governance = "core_territory"
-population = 3
+population = 830
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -4396,6 +4600,9 @@ name = "Padua"
 
 [[provinces.towns]]
 name = "Brescia"
+
+[[provinces.towns]]
+name = "Republic of Venice Fisheries"
 [[provinces.emerging_nations]]
 name = "Venetian Republic persists"
 transformation_type = "conquest"
@@ -4417,7 +4624,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "adriatic_sea"]
 controller = "papal_states"
 governance = "core_territory"
-population = 3
+population = 960
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4439,6 +4646,9 @@ port = true
 
 [[provinces.towns]]
 name = "Ferrara"
+
+[[provinces.towns]]
+name = "Papal States Fisheries"
 [[provinces.emerging_nations]]
 name = "Papal States persist"
 transformation_type = "republican_revolution"
@@ -4460,7 +4670,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "tuscany"
 governance = "core_territory"
-population = 2
+population = 350
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -4506,7 +4716,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "genoa"
 governance = "core_territory"
-population = 2
+population = 360
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4546,7 +4756,7 @@ has_port = false
 sea_zone_access = []
 controller = "savoy"
 governance = "core_territory"
-population = 2
+population = 280
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4595,7 +4805,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "genoa"
 governance = "core_territory"
-population = 1
+population = 80
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -4638,7 +4848,7 @@ has_port = false
 sea_zone_access = []
 controller = "modena_parma"
 governance = "core_territory"
-population = 2
+population = 320
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4683,7 +4893,7 @@ has_port = false
 sea_zone_access = []
 controller = "switzerland"
 governance = "core_territory"
-population = 2
+population = 260
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4725,7 +4935,7 @@ has_port = false
 sea_zone_access = []
 controller = "andorra"
 governance = "core_territory"
-population = 1
+population = 120
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -4764,7 +4974,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean"]
 controller = "monaco"
 governance = "core_territory"
-population = 1
+population = 90
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -4806,7 +5016,7 @@ has_port = false
 sea_zone_access = []
 controller = "san_marino"
 governance = "core_territory"
-population = 1
+population = 90
 development = 1
 loyalty = 0.78
 grievance = 0.14
@@ -4845,7 +5055,7 @@ has_port = true
 sea_zone_access = ["western_mediterranean", "eastern_mediterranean"]
 controller = "knights_of_st_john"
 governance = "core_territory"
-population = 1
+population = 90
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4888,7 +5098,7 @@ has_port = true
 sea_zone_access = ["adriatic_sea"]
 controller = "ragusa"
 governance = "core_territory"
-population = 1
+population = 110
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -4931,7 +5141,7 @@ has_port = false
 sea_zone_access = []
 controller = "spain"
 governance = "core_territory"
-population = 1
+population = 110
 development = 2
 loyalty = 0.78
 grievance = 0.11
@@ -4975,7 +5185,7 @@ has_port = false
 sea_zone_access = []
 controller = "lorraine"
 governance = "core_territory"
-population = 2
+population = 310
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -5020,7 +5230,7 @@ has_port = false
 sea_zone_access = []
 controller = "liege"
 governance = "core_territory"
-population = 2
+population = 330
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -5062,7 +5272,7 @@ has_port = true
 sea_zone_access = ["black_sea"]
 controller = "crimean_khanate"
 governance = "vassal_tributary"
-population = 2
+population = 320
 development = 2
 loyalty = 0.6
 grievance = 0.23

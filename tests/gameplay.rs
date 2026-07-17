@@ -75,21 +75,19 @@ fn frontier_gets_settled_over_a_long_campaign() {
 #[test]
 fn population_grows_and_towns_rise_over_decades() {
     let mut state = GameState::new_campaign(data_dir(), 5).expect("campaign loads");
-    let pop_before: u32 = state.provinces.values().map(|p| p.state.population.0 as u32).sum();
+    let pop_before: u32 = state.provinces.values().map(|p| p.state.population).sum();
     let slots_before: usize = state.provinces.values().map(|p| p.developed_town_count()).sum();
 
     let mut town_logs = 0;
-    let mut growth_logs = 0;
     for _ in 0..200 {
         let result = state.advance_tick().unwrap();
         town_logs += result.log.iter().filter(|l| l.contains("[TOWN]")).count();
-        growth_logs += result.log.iter().filter(|l| l.contains("[GROWTH]")).count();
     }
 
-    let pop_after: u32 = state.provinces.values().map(|p| p.state.population.0 as u32).sum();
+    let pop_after: u32 = state.provinces.values().map(|p| p.state.population).sum();
     let slots_after: usize = state.provinces.values().map(|p| p.developed_town_count()).sum();
 
-    assert!(growth_logs > 0 && pop_after > pop_before, "well-fed regions should grow ({pop_before} → {pop_after})");
+    assert!(pop_after > pop_before, "well-fed regions should grow ({pop_before} → {pop_after})");
     assert!(town_logs > 0 && slots_after > slots_before, "new towns should rise ({slots_before} → {slots_after} slots)");
 }
 
@@ -107,12 +105,12 @@ fn player_founds_a_town_with_chosen_output() {
     let before = state.provinces[&london].developed_town_count();
 
     let mut result = colonies_and_companies::simulation::turn::TickResult::default();
-    population::found_town(&england, &london, TradeGood::IronAndArmaments, &mut state, &mut result)
+    population::found_town(&england, &london, population::TownPlan::Trade(TradeGood::IronAndArmaments), &mut state, &mut result)
         .expect("founding should succeed");
     assert_eq!(state.provinces[&london].developed_town_count(), before + 1);
 
     // Sugar in London must be refused.
-    let err = population::found_town(&england, &london, TradeGood::Sugar, &mut state, &mut result);
+    let err = population::found_town(&england, &london, population::TownPlan::Trade(TradeGood::Sugar), &mut state, &mut result);
     assert!(err.is_err(), "sugar cannot grow in England");
 }
 

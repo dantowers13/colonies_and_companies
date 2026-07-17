@@ -12,6 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def fmt_pop(value: str) -> str:
+    try:
+        k = int(value)
+    except ValueError:
+        return value
+    return f"{k / 1000:.1f}M" if k >= 1000 else f"{k}k"
+
+
 def parse_blocks(path: Path, header: str) -> list[dict]:
     """Cheap single-level TOML array-of-tables parser (no dependencies)."""
     blocks = path.read_text(encoding="utf-8").split(f"[[{header}]]")
@@ -44,7 +52,7 @@ def generate_provinces() -> None:
         "",
         "Governance: core = Core territory, crown/charter = colony, trading_post,",
         "company = Company territory, vassal = Vassal/tributary, frontier = ungoverned.",
-        "Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.",
+        "Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.",
         "",
     ]
     total = 0
@@ -67,7 +75,7 @@ def generate_provinces() -> None:
                         sub=subregion,
                         ctrl=p.get("controller", "—"),
                         gov=p.get("governance", "?").replace("_", " "),
-                        pop=p.get("population", "?"),
+                        pop=fmt_pop(p.get("population", "?")),
                         dev=p.get("development", "?"),
                     )
                 )
@@ -95,6 +103,9 @@ def parse_towns(block: str) -> list[dict]:
                 entry["output"] = m.group(1)
             if line == "port = true":
                 entry["port"] = True
+            m = re.match(r'^kind = "(\w+)"$', line)
+            if m:
+                entry["kind"] = m.group(1)
         if entry:
             towns.append(entry)
     return towns
@@ -109,7 +120,7 @@ def generate_towns() -> None:
         "",
         "ETW-style pre-seeded towns: the first town in each province is its",
         "capital; developed towns carry a working trade, undeveloped towns wait",
-        "for population growth (a province works at most `population tier` towns).",
+        "for population growth. Ports can be trading harbours, fisheries, or naval shipyards.",
         "",
     ]
     total = developed = 0
@@ -123,21 +134,27 @@ def generate_towns() -> None:
         for b in text.split("[[provinces]]")[1:]:
             pid = re.search(r'^id = "([^"]+)"', b, re.M).group(1)
             pname = re.search(r'^name = "([^"]+)"', b, re.M).group(1)
-            pop = re.search(r"^population = (\d)", b, re.M).group(1)
+            pop = re.search(r"^population = (\d+)", b, re.M).group(1)
             for i, t in enumerate(parse_towns(b)):
                 total += 1
                 role = "capital" if i == 0 else "town"
-                if t.get("port"):
+                if t.get("kind"):
+                    role += f" · {t['kind']}"
+                elif t.get("port"):
                     role += " · port"
-                if "good" in t:
+                if t.get("kind") == "shipyard":
+                    developed += 1
+                    trade = "*naval construction*"
+                    output = "—"
+                elif "good" in t:
                     developed += 1
                     trade = t["good"].replace("_", " ")
                     output = t.get("output", "1")
-                else:
+                elif "good" not in t:
                     trade = "*undeveloped*"
                     output = "—"
                 province_cell = f"{pname} (`{pid}`)" if i == 0 else ""
-                pop_cell = pop if i == 0 else ""
+                pop_cell = fmt_pop(pop) if i == 0 else ""
                 lines.append(
                     f"| {province_cell} | {pop_cell} | {t['name']} | {role} | {trade} | {output} |"
                 )
@@ -167,7 +184,7 @@ def generate_factions() -> None:
         "Generated from `data/factions.toml` by `scripts/generate_docs.py` — do not edit by hand.",
         "",
         f"**{len(factions)} factions.** Provinces = starting count in 1680.",
-        "Haven micro-states (single province, population tier 1) sit outside",
+        "Haven micro-states (single province, under 150k people) sit outside",
         "great-power war and diplomacy and earn a neutral-flag trade premium.",
         "",
         "| ID | Name | Adjective | Government | Capital | Provinces (1680) |",

@@ -165,7 +165,7 @@ fn compute_demand(
             enlightenment_sum: 0.0,
             province_count: 0.0,
         });
-        agg.population += p.state.population.as_f32();
+        agg.population += p.population_index();
         agg.development += p.state.development.as_f32();
         agg.enlightenment_sum += p.state.enlightenment;
         agg.province_count += 1.0;

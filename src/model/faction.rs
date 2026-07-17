@@ -260,18 +260,18 @@ pub fn haven_states(
     provinces: &std::collections::BTreeMap<crate::model::province::ProvinceId, crate::model::province::Province>,
 ) -> std::collections::BTreeSet<FactionId> {
     use std::collections::BTreeMap;
-    // (province count, smallest population tier) per controller
-    let mut tally: BTreeMap<&FactionId, (u32, u8)> = BTreeMap::new();
+    // (province count, smallest population in thousands) per controller
+    let mut tally: BTreeMap<&FactionId, (u32, u32)> = BTreeMap::new();
     for p in provinces.values() {
         if let Some(owner) = &p.state.controller {
-            let e = tally.entry(owner).or_insert((0, u8::MAX));
+            let e = tally.entry(owner).or_insert((0, u32::MAX));
             e.0 += 1;
-            e.1 = e.1.min(p.state.population.0);
+            e.1 = e.1.min(p.state.population);
         }
     }
     tally
         .into_iter()
-        .filter(|(_, (count, pop))| *count == 1 && *pop == 1)
+        .filter(|(_, (count, pop))| *count == 1 && *pop < 150)
         .map(|(fid, _)| fid.clone())
         .collect()
 }
@@ -285,7 +285,7 @@ mod tests {
     use crate::model::religion::Faith;
     use std::collections::BTreeMap;
 
-    fn province(id: &str, controller: &str, population: u8) -> Province {
+    fn province(id: &str, controller: &str, population: u32) -> Province {
         Province {
             id: ProvinceId(id.into()),
             name: id.into(),
@@ -301,7 +301,7 @@ mod tests {
                 controller: Some(FactionId(controller.into())),
                 occupier: None,
                 governance: GovernanceType::CoreTerritory,
-                population: Tier::new(population),
+                population,
                 development: Tier::new(2),
                 loyalty: 0.8,
                 grievance: 0.1,
@@ -317,12 +317,12 @@ mod tests {
     #[test]
     fn haven_is_single_tiny_province() {
         let mut provinces = BTreeMap::new();
-        provinces.insert(ProvinceId("sm".into()), province("sm", "san_marino", 1));
+        provinces.insert(ProvinceId("sm".into()), province("sm", "san_marino", 100));
         // Two-province minor: not a haven even if both tiny
-        provinces.insert(ProvinceId("c1".into()), province("c1", "courland_like", 1));
-        provinces.insert(ProvinceId("c2".into()), province("c2", "courland_like", 1));
+        provinces.insert(ProvinceId("c1".into()), province("c1", "courland_like", 100));
+        provinces.insert(ProvinceId("c2".into()), province("c2", "courland_like", 100));
         // Single province but substantial population: a real state, fair game
-        provinces.insert(ProvinceId("w".into()), province("w", "wallachia_like", 2));
+        provinces.insert(ProvinceId("w".into()), province("w", "wallachia_like", 300));
 
         let havens = haven_states(&provinces);
         assert!(havens.contains(&FactionId("san_marino".into())));
