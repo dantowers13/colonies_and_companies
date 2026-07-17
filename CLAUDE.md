@@ -12,21 +12,40 @@ An 18th century grand strategy game (1680–1820) — a spiritual successor to E
 
 **The simulation kernel is essentially complete and validated.** Full 560-tick
 (140-year) campaigns run headless in ~1 minute and produce plausible 1820
-worlds: France/Qing/Ottomans/Mughals/Spain as great powers, South American
-republics winning independence, coalition wars in the Spanish-Succession
-mould, the triangular trade emerging from price-seeking flows. 78 tests pass,
-including historical-plausibility and emergence tests.
+worlds: Qing/France/Mughals/Ottomans/Habsburgs as great powers, South
+American republics winning independence, coalition wars in the
+Spanish-Succession mould, the triangular trade and commodity cycles emerging
+from price-seeking flows, and towns like Calcutta developing on roughly
+their historical schedule. 91 tests pass, including historical-plausibility
+and emergence tests.
 
 Reference docs (regenerate with `python3 scripts/generate_docs.py`):
-- [docs/PROVINCES.md](docs/PROVINCES.md) — all 291 provinces with 1680 owners, governance, tiers
-- [docs/FACTIONS.md](docs/FACTIONS.md) — all 123 factions with governments and capitals
+- [docs/PROVINCES.md](docs/PROVINCES.md) — all 291 provinces with 1680 owners, governance, real populations
+- [docs/FACTIONS.md](docs/FACTIONS.md) — all 124 factions with governments and capitals
+- [docs/TOWNS.md](docs/TOWNS.md) — all 1,330 named towns with roles (capital/port/shipyard), trades, and outputs
 
 ### Implemented (MVP items 1–8, 10)
 
-- **Data loading** — 291 provinces, 123 factions, 30 sea zones, TOML events;
+- **Data loading** — 291 provinces, 124 factions, 30 sea zones, TOML events;
   per-province sea zones corrected from geography (`scripts/fix_sea_zones.py`),
   real demonyms for all factions
 - **Turn loop** — seasonal ticks, deterministic per seed
+- **Towns & population (ETW-style)** — every province holds 4–10 named towns
+  (capital first; 1,330 total seeded by `scripts/seed_towns.py`), some
+  developed with a working trade, the rest awaiting growth. Coastal provinces
+  have one or several port towns (Northern England: Newcastle, Liverpool,
+  Hull); a developed port specialises as trading harbour, fishery (feeds its
+  region through the grain market), or naval shipyard (grows naval manpower;
+  fleet construction later) — chosen by the player (`develop`) or by AI need.
+  Six historical naval bases open as shipyards (Portsmouth, Brest, Toulon,
+  Cartagena, Gallipoli, Karlskrona). Population is real (thousands:
+  Île-de-France 13.7M, Iceland ~90k) with a power-curve index giving China
+  and India their true weight; growth is continuous on food surplus, famine
+  is sharp, and post-1680 foundations (Calcutta, New Orleans, Kingston,
+  Port-au-Prince) are seeded undeveloped for history to found on schedule
+- **Food security** — each region's grain deliveries vs population need over
+  a subsistence baseline; surplus grows population, deficit breeds grievance
+  and famine; fisheries and blockades plug straight into it
 - **Economy** — regional markets (one per subregion) linked by a route network
   where sea legs cost ~1/6th of land carriage; demand derived from
   population/development/ports/plantations, shifted by season and multiplied
@@ -51,11 +70,15 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   is loot-weighted (reachable colonies tempt far more than fortified cores)
 - **Protectorates** — great powers extend directional Guarantee treaties over
   micro-states (Russia takes Courland under protection, unscripted)
-- **Haven micro-states** — 1-province, pop-tier-1 states (San Marino, Monaco,
-  Ragusa…) sit outside war and pacts, earn a 2.5× neutral-flag trade premium
-  (a deliberate gameplay-over-realism choice)
+- **Haven micro-states** — single-province states under 150k people
+  (San Marino, Monaco, Ragusa…) sit outside war and pacts, earn a 2.5×
+  neutral-flag trade premium (a deliberate gameplay-over-realism choice)
 - **Frontier settlement** — any faction settles adjacent ungoverned provinces;
-  same-subregion = new core territory, distant = crown colony
+  same-subregion = new core territory, distant = crown colony; requires
+  stability ≥ 0.4 and costs scale with empire size (anti-snowball)
+- **Stability dynamics** — revolts, war exhaustion, and bankruptcy tear
+  stability down; peacetime solvency slowly mends it toward 0.7; alliances
+  cap at four
 - **Colonial dynamics** — loyalty/grievance, independence crises spawning new
   factions, slave-trade grievance accumulating in plantation destinations
 - **Enlightenment** — contagion along land borders and sea zones
@@ -66,9 +89,10 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
 
 ### Partial (MVP item 9 — CLI)
 
-`cargo run -- play [--faction id]` gives a full view layer (HUD, provinces,
-factions, market, wars) and these player actions: `tariff`, `garrison`,
-`war`, `army`, `settle`, `peace`.
+`cargo run -- play [--faction id]` gives a full view layer (HUD, provinces
+with town lists, factions, market, wars) and these player actions: `tariff`,
+`garrison`, `war`, `army`, `settle`, `peace`, and
+`develop <province> <good|fishery|shipyard>`.
 
 ### Remaining for a viable CLI game (in priority order)
 
@@ -76,16 +100,15 @@ factions, market, wars) and these player actions: `tariff`, `garrison`,
    currently auto-moves *all* armies, including the player's
 2. **Save/load** — `GameState` is fully serialisable; needs CLI commands
 3. **Player diplomacy commands** — propose alliance, offer protection
-4. **Player economy commands** — invest in development
-5. **Scoring** — end-of-campaign score screen or per-faction goals
+4. **Scoring** — end-of-campaign score screen or per-faction goals
 
 ### Known follow-ups (post-viability)
 
-- Naval layer: fleets/blockades (model exists, unused; blockade hooks already
-  feed trade-route costs)
+- **Agreed roadmap: army movement & composition next, then the naval layer**
+  (fleets built at shipyards replace the naval-manpower blockade abstraction)
 - Congress system for multi-party peace deals (model exists, unused)
-- Tuning: uprising frequency for small non-haven states, settlement volume,
-  protection-treaty volume, coalition sizes
+- Tuning: uprising frequency for small non-haven states, coalition sizes
+  (13-member defensive pile-ons occur), glut frequency in the commodity cycle
 
 ## Core Design Pillars
 
