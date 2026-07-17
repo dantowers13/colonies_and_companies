@@ -2,7 +2,7 @@
 
 Generated from `data/factions.toml` by `scripts/generate_docs.py` — do not edit by hand.
 
-**123 factions.** Provinces = starting count in 1680.
+**124 factions.** Provinces = starting count in 1680.
 Haven micro-states (single province, population tier 1) sit outside
 great-power war and diplomacy and earn a neutral-flag trade premium.
 
@@ -18,6 +18,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | banten | Sultanate of Banten | Bantenese | absolute monarchy | banten | 1 |
 | bavaria | Electorate of Bavaria | Bavarian | absolute monarchy | bavaria | 1 |
 | benin | Kingdom of Benin | Benin | absolute monarchy | benin | 1 |
+| bijapur | Sultanate of Bijapur | Bijapuri | absolute monarchy | bijapur | 1 |
 | bonny | Kingdom of Bonny | Bonny | absolute monarchy | niger_delta | 1 |
 | bornu | Bornu Empire | Bornu | absolute monarchy | bornu | 1 |
 | bukhara | Khanate of Bukhara | Bukharan | absolute monarchy | bukhara | 3 |
@@ -40,10 +41,10 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | fiji | Various Fijian chiefdoms | Fijian | indigenous chiefdom | fiji | 1 |
 | france | Kingdom of France | French | absolute monarchy | ile_de_france | 22 |
 | genoa | Republic of Genoa | Genoese | merchant republic | republic_of_genoa | 2 |
-| golconda | Kingdom of Golconda | Golconda | absolute monarchy | golconda_hyderabad | 1 |
+| golconda | Sultanate of Golconda | Golconda | absolute monarchy | golconda_hyderabad | 1 |
 | gowa | Sultanate of Gowa | Gowa | absolute monarchy | makassar_sulawesi | 1 |
 | habsburg | Habsburg Monarchy | Habsburg | absolute monarchy | austria | 9 |
-| hanover | Electorate of Hanover | Hanoverian | absolute monarchy | hanover | 1 |
+| hanover | Duchy of Brunswick-Lüneburg (Hanover) | Hanoverian | absolute monarchy | hanover | 1 |
 | harar | Emirate of Harar | Harari | absolute monarchy | horn_of_africa | 1 |
 | haudenosaunee | Haudenosaunee Confederacy | Haudenosaunee | tribal confederacy | haudenosaunee_confederacy | 1 |
 | hawaii | Hawaiian Ali'i | Hawaiian | indigenous chiefdom | hawai_i | 1 |
@@ -52,7 +53,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | johor | Sultanate of Johor | Johor | absolute monarchy | johor_malay_peninsula | 1 |
 | joseon | Joseon Dynasty | Korean | absolute monarchy | korea | 1 |
 | kalmyk | Kalmyk Khanate | Kalmyk | absolute monarchy | kalmyk_steppe | 1 |
-| kandy | Kingdom of Kandy / Dutch VOC | Kandyan | charter company | ceylon | 1 |
+| kandy | Kingdom of Kandy | Kandyan | absolute monarchy | ceylon | 1 |
 | kano | Emirate of Kano | Kano | absolute monarchy | hausaland | 1 |
 | kartli | Kingdom of Kartli | Georgian | absolute monarchy | georgia | 1 |
 | kazakh_great | Kazakh Khanate — Great Zhüz | Kazakh | tribal confederacy | kazakh_great_horde | 1 |
@@ -81,7 +82,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | mongolia | Khalkha Mongols | Mongol | tribal confederacy | mongolia | 1 |
 | morocco | Sultanate of Morocco | Moroccan | absolute monarchy | morocco | 1 |
 | mount_lebanon | Emirate of Mount Lebanon | Lebanese | absolute monarchy | lebanon | 1 |
-| mughal | Mughal Empire | Mughal | absolute monarchy | delhi_upper_doab | 11 |
+| mughal | Mughal Empire | Mughal | absolute monarchy | delhi_upper_doab | 10 |
 | mysore | Kingdom of Mysore | Mysorean | absolute monarchy | mysore | 1 |
 | netherlands | Dutch Republic | Dutch | merchant republic | holland | 2 |
 | oman | Imamate of Oman | Omani | absolute monarchy | swahili_coast | 2 |
@@ -107,7 +108,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | savoy | Duchy of Savoy | Savoyard | absolute monarchy | duchy_of_savoy_piedmont | 1 |
 | saxony | Electorate of Saxony | Saxon | absolute monarchy | saxony | 1 |
 | scotland | Kingdom of Scotland | Scottish | absolute monarchy | lowland_scotland | 2 |
-| segou | Kingdom of Ségou | Bambara | absolute monarchy | middle_niger_bambara | 1 |
+| segou | Bamana Chiefdoms of Ségou | Bambara | indigenous chiefdom | middle_niger_bambara | 1 |
 | spain | Kingdom of Spain | Spanish | absolute monarchy | duchy_of_milan | 31 |
 | sulu | Sultanate of Sulu | Sulu | absolute monarchy | sulu_mindanao | 1 |
 | susu | Susu Kingdom | Susu | absolute monarchy | futa_jallon_upper_guinea | 1 |

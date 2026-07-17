@@ -132,7 +132,7 @@ Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.
 | korea | Korea | East Asia | joseon | core territory | 3 | 3 |
 | kyushu | Kyushu | East Asia | tokugawa | core territory | 3 | 3 |
 | western_japan_kansai | Western Japan (Kansai) | East Asia | tokugawa | core territory | 4 | 4 |
-| bijapur | Bijapur | India — Deccan | mughal | core territory | 3 | 3 |
+| bijapur | Bijapur | India — Deccan | bijapur | core territory | 3 | 3 |
 | golconda_hyderabad | Golconda / Hyderabad | India — Deccan | golconda | core territory | 3 | 4 |
 | maratha_homeland | Maratha Homeland | India — Deccan | maratha | core territory | 3 | 3 |
 | mysore | Mysore | India — Deccan | mysore | core territory | 2 | 3 |
@@ -146,7 +146,7 @@ Pop/Dev are 1–5 tiers. Controller is the 1680 start owner.
 | rajputana | Rajputana | India — Mughal Core | rajputs | vassal tributary | 3 | 3 |
 | sindh | Sindh | India — Mughal Core | mughal | core territory | 2 | 2 |
 | western_bengal | Western Bengal | India — Mughal Core | mughal | core territory | 4 | 4 |
-| ceylon | Ceylon | India — South | kandy | vassal tributary | 2 | 2 |
+| ceylon | Ceylon | India — South | kandy | core territory | 2 | 2 |
 | coromandel_coast | Coromandel Coast | India — South | — | core territory | 3 | 3 |
 | madurai_deep_south | Madurai / Deep South | India — South | madurai | core territory | 2 | 3 |
 | malabar_coast | Malabar Coast | India — South | calicut | core territory | 3 | 3 |

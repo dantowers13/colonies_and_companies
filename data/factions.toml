@@ -480,7 +480,7 @@ rivals = ["venice"]
 
 [[factions]]
 id = "golconda"
-name = "Kingdom of Golconda"
+name = "Sultanate of Golconda"
 adjective = "Golconda"
 government_type = "absolute_monarchy"
 capital = "golconda_hyderabad"
@@ -490,8 +490,23 @@ prestige = 0.65
 manpower = 750
 naval_manpower = 225
 aggression = 0.4
-primary_faith = "hindu"
-rivals = []
+primary_faith = "shia"
+rivals = ["mughal"]
+
+[[factions]]
+id = "bijapur"
+name = "Sultanate of Bijapur"
+adjective = "Bijapuri"
+government_type = "absolute_monarchy"
+capital = "bijapur"
+treasury = 900.0
+stability = 0.60
+prestige = 0.55
+manpower = 700
+naval_manpower = 0
+aggression = 0.35
+primary_faith = "shia"
+rivals = ["mughal", "maratha"]
 
 [[factions]]
 id = "gowa"
@@ -525,7 +540,7 @@ rivals = ["france", "ottoman", "prussia"]
 
 [[factions]]
 id = "hanover"
-name = "Electorate of Hanover"
+name = "Duchy of Brunswick-Lüneburg (Hanover)"
 adjective = "Hanoverian"
 government_type = "absolute_monarchy"
 capital = "hanover"
@@ -660,9 +675,9 @@ rivals = []
 
 [[factions]]
 id = "kandy"
-name = "Kingdom of Kandy / Dutch VOC"
+name = "Kingdom of Kandy"
 adjective = "Kandyan"
-government_type = "charter_company"
+government_type = "absolute_monarchy"
 capital = "ceylon"
 treasury = 740.0
 stability = 0.70
@@ -1106,7 +1121,7 @@ manpower = 9000
 naval_manpower = 2700
 aggression = 0.65
 primary_faith = "sunni"
-rivals = ["maratha", "safavid"]
+rivals = ["maratha", "safavid", "bijapur", "golconda"]
 
 [[factions]]
 id = "mysore"
@@ -1485,9 +1500,9 @@ rivals = ["england"]
 
 [[factions]]
 id = "segou"
-name = "Kingdom of Ségou"
+name = "Bamana Chiefdoms of Ségou"
 adjective = "Bambara"
-government_type = "absolute_monarchy"
+government_type = "indigenous_chiefdom"
 capital = "middle_niger_bambara"
 treasury = 740.0
 stability = 0.70
