@@ -29,9 +29,16 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Economy** — regional markets (one per subregion) linked by a route network
   where sea legs cost ~1/6th of land carriage; demand derived from
-  population/development/ports/plantations; goods ship to the best net-price
-  market; regional prices respond to delivered supply; state revenue = tax +
-  customs + trade-profit share; bankruptcy with exponential decay
+  population/development/ports/plantations, shifted by season and multiplied
+  by regional Enlightenment for colonial consumables (coffee-house culture);
+  demand scale anchored to production once at campaign start so supply/demand
+  divergence drives real commodity cycles (boom → overplanting → glut);
+  cargo splits across the best net-price markets; per-good price elasticity
+  with crash-capable bands; producers expand or abandon output based on
+  realised export prices; wartime naval blockades (abstracted from naval
+  manpower until the fleet layer) make routes 10× dearer and starve cut-off
+  regions; state revenue = tax + customs + trade-profit share; bankruptcy
+  with exponential decay
 - **Military** — AI raises/demobilises armies (treasury + regenerating
   manpower); armies move per-province, defend at double speed on home ground,
   are pinned by enemies, fight via `resolve_battle` (terrain/fort modifiers);
