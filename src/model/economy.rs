@@ -74,6 +74,9 @@ pub struct GoodPrice {
     pub base_price: f32,
     /// 0 = perfectly free market, 1 = completely state-controlled.
     pub market_restriction: f32,
+    /// Luxuries have more volatile prices (from the good definition).
+    #[serde(default)]
+    pub is_luxury: bool,
 }
 
 impl GoodPrice {
@@ -154,6 +157,12 @@ pub struct GlobalMarket {
     /// Per-region markets, keyed by subregion name.
     #[serde(default)]
     pub regions: BTreeMap<String, RegionalMarket>,
+    /// Per-good demand calibration, fixed at campaign start so that initial
+    /// global demand matches initial global production. Anchoring it once —
+    /// rather than re-normalising every tick — is what lets later
+    /// overproduction genuinely glut the market (and scarcity genuinely bite).
+    #[serde(default)]
+    pub demand_scale: BTreeMap<TradeGood, f32>,
     /// Flows resolved last tick (for display / AI reasoning).
     pub last_tick_flows: Vec<TradeFlow>,
 }
@@ -171,11 +180,17 @@ impl GlobalMarket {
                         price: def.base_price,
                         base_price: def.base_price,
                         market_restriction: 0.0,
+                        is_luxury: def.is_luxury,
                     },
                 )
             })
             .collect();
-        GlobalMarket { prices, regions: BTreeMap::new(), last_tick_flows: Vec::new() }
+        GlobalMarket {
+            prices,
+            regions: BTreeMap::new(),
+            demand_scale: BTreeMap::new(),
+            last_tick_flows: Vec::new(),
+        }
     }
 
     pub fn price_of(&self, good: TradeGood) -> f32 {

@@ -20,23 +20,40 @@ use std::collections::BTreeMap;
 
 /// Fraction of a good's base price paid per unit of route distance.
 const TRANSPORT_RATE: f32 = 0.04;
+/// Share of every region's demand met by untracked local/subsistence
+/// production. A region long-distance trade never reaches shows a real
+/// scarcity premium (~1.7× base), not a runaway ceiling price.
+const SUBSISTENCE_SHARE: f32 = 0.4;
 /// The state's cut of merchant export profits.
 const TRADE_PROFIT_SHARE: f32 = 0.06;
 
 /// Run the full economic tick.
-pub fn tick(state: &mut GameState, result: &mut TickResult, _rng: &mut SmallRng) {
-    let season_mod = state.date.season.production_modifier();
+pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) {
+    let season = state.date.season;
+    let season_mod = season.production_modifier();
 
     let routes = TradeRoutes::build(&state.provinces, &state.sea_zones, &state.adjacency);
 
     // 1. Production per province per good.
     let production = compute_production(state, season_mod);
 
-    // 2. Demand per region per good, from population/development/plantations.
-    let demand = compute_demand(&state.provinces);
+    // 2. Demand per region per good, from population/development/plantations,
+    //    shifted by season and by the spread of consumer culture — calibrated
+    //    against production ONCE at campaign start, so that later booms can
+    //    glut the market and scarcity can genuinely bite.
+    let mut demand = compute_demand(&state.provinces, season);
+    let world_enlightenment = {
+        let n = state.provinces.len().max(1) as f32;
+        state.provinces.values().map(|p| p.state.enlightenment).sum::<f32>() / n
+    };
+    if state.market.demand_scale.is_empty() {
+        anchor_demand_scale(&mut state.market, &demand, &production);
+    }
+    apply_demand_scale(&mut demand, &state.market.demand_scale, world_enlightenment);
 
-    // 3. Price-seeking flow: every producer ships to the best net-price market.
-    let (flows, delivered) = resolve_trade_flows(state, &production, &routes);
+    // 3. Price-seeking flow: every producer ships to the best net-price
+    //    markets that actually want the good.
+    let (flows, delivered) = resolve_trade_flows(state, &production, &demand, &routes);
 
     // 4. Regional prices respond to delivered supply vs. demand.
     update_prices(state, &demand, &delivered);
@@ -49,6 +66,10 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, _rng: &mut SmallRng)
 
     // 6. Human cost of the trade in enslaved people accrues in destinations.
     apply_slave_trade_consequences(state, &flows);
+
+    // 7. Supply responds to the prices producers actually realised on their
+    //    exports this tick: booms plant, gluts abandon.
+    adjust_production_capacity(state, &flows, rng, result);
 
     state.market.last_tick_flows = flows;
     result.log(format!("  Trade tick complete. {} producing provinces.", production.len()));
@@ -82,9 +103,42 @@ fn compute_production(state: &GameState, season_mod: f32) -> ProductionMap {
 
 // ── Demand ────────────────────────────────────────────────────────────────────
 
+/// Seasonal demand shifts: the fur market is a winter market, fleets refit in
+/// the sailing season, the harvest glut cheapens autumn grain, and the winter
+/// social season runs on tea, coffee, and sugar.
+fn seasonal_demand_modifier(good: TradeGood, season: crate::simulation::turn::Season) -> f32 {
+    use crate::simulation::turn::Season::*;
+    match (good, season) {
+        (TradeGood::Furs, Winter) => 1.5,
+        (TradeGood::Furs, Summer) => 0.7,
+        (TradeGood::Grain, Winter) => 1.25,
+        (TradeGood::Grain, Autumn) => 0.9,
+        (TradeGood::TimberAndNavalStores, Spring | Summer) => 1.25,
+        (TradeGood::TeaAndCoffee | TradeGood::Sugar, Winter) => 1.15,
+        _ => 1.0,
+    }
+}
+
+/// Consumer culture: as Enlightenment spreads (coffee houses, print, polite
+/// society), demand for colonial consumables multiplies. This is what makes
+/// tea, coffee, and sugar demand "explode after 1700" — not a scripted date,
+/// but the spread of the culture that consumes them.
+fn fashion_multiplier(good: TradeGood, region_enlightenment: f32) -> f32 {
+    let appetite = match good {
+        TradeGood::TeaAndCoffee => 2.5,
+        TradeGood::PorcelainAndLuxuryGoods => 1.5,
+        TradeGood::Sugar => 1.2,
+        TradeGood::Cotton | TradeGood::Textiles => 1.0,
+        TradeGood::Tobacco => 0.8,
+        _ => 0.0,
+    };
+    1.0 + region_enlightenment.clamp(0.0, 1.0) * appetite
+}
+
 /// Demand index per (region, good), derived from the provinces in the region.
 fn compute_demand(
     provinces: &BTreeMap<ProvinceId, Province>,
+    season: crate::simulation::turn::Season,
 ) -> BTreeMap<String, BTreeMap<TradeGood, f32>> {
     // Region aggregates.
     struct Agg {
@@ -93,6 +147,8 @@ fn compute_demand(
         ports: f32,
         /// Plantation-economy scale: output of cash crops in colonial provinces.
         plantations: f32,
+        enlightenment_sum: f32,
+        province_count: f32,
     }
     let mut aggs: BTreeMap<String, Agg> = BTreeMap::new();
 
@@ -102,9 +158,13 @@ fn compute_demand(
             development: 0.0,
             ports: 0.0,
             plantations: 0.0,
+            enlightenment_sum: 0.0,
+            province_count: 0.0,
         });
         agg.population += p.state.population.as_f32();
         agg.development += p.state.development.as_f32();
+        agg.enlightenment_sum += p.state.enlightenment;
+        agg.province_count += 1.0;
         if p.has_port {
             agg.ports += 1.0;
         }
@@ -122,9 +182,10 @@ fn compute_demand(
 
     aggs.into_iter()
         .map(|(region, a)| {
+            let enlightenment = a.enlightenment_sum / a.province_count.max(1.0);
             let mut d = BTreeMap::new();
             for &good in TradeGood::all() {
-                let demand = match good {
+                let base = match good {
                     TradeGood::Grain => a.population * 0.8,
                     TradeGood::Textiles => a.population * 0.3 + a.development * 0.3,
                     TradeGood::Sugar | TradeGood::Tobacco | TradeGood::TeaAndCoffee => {
@@ -143,11 +204,83 @@ fn compute_demand(
                     // toward the Caribbean and Brazil.
                     TradeGood::EnslavedPeople => a.plantations * 0.6,
                 };
+                let demand = base
+                    * seasonal_demand_modifier(good, season)
+                    * fashion_multiplier(good, enlightenment);
                 d.insert(good, demand);
             }
             (region, d)
         })
         .collect()
+}
+
+/// How scarce a good should structurally be, as a global demand/supply target.
+/// Staples clear the market; colonial consumables run scarcer — and scarcer
+/// still as consumer culture spreads, which is the sustained price pressure
+/// that pulls plantations, and everything they imply, into existence.
+fn target_scarcity(good: TradeGood, world_enlightenment: f32) -> f32 {
+    match good {
+        TradeGood::Sugar | TradeGood::Tobacco | TradeGood::TeaAndCoffee | TradeGood::Cotton => {
+            1.15 + world_enlightenment.clamp(0.0, 1.0) * 0.5
+        }
+        TradeGood::Silk
+        | TradeGood::Spices
+        | TradeGood::PorcelainAndLuxuryGoods
+        | TradeGood::PreciousMetals
+        | TradeGood::Furs => 1.1,
+        _ => 1.0,
+    }
+}
+
+/// Fix the per-good demand scale so that, at campaign start, global market
+/// demand equals global production ÷ (1 − subsistence share): a balanced
+/// opening market. The scale never changes again — from here on demand moves
+/// with population, development, and culture, supply with planting and war,
+/// and their divergence is the commodity cycle.
+fn anchor_demand_scale(
+    market: &mut crate::model::economy::GlobalMarket,
+    raw_demand: &BTreeMap<String, BTreeMap<TradeGood, f32>>,
+    production: &ProductionMap,
+) {
+    let mut supply_totals: BTreeMap<TradeGood, f32> = BTreeMap::new();
+    for goods in production.values() {
+        for (&good, &volume) in goods {
+            *supply_totals.entry(good).or_insert(0.0) += volume;
+        }
+    }
+    let mut demand_totals: BTreeMap<TradeGood, f32> = BTreeMap::new();
+    for region in raw_demand.values() {
+        for (&good, &v) in region {
+            *demand_totals.entry(good).or_insert(0.0) += v;
+        }
+    }
+    for &good in TradeGood::all() {
+        let d = demand_totals.get(&good).copied().unwrap_or(0.0);
+        let s = supply_totals.get(&good).copied().unwrap_or(0.0);
+        let scale = if d > 0.0 && s > 0.0 {
+            s / ((1.0 - SUBSISTENCE_SHARE) * d)
+        } else if d > 0.0 {
+            0.1 / d // nothing produced anywhere: a vestigial market
+        } else {
+            1.0
+        };
+        market.demand_scale.insert(good, scale);
+    }
+}
+
+/// Apply the anchored scale plus the slowly rising scarcity target for
+/// colonial consumables (consumer culture outgrowing supply).
+fn apply_demand_scale(
+    demand: &mut BTreeMap<String, BTreeMap<TradeGood, f32>>,
+    scale: &BTreeMap<TradeGood, f32>,
+    world_enlightenment: f32,
+) {
+    for region in demand.values_mut() {
+        for (good, v) in region.iter_mut() {
+            let s = scale.get(good).copied().unwrap_or(1.0);
+            *v *= s * target_scarcity(*good, world_enlightenment);
+        }
+    }
 }
 
 // ── Trade flow resolution ─────────────────────────────────────────────────────
@@ -157,6 +290,7 @@ type DeliveredMap = BTreeMap<String, BTreeMap<TradeGood, f32>>;
 fn resolve_trade_flows(
     state: &GameState,
     production: &ProductionMap,
+    demand: &BTreeMap<String, BTreeMap<TradeGood, f32>>,
     routes: &TradeRoutes,
 ) -> (Vec<TradeFlow>, DeliveredMap) {
     let mut flows = Vec::new();
@@ -170,21 +304,41 @@ fn resolve_trade_flows(
             let base = state.market.base_price_of(good);
             let freight = base * TRANSPORT_RATE;
 
-            // Best destination by price net of transport (own region included
-            // at distance 0).
-            let mut best: Option<(&str, f32)> = None;
-            for region in routes.regions() {
-                let dist = routes.distance(origin_region, region);
-                if dist >= UNREACHABLE {
-                    continue;
-                }
-                let net = state.market.regional_price(region, good) - freight * dist;
-                if best.map_or(true, |(_, b)| net > b) {
-                    best = Some((region, net));
-                }
+            // Merchants diversify: cargo splits across the best few markets,
+            // weighted by net price. All-or-nothing shipping to the single
+            // top market left every other region starved at ceiling prices.
+            let mut destinations: Vec<(&str, f32)> = routes
+                .regions()
+                .iter()
+                .filter_map(|region| {
+                    // A region with no appetite for the good is not a market,
+                    // however cheap it is to reach.
+                    let wants = demand
+                        .get(region)
+                        .and_then(|d| d.get(&good))
+                        .copied()
+                        .unwrap_or(0.0);
+                    if wants <= 0.01 {
+                        return None;
+                    }
+                    let dist = routes.distance(origin_region, region);
+                    if dist >= UNREACHABLE {
+                        return None;
+                    }
+                    let net = state.market.regional_price(region, good) - freight * dist;
+                    Some((region.as_str(), net))
+                })
+                .collect();
+            destinations
+                .sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            destinations.truncate(4);
+            if destinations.is_empty() {
+                continue;
             }
-            let Some((dest_region, net_price)) = best else { continue };
-            let net_price = net_price.max(base * 0.1); // distress sale floor
+            let total_weight: f32 = destinations
+                .iter()
+                .map(|(_, net)| net.max(base * 0.05).powi(2))
+                .sum();
 
             // Smuggling: prohibitive tariffs push trade into unofficial channels.
             let is_smuggled = {
@@ -196,19 +350,27 @@ fn resolve_trade_flows(
                 })
             };
 
-            flows.push(TradeFlow {
-                good,
-                origin: origin_id.0.clone(),
-                destination: dest_region.to_string(),
-                volume,
-                value: volume * net_price,
-                is_smuggled,
-            });
-            *delivered
-                .entry(dest_region.to_string())
-                .or_default()
-                .entry(good)
-                .or_insert(0.0) += volume;
+            for (dest_region, net) in destinations {
+                let weight = net.max(base * 0.05).powi(2) / total_weight;
+                let shipped = volume * weight;
+                if shipped <= 0.0 {
+                    continue;
+                }
+                let net_price = net.max(base * 0.1); // distress sale floor
+                flows.push(TradeFlow {
+                    good,
+                    origin: origin_id.0.clone(),
+                    destination: dest_region.to_string(),
+                    volume: shipped,
+                    value: shipped * net_price,
+                    is_smuggled,
+                });
+                *delivered
+                    .entry(dest_region.to_string())
+                    .or_default()
+                    .entry(good)
+                    .or_insert(0.0) += shipped;
+            }
         }
     }
 
@@ -217,17 +379,37 @@ fn resolve_trade_flows(
 
 // ── Price updates ─────────────────────────────────────────────────────────────
 
+/// How strongly a good's price responds to scarcity or glut. Luxuries are
+/// speculative and volatile; grain is a staple everyone must buy, so its
+/// price is steadier around the base — but nothing is immune to a real crash.
+fn price_elasticity(good: TradeGood, is_luxury: bool) -> f32 {
+    if good == TradeGood::Grain {
+        0.45
+    } else if is_luxury {
+        0.75
+    } else {
+        0.6
+    }
+}
+
+/// Target price for a scarcity ratio (demand/delivered). Wide clamps so a
+/// flooded market genuinely crashes and a blockaded one genuinely spikes.
+fn price_target(base: f32, ratio: f32, elasticity: f32) -> f32 {
+    let ratio = ratio.clamp(0.08, 8.0);
+    (base * ratio.powf(elasticity)).clamp(base * 0.15, base * 6.0)
+}
+
 fn update_prices(
     state: &mut GameState,
     demand: &BTreeMap<String, BTreeMap<TradeGood, f32>>,
     delivered: &DeliveredMap,
 ) {
-    // Base prices are needed inside the loop; collect once.
-    let base_prices: BTreeMap<TradeGood, f32> = state
+    // Base prices and luxury flags are needed inside the loop; collect once.
+    let good_info: BTreeMap<TradeGood, (f32, bool)> = state
         .market
         .prices
         .iter()
-        .map(|(&g, p)| (g, p.base_price))
+        .map(|(&g, p)| (g, (p.base_price, p.is_luxury)))
         .collect();
 
     for (region, region_demand) in demand {
@@ -236,17 +418,20 @@ fn update_prices(
         let region_delivered = delivered.get(region).unwrap_or(&empty);
 
         for &good in TradeGood::all() {
-            let base = base_prices.get(&good).copied().unwrap_or(1.0);
+            let (base, is_luxury) = good_info.get(&good).copied().unwrap_or((1.0, false));
             let d = region_demand.get(&good).copied().unwrap_or(0.0);
             let s = region_delivered.get(&good).copied().unwrap_or(0.0);
 
-            // Scarcity ratio, damped by sqrt so prices move but don't explode.
-            let ratio = ((d + 0.1) / (s + 0.1)).clamp(0.25, 4.0);
-            let target = base * ratio.sqrt();
+            // Local subsistence covers part of demand; the market supplies
+            // the rest. An unsupplied region shows a scarcity premium, not a
+            // runaway ceiling.
+            let effective_supply = s + d * SUBSISTENCE_SHARE;
+            let ratio = (d + 0.05) / (effective_supply + 0.05);
+            let target = price_target(base, ratio, price_elasticity(good, is_luxury));
 
             let price = market.prices.entry(good).or_insert(base);
-            *price += (target - *price) * 0.15;
-            *price = price.clamp(base * 0.3, base * 5.0);
+            *price += (target - *price) * 0.2;
+            *price = price.clamp(base * 0.15, base * 6.0);
         }
 
         market.demand = region_demand.clone();
@@ -370,6 +555,121 @@ fn apply_haven_prosperity(
             p.state.loyalty = (p.state.loyalty + 0.003).min(0.9);
             p.state.grievance = (p.state.grievance - 0.002).max(0.0);
         }
+    }
+}
+
+// ── Commodity cycles ──────────────────────────────────────────────────────────
+
+/// Supply chases price: sustained high prices draw new planting (a sugar boom
+/// clears more Caribbean land), sustained gluts drive abandonment. The signal
+/// is the unit price the producer actually realised on this tick's exports —
+/// not the local market, which a pure exporter always leaves starved. The
+/// lag — slow, probabilistic tier changes against a fast-moving price — is
+/// what produces the classic commodity cycle: boom, overplanting, crash.
+fn adjust_production_capacity(
+    state: &mut GameState,
+    flows: &[TradeFlow],
+    rng: &mut SmallRng,
+    result: &mut TickResult,
+) {
+    use crate::model::province::Tier;
+    use rand::Rng;
+
+    let mut changes: Vec<(ProvinceId, TradeGood, bool)> = Vec::new(); // (province, good, expand)
+
+    // Volume-weighted average realised price per (origin, good) — one signal
+    // per producer per tick, however many markets the cargo split across.
+    let mut realised: BTreeMap<(&str, TradeGood), (f32, f32)> = BTreeMap::new(); // (value, volume)
+    for flow in flows {
+        let e = realised.entry((flow.origin.as_str(), flow.good)).or_insert((0.0, 0.0));
+        e.0 += flow.value;
+        e.1 += flow.volume;
+    }
+
+    for ((origin, good), (value, volume)) in realised {
+        if volume <= 0.0 {
+            continue;
+        }
+        let pid = ProvinceId(origin.to_string());
+        let Some(p) = state.provinces.get(&pid) else { continue };
+        if p.state.occupier.is_some() {
+            continue;
+        }
+        let Some(res) = p.resources.iter().find(|r| r.good == good) else { continue };
+
+        let base = state.market.base_price_of(good);
+        let unit = (value / volume) / base;
+
+        if unit > 1.35 && res.output.0 < 5 && rng.gen::<f32>() < 0.015 {
+            changes.push((pid, good, true));
+        } else if unit < 0.55 && res.output.0 > 1 && rng.gen::<f32>() < 0.01 {
+            changes.push((pid, good, false));
+        }
+    }
+
+    for (pid, good, expand) in changes {
+        let Some(p) = state.provinces.get_mut(&pid) else { continue };
+        let name = p.name.clone();
+        if let Some(res) = p.resources.iter_mut().find(|r| r.good == good) {
+            if expand {
+                res.output = Tier::new((res.output.0 + 1).min(5));
+                result.log(format!(
+                    "  [BOOM] High prices draw new {} production in {} (output {} → {}).",
+                    good.display_name(), name, res.output.0 - 1, res.output.0
+                ));
+            } else {
+                res.output = Tier::new((res.output.0 - 1).max(1));
+                result.log(format!(
+                    "  [GLUT] Collapsed prices idle {} production in {} (output {} → {}).",
+                    good.display_name(), name, res.output.0 + 1, res.output.0
+                ));
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::simulation::turn::Season;
+
+    #[test]
+    fn oversupply_crashes_prices_scarcity_spikes_them() {
+        let base = 10.0;
+        let elasticity = price_elasticity(TradeGood::Sugar, false);
+        let glut = price_target(base, 0.1, elasticity);
+        let famine = price_target(base, 6.0, elasticity);
+        assert!(glut < base * 0.4, "a flooded market must crash: {glut}");
+        assert!(famine > base * 2.5, "a starved market must spike: {famine}");
+    }
+
+    #[test]
+    fn luxuries_swing_harder_than_grain() {
+        let base = 10.0;
+        let ratio = 3.0;
+        let luxury = price_target(base, ratio, price_elasticity(TradeGood::Silk, true));
+        let staple = price_target(base, ratio, price_elasticity(TradeGood::Grain, false));
+        assert!(
+            luxury > staple,
+            "same scarcity must move a luxury further than a staple ({luxury} vs {staple})"
+        );
+    }
+
+    #[test]
+    fn coffee_house_culture_multiplies_tea_demand() {
+        let sleepy = fashion_multiplier(TradeGood::TeaAndCoffee, 0.05);
+        let enlightened = fashion_multiplier(TradeGood::TeaAndCoffee, 0.6);
+        assert!(enlightened > 2.0, "high-Enlightenment regions drink deep: {enlightened}");
+        assert!(enlightened > sleepy * 2.0);
+        // Staples are fashion-proof.
+        assert_eq!(fashion_multiplier(TradeGood::Grain, 0.9), 1.0);
+    }
+
+    #[test]
+    fn fur_demand_is_a_winter_market() {
+        let winter = seasonal_demand_modifier(TradeGood::Furs, Season::Winter);
+        let summer = seasonal_demand_modifier(TradeGood::Furs, Season::Summer);
+        assert!(winter > 1.0 && summer < 1.0 && winter > summer * 2.0);
     }
 }
 

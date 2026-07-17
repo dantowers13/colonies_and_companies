@@ -2,7 +2,7 @@
 ///
 /// The design goal is that historical trade patterns *emerge* from the
 /// price-seeking flow rule — nothing here is scripted.
-use colonies_and_companies::{GameState, TradeGood};
+use colonies_and_companies::{FactionId, GameState, TradeGood};
 use std::path::Path;
 
 fn data_dir() -> &'static Path {
@@ -67,6 +67,81 @@ fn middle_passage_routes_to_plantation_regions() {
             flow.destination
         );
     }
+}
+
+#[test]
+fn blockade_raises_route_costs_and_gets_imposed_by_naval_dominance() {
+    use colonies_and_companies::model::diplomacy::CasusBelli;
+    use colonies_and_companies::simulation::trade_routes::TradeRoutes;
+    use colonies_and_companies::simulation::turn::TickResult;
+    use colonies_and_companies::simulation::war::{self, WarMotivation};
+
+    let mut state = GameState::new_campaign(data_dir(), 9).expect("campaign loads");
+
+    // Route-cost plumbing: blockading the North Atlantic must make
+    // Britain → Caribbean shipping dearer.
+    let before = TradeRoutes::build(&state.provinces, &state.sea_zones, &state.adjacency)
+        .distance("British Isles", "Caribbean");
+    for id in ["north_atlantic"] {
+        state
+            .sea_zones
+            .get_mut(&colonies_and_companies::SeaZoneId(id.into()))
+            .unwrap()
+            .blockaded_by = Some(FactionId("france".into()));
+    }
+    let after = TradeRoutes::build(&state.provinces, &state.sea_zones, &state.adjacency)
+        .distance("British Isles", "Caribbean");
+    assert!(
+        after > before * 2.0,
+        "blockade must sharply raise the crossing cost ({before} → {after})"
+    );
+
+    // Imposition: crushing naval superiority blockades the enemy's home zone.
+    for z in state.sea_zones.values_mut() {
+        z.blockaded_by = None;
+    }
+    state.factions.get_mut(&FactionId("england".into())).unwrap().naval_manpower = 5000;
+    state.factions.get_mut(&FactionId("portugal".into())).unwrap().naval_manpower = 100;
+    let mut log = Vec::new();
+    war::declare_war(
+        FactionId("england".into()),
+        FactionId("portugal".into()),
+        WarMotivation { casus_belli: CasusBelli::ColonialRivalry, reason: "test" },
+        &mut state.diplomacy,
+        &state.factions,
+        &mut log,
+        0,
+    );
+    let mut result = TickResult::default();
+    war::update_blockades(&mut state, &mut result);
+    let blockaded: Vec<_> = state
+        .sea_zones
+        .values()
+        .filter(|z| z.blockaded_by == Some(FactionId("england".into())))
+        .map(|z| z.name.clone())
+        .collect();
+    assert!(
+        !blockaded.is_empty(),
+        "dominant navy should blockade Portugal's home waters"
+    );
+}
+
+#[test]
+fn commodity_cycles_emerge_over_decades() {
+    let mut state = GameState::new_campaign(data_dir(), 11).expect("campaign loads");
+    let mut booms_or_gluts = 0;
+    for _ in 0..200 {
+        let result = state.advance_tick().unwrap();
+        booms_or_gluts += result
+            .log
+            .iter()
+            .filter(|l| l.contains("[BOOM]") || l.contains("[GLUT]"))
+            .count();
+    }
+    assert!(
+        booms_or_gluts > 0,
+        "half a century of price signals should move planting somewhere"
+    );
 }
 
 #[test]
