@@ -1,3 +1,6 @@
+[workspace]
+members = ["tools/mapgen"]
+
 [package]
 name = "colonies_and_companies"
 version = "0.1.0"

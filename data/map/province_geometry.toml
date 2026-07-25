@@ -1,0 +1,2335 @@
+# Per-province geometry — DERIVED, do not hand-edit.
+#
+# Measured off data/map/provinces.png. Areas are cosine-corrected, so
+# they are true ground areas rather than pixel counts. Centroids are
+# averaged as vectors on the sphere and are safe across the
+# antimeridian.
+
+[[province]]
+id = "acadia"
+area_km2 = 145979
+pixels = 8796
+centroid = [45.9615, -65.2168]
+bounds = [43.4839, -69.0161, 48.0542, -59.6997]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 880
+
+[[province]]
+id = "aceh"
+area_km2 = 200237
+pixels = 8396
+centroid = [1.9837, 98.9846]
+bounds = [-3.2739, 95.0317, 5.8667, 101.7993]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 480
+
+[[province]]
+id = "aja_coast"
+area_km2 = 235648
+pixels = 10018
+centroid = [9.6378, 1.5004]
+bounds = [5.7788, -0.3735, 14.1284, 3.6694]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 89
+
+[[province]]
+id = "akan_coast"
+area_km2 = 525594
+pixels = 22223
+centroid = [7.6920, -3.5029]
+bounds = [4.3726, -8.8989, 12.1509, 0.6812]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 311
+
+[[province]]
+id = "albania"
+area_km2 = 45620
+pixels = 2540
+centroid = [41.2039, 20.3015]
+bounds = [39.3970, 19.1821, 42.9565, 21.3794]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 72
+
+[[province]]
+id = "aleppo"
+area_km2 = 176110
+pixels = 9155
+centroid = [36.3034, 38.5563]
+bounds = [34.1235, 35.7495, 40.0562, 41.3745]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 11
+
+[[province]]
+id = "algarve"
+area_km2 = 27034
+pixels = 1433
+centroid = [37.8035, -7.8432]
+bounds = [37.0239, -8.9429, 38.5620, -6.7017]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 68
+
+[[province]]
+id = "algiers"
+area_km2 = 1002446
+pixels = 48551
+centroid = [29.7403, 2.7798]
+bounds = [21.5112, -3.5815, 36.8921, 6.7456]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 29
+
+[[province]]
+id = "alsace"
+area_km2 = 18236
+pixels = 1149
+centroid = [48.3374, 7.5610]
+bounds = [47.4390, 6.6577, 49.2407, 8.5034]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "amazon_basin_peoples"
+area_km2 = 2364420
+pixels = 99678
+centroid = [-5.1972, -64.3967]
+bounds = [-13.6450, -73.9819, 4.4604, -56.2720]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "andalusia"
+area_km2 = 82766
+pixels = 4366
+centroid = [37.4282, -5.2623]
+bounds = [35.0464, -6.8774, 39.2651, -3.1421]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 129
+
+[[province]]
+id = "andorra"
+area_km2 = 30259
+pixels = 1731
+centroid = [42.9330, 1.0423]
+bounds = [42.0337, -0.1978, 44.2749, 2.1313]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "ang_ngoai_tonkin"
+area_km2 = 273043
+pixels = 12298
+centroid = [21.4730, 106.0879]
+bounds = [16.3257, 103.1177, 24.8950, 109.7534]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 305
+
+[[province]]
+id = "ang_trong_cochinchina"
+area_km2 = 165611
+pixels = 7139
+centroid = [13.6062, 107.7851]
+bounds = [10.3931, 106.1938, 16.9409, 109.4458]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 262
+
+[[province]]
+id = "aotearoa_new_zealand"
+area_km2 = 267080
+pixels = 15024
+centroid = [-41.6825, 172.8832]
+bounds = [-47.2632, 166.4868, -34.4312, 178.5278]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1135
+
+[[province]]
+id = "aragon"
+area_km2 = 48492
+pixels = 2706
+centroid = [41.3638, -1.0705]
+bounds = [40.4077, -2.8784, 42.6929, 0.5493]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "archangelsk"
+area_km2 = 1179441
+pixels = 120740
+centroid = [65.0603, 49.3465]
+bounds = [58.6011, 32.4976, 81.8481, 68.9722]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 3497
+
+[[province]]
+id = "armenia"
+area_km2 = 95056
+pixels = 5194
+centroid = [39.9643, 45.5229]
+bounds = [38.4302, 42.8247, 41.4185, 49.7681]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 29
+
+[[province]]
+id = "artois"
+area_km2 = 11205
+pixels = 736
+centroid = [50.3890, 2.5070]
+bounds = [50.0317, 1.4282, 50.9985, 3.8892]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 4
+
+[[province]]
+id = "astrakhan"
+area_km2 = 205250
+pixels = 13311
+centroid = [49.6361, 48.5800]
+bounds = [45.1978, 46.5161, 53.9429, 51.4819]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 187
+
+[[province]]
+id = "austria"
+area_km2 = 36031
+pixels = 2265
+centroid = [48.2259, 15.1809]
+bounds = [47.4829, 12.7661, 49.0210, 17.1167]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "auvergne"
+area_km2 = 52470
+pixels = 3149
+centroid = [45.7430, 2.8707]
+bounds = [44.5825, 0.8130, 46.9556, 4.9438]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "awadh"
+area_km2 = 480014
+pixels = 22603
+centroid = [26.9543, 81.1992]
+bounds = [20.9839, 78.3325, 33.0249, 84.3970]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "ayutthaya_siam"
+area_km2 = 287189
+pixels = 12393
+centroid = [13.7786, 100.4939]
+bounds = [7.8003, 97.4487, 17.3364, 104.0405]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 512
+
+[[province]]
+id = "azerbaijan_nw_persia"
+area_km2 = 224561
+pixels = 11822
+centroid = [37.2787, 46.7604]
+bounds = [34.7827, 43.0005, 39.7046, 50.5591]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 81
+
+[[province]]
+id = "balearic_islands"
+area_km2 = 5172
+pixels = 281
+centroid = [39.5738, 2.9041]
+bounds = [38.6499, 1.2524, 40.0562, 4.3286]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 88
+
+[[province]]
+id = "baluchistan"
+area_km2 = 337553
+pixels = 15987
+centroid = [27.8215, 64.6077]
+bounds = [25.0269, 60.4468, 29.8608, 70.5542]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 141
+
+[[province]]
+id = "banten"
+area_km2 = 217023
+pixels = 9106
+centroid = [-3.2398, 104.0649]
+bounds = [-7.0093, 101.0522, -0.3735, 108.2593]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 520
+
+[[province]]
+id = "barbados"
+area_km2 = 395
+pixels = 17
+centroid = [13.1823, -59.5549]
+bounds = [13.0737, -59.6118, 13.3374, -59.4360]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 12
+
+[[province]]
+id = "basra"
+area_km2 = 171568
+pixels = 8230
+centroid = [29.1468, 46.7385]
+bounds = [26.5649, 43.8354, 31.7065, 50.0757]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 155
+
+[[province]]
+id = "bavaria"
+area_km2 = 33534
+pixels = 2122
+centroid = [48.5582, 12.0632]
+bounds = [47.7466, 10.3491, 49.4604, 13.7769]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "benin"
+area_km2 = 151482
+pixels = 6391
+centroid = [6.9319, 7.6819]
+bounds = [5.1636, 3.4937, 8.1079, 11.8433]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 70
+
+[[province]]
+id = "bermuda"
+area_km2 = 101
+pixels = 5
+centroid = [32.3306, -64.7447]
+bounds = [32.2778, -64.8413, 32.3657, -64.6655]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 8
+
+[[province]]
+id = "bihar"
+area_km2 = 407913
+pixels = 18858
+centroid = [24.8612, 84.7619]
+bounds = [18.8745, 82.3755, 30.1685, 88.2642]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 54
+
+[[province]]
+id = "bijapur"
+area_km2 = 172882
+pixels = 7580
+centroid = [17.1070, 75.7422]
+bounds = [14.2603, 73.7183, 21.3354, 77.3657]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 32
+
+[[province]]
+id = "bohemia"
+area_km2 = 37872
+pixels = 2461
+centroid = [49.8688, 14.2400]
+bounds = [48.7573, 12.2827, 50.9985, 16.1060]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "borneo"
+area_km2 = 749413
+pixels = 31423
+centroid = [0.9597, 114.2651]
+bounds = [-5.5591, 108.8306, 10.4810, 119.3774]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1144
+
+[[province]]
+id = "bornu"
+area_km2 = 2611231
+pixels = 112736
+centroid = [13.2955, 17.7873]
+bounds = [4.5483, 9.6899, 22.3022, 25.8179]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "bosnia"
+area_km2 = 48870
+pixels = 2857
+centroid = [44.2407, 18.0127]
+bounds = [43.2642, 15.2710, 45.4614, 19.5776]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 53
+
+[[province]]
+id = "brandenburg"
+area_km2 = 38952
+pixels = 2675
+centroid = [52.4190, 13.3572]
+bounds = [51.3501, 11.3159, 53.5034, 15.3149]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "brittany"
+area_km2 = 32628
+pixels = 2046
+centroid = [48.0974, -2.6249]
+bounds = [47.1313, -4.7681, 48.8452, -0.6372]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 152
+
+[[province]]
+id = "bukhara"
+area_km2 = 244477
+pixels = 13470
+centroid = [40.3814, 64.0776]
+bounds = [36.1450, 61.3696, 45.6372, 65.7202]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "burgundy"
+area_km2 = 37670
+pixels = 2317
+centroid = [47.0817, 4.3491]
+bounds = [45.8130, 2.4390, 48.0981, 5.5151]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "cambodia"
+area_km2 = 261283
+pixels = 11225
+centroid = [12.7376, 105.0035]
+bounds = [8.5913, 102.2827, 16.6333, 106.9849]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 327
+
+[[province]]
+id = "canada_new_france"
+area_km2 = 2164569
+pixels = 150060
+centroid = [52.5386, -70.8208]
+bounds = [44.8462, -88.1323, 62.5562, -52.6685]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 3394
+
+[[province]]
+id = "carniola"
+area_km2 = 31698
+pixels = 1911
+centroid = [45.9950, 14.1581]
+bounds = [44.4946, 12.5464, 46.8677, 15.6665]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 128
+
+[[province]]
+id = "carolinas"
+area_km2 = 161394
+pixels = 8212
+centroid = [34.5907, -80.0256]
+bounds = [32.0581, -83.3423, 36.5405, -75.9155]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 323
+
+[[province]]
+id = "caroline_marshall_islands"
+area_km2 = 498
+pixels = 21
+centroid = [7.0041, 157.7884]
+bounds = [3.7573, 151.6333, 9.8218, 169.2993]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 19
+
+[[province]]
+id = "catalonia"
+area_km2 = 18123
+pixels = 1015
+centroid = [41.6019, 1.3961]
+bounds = [40.5835, 0.3296, 42.2974, 2.7466]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 80
+
+[[province]]
+id = "central_america"
+area_km2 = 613356
+pixels = 26761
+centroid = [16.0847, -88.6009]
+bounds = [10.9644, -94.1089, 22.5659, -82.7271]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 755
+
+[[province]]
+id = "central_anatolia"
+area_km2 = 225301
+pixels = 12261
+centroid = [39.6591, 33.7790]
+bounds = [36.7163, 30.6079, 42.0776, 37.5952]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 33
+
+[[province]]
+id = "central_mexico"
+area_km2 = 614088
+pixels = 27355
+centroid = [19.7904, -99.2740]
+bounds = [15.6665, -114.7632, 25.0708, -93.1421]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 525
+
+[[province]]
+id = "central_siberia"
+area_km2 = 3434639
+pixels = 348951
+centroid = [63.8262, 93.4927]
+bounds = [49.9878, 73.0591, 81.2769, 113.8403]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 3294
+
+[[province]]
+id = "ceylon"
+area_km2 = 66284
+pixels = 2801
+centroid = [7.6095, 80.7057]
+bounds = [5.9546, 79.6948, 9.8218, 81.8481]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 201
+
+[[province]]
+id = "champagne"
+area_km2 = 23063
+pixels = 1465
+centroid = [48.7483, 4.4135]
+bounds = [47.9224, 3.4058, 49.8120, 5.3394]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "cherokee_s_appalachia"
+area_km2 = 490447
+pixels = 26062
+centroid = [37.8856, -85.7475]
+bounds = [33.3765, -90.2856, 42.0776, -81.1890]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "chile"
+area_km2 = 683090
+pixels = 33710
+centroid = [-31.7285, -68.5247]
+bounds = [-37.5513, -109.4458, -25.3345, -64.5337]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 52
+
+[[province]]
+id = "circassia"
+area_km2 = 138089
+pixels = 8183
+centroid = [45.0147, 40.3575]
+bounds = [42.7808, 36.5845, 47.2192, 43.5278]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 176
+
+[[province]]
+id = "coastal_peru_lima"
+area_km2 = 900398
+pixels = 38431
+centroid = [-10.7864, -73.6977]
+bounds = [-16.6772, -79.6509, -5.2515, -67.5659]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 181
+
+[[province]]
+id = "comancheria"
+area_km2 = 674397
+pixels = 33904
+centroid = [33.4184, -99.6608]
+bounds = [28.2788, -104.9194, 39.2651, -95.9106]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 37
+
+[[province]]
+id = "coromandel_coast"
+area_km2 = 90429
+pixels = 3889
+centroid = [13.0855, 79.2379]
+bounds = [10.4810, 78.1128, 15.4468, 80.3101]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 148
+
+[[province]]
+id = "corsica"
+area_km2 = 8638
+pixels = 488
+centroid = [42.1543, 9.1036]
+bounds = [41.3745, 8.5913, 43.0005, 9.5581]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 75
+
+[[province]]
+id = "courland"
+area_km2 = 41066
+pixels = 3114
+centroid = [56.4709, 22.8243]
+bounds = [55.4370, 20.9839, 57.7222, 25.1147]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 22
+
+[[province]]
+id = "creek_confederacy"
+area_km2 = 210643
+pixels = 10480
+centroid = [32.6552, -85.7563]
+bounds = [30.2563, -88.4839, 35.0024, -81.3647]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 47
+
+[[province]]
+id = "crete"
+area_km2 = 8715
+pixels = 447
+centroid = [35.2608, 24.9629]
+bounds = [34.8267, 23.5327, 36.4526, 27.2241]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 134
+
+[[province]]
+id = "crimea"
+area_km2 = 124932
+pixels = 7681
+centroid = [47.0351, 34.4464]
+bounds = [44.4067, 31.5308, 49.1528, 37.1997]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 334
+
+[[province]]
+id = "croatia"
+area_km2 = 52562
+pixels = 3133
+centroid = [45.3555, 16.5053]
+bounds = [43.8794, 14.6997, 46.6040, 18.8745]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 83
+
+[[province]]
+id = "cuba"
+area_km2 = 115593
+pixels = 5213
+centroid = [21.7610, -78.9562]
+bounds = [19.2700, -84.9243, 25.2026, -74.1577]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 736
+
+[[province]]
+id = "dagestan_north_caucasus"
+area_km2 = 103578
+pixels = 5872
+centroid = [42.3411, 47.0525]
+bounds = [40.2319, 44.8462, 44.9780, 50.6030]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 160
+
+[[province]]
+id = "danish_west_indies"
+area_km2 = 9548
+pixels = 421
+centroid = [18.2238, -66.3652]
+bounds = [17.6880, -67.9175, 18.7427, -64.3140]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 101
+
+[[province]]
+id = "dauphine"
+area_km2 = 32652
+pixels = 1937
+centroid = [45.0874, 5.5984]
+bounds = [44.1431, 4.1089, 46.1646, 7.0093]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "delhi_upper_doab"
+area_km2 = 265291
+pixels = 12623
+centroid = [28.2362, 77.7335]
+bounds = [23.0054, 74.4653, 31.4429, 80.9692]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "denmark"
+area_km2 = 46975
+pixels = 3504
+centroid = [55.8313, 9.9880]
+bounds = [54.2944, 8.1079, 57.7222, 15.1392]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 665
+
+[[province]]
+id = "don_region"
+area_km2 = 480960
+pixels = 31575
+centroid = [50.3251, 41.4503]
+bounds = [46.6479, 34.8706, 53.8110, 47.3950]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 71
+
+[[province]]
+id = "duchy_of_milan"
+area_km2 = 29272
+pixels = 1756
+centroid = [45.7198, 9.4737]
+bounds = [44.7144, 8.0640, 46.6040, 10.7886]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "duchy_of_savoy_piedmont"
+area_km2 = 21572
+pixels = 1285
+centroid = [45.3234, 7.3741]
+bounds = [44.4507, 6.5698, 46.2524, 8.3716]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "dutch_antilles"
+area_km2 = 188021
+pixels = 7992
+centroid = [9.8176, -67.7191]
+bounds = [8.1519, -71.2573, 12.5903, -63.3911]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 176
+
+[[province]]
+id = "dzungaria"
+area_km2 = 1776018
+pixels = 104982
+centroid = [44.4720, 87.7115]
+bounds = [35.4858, 81.0571, 53.9868, 96.8774]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "east_prussia"
+area_km2 = 34276
+pixels = 2470
+centroid = [54.4602, 21.3215]
+bounds = [53.3276, 19.6655, 55.9644, 22.8296]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 39
+
+[[province]]
+id = "eastern_anatolia"
+area_km2 = 214022
+pixels = 11530
+centroid = [38.9422, 40.7312]
+bounds = [35.2222, 36.7163, 41.4624, 43.4839]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 13
+
+[[province]]
+id = "eastern_bengal_dhaka"
+area_km2 = 315541
+pixels = 14570
+centroid = [24.8509, 92.0157]
+bounds = [20.7642, 89.0552, 27.9712, 95.9985]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 292
+
+[[province]]
+id = "eastern_japan_kanto"
+area_km2 = 223185
+pixels = 12175
+centroid = [39.6164, 140.6346]
+bounds = [24.7632, 136.7798, 46.2524, 145.7446]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 814
+
+[[province]]
+id = "eastern_siberia_yakutia"
+area_km2 = 4078731
+pixels = 403655
+centroid = [64.6335, 133.1388]
+bounds = [52.8003, 105.5786, 77.1021, 163.4106]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 3172
+
+[[province]]
+id = "egypt"
+area_km2 = 1710706
+pixels = 78520
+centroid = [23.7914, 28.5050]
+bounds = [16.5894, 22.1704, 31.9263, 36.8921]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 271
+
+[[province]]
+id = "emilia"
+area_km2 = 18970
+pixels = 1118
+centroid = [44.7147, 10.8775]
+bounds = [44.0552, 9.7778, 45.4614, 12.2388]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1
+
+[[province]]
+id = "eora_eastern_nations"
+area_km2 = 2915379
+pixels = 141013
+centroid = [-29.3970, 144.4149]
+bounds = [-43.6157, 131.4624, -14.1724, 153.6108]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 2100
+
+[[province]]
+id = "ethiopia"
+area_km2 = 2222834
+pixels = 95546
+centroid = [12.3463, 34.3308]
+bounds = [2.3071, 25.2026, 21.9946, 43.3960]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 346
+
+[[province]]
+id = "faroe_islands"
+area_km2 = 1297
+pixels = 116
+centroid = [62.0665, -6.8715]
+bounds = [61.4136, -7.4048, 62.3804, -6.3062]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 94
+
+[[province]]
+id = "fars"
+area_km2 = 173184
+pixels = 8331
+centroid = [29.4452, 53.0201]
+bounds = [27.1802, 50.0757, 31.7065, 55.7007]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 70
+
+[[province]]
+id = "ferghana_valley"
+area_km2 = 403618
+pixels = 22241
+centroid = [40.4647, 72.3718]
+bounds = [36.5845, 68.6646, 44.4507, 76.8823]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "fiji"
+area_km2 = 18882
+pixels = 829
+centroid = [-17.4487, 178.5303]
+bounds = [-21.6870, -179.9780, -15.7544, 179.9780]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 264
+
+[[province]]
+id = "finland"
+area_km2 = 742634
+pixels = 76715
+centroid = [65.8484, 27.4341]
+bounds = [59.8315, 15.4468, 71.1255, 41.3745]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 2257
+
+[[province]]
+id = "franche_comte"
+area_km2 = 24489
+pixels = 1505
+centroid = [47.0357, 6.3053]
+bounds = [46.0327, 5.3833, 47.9663, 7.5366]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "franconia"
+area_km2 = 31789
+pixels = 2066
+centroid = [49.8751, 10.8916]
+bounds = [48.7573, 9.3384, 51.3501, 12.5903]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "french_flanders"
+area_km2 = 7909
+pixels = 525
+centroid = [50.8846, 3.0941]
+bounds = [50.4712, 2.0874, 51.3501, 3.7134]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "fujian_south_coast"
+area_km2 = 235631
+pixels = 11055
+centroid = [26.7591, 117.5726]
+bounds = [23.5767, 114.3677, 29.2896, 121.6187]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 432
+
+[[province]]
+id = "futa_jallon_upper_guinea"
+area_km2 = 522087
+pixels = 22209
+centroid = [9.9047, -10.4324]
+bounds = [4.8560, -15.0513, 13.7769, -6.4819]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 235
+
+[[province]]
+id = "galicia"
+area_km2 = 54715
+pixels = 3112
+centroid = [42.5726, -7.5281]
+bounds = [41.1548, -9.2505, 43.7476, -5.6909]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 60
+
+[[province]]
+id = "georgia"
+area_km2 = 102094
+pixels = 5791
+centroid = [42.3924, 43.5939]
+bounds = [40.6274, 41.4185, 44.6704, 45.8569]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 9
+
+[[province]]
+id = "golconda_hyderabad"
+area_km2 = 458279
+pixels = 20282
+centroid = [18.7617, 79.8156]
+bounds = [14.4360, 76.8384, 23.2251, 84.5288]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 190
+
+[[province]]
+id = "grand_duchy_of_tuscany"
+area_km2 = 20295
+pixels = 1169
+centroid = [43.3533, 11.1997]
+bounds = [42.2534, 9.8218, 44.2310, 12.1069]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 62
+
+[[province]]
+id = "grao_para_amazon"
+area_km2 = 2045344
+pixels = 86284
+centroid = [-5.4412, -51.8487]
+bounds = [-15.0073, -58.9526, 2.7905, -42.0337]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 885
+
+[[province]]
+id = "great_lakes"
+area_km2 = 2138447
+pixels = 89794
+centroid = [1.0003, 30.2643]
+bounds = [-10.2173, 22.3022, 9.0308, 38.0347]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "great_plains_nations"
+area_km2 = 2134317
+pixels = 126822
+centroid = [45.1265, -100.9851]
+bounds = [38.0347, -115.9058, 53.1958, -86.2866]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "greater_poland"
+area_km2 = 45197
+pixels = 3098
+centroid = [52.3358, 17.1687]
+bounds = [51.0864, 15.0513, 53.5913, 19.0503]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "greece"
+area_km2 = 50409
+pixels = 2714
+centroid = [38.9281, 22.3164]
+bounds = [36.1450, 20.1489, 40.1440, 25.9058]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 506
+
+[[province]]
+id = "guangdong_canton"
+area_km2 = 352073
+pixels = 16065
+centroid = [23.3243, 111.8760]
+bounds = [18.2153, 108.3472, 26.6528, 117.1362]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 640
+
+[[province]]
+id = "guiana_coast"
+area_km2 = 996002
+pixels = 41902
+centroid = [4.9732, -59.6810]
+bounds = [-0.1538, -67.3901, 11.3159, -50.9546]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 508
+
+[[province]]
+id = "gujarat"
+area_km2 = 283649
+pixels = 12880
+centroid = [22.7245, 72.8977]
+bounds = [20.1050, 68.1812, 25.3784, 78.0249]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 279
+
+[[province]]
+id = "guyenne"
+area_km2 = 45397
+pixels = 2667
+centroid = [44.5261, 0.0999]
+bounds = [43.3521, -1.4722, 45.6812, 1.9116]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 27
+
+[[province]]
+id = "hanover"
+area_km2 = 53233
+pixels = 3673
+centroid = [52.6183, 9.6300]
+bounds = [51.3501, 7.8882, 54.4263, 11.5356]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 41
+
+[[province]]
+id = "haudenosaunee_confederacy"
+area_km2 = 489721
+pixels = 28635
+centroid = [44.2731, -81.1447]
+bounds = [42.0337, -88.7036, 46.6040, -73.8501]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 10
+
+[[province]]
+id = "hausaland"
+area_km2 = 1082753
+pixels = 47285
+centroid = [15.7974, 7.7841]
+bounds = [7.6245, 3.8892, 23.9722, 11.9312]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "hawai_i"
+area_km2 = 16844
+pixels = 752
+centroid = [20.2522, -156.3259]
+bounds = [18.9185, -160.2026, 22.2144, -154.8413]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 178
+
+[[province]]
+id = "hejaz"
+area_km2 = 422373
+pixels = 19370
+centroid = [23.8708, 40.3324]
+bounds = [18.1274, 36.4087, 28.8940, 43.6597]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 159
+
+[[province]]
+id = "herat"
+area_km2 = 276005
+pixels = 13874
+centroid = [33.4991, 62.2907]
+bounds = [29.7290, 59.6997, 37.8589, 65.5884]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "hesse"
+area_km2 = 32148
+pixels = 2127
+centroid = [50.7235, 9.0882]
+bounds = [49.4165, 7.8442, 51.7456, 10.5249]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "highland_scotland"
+area_km2 = 41916
+pixels = 3280
+centroid = [57.6297, -4.3801]
+bounds = [56.0962, -8.5913, 60.8423, -0.7690]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 646
+
+[[province]]
+id = "holland"
+area_km2 = 12768
+pixels = 871
+centroid = [52.1238, 4.9592]
+bounds = [51.4380, 3.9331, 53.1519, 5.6909]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 17
+
+[[province]]
+id = "horn_of_africa"
+area_km2 = 984617
+pixels = 41573
+centroid = [6.7950, 44.8532]
+bounds = [0.3735, 39.1333, 11.9751, 51.3940]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 506
+
+[[province]]
+id = "hudson_bay_territory"
+area_km2 = 4164533
+pixels = 428421
+centroid = [62.9282, -94.9384]
+bounds = [46.9995, -120.6519, 83.0786, -61.1060]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 18665
+
+[[province]]
+id = "huguang_central_china"
+area_km2 = 690309
+pixels = 33424
+centroid = [29.9715, 111.8308]
+bounds = [24.6753, 107.7319, 35.1782, 117.2681]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "iceland"
+area_km2 = 101769
+pixels = 10085
+centroid = [65.0004, -18.6072]
+bounds = [63.4351, -24.4995, 66.5552, -13.5571]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 801
+
+[[province]]
+id = "ile_de_france"
+area_km2 = 38778
+pixels = 2437
+centroid = [48.2027, 2.1351]
+bounds = [46.9556, 0.6812, 49.3726, 3.4937]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "inner_arabia_najd"
+area_km2 = 769733
+pixels = 35280
+centroid = [23.8400, 46.3724]
+bounds = [19.2261, 41.3745, 28.4546, 51.9214]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 141
+
+[[province]]
+id = "iraq_baghdad"
+area_km2 = 420680
+pixels = 20945
+centroid = [32.6576, 43.2765]
+bounds = [28.3667, 38.8257, 36.3647, 47.9663]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "isfahan_central_persia"
+area_km2 = 344080
+pixels = 17342
+centroid = [33.7723, 52.8364]
+bounds = [30.7837, 48.9331, 36.9360, 57.7222]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 18
+
+[[province]]
+id = "jamaica"
+area_km2 = 11140
+pixels = 491
+centroid = [18.1541, -77.3230]
+bounds = [17.7319, -78.3325, 18.5229, -76.2231]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 75
+
+[[province]]
+id = "java_dutch_voc"
+area_km2 = 38116
+pixels = 1608
+centroid = [-6.9092, 107.5946]
+bounds = [-7.8003, 106.4136, -5.9546, 108.8745]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 89
+
+[[province]]
+id = "jiangnan_lower_yangtze"
+area_km2 = 337668
+pixels = 16630
+centroid = [31.6986, 118.5135]
+bounds = [28.4546, 114.6753, 35.0903, 122.4536]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 444
+
+[[province]]
+id = "johor_malay_peninsula"
+area_km2 = 237398
+pixels = 9970
+centroid = [3.4806, 102.0341]
+bounds = [-1.0767, 98.9429, 8.7231, 109.0942]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 885
+
+[[province]]
+id = "kabul"
+area_km2 = 313949
+pixels = 15969
+centroid = [34.5169, 69.1675]
+bounds = [29.6851, 65.4126, 37.9468, 72.2681]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "kalmyk_steppe"
+area_km2 = 147564
+pixels = 8959
+centroid = [46.3654, 44.5880]
+bounds = [43.8354, 40.9351, 48.8452, 47.5269]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 36
+
+[[province]]
+id = "kamchatka_pacific_coast"
+area_km2 = 1173141
+pixels = 112369
+centroid = [63.5401, 168.0482]
+bounds = [50.9106, -179.9780, 71.5649, 179.9780]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 2625
+
+[[province]]
+id = "kandahar"
+area_km2 = 228639
+pixels = 11216
+centroid = [31.3600, 65.7002]
+bounds = [29.4214, 62.4243, 34.4751, 69.1479]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "kashmir"
+area_km2 = 614474
+pixels = 31545
+centroid = [35.3186, 78.0436]
+bounds = [32.3218, 71.7847, 38.5181, 84.5728]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "kazakh_great_horde"
+area_km2 = 737371
+pixels = 44269
+centroid = [45.3674, 77.9241]
+bounds = [38.2983, 70.2905, 53.5913, 82.5952]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "kazakh_lesser_horde"
+area_km2 = 998576
+pixels = 64713
+centroid = [49.4580, 55.9358]
+bounds = [41.2866, 50.0317, 56.5356, 64.1821]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 187
+
+[[province]]
+id = "kazakh_middle_horde"
+area_km2 = 881197
+pixels = 56425
+centroid = [49.0711, 69.5470]
+bounds = [43.6157, 61.6333, 53.6792, 77.7173]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "khiva_khorezm"
+area_km2 = 385856
+pixels = 22116
+centroid = [42.9961, 59.9227]
+bounds = [39.0894, 56.0083, 46.5161, 63.5669]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "khoikhoi_lands_cape"
+area_km2 = 1463420
+pixels = 69604
+centroid = [-28.0357, 21.6960]
+bounds = [-46.9556, 14.4800, -20.2808, 37.9468]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 519
+
+[[province]]
+id = "khorasan"
+area_km2 = 307278
+pixels = 15785
+centroid = [35.3299, 58.5676]
+bounds = [30.3442, 53.7231, 38.4741, 62.1606]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "khuzestan"
+area_km2 = 136355
+pixels = 6762
+centroid = [32.3354, 48.5502]
+bounds = [29.9927, 45.7251, 35.7495, 50.9985]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 63
+
+[[province]]
+id = "kilwa_southern_swahili"
+area_km2 = 518852
+pixels = 22024
+centroid = [-9.2450, 36.0991]
+bounds = [-12.7222, 31.1792, -5.8228, 40.5835]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 229
+
+[[province]]
+id = "kingdom_of_naples"
+area_km2 = 60802
+pixels = 3357
+centroid = [40.6546, 15.8740]
+bounds = [38.4741, 13.5571, 42.1655, 18.4790]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 246
+
+[[province]]
+id = "kingdom_of_sicily"
+area_km2 = 29685
+pixels = 1571
+centroid = [37.6882, 14.3980]
+bounds = [36.6724, 11.9312, 38.7817, 16.5454]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 187
+
+[[province]]
+id = "kongo"
+area_km2 = 896618
+pixels = 37645
+centroid = [-2.5027, 16.8291]
+bounds = [-8.3716, 12.2388, 3.6694, 20.9839]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 52
+
+[[province]]
+id = "korea"
+area_km2 = 161234
+pixels = 8516
+centroid = [37.4718, 127.4361]
+bounds = [33.2007, 124.6509, 41.1548, 130.8911]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 774
+
+[[province]]
+id = "kyushu"
+area_km2 = 44655
+pixels = 2224
+centroid = [32.7485, 130.8242]
+bounds = [29.6411, 128.6060, 34.6948, 132.0776]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 453
+
+[[province]]
+id = "lan_na"
+area_km2 = 225141
+pixels = 9968
+centroid = [18.8353, 98.9522]
+bounds = [15.2271, 96.4380, 23.0054, 101.1401]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 34
+
+[[province]]
+id = "lan_xang_laos"
+area_km2 = 248163
+pixels = 10984
+centroid = [18.7990, 102.8102]
+bounds = [15.4468, 100.3931, 22.4780, 105.2271]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "languedoc"
+area_km2 = 34908
+pixels = 2034
+centroid = [44.0475, 3.1228]
+bounds = [43.1323, 1.5601, 44.9341, 4.8120]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 35
+
+[[province]]
+id = "lebanon"
+area_km2 = 12986
+pixels = 655
+centroid = [33.8559, 35.7865]
+bounds = [32.5854, 35.1343, 35.2222, 36.4087]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 3
+
+[[province]]
+id = "leeward_islands_english"
+area_km2 = 1094
+pixels = 48
+centroid = [17.3790, -62.3232]
+bounds = [16.6772, -63.0835, 18.2593, -61.7212]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 47
+
+[[province]]
+id = "lesser_poland"
+area_km2 = 97769
+pixels = 6374
+centroid = [50.0292, 21.3354]
+bounds = [48.6694, 17.9517, 51.4380, 24.4556]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "liege"
+area_km2 = 14109
+pixels = 935
+centroid = [50.7992, 5.6329]
+bounds = [50.0757, 4.8999, 51.7456, 6.3501]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "lithuania"
+area_km2 = 123640
+pixels = 8897
+centroid = [54.3916, 25.5712]
+bounds = [52.5806, 22.3022, 56.1841, 28.3228]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "loango_coast"
+area_km2 = 337192
+pixels = 14132
+centroid = [-1.2017, 11.9103]
+bounds = [-5.7349, 8.7231, 2.6587, 14.4360]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 174
+
+[[province]]
+id = "london_southeast_england"
+area_km2 = 53936
+pixels = 3666
+centroid = [51.9539, -0.2452]
+bounds = [50.6030, -2.3511, 53.5913, 1.7358]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 216
+
+[[province]]
+id = "lorraine"
+area_km2 = 17123
+pixels = 1087
+centroid = [48.7192, 6.1405]
+bounds = [48.0103, 5.3833, 49.5044, 7.0532]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "louisiana_illinois_country"
+area_km2 = 819449
+pixels = 41880
+centroid = [34.7175, -92.4411]
+bounds = [28.5425, -96.5259, 41.7261, -88.1323]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 466
+
+[[province]]
+id = "lowland_scotland"
+area_km2 = 36636
+pixels = 2732
+centroid = [55.8252, -3.9479]
+bounds = [54.0747, -6.4819, 56.9751, -2.0874]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 340
+
+[[province]]
+id = "luba_lunda"
+area_km2 = 1745739
+pixels = 74035
+centroid = [-7.3913, 23.9196]
+bounds = [-16.3257, 18.5229, 6.7017, 30.7837]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "luxembourg"
+area_km2 = 15177
+pixels = 984
+centroid = [49.7647, 6.0536]
+bounds = [49.2847, 4.5483, 50.3394, 7.5366]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "macedonia"
+area_km2 = 85169
+pixels = 4769
+centroid = [41.5778, 22.9756]
+bounds = [39.9243, 21.1157, 43.1763, 25.1147]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 163
+
+[[province]]
+id = "madagascar"
+area_km2 = 594628
+pixels = 26439
+centroid = [-19.3173, 46.7443]
+bounds = [-25.5542, 43.2642, -11.9751, 50.4712]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 653
+
+[[province]]
+id = "madurai_deep_south"
+area_km2 = 79650
+pixels = 3387
+centroid = [9.9444, 77.9306]
+bounds = [8.1079, 76.5747, 11.9312, 79.8267]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 147
+
+[[province]]
+id = "makassar_sulawesi"
+area_km2 = 187055
+pixels = 7844
+centroid = [-2.1028, 121.2865]
+bounds = [-7.4048, 117.6636, 4.5483, 126.8921]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1034
+
+[[province]]
+id = "makua_coast"
+area_km2 = 475293
+pixels = 20571
+centroid = [-14.5228, 36.6786]
+bounds = [-18.8745, 32.6733, -11.2720, 40.8472]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 285
+
+[[province]]
+id = "malabar_coast"
+area_km2 = 29003
+pixels = 1237
+centroid = [10.8927, 76.4553]
+bounds = [8.9868, 75.3003, 12.0190, 77.4536]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 47
+
+[[province]]
+id = "malta"
+area_km2 = 290
+pixels = 15
+centroid = [35.9135, 14.4069]
+bounds = [35.8374, 14.2163, 36.0571, 14.5239]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 12
+
+[[province]]
+id = "maluku_spice_islands"
+area_km2 = 487113
+pixels = 20461
+centroid = [-3.8137, 135.9712]
+bounds = [-9.0747, 124.3433, 2.6147, 140.9546]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 2093
+
+[[province]]
+id = "manchuria"
+area_km2 = 1548775
+pixels = 93880
+centroid = [46.1703, 127.8713]
+bounds = [38.7378, 117.8833, 53.5474, 140.6470]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 871
+
+[[province]]
+id = "mapuche_araucania"
+area_km2 = 1216853
+pixels = 71984
+centroid = [-44.2933, -69.6593]
+bounds = [-55.8765, -75.6958, -36.0571, -62.8198]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 4384
+
+[[province]]
+id = "maratha_homeland"
+area_km2 = 119535
+pixels = 5299
+centroid = [19.0914, 74.2214]
+bounds = [15.7544, 70.9937, 21.2915, 75.6079]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 58
+
+[[province]]
+id = "mariana_islands"
+area_km2 = 1244
+pixels = 54
+centroid = [15.1156, 145.1939]
+bounds = [13.2495, 144.6460, 20.5444, 145.8325]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 58
+
+[[province]]
+id = "martinique_guadeloupe"
+area_km2 = 4752
+pixels = 206
+centroid = [14.9184, -61.2996]
+bounds = [12.0190, -61.7651, 16.5015, -60.8423]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 117
+
+[[province]]
+id = "masovia"
+area_km2 = 106023
+pixels = 7245
+centroid = [52.2038, 22.3996]
+bounds = [50.9546, 19.0942, 53.6792, 26.6968]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "mataram_java_interior"
+area_km2 = 157017
+pixels = 6645
+centroid = [-8.2504, 115.6338]
+bounds = [-10.9204, 108.5669, -5.7349, 125.1343]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1044
+
+[[province]]
+id = "mecklenburg"
+area_km2 = 34727
+pixels = 2457
+centroid = [53.7063, 11.9077]
+bounds = [52.6245, 9.8657, 54.6460, 14.3481]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 136
+
+[[province]]
+id = "middle_niger_bambara"
+area_km2 = 1857651
+pixels = 81703
+centroid = [17.3904, -3.6127]
+bounds = [8.7671, -10.1294, 24.9829, 4.1968]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "moldavia"
+area_km2 = 144520
+pixels = 8884
+centroid = [47.0521, 28.5281]
+bounds = [45.1978, 24.9390, 48.6694, 32.4097]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 126
+
+[[province]]
+id = "monaco"
+area_km2 = 8547
+pixels = 498
+centroid = [44.0498, 7.2718]
+bounds = [43.5278, 6.6577, 44.4067, 8.1079]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 37
+
+[[province]]
+id = "mongolia"
+area_km2 = 1841948
+pixels = 113459
+centroid = [46.7973, 102.8930]
+bounds = [38.6060, 92.7026, 56.9751, 113.2251]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "moravia"
+area_km2 = 29773
+pixels = 1918
+centroid = [49.4507, 16.6657]
+bounds = [48.6255, 14.9194, 50.4272, 18.3472]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "morea_peloponnese"
+area_km2 = 21725
+pixels = 1147
+centroid = [37.5065, 22.2383]
+bounds = [36.4526, 20.6323, 38.2983, 23.4009]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 164
+
+[[province]]
+id = "morocco"
+area_km2 = 1339132
+pixels = 63680
+centroid = [28.0499, -6.3357]
+bounds = [21.3794, -15.7983, 35.4419, 0.3735]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 81
+
+[[province]]
+id = "murcia"
+area_km2 = 42972
+pixels = 2282
+centroid = [37.9372, -2.0954]
+bounds = [36.7163, -3.6694, 38.9575, -0.4175]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 108
+
+[[province]]
+id = "muscovy"
+area_km2 = 711141
+pixels = 53528
+centroid = [56.1828, 42.9163]
+bounds = [51.5259, 33.9917, 61.0620, 54.1626]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "mutapa_zimbabwe"
+area_km2 = 2145042
+pixels = 95906
+centroid = [-20.0242, 28.2935]
+bounds = [-31.0474, 17.6001, -10.0415, 36.1450]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 502
+
+[[province]]
+id = "mysore"
+area_km2 = 120683
+pixels = 5193
+centroid = [13.2452, 76.6108]
+bounds = [11.3599, 74.4653, 15.1392, 78.1567]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 23
+
+[[province]]
+id = "navarre"
+area_km2 = 39887
+pixels = 2277
+centroid = [42.8099, -1.7847]
+bounds = [41.9019, -3.7134, 43.5718, 0.1099]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 6
+
+[[province]]
+id = "ndongo_angola"
+area_km2 = 1062683
+pixels = 46145
+centroid = [-14.7576, 15.9295]
+bounds = [-23.7964, 11.7114, -7.3608, 19.8853]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 112
+
+[[province]]
+id = "ne_brazil_bahia_pernambuco"
+area_km2 = 1433886
+pixels = 60991
+centroid = [-9.5379, -41.6023]
+bounds = [-18.3032, -48.8452, 0.8569, -29.3774]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 574
+
+[[province]]
+id = "new_castile_la_mancha"
+area_km2 = 77893
+pixels = 4238
+centroid = [39.6619, -3.8601]
+bounds = [37.9028, -5.9546, 41.1548, -1.9556]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "new_england"
+area_km2 = 116342
+pixels = 6738
+centroid = [43.6714, -71.5414]
+bounds = [41.1548, -74.0259, 45.2856, -67.7856]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 361
+
+[[province]]
+id = "new_granada"
+area_km2 = 1189816
+pixels = 50109
+centroid = [5.3590, -71.8573]
+bounds = [-1.2085, -77.5415, 12.4585, -65.0171]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 235
+
+[[province]]
+id = "new_york_new_jersey"
+area_km2 = 63831
+pixels = 3561
+centroid = [41.3298, -74.0669]
+bounds = [38.9575, -75.9155, 43.0444, -71.8286]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 271
+
+[[province]]
+id = "niger_delta"
+area_km2 = 470924
+pixels = 19781
+centroid = [4.2995, 13.0237]
+bounds = [0.9009, 5.4272, 6.5259, 21.8188]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 258
+
+[[province]]
+id = "normandy"
+area_km2 = 36834
+pixels = 2343
+centroid = [48.8186, -0.0276]
+bounds = [47.6147, -2.6147, 49.8999, 1.7358]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 51
+
+[[province]]
+id = "northern_england"
+area_km2 = 43270
+pixels = 3091
+centroid = [54.0957, -1.8421]
+bounds = [52.7124, -3.6255, 55.7886, 0.1099]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 109
+
+[[province]]
+id = "northern_mexico_mining_frontier"
+area_km2 = 967057
+pixels = 45390
+centroid = [26.7208, -104.4640]
+bounds = [20.1929, -112.6099, 31.7505, -96.6138]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 480
+
+[[province]]
+id = "norway"
+area_km2 = 205223
+pixels = 17949
+centroid = [61.3001, 9.0990]
+bounds = [58.0298, 4.6802, 66.6870, 14.3042]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1363
+
+[[province]]
+id = "novgorod"
+area_km2 = 248568
+pixels = 20347
+centroid = [59.1921, 32.4428]
+bounds = [56.4478, 26.9604, 61.5894, 37.2876]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 101
+
+[[province]]
+id = "old_castile"
+area_km2 = 83349
+pixels = 4691
+centroid = [41.9072, -4.8676]
+bounds = [40.4956, -7.0093, 43.5278, -2.5269]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 11
+
+[[province]]
+id = "oman"
+area_km2 = 592203
+pixels = 26614
+centroid = [21.1725, 54.6317]
+bounds = [16.6772, 50.2075, 26.3452, 59.8315]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 505
+
+[[province]]
+id = "ottoman_hungary"
+area_km2 = 77125
+pixels = 4717
+centroid = [46.7769, 19.8019]
+bounds = [45.0659, 17.4243, 48.1421, 22.1265]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "oyo"
+area_km2 = 329376
+pixels = 14156
+centroid = [12.1898, 4.1904]
+bounds = [6.7456, 2.4829, 22.5220, 7.6245]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "pacific_northwest_nations"
+area_km2 = 5263231
+pixels = 437869
+centroid = [58.7203, -128.9291]
+bounds = [37.1558, -179.0991, 71.3892, 179.7583]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 8376
+
+[[province]]
+id = "palatinate"
+area_km2 = 13073
+pixels = 842
+centroid = [49.4411, 8.2309]
+bounds = [48.8452, 6.9653, 50.1196, 9.6899]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "palestine"
+area_km2 = 354554
+pixels = 17135
+centroid = [29.9170, 36.7541]
+bounds = [26.3892, 31.4429, 33.0249, 41.8579]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 184
+
+[[province]]
+id = "panama"
+area_km2 = 159370
+pixels = 6761
+centroid = [9.1143, -81.3074]
+bounds = [6.5698, -85.8472, 12.1948, -76.0034]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 544
+
+[[province]]
+id = "papal_states"
+area_km2 = 34211
+pixels = 1937
+centroid = [42.2922, 13.0376]
+bounds = [40.9351, 11.4917, 43.1323, 14.5679]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 81
+
+[[province]]
+id = "pennsylvania_delaware"
+area_km2 = 219225
+pixels = 12103
+centroid = [40.6674, -78.9762]
+bounds = [37.3315, -83.8696, 42.5171, -74.7290]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 253
+
+[[province]]
+id = "persian_gulf_coast"
+area_km2 = 345541
+pixels = 16475
+centroid = [28.4921, 57.8186]
+bounds = [25.1147, 52.7124, 32.0142, 61.2817]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 287
+
+[[province]]
+id = "philippines"
+area_km2 = 206849
+pixels = 8922
+centroid = [13.4979, 122.5127]
+bounds = [7.9321, 119.2456, 19.5337, 126.4526]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1540
+
+[[province]]
+id = "picardy"
+area_km2 = 18536
+pixels = 1199
+centroid = [49.6527, 2.7617]
+bounds = [48.8892, 0.9448, 50.0317, 4.2847]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "poitou"
+area_km2 = 55341
+pixels = 3377
+centroid = [46.6555, -0.0878]
+bounds = [45.1099, -2.2632, 47.9663, 1.8677]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 66
+
+[[province]]
+id = "pomerania"
+area_km2 = 24999
+pixels = 1762
+centroid = [53.5417, 15.5930]
+bounds = [52.6245, 14.1724, 54.5581, 17.0288]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 16
+
+[[province]]
+id = "portugal"
+area_km2 = 71269
+pixels = 3886
+centroid = [39.8084, -7.6541]
+bounds = [38.4302, -9.4702, 41.2866, -5.9985]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 52
+
+[[province]]
+id = "provence"
+area_km2 = 19965
+pixels = 1157
+centroid = [43.7240, 5.7214]
+bounds = [43.0005, 4.2407, 44.4067, 6.9214]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 95
+
+[[province]]
+id = "punjab"
+area_km2 = 277463
+pixels = 13578
+centroid = [31.1515, 74.0801]
+bounds = [28.8940, 69.9829, 32.9810, 80.3540]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "quito"
+area_km2 = 783765
+pixels = 32876
+centroid = [-2.2643, -76.6565]
+bounds = [-7.7563, -81.3208, 3.2739, -69.9829]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 185
+
+[[province]]
+id = "ragusa"
+area_km2 = 20744
+pixels = 1186
+centroid = [42.9023, 18.5882]
+bounds = [42.0337, 16.1060, 43.4399, 20.0171]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 135
+
+[[province]]
+id = "rajputana"
+area_km2 = 289407
+pixels = 13539
+centroid = [26.4183, 73.8397]
+bounds = [23.5767, 70.5981, 29.1138, 76.8823]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "republic_of_genoa"
+area_km2 = 12712
+pixels = 747
+centroid = [44.5449, 8.9508]
+bounds = [43.9673, 7.7563, 45.1978, 10.2173]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 59
+
+[[province]]
+id = "republic_of_venice"
+area_km2 = 22535
+pixels = 1353
+centroid = [45.7677, 11.9062]
+bounds = [44.7583, 10.6567, 46.6479, 13.0298]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 57
+
+[[province]]
+id = "rhineland"
+area_km2 = 22940
+pixels = 1525
+centroid = [50.9459, 7.2067]
+bounds = [49.9878, 6.2622, 51.8335, 8.0640]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "rio_de_la_plata"
+area_km2 = 1042461
+pixels = 51956
+centroid = [-32.4857, -61.0025]
+bounds = [-41.0229, -65.7642, -23.8843, -55.1294]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 497
+
+[[province]]
+id = "roussillon"
+area_km2 = 14287
+pixels = 812
+centroid = [42.5318, 2.5904]
+bounds = [41.6821, 1.7358, 43.3081, 3.2739]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 51
+
+[[province]]
+id = "royal_hungary"
+area_km2 = 50626
+pixels = 3195
+centroid = [48.4268, 19.1190]
+bounds = [47.3511, 16.8530, 49.8120, 22.3901]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "royal_prussia"
+area_km2 = 33080
+pixels = 2348
+centroid = [53.8367, 18.4660]
+bounds = [52.7563, 16.8091, 54.8218, 19.9731]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 21
+
+[[province]]
+id = "rumelia_thrace"
+area_km2 = 77233
+pixels = 4328
+centroid = [41.6339, 27.4457]
+bounds = [40.0122, 24.8950, 43.5718, 31.7944]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 276
+
+[[province]]
+id = "ruthenia"
+area_km2 = 290309
+pixels = 19040
+centroid = [50.3106, 29.5393]
+bounds = [48.0542, 24.3237, 53.4155, 35.4419]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "saint_domingue"
+area_km2 = 37680
+pixels = 1668
+centroid = [18.8951, -72.2710]
+bounds = [17.5562, -74.4653, 21.9507, -71.1255]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 181
+
+[[province]]
+id = "samarkand"
+area_km2 = 241668
+pixels = 13289
+centroid = [40.2756, 67.2827]
+bounds = [36.1890, 65.1489, 44.7583, 69.7632]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "samoa"
+area_km2 = 3061
+pixels = 132
+centroid = [-13.8000, -172.0073]
+bounds = [-14.3481, -172.7271, -13.4692, -169.4751]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 58
+
+[[province]]
+id = "san_marino"
+area_km2 = 15170
+pixels = 879
+centroid = [43.7141, 12.5455]
+bounds = [43.0884, 11.5796, 44.6704, 13.7769]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 37
+
+[[province]]
+id = "santo_domingo"
+area_km2 = 36188
+pixels = 1602
+centroid = [18.9032, -70.1475]
+bounds = [17.9077, -71.3892, 19.9292, -68.3569]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 153
+
+[[province]]
+id = "sardinia"
+area_km2 = 24074
+pixels = 1318
+centroid = [40.0889, 9.0275]
+bounds = [38.9136, 8.1519, 41.2427, 9.7778]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 144
+
+[[province]]
+id = "saxony"
+area_km2 = 36971
+pixels = 2464
+centroid = [51.0685, 12.7861]
+bounds = [50.1636, 10.7886, 51.8335, 15.0952]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "scania"
+area_km2 = 65181
+pixels = 5029
+centroid = [57.1109, 13.9323]
+bounds = [55.3491, 11.2280, 58.5571, 17.1167]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 293
+
+[[province]]
+id = "se_brazil_rio_sao_paulo"
+area_km2 = 1546384
+pixels = 68671
+centroid = [-19.1954, -47.6189]
+bounds = [-26.0815, -56.9751, -12.4146, -39.7046]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 490
+
+[[province]]
+id = "senegambia"
+area_km2 = 818430
+pixels = 36138
+centroid = [18.0849, -13.6758]
+bounds = [10.9644, -17.5122, 26.2573, -9.8657]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 378
+
+[[province]]
+id = "serbia"
+area_km2 = 89861
+pixels = 5245
+centroid = [44.1351, 21.2971]
+bounds = [42.2974, 19.1821, 45.9448, 23.6206]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "shandong"
+area_km2 = 337417
+pixels = 17490
+centroid = [36.1400, 114.7939]
+bounds = [33.5083, 107.2485, 38.3862, 122.5854]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 233
+
+[[province]]
+id = "sichuan"
+area_km2 = 1315718
+pixels = 65895
+centroid = [33.0266, 102.7713]
+bounds = [26.0376, 97.0532, 39.3091, 108.8745]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "silesia"
+area_km2 = 38163
+pixels = 2538
+centroid = [50.9698, 17.0805]
+bounds = [49.9878, 14.8315, 51.7456, 19.4019]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "sindh"
+area_km2 = 187338
+pixels = 8736
+centroid = [26.0636, 68.8908]
+bounds = [23.7085, 65.8521, 28.4985, 71.8286]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 91
+
+[[province]]
+id = "smolensk"
+area_km2 = 240000
+pixels = 17148
+centroid = [54.0707, 32.1133]
+bounds = [51.2622, 28.1030, 56.8433, 35.5737]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "southern_anatolia_cilicia"
+area_km2 = 78912
+pixels = 4142
+centroid = [37.0590, 34.4388]
+bounds = [34.6069, 30.7837, 38.7378, 36.8481]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 245
+
+[[province]]
+id = "southern_brazil_colonia"
+area_km2 = 872968
+pixels = 41457
+centroid = [-27.9454, -54.1268]
+bounds = [-34.9146, -58.6450, -22.7417, -48.4058]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 528
+
+[[province]]
+id = "southwest_england"
+area_km2 = 19166
+pixels = 1271
+centroid = [50.8388, -3.4189]
+bounds = [49.9878, -5.6909, 51.7017, -1.3403]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 140
+
+[[province]]
+id = "spanish_netherlands"
+area_km2 = 16246
+pixels = 1077
+centroid = [50.8171, 4.3674]
+bounds = [49.7681, 3.3618, 51.7456, 5.2515]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 43
+
+[[province]]
+id = "spanish_new_mexico"
+area_km2 = 1825249
+pixels = 94443
+centroid = [35.7523, -111.3037]
+bounds = [22.8735, -122.2778, 41.9897, -102.0630]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 867
+
+[[province]]
+id = "styria"
+area_km2 = 34764
+pixels = 2139
+centroid = [47.1071, 15.5257]
+bounds = [46.2085, 13.3374, 47.7905, 17.4683]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "sulu_mindanao"
+area_km2 = 79709
+pixels = 3366
+centroid = [7.3335, 124.4498]
+bounds = [4.6802, 119.4653, 8.7231, 126.5845]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 436
+
+[[province]]
+id = "swahili_coast"
+area_km2 = 493958
+pixels = 20719
+centroid = [-1.4838, 38.8906]
+bounds = [-6.3501, 34.3872, 4.2407, 43.1763]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 311
+
+[[province]]
+id = "sweden"
+area_km2 = 315444
+pixels = 28831
+centroid = [62.4492, 15.5592]
+bounds = [56.9312, -9.0747, 71.1694, 21.5991]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1547
+
+[[province]]
+id = "swedish_baltic_provinces"
+area_km2 = 94579
+pixels = 7428
+centroid = [57.7534, 26.1634]
+bounds = [56.0083, 21.8628, 59.6558, 29.0259]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 190
+
+[[province]]
+id = "swiss_confederation"
+area_km2 = 32212
+pixels = 1975
+centroid = [46.9144, 8.3671]
+bounds = [45.8569, 6.9214, 47.9224, 9.9976]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "syria"
+area_km2 = 91156
+pixels = 4567
+centroid = [33.2781, 37.6342]
+bounds = [31.7065, 35.7935, 34.9146, 40.1440]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "taiwan"
+area_km2 = 39636
+pixels = 1817
+centroid = [23.9712, 121.4857]
+bounds = [20.3247, 119.4653, 28.4546, 131.2427]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 276
+
+[[province]]
+id = "the_pale_leinster"
+area_km2 = 42543
+pixels = 3012
+centroid = [53.7115, -6.9760]
+bounds = [51.9653, -8.1079, 55.3491, -5.4712]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 217
+
+[[province]]
+id = "tibet"
+area_km2 = 1378069
+pixels = 69026
+centroid = [33.0737, 91.0765]
+bounds = [27.0044, 83.3862, 39.2651, 97.0093]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "timucua_la_florida"
+area_km2 = 184425
+pixels = 8849
+centroid = [29.1344, -82.3354]
+bounds = [24.5874, -87.6050, 32.4536, -76.9702]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 659
+
+[[province]]
+id = "tonga"
+area_km2 = 470
+pixels = 21
+centroid = [-20.4705, -174.8514]
+bounds = [-21.4233, -175.3638, -18.6108, -173.9575]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 33
+
+[[province]]
+id = "tortuga"
+area_km2 = 4113
+pixels = 184
+centroid = [20.5752, -73.1305]
+bounds = [19.6216, -73.6743, 22.4341, -72.1362]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 76
+
+[[province]]
+id = "toungoo_burma"
+area_km2 = 411088
+pixels = 18488
+centroid = [21.1825, 95.6186]
+bounds = [15.7544, 92.2192, 28.0591, 98.4155]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 356
+
+[[province]]
+id = "transbaikal_dauria"
+area_km2 = 1738725
+pixels = 120910
+centroid = [53.0569, 119.6008]
+bounds = [43.4399, 105.8862, 60.4468, 156.4673]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 839
+
+[[province]]
+id = "transylvania"
+area_km2 = 113299
+pixels = 6976
+centroid = [47.1123, 23.7082]
+bounds = [45.0220, 21.4233, 49.5044, 26.2573]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "tripoli"
+area_km2 = 1842964
+pixels = 86619
+centroid = [26.8198, 15.5199]
+bounds = [17.2046, 5.8228, 32.9370, 24.9390]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 95
+
+[[province]]
+id = "tunis"
+area_km2 = 329954
+pixels = 16621
+centroid = [33.6765, 8.4712]
+bounds = [30.1245, 5.0317, 37.3315, 12.5464]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 212
+
+[[province]]
+id = "turkmen_lands"
+area_km2 = 233871
+pixels = 12618
+centroid = [39.0572, 56.2929]
+bounds = [36.4966, 52.4927, 42.3413, 61.4136]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 191
+
+[[province]]
+id = "tyrol"
+area_km2 = 41275
+pixels = 2542
+centroid = [47.1551, 11.4568]
+bounds = [46.1646, 9.5581, 47.9663, 13.4692]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "united_provinces_east"
+area_km2 = 33250
+pixels = 2296
+centroid = [52.6573, 6.7427]
+bounds = [51.4380, 4.9438, 53.7671, 8.1519]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 64
+
+[[province]]
+id = "upper_peru_potosi"
+area_km2 = 2457493
+pixels = 109102
+centroid = [-18.9442, -62.9293]
+bounds = [-28.3228, -72.3999, -10.4370, -53.3716]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 80
+
+[[province]]
+id = "valencia"
+area_km2 = 35653
+pixels = 1939
+centroid = [39.6345, -0.9225]
+bounds = [38.4302, -2.3071, 40.7593, 0.5493]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 85
+
+[[province]]
+id = "virginia_maryland"
+area_km2 = 199103
+pixels = 10553
+centroid = [37.7883, -79.3421]
+bounds = [35.2222, -83.6060, 40.6274, -75.3003]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 308
+
+[[province]]
+id = "wales"
+area_km2 = 34335
+pixels = 2356
+centroid = [52.3822, -3.1922]
+bounds = [51.3940, -5.3394, 53.4155, -1.2524]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 142
+
+[[province]]
+id = "wallachia"
+area_km2 = 127059
+pixels = 7424
+centroid = [44.2027, 25.8174]
+bounds = [42.0337, 22.8296, 46.0327, 29.6851]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 87
+
+[[province]]
+id = "western_anatolia"
+area_km2 = 157976
+pixels = 8462
+centroid = [38.5454, 28.8805]
+bounds = [35.9253, 24.9829, 40.6714, 31.0034]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 503
+
+[[province]]
+id = "western_bengal"
+area_km2 = 199352
+pixels = 9106
+centroid = [23.4406, 87.4595]
+bounds = [19.7095, 85.4077, 27.8394, 89.8462]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 254
+
+[[province]]
+id = "western_ireland"
+area_km2 = 40843
+pixels = 2850
+centroid = [53.0934, -8.8709]
+bounds = [51.4380, -10.4370, 55.2173, -7.6245]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 284
+
+[[province]]
+id = "western_japan_kansai"
+area_km2 = 102606
+pixels = 5232
+centroid = [34.7783, 134.7722]
+bounds = [32.7173, 131.5063, 37.5073, 138.0103]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 564
+
+[[province]]
+id = "western_siberia"
+area_km2 = 2165771
+pixels = 185160
+centroid = [60.0888, 68.4981]
+bounds = [52.2290, 50.6909, 73.4985, 85.9351]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 711
+
+[[province]]
+id = "wurttemberg"
+area_km2 = 23304
+pixels = 1471
+centroid = [48.4308, 9.4229]
+bounds = [47.4829, 8.1958, 49.2847, 10.6567]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "yemen"
+area_km2 = 633095
+pixels = 27682
+centroid = [16.6245, 46.9350]
+bounds = [12.1509, 41.6382, 20.1929, 54.5142]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 480
+
+[[province]]
+id = "yolngu_western_nations"
+area_km2 = 4791141
+pixels = 219362
+centroid = [-23.2148, 128.4608]
+bounds = [-35.1343, 112.9614, -10.5249, 144.1626]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1904
+
+[[province]]
+id = "yunnan"
+area_km2 = 585085
+pixels = 27114
+centroid = [25.3073, 101.2748]
+bounds = [21.1597, 95.8667, 29.2017, 108.3911]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 0
+
+[[province]]
+id = "zhili_northern_china"
+area_km2 = 769271
+pixels = 42581
+centroid = [40.7560, 113.3132]
+bounds = [36.1011, 105.6665, 46.2085, 120.1685]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 112
+

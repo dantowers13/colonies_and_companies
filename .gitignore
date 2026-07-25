@@ -7,3 +7,7 @@ Cargo.lock
 design/
 /dist
 /saves
+# Natural Earth source vectors — fetched on demand by scripts/fetch_map_data.py.
+# Large, upstream, and reproducible: the committed artefact is data/map/, not this.
+/data/map/cache/
+__pycache__/

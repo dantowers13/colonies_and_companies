@@ -1,0 +1,463 @@
+# Province seed points — the authoring input to the map pipeline.
+#
+# One anchor coordinate per game province, [latitude, longitude] in degrees.
+# The seed is a real place inside the province: usually its historical
+# capital or principal town, otherwise the centre of the territory it names.
+#
+# mapgen assigns every Natural Earth admin-1 unit on Earth to the province
+# whose seed is nearest by great-circle distance, then dissolves the unions
+# into the province raster. Because the assigned atoms are real administrative
+# units, the resulting province borders inherit real rivers, watersheds and
+# coastlines rather than falling on geometric bisectors.
+#
+# Atoms larger than LARGE_ATOM_KM2 or containing more than one seed are split
+# at pixel level instead, so a single vast unit (Sakha, Western Australia,
+# Amazonas) does not swallow several provinces whole.
+#
+# Moving a seed moves a border. To correct a border precisely, paint the
+# generated raster instead — see docs/MAP.md.
+
+[seeds]
+
+# ── Africa ────────────────────────────────────────────────────────────────────
+
+# Central Africa
+kongo                          = [ -6.27,  14.24]  # Mbanza-Kongo
+ndongo_angola                  = [ -9.30,  14.50]  # Luanda / Ndongo interior
+loango_coast                   = [ -4.65,  11.85]  # Loango
+luba_lunda                     = [ -8.00,  24.00]  # Kasai / Katanga
+
+# East Africa
+ethiopia                       = [ 12.60,  37.47]  # Gondar
+horn_of_africa                 = [  8.00,  47.00]  # Ogaden / Somali coast
+swahili_coast                  = [ -5.00,  39.30]  # Mombasa / Zanzibar
+great_lakes                    = [ -1.50,  31.00]  # Buganda / Lake Victoria
+kilwa_southern_swahili         = [ -9.50,  39.50]  # Kilwa Kisiwani
+
+# North Africa
+morocco                        = [ 32.00,  -6.50]  # Fez / Marrakesh
+algiers                        = [ 35.50,   2.50]  # Regency of Algiers
+tunis                          = [ 36.00,   9.50]  # Regency of Tunis
+tripoli                        = [ 30.00,  16.00]  # Tripolitania
+egypt                          = [ 27.50,  31.00]  # Nile valley
+
+# Sahel
+bornu                          = [ 12.50,  13.50]  # Lake Chad
+hausaland                      = [ 11.50,   8.50]  # Kano
+middle_niger_bambara           = [ 14.50,  -5.00]  # Segou / Timbuktu
+
+# Southern Africa
+mutapa_zimbabwe                = [-18.50,  30.50]  # Mutapa
+makua_coast                    = [-15.00,  38.50]  # Mozambique Island
+khoikhoi_lands_cape            = [-33.00,  20.00]  # the Cape
+madagascar                     = [-19.00,  46.80]  # Imerina
+
+# West Africa
+senegambia                     = [ 14.20, -15.00]  # Senegal & Gambia rivers
+futa_jallon_upper_guinea       = [ 10.50, -12.00]  # Futa Jallon
+akan_coast                     = [  6.50,  -1.50]  # Gold Coast
+aja_coast                      = [  7.00,   2.00]  # Ouidah / Dahomey
+benin                          = [  6.60,   5.60]  # Benin City
+niger_delta                    = [  4.80,   6.80]  # Bonny / Calabar
+oyo                            = [  8.10,   4.30]  # Oyo-Ile
+
+# ── Americas ──────────────────────────────────────────────────────────────────
+
+# Atlantic Islands
+bermuda                        = [ 32.30, -64.75]
+
+# Caribbean
+jamaica                        = [ 18.10, -77.30]
+barbados                       = [ 13.20, -59.55]
+leeward_islands_english        = [ 17.30, -62.00]  # Antigua / St Kitts
+saint_domingue                 = [ 18.90, -72.50]  # western Hispaniola
+martinique_guadeloupe          = [ 15.40, -61.25]
+santo_domingo                  = [ 18.80, -70.00]  # eastern Hispaniola
+cuba                           = [ 21.80, -79.00]
+dutch_antilles                 = [ 12.20, -69.00]  # Curaçao / Aruba
+danish_west_indies             = [ 17.90, -64.80]  # St Croix / St Thomas
+tortuga                        = [ 20.06, -72.80]  # Île de la Tortue
+
+# Central America
+central_mexico                 = [ 19.40, -99.10]  # Mexico City
+northern_mexico_mining_frontier= [ 26.00,-104.50]  # Zacatecas / Chihuahua
+central_america                = [ 14.60, -89.50]  # Guatemala
+panama                         = [  8.90, -79.50]
+
+# North America — English
+new_england                    = [ 43.00, -71.50]
+new_york_new_jersey            = [ 41.50, -74.50]
+pennsylvania_delaware          = [ 40.50, -77.00]
+virginia_maryland              = [ 38.00, -78.00]
+carolinas                      = [ 34.50, -79.50]
+hudson_bay_territory           = [ 57.00, -90.00]
+
+# North America — French
+canada_new_france              = [ 47.00, -72.00]  # St Lawrence
+acadia                         = [ 45.50, -64.00]
+louisiana_illinois_country     = [ 33.00, -91.00]  # Mississippi valley
+
+# North America — Indigenous
+haudenosaunee_confederacy      = [ 43.20, -76.50]
+cherokee_s_appalachia          = [ 35.50, -84.00]
+creek_confederacy              = [ 32.50, -85.50]
+great_plains_nations           = [ 44.00,-100.00]
+pacific_northwest_nations      = [ 49.50,-124.00]
+comancheria                    = [ 33.50,-101.50]
+
+# North America — Spanish
+timucua_la_florida             = [ 29.50, -82.00]
+spanish_new_mexico             = [ 35.50,-106.00]  # Santa Fe
+
+# South America — European
+guiana_coast                   = [  5.00, -56.00]
+
+# South America — Indigenous
+mapuche_araucania              = [-38.50, -72.50]
+amazon_basin_peoples           = [ -5.00, -65.00]
+
+# South America — Portuguese
+ne_brazil_bahia_pernambuco     = [-10.00, -39.00]
+se_brazil_rio_sao_paulo        = [-22.50, -44.50]
+grao_para_amazon               = [ -2.00, -50.50]  # Belém
+southern_brazil_colonia        = [-31.00, -53.00]
+
+# South America — Spanish
+coastal_peru_lima              = [-12.00, -76.50]
+upper_peru_potosi              = [-19.00, -65.70]
+rio_de_la_plata                = [-34.50, -59.50]
+chile                          = [-33.50, -70.70]
+new_granada                    = [  5.00, -74.00]  # Bogotá
+quito                          = [ -0.50, -78.50]
+
+# ── Asia ──────────────────────────────────────────────────────────────────────
+
+# Afghanistan
+kabul                          = [ 34.50,  69.20]
+kandahar                       = [ 31.60,  65.70]
+herat                          = [ 34.30,  62.20]
+baluchistan                    = [ 28.00,  65.50]
+
+# Anatolia
+western_anatolia               = [ 39.00,  28.50]  # Bursa / Izmir
+central_anatolia               = [ 39.00,  33.50]  # Ankara / Konya
+eastern_anatolia               = [ 39.50,  41.50]  # Erzurum / Van
+southern_anatolia_cilicia      = [ 37.00,  35.50]  # Adana
+
+# Arabia
+hejaz                          = [ 22.50,  39.50]  # Mecca / Medina
+yemen                          = [ 15.00,  44.50]  # Sana'a / Mocha
+oman                           = [ 22.00,  57.50]  # Muscat
+inner_arabia_najd              = [ 24.50,  45.50]  # Riyadh
+
+# Caucasus
+georgia                        = [ 42.00,  43.80]  # Tbilisi / Kartli
+armenia                        = [ 40.00,  44.80]  # Yerevan
+dagestan_north_caucasus        = [ 42.50,  47.30]  # Derbent
+circassia                      = [ 44.30,  40.00]
+
+# Central Asia
+bukhara                        = [ 39.77,  64.42]
+samarkand                      = [ 39.65,  66.96]
+ferghana_valley                = [ 40.50,  71.50]  # Kokand
+khiva_khorezm                  = [ 41.40,  60.40]
+
+# Central Asia — Steppe
+kazakh_lesser_horde            = [ 48.00,  55.00]
+kazakh_middle_horde            = [ 48.50,  69.00]
+kazakh_great_horde             = [ 44.50,  77.00]  # Semirechye
+turkmen_lands                  = [ 39.00,  57.50]
+
+# China
+zhili_northern_china           = [ 39.50, 116.50]  # Beijing
+jiangnan_lower_yangtze         = [ 31.80, 119.50]  # Nanjing / Suzhou
+fujian_south_coast             = [ 26.00, 118.50]
+guangdong_canton               = [ 23.20, 113.30]
+sichuan                        = [ 30.50, 104.00]  # Chengdu
+yunnan                         = [ 25.00, 101.50]  # Kunming
+huguang_central_china          = [ 29.50, 112.50]  # Wuhan / Changsha
+shandong                       = [ 36.50, 118.00]
+manchuria                      = [ 43.50, 125.00]  # Mukden
+taiwan                         = [ 23.70, 121.00]
+
+# East Asia
+eastern_japan_kanto            = [ 36.00, 139.70]  # Edo
+western_japan_kansai           = [ 34.90, 135.50]  # Kyoto / Osaka
+kyushu                         = [ 32.80, 130.50]  # Nagasaki
+korea                          = [ 37.00, 127.70]  # Seoul
+
+# India — Deccan
+bijapur                        = [ 16.80,  75.70]
+golconda_hyderabad             = [ 17.40,  78.50]
+maratha_homeland               = [ 18.50,  73.80]  # Pune / Konkan
+mysore                         = [ 12.60,  76.60]  # Srirangapatna
+
+# India — Mughal Core
+delhi_upper_doab               = [ 28.60,  77.50]
+bihar                          = [ 25.60,  85.10]  # Patna
+western_bengal                 = [ 23.50,  88.00]  # Murshidabad
+eastern_bengal_dhaka           = [ 23.80,  90.40]
+awadh                          = [ 26.90,  81.00]  # Lucknow
+punjab                         = [ 31.50,  74.30]  # Lahore
+rajputana                      = [ 26.50,  74.00]  # Jaipur / Marwar
+gujarat                        = [ 22.50,  72.00]  # Ahmedabad / Surat
+sindh                          = [ 25.40,  68.50]  # Thatta
+kashmir                        = [ 34.10,  74.80]  # Srinagar
+
+# India — South
+malabar_coast                  = [ 10.80,  75.90]  # Calicut / Cochin
+coromandel_coast               = [ 12.50,  79.60]  # Madras
+ceylon                         = [  7.50,  80.70]
+madurai_deep_south             = [  9.90,  78.10]
+
+# Inner Asia
+mongolia                       = [ 47.50, 105.00]  # Urga
+dzungaria                      = [ 44.50,  85.00]  # Ili
+tibet                          = [ 30.50,  90.00]  # Lhasa
+
+# Levant
+syria                          = [ 33.50,  36.30]  # Damascus
+aleppo                         = [ 36.20,  37.20]
+palestine                      = [ 31.80,  35.00]  # Jerusalem / Jaffa
+lebanon                        = [ 33.90,  35.70]  # Mount Lebanon
+
+# Mesopotamia
+iraq_baghdad                   = [ 33.30,  44.40]
+basra                          = [ 30.50,  47.80]
+
+# Persia
+azerbaijan_nw_persia           = [ 38.00,  46.30]  # Tabriz
+isfahan_central_persia         = [ 32.70,  51.70]
+fars                           = [ 29.60,  52.50]  # Shiraz
+khorasan                       = [ 36.30,  59.60]  # Mashhad
+persian_gulf_coast             = [ 27.20,  56.30]  # Bandar Abbas
+khuzestan                      = [ 31.30,  48.70]  # Ahvaz
+
+# SE Asia — Mainland
+ayutthaya_siam                 = [ 14.35, 100.60]
+lan_na                         = [ 18.80,  99.00]  # Chiang Mai
+lan_xang_laos                  = [ 19.00, 102.50]  # Luang Prabang
+toungoo_burma                  = [ 20.50,  96.00]  # Ava / Pegu
+ang_ngoai_tonkin               = [ 21.00, 105.80]  # Hanoi
+ang_trong_cochinchina          = [ 12.50, 108.50]  # Hue / Saigon
+cambodia                       = [ 12.00, 104.90]  # Udong
+
+# SE Asia — Maritime
+java_dutch_voc                 = [ -6.15, 106.85]  # Batavia
+mataram_java_interior          = [ -7.70, 110.50]  # Yogyakarta
+maluku_spice_islands           = [ -2.00, 128.00]  # Ternate / Ambon
+makassar_sulawesi              = [ -5.10, 119.50]
+aceh                           = [  5.20,  96.50]
+johor_malay_peninsula          = [  3.00, 102.00]
+banten                         = [ -6.40, 105.80]
+borneo                         = [  1.00, 114.00]
+philippines                    = [ 15.00, 121.00]  # Manila / Luzon
+sulu_mindanao                  = [  7.00, 122.50]
+
+# Siberia
+western_siberia                = [ 58.00,  68.00]  # Tobolsk
+central_siberia                = [ 60.00,  92.00]  # Yeniseisk
+eastern_siberia_yakutia        = [ 63.00, 129.00]  # Yakutsk
+transbaikal_dauria             = [ 52.00, 115.00]  # Nerchinsk
+kamchatka_pacific_coast        = [ 56.00, 158.00]  # Okhotsk
+
+# Steppe
+kalmyk_steppe                  = [ 46.50,  45.00]
+
+# ── Europe ────────────────────────────────────────────────────────────────────
+
+# British Isles
+london_southeast_england       = [ 51.50,  -0.30]
+southwest_england              = [ 50.90,  -3.50]
+northern_england               = [ 54.30,  -2.00]
+wales                          = [ 52.40,  -3.70]
+lowland_scotland               = [ 55.90,  -3.80]
+highland_scotland              = [ 57.40,  -4.60]
+the_pale_leinster              = [ 53.20,  -6.80]  # Dublin
+western_ireland                = [ 53.30,  -9.00]  # Connacht
+
+# Eastern Europe
+crimea                         = [ 45.20,  34.30]
+
+# France
+ile_de_france                  = [ 48.80,   2.40]
+normandy                       = [ 49.20,   0.10]
+brittany                       = [ 48.10,  -3.00]
+picardy                        = [ 49.80,   2.70]
+champagne                      = [ 48.80,   4.50]
+burgundy                       = [ 47.20,   4.80]
+languedoc                      = [ 43.70,   3.30]
+provence                       = [ 43.70,   5.90]
+guyenne                        = [ 44.70,  -0.40]  # Bordeaux
+dauphine                       = [ 45.00,   5.90]  # Grenoble
+alsace                         = [ 48.50,   7.50]  # Strasbourg
+franche_comte                  = [ 47.20,   6.20]  # Besançon
+artois                         = [ 50.35,   2.70]  # Arras
+french_flanders                = [ 50.80,   3.00]  # Lille
+roussillon                     = [ 42.60,   2.80]  # Perpignan
+auvergne                       = [ 45.60,   3.10]  # Clermont
+poitou                         = [ 46.40,  -0.50]  # Poitiers / La Rochelle
+
+# HRE / Germany
+brandenburg                    = [ 52.50,  13.40]  # Berlin
+east_prussia                   = [ 54.70,  20.50]  # Königsberg
+pomerania                      = [ 53.80,  15.00]  # Stettin
+saxony                         = [ 51.10,  13.20]  # Dresden
+bavaria                        = [ 48.50,  11.80]  # Munich
+hanover                        = [ 52.50,   9.70]
+palatinate                     = [ 49.40,   8.40]  # Heidelberg
+wurttemberg                    = [ 48.70,   9.20]  # Stuttgart
+hesse                          = [ 50.60,   9.00]  # Kassel
+rhineland                      = [ 50.70,   7.00]  # Cologne / Trier
+mecklenburg                    = [ 53.60,  11.90]  # Schwerin
+franconia                      = [ 49.70,  10.60]  # Nuremberg
+
+# Habsburg Lands
+austria                        = [ 48.20,  15.50]  # Vienna
+bohemia                        = [ 50.00,  14.40]  # Prague
+moravia                        = [ 49.20,  16.60]  # Brno
+silesia                        = [ 51.10,  17.00]  # Breslau
+tyrol                          = [ 47.20,  11.40]  # Innsbruck
+styria                         = [ 47.10,  15.40]  # Graz
+carniola                       = [ 46.05,  14.50]  # Ljubljana
+royal_hungary                  = [ 48.40,  18.50]  # Pressburg
+croatia                        = [ 45.50,  16.20]  # Zagreb
+
+# Iberia
+old_castile                    = [ 41.80,  -4.50]  # Valladolid / Burgos
+new_castile_la_mancha          = [ 39.80,  -3.70]  # Madrid / Toledo
+andalusia                      = [ 37.40,  -5.50]  # Seville
+aragon                         = [ 41.50,  -0.90]  # Zaragoza
+catalonia                      = [ 41.70,   1.80]  # Barcelona
+valencia                       = [ 39.50,  -0.60]
+galicia                        = [ 42.80,  -8.20]  # Santiago
+navarre                        = [ 42.80,  -1.60]  # Pamplona
+balearic_islands               = [ 39.60,   3.00]
+murcia                         = [ 37.90,  -1.30]
+portugal                       = [ 39.80,  -8.30]  # Lisbon / Porto
+algarve                        = [ 37.20,  -8.00]
+
+# Italy
+duchy_of_milan                 = [ 45.50,   9.20]
+kingdom_of_naples              = [ 41.00,  15.00]
+kingdom_of_sicily              = [ 37.60,  14.20]
+sardinia                       = [ 40.10,   9.10]
+republic_of_venice             = [ 45.50,  12.00]
+papal_states                   = [ 42.30,  12.60]  # Rome / Umbria
+grand_duchy_of_tuscany         = [ 43.50,  11.20]  # Florence
+republic_of_genoa              = [ 44.40,   8.90]
+duchy_of_savoy_piedmont        = [ 45.10,   7.40]  # Turin
+corsica                        = [ 42.20,   9.10]
+emilia                         = [ 44.70,  11.00]  # Bologna / Modena
+
+# Low Countries
+spanish_netherlands            = [ 50.80,   4.40]  # Brussels
+holland                        = [ 52.30,   4.80]  # Amsterdam
+united_provinces_east          = [ 52.60,   6.20]  # Gelderland / Overijssel
+
+# Ottoman Europe
+rumelia_thrace                 = [ 41.30,  27.50]  # Edirne
+greece                         = [ 39.00,  22.30]  # Thessaly / Athens
+serbia                         = [ 44.00,  20.90]  # Belgrade / Niš
+bosnia                         = [ 44.00,  18.20]  # Sarajevo
+ottoman_hungary                = [ 47.00,  19.50]  # Buda
+wallachia                      = [ 44.60,  25.50]  # Bucharest
+moldavia                       = [ 47.20,  27.50]  # Iași
+transylvania                   = [ 46.50,  24.00]  # Cluj / Sibiu
+albania                        = [ 41.30,  20.00]  # Shkodër
+macedonia                      = [ 41.20,  22.40]  # Salonica / Skopje
+crete                          = [ 35.20,  24.90]
+morea_peloponnese              = [ 37.40,  22.30]
+
+# Poland-Lithuania
+greater_poland                 = [ 52.30,  17.00]  # Poznań
+lesser_poland                  = [ 50.10,  20.30]  # Kraków
+masovia                        = [ 52.30,  21.10]  # Warsaw
+royal_prussia                  = [ 54.20,  18.70]  # Danzig
+lithuania                      = [ 54.90,  24.50]  # Vilnius
+ruthenia                       = [ 50.00,  28.50]  # Lwów / Kiev
+courland                       = [ 56.60,  23.30]  # Mitau
+
+# Russia
+muscovy                        = [ 55.75,  37.60]  # Moscow
+novgorod                       = [ 58.50,  31.30]
+archangelsk                    = [ 64.50,  42.00]
+don_region                     = [ 49.50,  41.00]  # Don Cossacks
+astrakhan                      = [ 46.30,  48.00]
+smolensk                       = [ 54.80,  32.00]
+
+# Scandinavia
+denmark                        = [ 56.00,   9.80]  # Jutland / Copenhagen
+norway                         = [ 61.00,   8.50]
+iceland                        = [ 64.90, -18.50]
+faroe_islands                  = [ 62.00,  -6.80]
+sweden                         = [ 60.00,  16.00]  # Stockholm
+scania                         = [ 55.90,  13.50]  # Skåne
+finland                        = [ 62.00,  25.50]  # Turku
+swedish_baltic_provinces       = [ 57.50,  25.00]  # Livonia / Estonia
+
+# Small States
+andorra                        = [ 42.50,   1.50]
+monaco                         = [ 43.73,   7.42]
+san_marino                     = [ 43.94,  12.46]
+malta                          = [ 35.90,  14.40]
+ragusa                         = [ 42.65,  18.10]  # Dubrovnik
+luxembourg                     = [ 49.80,   6.10]
+lorraine                       = [ 48.80,   6.20]  # Nancy / Metz
+liege                          = [ 50.60,   5.60]
+
+# Switzerland
+swiss_confederation            = [ 46.90,   8.20]
+
+# ── Oceania ───────────────────────────────────────────────────────────────────
+
+eora_eastern_nations           = [-32.00, 148.00]
+yolngu_western_nations         = [-20.00, 128.00]
+mariana_islands                = [ 13.50, 144.80]  # Guam
+caroline_marshall_islands      = [  8.00, 158.00]
+tonga                          = [-20.00,-175.00]
+samoa                          = [-13.80,-172.00]
+hawai_i                        = [ 20.50,-156.50]
+aotearoa_new_zealand           = [-41.00, 173.00]
+fiji                           = [-17.80, 178.00]
+
+# ── Additional anchors ────────────────────────────────────────────────────────
+#
+# Assignment spreads outward from anchors, over land cheaply and over water
+# dearly. A province spread across separate islands therefore needs an anchor
+# on each of them: without one, an island is left to whichever neighbouring
+# province can reach it across the water most cheaply, and Zealand ends up
+# Swedish because Malmö is closer to Copenhagen than Jutland is.
+
+[archipelago]
+
+# Baltic and North Sea
+denmark                   = [[55.68,  12.57], [55.40,  10.40]]  # Zealand, Funen
+swedish_baltic_provinces  = [[58.40,  22.50]]                   # Saaremaa
+sweden                    = [[57.50,  18.50]]                   # Gotland
+
+# Mediterranean
+malta                     = [[36.04,  14.25]]                   # Gozo
+balearic_islands          = [[39.95,   4.10], [38.98,   1.43]]  # Menorca, Ibiza
+greece                    = [[38.40,  24.00]]                   # Euboea & the Cyclades
+
+# Caribbean
+leeward_islands_english   = [[17.07, -61.80], [17.30, -62.75], [16.74, -62.19]]  # Antigua, St Kitts, Montserrat
+martinique_guadeloupe     = [[14.65, -61.00], [16.20, -61.55]]  # Martinique, Guadeloupe
+danish_west_indies        = [[17.73, -64.78], [18.34, -64.93]]  # St Croix, St Thomas
+dutch_antilles            = [[12.17, -68.99], [12.52, -70.00], [12.18, -68.28]]  # Curaçao, Aruba, Bonaire
+
+# East and South-East Asia
+western_japan_kansai      = [[33.80, 133.50]]                   # Shikoku
+philippines               = [[10.70, 122.60], [11.00, 124.50]]  # Panay, Leyte
+sulu_mindanao             = [[ 6.00, 121.00]]                   # Sulu archipelago
+maluku_spice_islands      = [[-3.70, 128.18], [ 0.79, 127.38], [-4.53, 129.90]]  # Ambon, Ternate, Banda
+
+# Oceania
+aotearoa_new_zealand      = [[-38.50, 175.50]]                  # North Island
+fiji                      = [[-18.10, 178.40], [-16.80, 179.30]]  # Viti Levu, Vanua Levu
+tonga                     = [[-21.20,-175.15], [-18.65,-173.98]]  # Tongatapu, Vava'u
+samoa                     = [[-13.92,-171.75], [-13.62,-172.45]]  # Upolu, Savai'i
+hawai_i                   = [[ 19.60,-155.50], [ 21.31,-157.86], [ 22.05,-159.50]]  # Hawai'i, O'ahu, Kaua'i
+mariana_islands           = [[ 15.19, 145.75]]                  # Saipan
+caroline_marshall_islands = [[  7.42, 151.78], [  6.92, 158.22], [  9.50, 168.00]]  # Chuuk, Pohnpei, Majuro

@@ -1,0 +1,34 @@
+# Corrections to the derived adjacency graph.
+#
+# The raster is right about where provinces are and almost always right about
+# which ones touch. It cannot be right about everything: a province that holds
+# territory across a strait shows a land border where only ships ever went, and
+# a channel narrower than one pixel closes up entirely.
+#
+# An edge in the adjacency graph means an army can march. These entries make
+# the graph say that where the pixels do not.
+#
+# Applied after derivation, so they survive both `mapgen build` and
+# `mapgen derive`. Every entry needs a `why`.
+
+# ── Borders the raster invents ────────────────────────────────────────────────
+
+[[remove]]
+a = "andalusia"
+b = "morocco"
+why = "Ceuta and Melilla are Spanish soil on the African shore, held since the 1490s and supplied entirely by sea. The pixels touch Morocco; no army ever marched between them."
+
+[[remove]]
+a = "andalusia"
+b = "algiers"
+why = "As above — the eastern presidios. Spain's border with the Regency of Algiers is a garrison wall, not a frontier."
+
+[[remove]]
+a = "borneo"
+b = "philippines"
+why = "Palawan reaches to within a pixel of Borneo across the Balabac Strait. Sixty kilometres of open water."
+
+# ── Borders the raster loses ──────────────────────────────────────────────────
+#
+# (none yet — add entries here where a strait was crossed so routinely that the
+# campaign should treat it as a frontier)

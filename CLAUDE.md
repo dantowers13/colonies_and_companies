@@ -23,12 +23,26 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
 - [docs/PROVINCES.md](docs/PROVINCES.md) — all 291 provinces with 1680 owners, governance, real populations
 - [docs/FACTIONS.md](docs/FACTIONS.md) — all 124 factions with governments and capitals
 - [docs/TOWNS.md](docs/TOWNS.md) — all 1,330 named towns with roles (capital/port/shipyard), trades, and outputs
+- [docs/MAP.md](docs/MAP.md) — the province raster, how land is assigned, and how to correct it
 
 ### Implemented (MVP items 1–8, 10)
 
 - **Data loading** — 291 provinces, 124 factions, 30 sea zones, TOML events;
   per-province sea zones corrected from geography (`scripts/fix_sea_zones.py`),
   real demonyms for all factions
+- **The map (ETW-style province raster)** — `data/map/provinces.png` is an
+  8192×4096 equirectangular raster where every pixel is coloured by the
+  province owning it, and it is the authoritative statement of where provinces
+  are. Built by `tools/mapgen` from Natural Earth's 4,596 admin-1 units:
+  a Dijkstra flood from 291 hand-authored seed points, cheap over land and 12×
+  dearer over sea, then snapped back onto administrative units wherever 75% of
+  one fell to a single province — so borders sit on real rivers and watersheds
+  rather than geometric bisectors. Adjacency is *measured* off the raster:
+  559 land borders, each carrying its true ground length in km. Islands are
+  correctly landlocked (Iceland 101,769 km² with no land neighbours), and
+  `mapgen derive` re-measures a hand-painted raster, so correcting a border is
+  a brush stroke. The engine loads only the derived TOML and never opens an
+  image. Full details and the authoring workflow in [docs/MAP.md](docs/MAP.md)
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
   (capital first; 1,330 total seeded by `scripts/seed_towns.py`), some
@@ -63,7 +77,9 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   emerges from the timeline (Qing never drill line infantry; sepoys arrive
   1745, Nizam-i Cedid 1792); armies muster culturally authentic compositions
   with named regiments; AI raises/demobilises armies (treasury + regenerating
-  manpower); armies move per-province, defend at double speed on home ground,
+  manpower); armies march along the real province borders derived from the map
+  raster — Provence to Dauphiné, not Provence to anywhere in France — defend at
+  double speed on home ground,
   are pinned by enemies, fight via `resolve_battle` (terrain/fort modifiers);
   unopposed armies storm or besiege into occupation; war resolution weighs
   fielded quality ~8x over raw manpower pools (the Plassey principle)
@@ -113,6 +129,20 @@ Scoring was deliberately skipped — these games are played for the story.
 
 ### Known follow-ups (post-viability)
 
+- **Reach should be measured in kilometres, not hops.** `OFFENSIVE_REACH = 5`
+  and `DEFENSIVE_REACH = 10` in `src/simulation/military.rs` count province
+  steps. With the real map a step across Siberia is a thousand kilometres and a
+  step in the Rhineland is fifty, so armies campaign much further east than
+  west — a Swedish army will chase a Russian one to Kamchatka. The map now
+  supplies border lengths and province centroids
+  (`data/map/province_geometry.toml`) to measure this properly
+- **Godot integration** — the raster is the render primitive: one quad, the
+  province-ID texture, and a palette texture rewritten each tick with owner
+  colours. See [docs/MAP.md](docs/MAP.md)
+- Sea zones as polygons, partitioned off `data/map/cache/ocean.geojson` by the
+  same flood, which would replace the hand-maintained `sea_zone_access` lists
+- Central India has no province (see MAP.md limitations) — Delhi therefore
+  borders Golconda
 - Congress system for multi-party peace deals (model exists, unused)
 - Convoy/transport mechanic (Armed Fluyt exists; troop transports abstracted)
 - Coastal bombardment for Bomb Ketches (port-assault mechanic)

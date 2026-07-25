@@ -1,4 +1,5 @@
 use crate::data::adjacency::SubregionAdjacency;
+use crate::data::province_adjacency::ProvinceAdjacency;
 use crate::model::economy::{TradeGood, TradeGoodDef};
 use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
 use crate::model::province::{
@@ -407,6 +408,45 @@ pub fn load_adjacency(data_dir: &Path) -> Result<SubregionAdjacency> {
         toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
     Ok(SubregionAdjacency::from_pairs(
         file.land_borders.into_iter().map(|p| (p.a, p.b)),
+    ))
+}
+
+#[derive(Deserialize)]
+struct ProvinceBorderFile {
+    #[serde(default)]
+    borders: Vec<ProvinceBorder>,
+}
+
+#[derive(Deserialize)]
+struct ProvinceBorder {
+    a: String,
+    b: String,
+    km: f32,
+}
+
+/// Load the province-level land border graph derived from the map raster.
+///
+/// A missing file is not an error: the campaign falls back to the coarse
+/// subregion graph, which is how it worked before the map existed. Anything
+/// else would make the engine unbuildable without first running mapgen.
+pub fn load_province_adjacency(data_dir: &Path) -> Result<ProvinceAdjacency> {
+    let path = data_dir.join("map").join("province_adjacency.toml");
+    if !path.exists() {
+        log::warn!(
+            "{} not found — falling back to subregion adjacency. \
+             Run `cargo run --release -p mapgen -- build` to generate it.",
+            path.display()
+        );
+        return Ok(ProvinceAdjacency::default());
+    }
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: ProvinceBorderFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+    Ok(ProvinceAdjacency::from_borders(
+        file.borders
+            .into_iter()
+            .map(|b| (ProvinceId(b.a), ProvinceId(b.b), b.km)),
     ))
 }
 

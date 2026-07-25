@@ -36,7 +36,11 @@
       "Bash(export PATH=\"/c/ProgramData/mingw64/mingw64/bin:$PATH\" cd \"c:/Users/Dan/Documents/colonies_and_companies\")",
       "Bash(grep \"^id = \" c:/Users/Dan/Documents/colonies_and_companies/data/provinces/*.toml)",
       "Read(//tmp/**)",
-      "Bash(\"c:/Users/Dan/Documents/colonies_and_companies/data/provinces/africa.toml\":*)"
+      "Bash(\"c:/Users/Dan/Documents/colonies_and_companies/data/provinces/africa.toml\":*)",
+      "Bash(python -c \"import urllib.request; print\\(urllib.request.urlopen\\('https://naciscdn.org/naturalearth/', timeout=10\\).status\\)\")",
+      "Bash(python -c \"import geopandas; print\\('geopandas', geopandas.__version__\\)\")",
+      "Bash(python -c \"import shapely; print\\('shapely', shapely.__version__\\)\")",
+      "Bash(python -c ' *)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Dan"

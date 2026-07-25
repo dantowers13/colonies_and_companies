@@ -1,0 +1,24 @@
+# Land that is not part of the campaign.
+#
+# Every entry is either a Natural Earth `adm0_a3` country code (drops all of
+# that country's admin-1 units) or a single `adm1_code`.
+#
+# Without this list, uninhabited or out-of-scope landmasses annex themselves to
+# whichever seed happens to be nearest — Greenland becomes Iceland, Antarctica
+# becomes Patagonia — because nearest-seed assignment always returns *some*
+# answer. The map has to be told where the world ends.
+
+excluded = [
+  "ATA",  # Antarctica
+  "GRL",  # Greenland
+  "ATF",  # French Southern & Antarctic Lands
+  "HMD",  # Heard & McDonald Islands
+  "BVT",  # Bouvet Island
+  "SGS",  # South Georgia & the South Sandwich Islands
+  "IOT",  # British Indian Ocean Territory
+  "CCK",  # Cocos (Keeling) Islands
+  "CXR",  # Christmas Island
+  "NFK",  # Norfolk Island
+  "UMI",  # US Minor Outlying Islands
+  "SHN",  # Saint Helena, Ascension & Tristan da Cunha
+]

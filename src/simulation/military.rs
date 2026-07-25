@@ -18,7 +18,7 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 // ── Main tick ─────────────────────────────────────────────────────────────────
 
 pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) {
-    let graph = ProvinceGraph::build(&state.provinces, &state.adjacency);
+    let graph = ProvinceGraph::build(&state.provinces, &state.adjacency, &state.province_adjacency);
     regenerate_manpower(state);
     let moved = move_armies(state, &graph, result);
     resolve_battles(state, &graph, result, rng);
@@ -73,8 +73,11 @@ fn regenerate_manpower(state: &mut GameState) {
 // ── Movement ──────────────────────────────────────────────────────────────────
 
 /// Precomputed province movement graph, rebuilt once per tick.
-/// Provinces are one step apart if they share a subregion, sit in land-adjacent
-/// subregions, or share a sea zone (abstract amphibious transport).
+///
+/// A march is one step to a province that shares a land border, or an
+/// amphibious hop to one that shares a sea zone. Land borders come from the
+/// map raster, so a step is a real step: Provence to Dauphiné, not Provence to
+/// anywhere in France.
 pub struct ProvinceGraph {
     edges: BTreeMap<ProvinceId, Vec<ProvinceId>>,
 }
@@ -83,20 +86,34 @@ impl ProvinceGraph {
     pub fn build(
         provinces: &BTreeMap<ProvinceId, Province>,
         adjacency: &crate::data::adjacency::SubregionAdjacency,
+        province_adjacency: &crate::data::province_adjacency::ProvinceAdjacency,
     ) -> Self {
         let mut edges: BTreeMap<ProvinceId, Vec<ProvinceId>> = BTreeMap::new();
         let all: Vec<&Province> = provinces.values().collect();
+        // Without a generated map the only land information available is which
+        // subregions touch, which makes every province in a subregion one step
+        // from every other. Coarse, but it keeps the engine runnable on a
+        // checkout where mapgen has not been run.
+        let coarse = province_adjacency.is_empty();
+
         for from in &all {
             let list: Vec<ProvinceId> = all
                 .iter()
                 .filter(|p| {
-                    p.id != from.id
-                        && (p.subregion == from.subregion
+                    if p.id == from.id {
+                        return false;
+                    }
+                    let by_land = if coarse {
+                        p.subregion == from.subregion
                             || adjacency.are_adjacent(&from.subregion, &p.subregion)
-                            || from
-                                .sea_zone_access
-                                .iter()
-                                .any(|z| p.sea_zone_access.contains(z)))
+                    } else {
+                        province_adjacency.are_adjacent(&from.id, &p.id)
+                    };
+                    by_land
+                        || from
+                            .sea_zone_access
+                            .iter()
+                            .any(|z| p.sea_zone_access.contains(z))
                 })
                 .map(|p| p.id.clone())
                 .collect();
@@ -302,8 +319,12 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
             let there = state.provinces.get(&dest);
             match (here, there) {
                 (Some(a), Some(b)) => {
-                    let by_land = a.subregion == b.subregion
-                        || state.adjacency.are_adjacent(&a.subregion, &b.subregion);
+                    let by_land = if state.province_adjacency.is_empty() {
+                        a.subregion == b.subregion
+                            || state.adjacency.are_adjacent(&a.subregion, &b.subregion)
+                    } else {
+                        state.province_adjacency.are_adjacent(&a.id, &b.id)
+                    };
                     if by_land {
                         true
                     } else {
@@ -859,7 +880,7 @@ mod tests {
     #[test]
     fn pathfinding_takes_first_step_along_chain() {
         let (provinces, adjacency) = chain_world();
-        let graph = ProvinceGraph::build(&provinces, &adjacency);
+        let graph = ProvinceGraph::build(&provinces, &adjacency, &Default::default());
         let blue = FactionId("blue".into());
         let step = first_step_towards(
             &ProvinceId("a".into()),
@@ -874,7 +895,7 @@ mod tests {
     #[test]
     fn pathfinding_respects_depth_limit() {
         let (provinces, adjacency) = chain_world();
-        let graph = ProvinceGraph::build(&provinces, &adjacency);
+        let graph = ProvinceGraph::build(&provinces, &adjacency, &Default::default());
         let blue = FactionId("blue".into());
         let step = first_step_towards(
             &ProvinceId("a".into()),
@@ -896,7 +917,7 @@ mod tests {
         provinces.insert(island.id.clone(), island);
         provinces.insert(mainland.id.clone(), mainland);
 
-        let graph = ProvinceGraph::build(&provinces, &SubregionAdjacency::default());
+        let graph = ProvinceGraph::build(&provinces, &SubregionAdjacency::default(), &Default::default());
         let blue = FactionId("blue".into());
         let step = first_step_towards(
             &ProvinceId("mainland".into()),

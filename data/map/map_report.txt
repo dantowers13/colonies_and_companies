@@ -1,0 +1,129 @@
+Province map report
+===================
+
+Total mapped land: 131512086 km²
+Provinces mapped:  291 of 291
+Border pairs:      559
+
+
+No land neighbours (27 — expected for islands, suspect otherwise):
+  aotearoa_new_zealand, balearic_islands, barbados, bermuda, borneo, caroline_marshall_islands, ceylon, corsica, crete, cuba, danish_west_indies, faroe_islands, fiji, hawai_i, iceland, jamaica, leeward_islands_english, madagascar, makassar_sulawesi, malta, maluku_spice_islands, mariana_islands, martinique_guadeloupe, samoa, sardinia, taiwan, tonga
+
+Smallest 25 provinces by area:
+           101 km²        5 px  bermuda
+           290 km²       15 px  malta
+           395 km²       17 px  barbados
+           470 km²       21 px  tonga
+           498 km²       21 px  caroline_marshall_islands
+          1094 km²       48 px  leeward_islands_english
+          1244 km²       54 px  mariana_islands
+          1297 km²      116 px  faroe_islands
+          3061 km²      132 px  samoa
+          4113 km²      184 px  tortuga
+          4752 km²      206 px  martinique_guadeloupe
+          5172 km²      281 px  balearic_islands
+          7909 km²      525 px  french_flanders
+          8547 km²      498 px  monaco
+          8638 km²      488 px  corsica
+          8715 km²      447 px  crete
+          9548 km²      421 px  danish_west_indies
+         11140 km²      491 px  jamaica
+         11205 km²      736 px  artois
+         12712 km²      747 px  republic_of_genoa
+         12768 km²      871 px  holland
+         12986 km²      655 px  lebanon
+         13073 km²      842 px  palatinate
+         14109 km²      935 px  liege
+         14287 km²      812 px  roussillon
+
+Largest 15 provinces by area:
+       5263231 km²   437869 px  pacific_northwest_nations
+       4791141 km²   219362 px  yolngu_western_nations
+       4164533 km²   428421 px  hudson_bay_territory
+       4078731 km²   403655 px  eastern_siberia_yakutia
+       3434639 km²   348951 px  central_siberia
+       2915379 km²   141013 px  eora_eastern_nations
+       2611231 km²   112736 px  bornu
+       2457493 km²   109102 px  upper_peru_potosi
+       2364420 km²    99678 px  amazon_basin_peoples
+       2222834 km²    95546 px  ethiopia
+       2165771 km²   185160 px  western_siberia
+       2164569 km²   150060 px  canada_new_france
+       2145042 km²    95906 px  mutapa_zimbabwe
+       2138447 km²    89794 px  great_lakes
+       2134317 km²   126822 px  great_plains_nations
+
+Largest 25 seed-to-centroid drifts:
+      1074 km  pacific_northwest_nations
+      1007 km  kamchatka_pacific_coast
+       908 km  maluku_spice_islands
+       714 km  hudson_bay_territory
+       692 km  niger_delta
+       686 km  mapuche_araucania
+       641 km  algiers
+       626 km  ndongo_angola
+       622 km  canada_new_france
+       575 km  khoikhoi_lands_cape
+       569 km  mataram_java_interior
+       508 km  kongo
+       490 km  se_brazil_rio_sao_paulo
+       484 km  hausaland
+       482 km  egypt
+       480 km  spanish_new_mexico
+       473 km  bornu
+       455 km  oyo
+       455 km  senegambia
+       452 km  aceh
+       449 km  eora_eastern_nations
+       440 km  morocco
+       438 km  finland
+       433 km  central_siberia
+       411 km  grao_para_amazon
+
+Borders under 60 km (24 — verify each is a frontier and not a strait):
+     10.9 km  greater_poland | saxony
+     11.9 km  grand_duchy_of_tuscany | republic_of_genoa
+     19.3 km  lorraine | palatinate
+     19.5 km  aja_coast | benin
+     20.1 km  franconia | hanover
+     20.2 km  dauphine | monaco
+     21.2 km  mongolia | tibet
+     24.9 km  hanover | rhineland
+     25.5 km  champagne | spanish_netherlands
+     27.7 km  burgundy | lorraine
+     30.4 km  lesser_poland | moravia
+     31.0 km  austria | tyrol
+     35.6 km  tibet | toungoo_burma
+     36.2 km  bukhara | kabul
+     41.5 km  palatinate | rhineland
+     44.9 km  auvergne | ile_de_france
+     48.7 km  masovia | silesia
+     49.6 km  luxembourg | spanish_netherlands
+     49.8 km  mecklenburg | pomerania
+     50.8 km  royal_hungary | styria
+     56.3 km  delhi_upper_doab | golconda_hyderabad
+     56.4 km  artois | spanish_netherlands
+     57.2 km  guyenne | languedoc
+     57.6 km  southern_anatolia_cilicia | western_anatolia
+
+Hand corrections applied (3):
+  removed andalusia | morocco — Ceuta and Melilla are Spanish soil on the African shore, held since the 1490s and supplied entirely by sea. The pixels touch Morocco; no army ever marched between them.
+  removed andalusia | algiers — As above — the eastern presidios. Spain's border with the Regency of Algiers is a garrison wall, not a frontier.
+  removed borneo | philippines — Palawan reaches to within a pixel of Borneo across the Balabac Strait. Sixty kilometres of open water.
+
+Neighbour counts:
+   10  tibet
+    9  iraq_baghdad
+    8  bornu
+    8  great_plains_nations
+    8  hanover
+    8  kabul
+    8  middle_niger_bambara
+    8  ruthenia
+    8  tyrol
+    8  yunnan
+    7  baluchistan
+    7  bukhara
+    7  cherokee_s_appalachia
+    7  dauphine
+    7  don_region

@@ -11,6 +11,7 @@ pub use simulation::events::EventDef;
 pub use simulation::turn::{GameDate, Season, TickResult};
 
 pub use data::adjacency::SubregionAdjacency;
+pub use data::province_adjacency::ProvinceAdjacency;
 
 use anyhow::Result;
 use rand::{rngs::SmallRng, SeedableRng};
@@ -37,6 +38,12 @@ pub struct GameState {
     /// Subregion land-border pairs — used to restrict war declarations to
     /// geographically plausible opponents.
     pub adjacency: SubregionAdjacency,
+    /// Province-level land borders with their lengths, derived from the map
+    /// raster (data/map/province_adjacency.toml). This is what armies march
+    /// along. Empty when the map has not been generated, in which case
+    /// movement falls back to the coarse subregion graph.
+    #[serde(default)]
+    pub province_adjacency: ProvinceAdjacency,
     /// Historical unit roster, culture- and era-gated (data/units.toml).
     #[serde(default)]
     pub unit_templates: Vec<model::military::UnitTemplate>,
@@ -54,13 +61,28 @@ impl GameState {
         let market = model::economy::GlobalMarket::from_world(&world);
         let event_defs = data::loader::load_events(data_dir)?;
         let adjacency = data::loader::load_adjacency(data_dir)?;
+        let province_adjacency = data::loader::load_province_adjacency(data_dir)?;
         let unit_templates = data::loader::load_units(data_dir)?;
         let ship_templates = data::loader::load_ships(data_dir)?;
 
+        // A border naming a province that does not exist means the map and the
+        // province data have drifted apart — usually a province renamed without
+        // regenerating the map. Left alone it silently strands armies.
+        for id in province_adjacency.province_ids() {
+            if !world.provinces.contains_key(id) {
+                anyhow::bail!(
+                    "data/map/province_adjacency.toml has a border for '{id}', which is \
+                     not a known province. Regenerate the map: \
+                     cargo run --release -p mapgen -- build"
+                );
+            }
+        }
+
         log::info!(
-            "Loaded {} event definitions, {} subregion borders.",
+            "Loaded {} event definitions, {} subregion borders, {} provinces with land borders.",
             event_defs.len(),
-            adjacency.len()
+            adjacency.len(),
+            province_adjacency.len()
         );
 
         Ok(GameState {
@@ -75,6 +97,7 @@ impl GameState {
             event_defs,
             fired_event_ids: BTreeSet::new(),
             adjacency,
+            province_adjacency,
             unit_templates,
             ship_templates,
             rng_seed,

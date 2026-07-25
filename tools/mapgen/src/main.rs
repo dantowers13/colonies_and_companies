@@ -1,0 +1,387 @@
+//! mapgen — the offline map pipeline.
+//!
+//! Natural Earth admin-1 units are assigned to game provinces by nearest seed,
+//! burned into an equirectangular raster, and the raster is then measured to
+//! produce the adjacency graph and per-province geometry the simulation reads.
+//!
+//! Two commands, and the split between them is the point:
+//!
+//!   build   — rebuild the raster from the Natural Earth vectors and the seed
+//!             points, then derive. Discards hand edits to the raster.
+//!   derive  — re-measure the existing raster. Run this after painting a
+//!             border correction; it never touches the raster itself.
+//!
+//! The simulation depends on neither. It reads the derived TOML, so a campaign
+//! never opens an image and this crate stays out of the engine's dependency
+//! tree entirely.
+
+mod adjacency;
+mod assign;
+mod atoms;
+mod geo_util;
+mod raster;
+mod seeds;
+
+use anyhow::{bail, Context, Result};
+use assign::AssignParams;
+use clap::{Parser, Subcommand};
+use geo_util::Grid;
+use raster::ProvinceRaster;
+use seeds::Seeds;
+use std::fmt::Write as _;
+use std::path::{Path, PathBuf};
+
+#[derive(Parser)]
+#[command(name = "mapgen", about = "Province map pipeline for Colonies & Companies")]
+struct Cli {
+    /// Root of the game data directory.
+    #[arg(long, default_value = "data")]
+    data_dir: PathBuf,
+
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// Rebuild the province raster from Natural Earth, then derive everything.
+    Build {
+        /// Directory holding the Natural Earth GeoJSON (see scripts/fetch_map_data.py).
+        #[arg(long, default_value = "data/map/cache")]
+        cache_dir: PathBuf,
+
+        /// Raster width in pixels; height is half, for a 2:1 equirectangular grid.
+        #[arg(long, default_value_t = 8192)]
+        width: u32,
+
+        /// How much dearer a kilometre of sea is than a kilometre of land when
+        /// measuring how far a province reaches.
+        #[arg(long, default_value_t = 12.0)]
+        sea_penalty: f64,
+
+        /// Reach limit in penalised kilometres. Land no seed can reach this
+        /// cheaply is left off the map.
+        #[arg(long, default_value_t = 3000.0)]
+        max_cost_km: f64,
+
+        /// Share of an administrative unit that must fall to one province
+        /// before the whole unit snaps to it. Lower means borders follow
+        /// administrative lines more often; higher means they follow terrain.
+        #[arg(long, default_value_t = 0.75)]
+        snap_share: f64,
+    },
+
+    /// Re-derive adjacency and geometry from the raster as it stands on disk.
+    Derive,
+}
+
+/// Borders shorter than this are treated as rasterising artefacts at corners
+/// rather than real frontiers.
+const MIN_BORDER_KM: f64 = 8.0;
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    let map_dir = cli.data_dir.join("map");
+
+    let seeds = Seeds::load(&map_dir.join("seeds.toml"))?;
+    let province_ids = seeds::load_province_ids(&cli.data_dir.join("provinces"))?;
+    seeds.cross_check(&province_ids)?;
+    println!("{} provinces, {} seeds — matched.", province_ids.len(), seeds.len());
+
+    let raster_path = map_dir.join("provinces.png");
+
+    let raster = match &cli.command {
+        Command::Build { cache_dir, width, sea_penalty, max_cost_km, snap_share } => {
+            let params = AssignParams {
+                sea_penalty: *sea_penalty,
+                max_cost_km: *max_cost_km,
+                snap_share: *snap_share,
+            };
+            let raster = build(
+                &map_dir,
+                cache_dir,
+                &seeds,
+                Grid::new(*width, *width / 2),
+                &params,
+            )?;
+            raster.save_png(&raster_path)?;
+            println!("Wrote {}", raster_path.display());
+            raster
+        }
+        Command::Derive => {
+            if !raster_path.exists() {
+                bail!(
+                    "{} does not exist — run `mapgen build` first",
+                    raster_path.display()
+                );
+            }
+            let raster = ProvinceRaster::load_png(&raster_path, &seeds)?;
+            println!(
+                "Read {} ({}×{})",
+                raster_path.display(),
+                raster.grid.width,
+                raster.grid.height
+            );
+            raster
+        }
+    };
+
+    let (mut borders, geometry) = adjacency::derive(&raster);
+
+    let overrides = adjacency::Overrides::load(&map_dir.join("border_overrides.toml"))?;
+    let applied = overrides.apply(&mut borders, &seeds)?;
+    for line in &applied {
+        println!("  override: {line}");
+    }
+
+    let written = adjacency::write_adjacency(
+        &map_dir.join("province_adjacency.toml"),
+        &borders,
+        &seeds,
+        MIN_BORDER_KM,
+    )?;
+    adjacency::write_geometry(&map_dir.join("province_geometry.toml"), &geometry, &seeds)?;
+
+    println!(
+        "Derived {written} borders (of {} raw pairs) and geometry for {} provinces.",
+        borders.len(),
+        geometry.len()
+    );
+
+    let report = report(&seeds, &borders, &geometry, MIN_BORDER_KM, &applied);
+    let report_path = map_dir.join("map_report.txt");
+    std::fs::write(&report_path, &report)
+        .with_context(|| format!("writing {}", report_path.display()))?;
+    println!("Report: {}", report_path.display());
+
+    // Surface the problems on the terminal too — a report nobody opens is a
+    // report that does not exist.
+    for line in report.lines().filter(|l| l.starts_with("!!")) {
+        println!("{line}");
+    }
+    Ok(())
+}
+
+fn build(
+    map_dir: &Path,
+    cache_dir: &Path,
+    seeds: &Seeds,
+    grid: Grid,
+    params: &AssignParams,
+) -> Result<ProvinceRaster> {
+    let admin1 = cache_dir.join("admin1.geojson");
+    if !admin1.exists() {
+        bail!(
+            "{} not found — run `python scripts/fetch_map_data.py` to download \
+             the Natural Earth vectors",
+            admin1.display()
+        );
+    }
+
+    let excluded = load_exclusions(&map_dir.join("exclusions.toml"))?;
+    println!("Loading Natural Earth admin-1 …");
+    let atoms = atoms::load_admin1(&admin1, &excluded)?;
+    println!("  {} units after exclusions", atoms.len());
+
+    // The landmass layer resolves coastline and small islands that the admin-1
+    // layer misses. Without it those pixels are sea, and an island province
+    // with no land under its anchor would come out empty.
+    let land_path = cache_dir.join("land.geojson");
+    let extra_land = if land_path.exists() {
+        println!("Loading landmass outlines …");
+        atoms::load_polygons(&land_path)?
+    } else {
+        println!("  (no land.geojson in cache — small islands will be missing)");
+        Vec::new()
+    };
+
+    println!(
+        "Assigning {}×{} (sea ×{:.0}, reach {:.0} km, snap {:.0}%) …",
+        grid.width,
+        grid.height,
+        params.sea_penalty,
+        params.max_cost_km,
+        params.snap_share * 100.0
+    );
+    let (raster, stats) = assign::assign(grid, &atoms, &extra_land, seeds, params);
+    println!(
+        "  {} land pixels, {} assigned ({:.1}% — the rest is out of reach)",
+        stats.land_pixels,
+        stats.assigned_pixels,
+        100.0 * stats.assigned_pixels as f64 / stats.land_pixels.max(1) as f64
+    );
+    println!(
+        "  {} units snapped whole to one province, {} divided per pixel, {} unreached",
+        stats.atoms_snapped,
+        stats.atoms_per_pixel,
+        stats.unreached_atoms.len()
+    );
+
+    Ok(raster)
+}
+
+fn load_exclusions(path: &Path) -> Result<Vec<String>> {
+    #[derive(serde::Deserialize)]
+    struct Exclusions {
+        #[serde(default)]
+        excluded: Vec<String>,
+    }
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+    let text = std::fs::read_to_string(path)
+        .with_context(|| format!("reading {}", path.display()))?;
+    let parsed: Exclusions = toml::from_str(&text)
+        .with_context(|| format!("parsing {}", path.display()))?;
+    Ok(parsed.excluded)
+}
+
+/// Everything that might be wrong with the map, in one place.
+///
+/// Lines beginning `!!` are problems the operator has to look at; the rest is
+/// context for judging whether a border landed where it should.
+fn report(
+    seeds: &Seeds,
+    borders: &adjacency::Borders,
+    geometry: &std::collections::BTreeMap<u16, adjacency::ProvinceGeometry>,
+    min_km: f64,
+    applied_overrides: &[String],
+) -> String {
+    use std::collections::{BTreeMap, BTreeSet};
+
+    let mut out = String::new();
+    out.push_str("Province map report\n===================\n\n");
+
+    let mut neighbours: BTreeMap<u16, BTreeSet<u16>> = BTreeMap::new();
+    for (&(a, b), &km) in borders {
+        if km < min_km {
+            continue;
+        }
+        neighbours.entry(a).or_default().insert(b);
+        neighbours.entry(b).or_default().insert(a);
+    }
+
+    let total_area: f64 = geometry.values().map(|g| g.area_km2).sum();
+    writeln!(out, "Total mapped land: {:.0} km²", total_area).unwrap();
+    writeln!(out, "Provinces mapped:  {} of {}", geometry.len(), seeds.len()).unwrap();
+    writeln!(out, "Border pairs:      {}\n", neighbours.values().map(BTreeSet::len).sum::<usize>() / 2).unwrap();
+
+    // A province with no pixels exists in the simulation but nowhere on Earth.
+    for seed in &seeds.list {
+        if !geometry.contains_key(&(seed.index as u16 + 1)) {
+            writeln!(out, "!! {} has no pixels — its seed claimed no land", seed.id).unwrap();
+        }
+    }
+
+    // Islands are legitimate; a landlocked province with no neighbours is not.
+    let mut isolated: Vec<&str> = Vec::new();
+    for seed in &seeds.list {
+        let key = seed.index as u16 + 1;
+        if geometry.contains_key(&key) && !neighbours.contains_key(&key) {
+            isolated.push(&seed.id);
+        }
+    }
+    if !isolated.is_empty() {
+        writeln!(
+            out,
+            "\nNo land neighbours ({} — expected for islands, suspect otherwise):\n  {}",
+            isolated.len(),
+            isolated.join(", ")
+        )
+        .unwrap();
+    }
+
+    // Tiny provinces are usually a seed that lost its territory to a neighbour.
+    let mut by_area: Vec<(&str, f64, u64)> = seeds
+        .list
+        .iter()
+        .filter_map(|s| {
+            geometry
+                .get(&(s.index as u16 + 1))
+                .map(|g| (s.id.as_str(), g.area_km2, g.pixels))
+        })
+        .collect();
+    by_area.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap());
+
+    writeln!(out, "\nSmallest 25 provinces by area:").unwrap();
+    for (id, area, pixels) in by_area.iter().take(25) {
+        writeln!(out, "  {area:>12.0} km²  {pixels:>7} px  {id}").unwrap();
+    }
+    writeln!(out, "\nLargest 15 provinces by area:").unwrap();
+    for (id, area, pixels) in by_area.iter().rev().take(15) {
+        writeln!(out, "  {area:>12.0} km²  {pixels:>7} px  {id}").unwrap();
+    }
+
+    // Where a seed sits far from the centre of what it was given, the
+    // assignment probably went somewhere unintended.
+    let mut drift: Vec<(f64, &str)> = seeds
+        .list
+        .iter()
+        .filter_map(|s| {
+            let g = geometry.get(&(s.index as u16 + 1))?;
+            Some((
+                geo_util::great_circle_km(s.lat, s.lon, g.centroid_lat, g.centroid_lon),
+                s.id.as_str(),
+            ))
+        })
+        .collect();
+    drift.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+
+    writeln!(out, "\nLargest 25 seed-to-centroid drifts:").unwrap();
+    for (km, id) in drift.iter().take(25) {
+        writeln!(out, "  {km:>8.0} km  {id}").unwrap();
+    }
+
+    // Short borders are where the raster is least trustworthy: a channel one
+    // pixel wide closes up, and a four-province corner opens a crossing that
+    // is not there. These are the entries to check against an atlas.
+    let mut short: Vec<(f64, &str, &str)> = borders
+        .iter()
+        .filter(|(_, &km)| km >= min_km && km < 60.0)
+        .filter_map(|(&(a, b), &km)| Some((km, id_of(seeds, a)?, id_of(seeds, b)?)))
+        .collect();
+    short.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    writeln!(
+        out,
+        "\nBorders under 60 km ({} — verify each is a frontier and not a strait):",
+        short.len()
+    )
+    .unwrap();
+    for (km, a, b) in &short {
+        writeln!(out, "  {km:>7.1} km  {a} | {b}").unwrap();
+    }
+
+    if !applied_overrides.is_empty() {
+        writeln!(out, "\nHand corrections applied ({}):", applied_overrides.len()).unwrap();
+        for line in applied_overrides {
+            writeln!(out, "  {line}").unwrap();
+        }
+    }
+
+    writeln!(out, "\nNeighbour counts:").unwrap();
+    let mut counts: Vec<(usize, &str)> = seeds
+        .list
+        .iter()
+        .map(|s| {
+            (
+                neighbours
+                    .get(&(s.index as u16 + 1))
+                    .map_or(0, BTreeSet::len),
+                s.id.as_str(),
+            )
+        })
+        .collect();
+    counts.sort_by(|a, b| b.0.cmp(&a.0));
+    for (n, id) in counts.iter().take(15) {
+        writeln!(out, "  {n:>3}  {id}").unwrap();
+    }
+
+    out
+}
+
+fn id_of(seeds: &Seeds, raster_value: u16) -> Option<&str> {
+    seeds
+        .list
+        .get(raster_value as usize - 1)
+        .map(|s| s.id.as_str())
+}
