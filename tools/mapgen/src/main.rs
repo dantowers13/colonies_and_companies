@@ -18,6 +18,7 @@
 mod adjacency;
 mod assign;
 mod atoms;
+mod features;
 mod geo_util;
 mod raster;
 mod seeds;
@@ -38,6 +39,12 @@ struct Cli {
     #[arg(long, default_value = "data")]
     data_dir: PathBuf,
 
+    /// Directory holding the Natural Earth GeoJSON (see scripts/fetch_map_data.py).
+    /// Both commands need it: `derive` reads the physical feature layers to
+    /// classify what each border crosses.
+    #[arg(long, default_value = "data/map/cache")]
+    cache_dir: PathBuf,
+
     #[command(subcommand)]
     command: Command,
 }
@@ -46,10 +53,6 @@ struct Cli {
 enum Command {
     /// Rebuild the province raster from Natural Earth, then derive everything.
     Build {
-        /// Directory holding the Natural Earth GeoJSON (see scripts/fetch_map_data.py).
-        #[arg(long, default_value = "data/map/cache")]
-        cache_dir: PathBuf,
-
         /// Raster width in pixels; height is half, for a 2:1 equirectangular grid.
         #[arg(long, default_value_t = 8192)]
         width: u32,
@@ -58,6 +61,16 @@ enum Command {
         /// measuring how far a province reaches.
         #[arg(long, default_value_t = 12.0)]
         sea_penalty: f64,
+
+        /// How much dearer a kilometre of mountain range is than open country.
+        /// Raising this pulls borders harder onto the ridges.
+        #[arg(long, default_value_t = 3.0)]
+        mountain_penalty: f64,
+
+        /// Flat cost of fording a river, in kilometres. Raising this pulls
+        /// borders harder onto the rivers.
+        #[arg(long, default_value_t = 60.0)]
+        river_crossing_km: f64,
 
         /// Reach limit in penalised kilometres. Land no seed can reach this
         /// cheaply is left off the map.
@@ -90,23 +103,29 @@ fn main() -> Result<()> {
 
     let raster_path = map_dir.join("provinces.png");
 
-    let raster = match &cli.command {
-        Command::Build { cache_dir, width, sea_penalty, max_cost_km, snap_share } => {
+    let (raster, features) = match &cli.command {
+        Command::Build {
+            width,
+            sea_penalty,
+            mountain_penalty,
+            river_crossing_km,
+            max_cost_km,
+            snap_share,
+        } => {
             let params = AssignParams {
                 sea_penalty: *sea_penalty,
+                mountain_penalty: *mountain_penalty,
+                river_crossing_km: *river_crossing_km,
                 max_cost_km: *max_cost_km,
                 snap_share: *snap_share,
             };
-            let raster = build(
-                &map_dir,
-                cache_dir,
-                &seeds,
-                Grid::new(*width, *width / 2),
-                &params,
-            )?;
+            let grid = Grid::new(*width, *width / 2);
+            let features = load_features(&cli.cache_dir, grid)?;
+            let raster = build(&map_dir, &cli.cache_dir, &seeds, grid, &features, &params)?;
             raster.save_png(&raster_path)?;
             println!("Wrote {}", raster_path.display());
-            raster
+            features.save_png(&map_dir.join("features.png"))?;
+            (raster, features)
         }
         Command::Derive => {
             if !raster_path.exists() {
@@ -122,11 +141,14 @@ fn main() -> Result<()> {
                 raster.grid.width,
                 raster.grid.height
             );
-            raster
+            // Feature layers are rasterised to whatever grid the map is on,
+            // not to whatever the default width happens to be.
+            let features = load_features(&cli.cache_dir, raster.grid)?;
+            (raster, features)
         }
     };
 
-    let (mut borders, geometry) = adjacency::derive(&raster);
+    let (mut borders, geometry) = adjacency::derive(&raster, &features);
 
     let overrides = adjacency::Overrides::load(&map_dir.join("border_overrides.toml"))?;
     let applied = overrides.apply(&mut borders, &seeds)?;
@@ -162,11 +184,28 @@ fn main() -> Result<()> {
     Ok(())
 }
 
+fn load_features(cache_dir: &Path, grid: Grid) -> Result<features::Features> {
+    println!("Rasterising physical features …");
+    let (features, stats) = features::Features::load(cache_dir, grid)?;
+    println!(
+        "  {} lakes, {} rivers, {} ranges, {} deserts, {} wetlands",
+        stats.lakes, stats.rivers, stats.ranges, stats.deserts, stats.wetlands
+    );
+    if stats.lakes == 0 && stats.rivers == 0 && stats.ranges == 0 {
+        println!(
+            "  !! no feature layers found in {} — borders will fall on geometric              bisectors and every crossing will read as open.              Run: python scripts/fetch_map_data.py",
+            cache_dir.display()
+        );
+    }
+    Ok(features)
+}
+
 fn build(
     map_dir: &Path,
     cache_dir: &Path,
     seeds: &Seeds,
     grid: Grid,
+    features: &features::Features,
     params: &AssignParams,
 ) -> Result<ProvinceRaster> {
     let admin1 = cache_dir.join("admin1.geojson");
@@ -196,20 +235,25 @@ fn build(
     };
 
     println!(
-        "Assigning {}×{} (sea ×{:.0}, reach {:.0} km, snap {:.0}%) …",
+        "Assigning {}×{} (sea ×{:.0}, mountain ×{:.0}, ford {:.0} km, reach {:.0} km, snap {:.0}%) …",
         grid.width,
         grid.height,
         params.sea_penalty,
+        params.mountain_penalty,
+        params.river_crossing_km,
         params.max_cost_km,
         params.snap_share * 100.0
     );
-    let (raster, stats) = assign::assign(grid, &atoms, &extra_land, seeds, params);
+    let (raster, stats) = assign::assign(grid, &atoms, &extra_land, features, seeds, params);
     println!(
         "  {} land pixels, {} assigned ({:.1}% — the rest is out of reach)",
         stats.land_pixels,
         stats.assigned_pixels,
         100.0 * stats.assigned_pixels as f64 / stats.land_pixels.max(1) as f64
     );
+    if stats.lake_pixels_cut > 0 {
+        println!("  {} pixels cut back to lake", stats.lake_pixels_cut);
+    }
     println!(
         "  {} units snapped whole to one province, {} divided per pixel, {} unreached",
         stats.atoms_snapped,
@@ -253,8 +297,8 @@ fn report(
     out.push_str("Province map report\n===================\n\n");
 
     let mut neighbours: BTreeMap<u16, BTreeSet<u16>> = BTreeMap::new();
-    for (&(a, b), &km) in borders {
-        if km < min_km {
+    for (&(a, b), border) in borders {
+        if border.km < min_km {
             continue;
         }
         neighbours.entry(a).or_default().insert(b);
@@ -337,8 +381,8 @@ fn report(
     // is not there. These are the entries to check against an atlas.
     let mut short: Vec<(f64, &str, &str)> = borders
         .iter()
-        .filter(|(_, &km)| km >= min_km && km < 60.0)
-        .filter_map(|(&(a, b), &km)| Some((km, id_of(seeds, a)?, id_of(seeds, b)?)))
+        .filter(|(_, b)| b.km >= min_km && b.km < 60.0)
+        .filter_map(|(&(a, b), border)| Some((border.km, id_of(seeds, a)?, id_of(seeds, b)?)))
         .collect();
     short.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
     writeln!(
@@ -349,6 +393,40 @@ fn report(
     .unwrap();
     for (km, a, b) in &short {
         writeln!(out, "  {km:>7.1} km  {a} | {b}").unwrap();
+    }
+
+    let mut by_crossing: BTreeMap<&str, (usize, f64)> = BTreeMap::new();
+    for border in borders.values() {
+        if border.km < min_km {
+            continue;
+        }
+        let e = by_crossing.entry(border.crossing().as_str()).or_insert((0, 0.0));
+        e.0 += 1;
+        e.1 += border.km;
+    }
+    writeln!(out, "
+What borders cross:").unwrap();
+    for (kind, (count, km)) in &by_crossing {
+        writeln!(out, "  {count:>4} borders  {km:>9.0} km total  {kind}").unwrap();
+    }
+
+    // The longest frontier of each kind is the one to sanity-check against an
+    // atlas: a river border should name two provinces a real river separates.
+    for kind in ["river", "mountain", "desert"] {
+        let mut longest: Vec<(f64, &str, &str)> = borders
+            .iter()
+            .filter(|(_, b)| b.km >= min_km && b.crossing().as_str() == kind)
+            .filter_map(|(&(a, b), border)| Some((border.km, id_of(seeds, a)?, id_of(seeds, b)?)))
+            .collect();
+        if longest.is_empty() {
+            continue;
+        }
+        longest.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+        writeln!(out, "
+Longest {kind} frontiers:").unwrap();
+        for (km, a, b) in longest.iter().take(10) {
+            writeln!(out, "  {km:>8.0} km  {a} | {b}").unwrap();
+        }
     }
 
     if !applied_overrides.is_empty() {

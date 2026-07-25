@@ -1,5 +1,5 @@
 use crate::data::adjacency::SubregionAdjacency;
-use crate::data::province_adjacency::ProvinceAdjacency;
+use crate::data::province_adjacency::{BorderCrossing, ProvinceAdjacency};
 use crate::model::economy::{TradeGood, TradeGoodDef};
 use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
 use crate::model::province::{
@@ -422,6 +422,9 @@ struct ProvinceBorder {
     a: String,
     b: String,
     km: f32,
+    /// Absent in maps generated before the physical feature layers existed.
+    #[serde(default)]
+    crossing: BorderCrossing,
 }
 
 /// Load the province-level land border graph derived from the map raster.
@@ -446,7 +449,7 @@ pub fn load_province_adjacency(data_dir: &Path) -> Result<ProvinceAdjacency> {
     Ok(ProvinceAdjacency::from_borders(
         file.borders
             .into_iter()
-            .map(|b| (ProvinceId(b.a), ProvinceId(b.b), b.km)),
+            .map(|b| (ProvinceId(b.a), ProvinceId(b.b), b.km, b.crossing)),
     ))
 }
 

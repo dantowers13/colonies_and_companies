@@ -4,2801 +4,3401 @@
 #
 # Produced by walking data/map/provinces.png and recording where two
 # provinces' pixels share an edge. `km` is the true ground length of
-# that shared border, cosine-corrected for latitude. To change a
-# border, paint the raster and regenerate — edits here are overwritten.
+# that shared border, cosine-corrected for latitude.
+#
+# `crossing` is what an army has to get over, read off the physical
+# feature layers along the frontier: open, river, mountain or desert.
+#
+# To change a border, paint the raster and regenerate — edits here are
+# overwritten. To add or remove one, use border_overrides.toml.
 
 [[borders]]
 a = "acadia"
 b = "canada_new_france"
-km = 723.1
+km = 735.1
+crossing = "mountain"
 
 [[borders]]
 a = "acadia"
 b = "new_england"
-km = 114.0
+km = 285.4
+crossing = "open"
 
 [[borders]]
 a = "aceh"
 b = "banten"
 km = 302.9
+crossing = "mountain"
 
 [[borders]]
 a = "aceh"
 b = "johor_malay_peninsula"
 km = 400.7
+crossing = "open"
 
 [[borders]]
 a = "aja_coast"
 b = "akan_coast"
-km = 1375.5
+km = 989.2
+crossing = "river"
 
 [[borders]]
 a = "aja_coast"
 b = "benin"
 km = 19.5
+crossing = "open"
 
 [[borders]]
 a = "aja_coast"
 b = "middle_niger_bambara"
-km = 514.6
+km = 732.0
+crossing = "open"
 
 [[borders]]
 a = "aja_coast"
 b = "oyo"
-km = 1004.6
+km = 1117.0
+crossing = "open"
 
 [[borders]]
 a = "akan_coast"
 b = "futa_jallon_upper_guinea"
-km = 745.0
+km = 881.0
+crossing = "mountain"
 
 [[borders]]
 a = "akan_coast"
 b = "middle_niger_bambara"
-km = 1315.4
+km = 1315.5
+crossing = "open"
+
+[[borders]]
+a = "albania"
+b = "bosnia"
+km = 8.4
+crossing = "mountain"
 
 [[borders]]
 a = "albania"
 b = "greece"
-km = 153.3
+km = 136.2
+crossing = "mountain"
 
 [[borders]]
 a = "albania"
 b = "macedonia"
-km = 346.7
+km = 399.6
+crossing = "open"
 
 [[borders]]
 a = "albania"
 b = "ragusa"
-km = 233.2
+km = 170.3
+crossing = "mountain"
 
 [[borders]]
 a = "albania"
 b = "serbia"
-km = 190.0
+km = 213.6
+crossing = "mountain"
 
 [[borders]]
 a = "aleppo"
 b = "central_anatolia"
-km = 173.2
+km = 276.2
+crossing = "open"
 
 [[borders]]
 a = "aleppo"
 b = "eastern_anatolia"
-km = 939.6
+km = 1065.7
+crossing = "open"
 
 [[borders]]
 a = "aleppo"
 b = "iraq_baghdad"
-km = 242.9
+km = 272.2
+crossing = "open"
 
 [[borders]]
 a = "aleppo"
 b = "lebanon"
 km = 104.8
+crossing = "open"
 
 [[borders]]
 a = "aleppo"
 b = "southern_anatolia_cilicia"
 km = 355.7
+crossing = "open"
 
 [[borders]]
 a = "aleppo"
 b = "syria"
 km = 471.4
+crossing = "open"
 
 [[borders]]
 a = "algarve"
 b = "andalusia"
-km = 185.6
+km = 263.4
+crossing = "mountain"
+
+[[borders]]
+a = "algarve"
+b = "new_castile_la_mancha"
+km = 47.3
+crossing = "open"
 
 [[borders]]
 a = "algarve"
 b = "portugal"
-km = 172.4
-
-[[borders]]
-a = "algiers"
-b = "hausaland"
-km = 327.4
+km = 414.5
+crossing = "open"
 
 [[borders]]
 a = "algiers"
 b = "middle_niger_bambara"
-km = 565.4
+km = 630.1
+crossing = "desert"
 
 [[borders]]
 a = "algiers"
 b = "morocco"
-km = 1847.0
+km = 1383.6
+crossing = "desert"
 
 [[borders]]
 a = "algiers"
 b = "oyo"
-km = 276.1
+km = 187.6
+crossing = "mountain"
 
 [[borders]]
 a = "algiers"
 b = "tripoli"
-km = 826.7
+km = 807.0
+crossing = "desert"
 
 [[borders]]
 a = "algiers"
 b = "tunis"
-km = 1279.3
+km = 932.9
+crossing = "mountain"
 
 [[borders]]
 a = "alsace"
 b = "franche_comte"
-km = 129.3
+km = 117.7
+crossing = "mountain"
 
 [[borders]]
 a = "alsace"
 b = "lorraine"
-km = 238.8
+km = 278.6
+crossing = "mountain"
 
 [[borders]]
 a = "alsace"
 b = "palatinate"
-km = 135.2
+km = 67.6
+crossing = "mountain"
 
 [[borders]]
 a = "alsace"
 b = "swiss_confederation"
-km = 140.7
+km = 108.3
+crossing = "mountain"
 
 [[borders]]
 a = "alsace"
 b = "wurttemberg"
-km = 123.6
+km = 234.5
+crossing = "river"
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "coastal_peru_lima"
-km = 1583.4
+km = 1479.0
+crossing = "mountain"
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "grao_para_amazon"
-km = 2209.9
+km = 2709.2
+crossing = "open"
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "guiana_coast"
-km = 1240.7
+km = 1846.8
+crossing = "open"
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "new_granada"
-km = 2032.1
+km = 2271.6
+crossing = "open"
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "quito"
-km = 927.7
+km = 1382.1
+crossing = "open"
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "upper_peru_potosi"
-km = 2114.0
+km = 2160.9
+crossing = "open"
 
 [[borders]]
 a = "andalusia"
 b = "murcia"
-km = 177.3
+km = 225.3
+crossing = "mountain"
 
 [[borders]]
 a = "andalusia"
 b = "new_castile_la_mancha"
-km = 362.2
-
-[[borders]]
-a = "andalusia"
-b = "portugal"
-km = 158.0
-
-[[borders]]
-a = "andorra"
-b = "aragon"
-km = 87.4
+km = 280.7
+crossing = "mountain"
 
 [[borders]]
 a = "andorra"
 b = "catalonia"
-km = 175.6
+km = 209.7
+crossing = "mountain"
 
 [[borders]]
 a = "andorra"
 b = "guyenne"
-km = 223.8
+km = 58.3
+crossing = "mountain"
 
 [[borders]]
 a = "andorra"
 b = "languedoc"
-km = 173.9
-
-[[borders]]
-a = "andorra"
-b = "navarre"
-km = 131.4
+km = 113.4
+crossing = "open"
 
 [[borders]]
 a = "andorra"
 b = "roussillon"
-km = 162.7
+km = 198.3
+crossing = "mountain"
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "ang_trong_cochinchina"
-km = 148.2
+km = 105.1
+crossing = "mountain"
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "cambodia"
-km = 170.4
+km = 123.8
+crossing = "mountain"
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "guangdong_canton"
-km = 515.7
+km = 572.0
+crossing = "open"
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "lan_xang_laos"
-km = 902.5
+km = 1422.8
+crossing = "mountain"
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "yunnan"
-km = 1261.8
+km = 1396.8
+crossing = "open"
 
 [[borders]]
 a = "ang_trong_cochinchina"
 b = "cambodia"
-km = 1193.8
+km = 1086.4
+crossing = "mountain"
 
 [[borders]]
 a = "aragon"
 b = "catalonia"
-km = 178.3
+km = 249.5
+crossing = "river"
 
 [[borders]]
 a = "aragon"
 b = "navarre"
-km = 390.4
+km = 495.0
+crossing = "open"
 
 [[borders]]
 a = "aragon"
 b = "new_castile_la_mancha"
-km = 159.6
+km = 159.7
+crossing = "river"
 
 [[borders]]
 a = "aragon"
 b = "old_castile"
-km = 120.8
+km = 179.4
+crossing = "open"
 
 [[borders]]
 a = "aragon"
 b = "valencia"
 km = 284.9
+crossing = "open"
 
 [[borders]]
 a = "archangelsk"
 b = "finland"
-km = 763.0
-
-[[borders]]
-a = "archangelsk"
-b = "muscovy"
-km = 1411.6
+km = 526.1
+crossing = "open"
 
 [[borders]]
 a = "archangelsk"
 b = "novgorod"
-km = 122.1
+km = 1280.0
+crossing = "open"
 
 [[borders]]
 a = "archangelsk"
 b = "western_siberia"
-km = 2778.6
+km = 2269.2
+crossing = "mountain"
 
 [[borders]]
 a = "armenia"
 b = "azerbaijan_nw_persia"
-km = 722.5
-
-[[borders]]
-a = "armenia"
-b = "dagestan_north_caucasus"
-km = 543.2
+km = 575.3
+crossing = "mountain"
 
 [[borders]]
 a = "armenia"
 b = "eastern_anatolia"
-km = 304.4
+km = 509.1
+crossing = "open"
 
 [[borders]]
 a = "armenia"
 b = "georgia"
-km = 360.7
+km = 573.6
+crossing = "mountain"
 
 [[borders]]
 a = "artois"
 b = "french_flanders"
 km = 197.3
+crossing = "open"
 
 [[borders]]
 a = "artois"
 b = "picardy"
 km = 188.5
+crossing = "open"
 
 [[borders]]
 a = "artois"
 b = "spanish_netherlands"
 km = 56.4
+crossing = "open"
 
 [[borders]]
 a = "astrakhan"
 b = "don_region"
-km = 665.9
+km = 803.7
+crossing = "river"
 
 [[borders]]
 a = "astrakhan"
 b = "kalmyk_steppe"
-km = 632.1
+km = 566.4
+crossing = "open"
 
 [[borders]]
 a = "astrakhan"
 b = "kazakh_lesser_horde"
-km = 870.2
+km = 792.0
+crossing = "open"
 
 [[borders]]
 a = "astrakhan"
 b = "muscovy"
-km = 245.8
+km = 48.0
+crossing = "river"
 
 [[borders]]
 a = "austria"
 b = "bavaria"
-km = 289.8
+km = 169.3
+crossing = "mountain"
 
 [[borders]]
 a = "austria"
 b = "bohemia"
-km = 119.5
+km = 134.6
+crossing = "open"
+
+[[borders]]
+a = "austria"
+b = "carniola"
+km = 38.0
+crossing = "mountain"
 
 [[borders]]
 a = "austria"
 b = "moravia"
-km = 229.2
+km = 235.2
+crossing = "river"
 
 [[borders]]
 a = "austria"
 b = "royal_hungary"
-km = 151.4
+km = 114.2
+crossing = "river"
 
 [[borders]]
 a = "austria"
 b = "styria"
-km = 413.3
-
-[[borders]]
-a = "austria"
-b = "tyrol"
-km = 31.0
+km = 350.2
+crossing = "mountain"
 
 [[borders]]
 a = "auvergne"
 b = "burgundy"
-km = 399.8
+km = 493.8
+crossing = "river"
 
 [[borders]]
 a = "auvergne"
 b = "dauphine"
-km = 199.8
+km = 95.2
+crossing = "open"
 
 [[borders]]
 a = "auvergne"
 b = "guyenne"
 km = 230.3
+crossing = "open"
 
 [[borders]]
 a = "auvergne"
 b = "ile_de_france"
-km = 44.9
+km = 157.7
+crossing = "open"
 
 [[borders]]
 a = "auvergne"
 b = "languedoc"
-km = 316.5
+km = 358.2
+crossing = "open"
 
 [[borders]]
 a = "auvergne"
 b = "poitou"
-km = 254.6
+km = 392.2
+crossing = "open"
+
+[[borders]]
+a = "auvergne"
+b = "provence"
+km = 8.4
+crossing = "open"
 
 [[borders]]
 a = "awadh"
 b = "bihar"
-km = 1484.1
+km = 1213.2
+crossing = "open"
 
 [[borders]]
 a = "awadh"
 b = "delhi_upper_doab"
-km = 1302.5
+km = 1203.4
+crossing = "mountain"
 
 [[borders]]
 a = "awadh"
 b = "golconda_hyderabad"
-km = 671.4
+km = 589.9
+crossing = "mountain"
 
 [[borders]]
 a = "awadh"
-b = "kashmir"
-km = 337.3
-
-[[borders]]
-a = "awadh"
-b = "punjab"
-km = 134.6
+b = "gujarat"
+km = 104.4
+crossing = "mountain"
 
 [[borders]]
 a = "awadh"
 b = "tibet"
-km = 359.7
+km = 596.5
+crossing = "mountain"
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "cambodia"
-km = 700.3
+km = 892.3
+crossing = "open"
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "johor_malay_peninsula"
 km = 189.5
+crossing = "open"
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "lan_na"
-km = 777.1
+km = 781.8
+crossing = "open"
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "lan_xang_laos"
-km = 802.8
+km = 804.9
+crossing = "open"
+
+[[borders]]
+a = "azerbaijan_nw_persia"
+b = "dagestan_north_caucasus"
+km = 222.1
+crossing = "mountain"
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "eastern_anatolia"
 km = 278.6
+crossing = "open"
+
+[[borders]]
+a = "azerbaijan_nw_persia"
+b = "georgia"
+km = 203.6
+crossing = "open"
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "iraq_baghdad"
-km = 754.7
+km = 900.5
+crossing = "mountain"
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "isfahan_central_persia"
-km = 293.3
-
-[[borders]]
-a = "azerbaijan_nw_persia"
-b = "khuzestan"
-km = 368.1
+km = 602.9
+crossing = "open"
 
 [[borders]]
 a = "baluchistan"
 b = "herat"
-km = 210.5
-
-[[borders]]
-a = "baluchistan"
-b = "kabul"
-km = 81.3
+km = 202.1
+crossing = "open"
 
 [[borders]]
 a = "baluchistan"
 b = "kandahar"
-km = 778.5
+km = 826.2
+crossing = "open"
 
 [[borders]]
 a = "baluchistan"
 b = "persian_gulf_coast"
-km = 599.6
+km = 594.2
+crossing = "open"
 
 [[borders]]
 a = "baluchistan"
 b = "punjab"
-km = 123.1
-
-[[borders]]
-a = "baluchistan"
-b = "rajputana"
-km = 107.5
+km = 186.2
+crossing = "open"
 
 [[borders]]
 a = "baluchistan"
 b = "sindh"
-km = 858.1
+km = 998.2
+crossing = "open"
 
 [[borders]]
 a = "banten"
 b = "java_dutch_voc"
 km = 180.4
+crossing = "open"
 
 [[borders]]
 a = "banten"
 b = "johor_malay_peninsula"
 km = 273.6
+crossing = "open"
+
+[[borders]]
+a = "basra"
+b = "hejaz"
+km = 118.6
+crossing = "open"
 
 [[borders]]
 a = "basra"
 b = "inner_arabia_najd"
-km = 762.0
+km = 1066.9
+crossing = "open"
 
 [[borders]]
 a = "basra"
 b = "iraq_baghdad"
-km = 665.1
+km = 764.4
+crossing = "open"
 
 [[borders]]
 a = "basra"
 b = "khuzestan"
-km = 509.4
+km = 454.4
+crossing = "river"
+
+[[borders]]
+a = "basra"
+b = "palestine"
+km = 376.0
+crossing = "open"
 
 [[borders]]
 a = "bavaria"
 b = "bohemia"
-km = 174.3
+km = 147.3
+crossing = "mountain"
 
 [[borders]]
 a = "bavaria"
 b = "franconia"
-km = 223.3
+km = 213.8
+crossing = "open"
 
 [[borders]]
 a = "bavaria"
 b = "tyrol"
-km = 258.8
+km = 410.5
+crossing = "mountain"
 
 [[borders]]
 a = "bavaria"
 b = "wurttemberg"
-km = 108.9
+km = 260.4
+crossing = "river"
 
 [[borders]]
 a = "benin"
 b = "bornu"
-km = 277.6
+km = 209.4
+crossing = "open"
 
 [[borders]]
 a = "benin"
 b = "hausaland"
 km = 650.2
+crossing = "river"
 
 [[borders]]
 a = "benin"
 b = "niger_delta"
-km = 919.8
+km = 1124.4
+crossing = "river"
 
 [[borders]]
 a = "benin"
 b = "oyo"
 km = 563.3
+crossing = "open"
 
 [[borders]]
 a = "bihar"
 b = "golconda_hyderabad"
-km = 464.2
+km = 505.6
+crossing = "mountain"
 
 [[borders]]
 a = "bihar"
 b = "tibet"
-km = 642.0
+km = 616.5
+crossing = "mountain"
 
 [[borders]]
 a = "bihar"
 b = "western_bengal"
-km = 1438.9
+km = 1490.8
+crossing = "open"
 
 [[borders]]
 a = "bijapur"
 b = "golconda_hyderabad"
-km = 782.7
+km = 821.5
+crossing = "open"
 
 [[borders]]
 a = "bijapur"
 b = "gujarat"
-km = 127.7
+km = 243.3
+crossing = "mountain"
 
 [[borders]]
 a = "bijapur"
 b = "maratha_homeland"
-km = 835.4
+km = 643.9
+crossing = "open"
 
 [[borders]]
 a = "bijapur"
 b = "mysore"
-km = 419.5
+km = 438.8
+crossing = "open"
 
 [[borders]]
 a = "bohemia"
 b = "franconia"
-km = 111.1
+km = 202.9
+crossing = "mountain"
 
 [[borders]]
 a = "bohemia"
 b = "moravia"
-km = 283.3
+km = 468.9
+crossing = "open"
 
 [[borders]]
 a = "bohemia"
 b = "saxony"
-km = 278.1
+km = 403.7
+crossing = "mountain"
 
 [[borders]]
 a = "bohemia"
 b = "silesia"
-km = 215.0
+km = 190.3
+crossing = "mountain"
 
 [[borders]]
 a = "bornu"
 b = "egypt"
-km = 752.3
+km = 978.6
+crossing = "desert"
 
 [[borders]]
 a = "bornu"
 b = "ethiopia"
-km = 1052.6
+km = 924.3
+crossing = "desert"
 
 [[borders]]
 a = "bornu"
 b = "great_lakes"
-km = 491.2
+km = 880.2
+crossing = "open"
 
 [[borders]]
 a = "bornu"
 b = "hausaland"
 km = 2125.8
+crossing = "open"
 
 [[borders]]
 a = "bornu"
 b = "luba_lunda"
-km = 452.9
+km = 375.1
+crossing = "open"
 
 [[borders]]
 a = "bornu"
 b = "niger_delta"
-km = 1695.3
+km = 1753.1
+crossing = "open"
 
 [[borders]]
 a = "bornu"
 b = "tripoli"
-km = 2594.5
+km = 1844.9
+crossing = "mountain"
 
 [[borders]]
 a = "bosnia"
 b = "croatia"
-km = 563.3
-
-[[borders]]
-a = "bosnia"
-b = "ottoman_hungary"
-km = 121.1
+km = 618.1
+crossing = "mountain"
 
 [[borders]]
 a = "bosnia"
 b = "ragusa"
-km = 271.8
+km = 339.4
+crossing = "mountain"
 
 [[borders]]
 a = "bosnia"
 b = "serbia"
-km = 363.0
+km = 219.3
+crossing = "mountain"
 
 [[borders]]
 a = "brandenburg"
 b = "greater_poland"
-km = 123.5
+km = 143.3
+crossing = "river"
 
 [[borders]]
 a = "brandenburg"
 b = "hanover"
-km = 83.1
+km = 130.5
+crossing = "river"
 
 [[borders]]
 a = "brandenburg"
 b = "mecklenburg"
-km = 563.6
+km = 501.7
+crossing = "open"
 
 [[borders]]
 a = "brandenburg"
 b = "pomerania"
-km = 208.0
+km = 162.7
+crossing = "river"
 
 [[borders]]
 a = "brandenburg"
 b = "saxony"
-km = 397.8
+km = 331.4
+crossing = "river"
+
+[[borders]]
+a = "brandenburg"
+b = "silesia"
+km = 97.3
+crossing = "open"
 
 [[borders]]
 a = "brittany"
 b = "normandy"
-km = 154.4
+km = 183.8
+crossing = "open"
 
 [[borders]]
 a = "brittany"
 b = "poitou"
-km = 211.4
-
-[[borders]]
-a = "bukhara"
-b = "herat"
-km = 489.1
+km = 175.8
+crossing = "river"
 
 [[borders]]
 a = "bukhara"
 b = "kabul"
-km = 36.2
+km = 22.5
+crossing = "open"
 
 [[borders]]
 a = "bukhara"
 b = "kazakh_middle_horde"
-km = 275.7
+km = 341.1
+crossing = "river"
 
 [[borders]]
 a = "bukhara"
 b = "khiva_khorezm"
-km = 1095.3
+km = 1010.8
+crossing = "desert"
 
 [[borders]]
 a = "bukhara"
 b = "khorasan"
-km = 133.7
+km = 566.3
+crossing = "desert"
 
 [[borders]]
 a = "bukhara"
 b = "samarkand"
 km = 1046.7
+crossing = "desert"
 
 [[borders]]
 a = "bukhara"
 b = "turkmen_lands"
-km = 71.1
+km = 90.7
+crossing = "desert"
 
 [[borders]]
 a = "burgundy"
 b = "champagne"
-km = 174.8
+km = 164.7
+crossing = "river"
 
 [[borders]]
 a = "burgundy"
 b = "dauphine"
-km = 88.1
+km = 91.0
+crossing = "open"
 
 [[borders]]
 a = "burgundy"
 b = "franche_comte"
-km = 239.9
+km = 313.2
+crossing = "open"
 
 [[borders]]
 a = "burgundy"
 b = "ile_de_france"
-km = 181.7
+km = 148.7
+crossing = "open"
 
 [[borders]]
 a = "burgundy"
 b = "lorraine"
 km = 27.7
+crossing = "open"
 
 [[borders]]
 a = "cambodia"
 b = "lan_xang_laos"
-km = 315.0
+km = 217.9
+crossing = "mountain"
 
 [[borders]]
 a = "canada_new_france"
 b = "great_plains_nations"
-km = 75.9
+km = 202.8
+crossing = "open"
 
 [[borders]]
 a = "canada_new_france"
 b = "haudenosaunee_confederacy"
-km = 1344.8
+km = 1178.6
+crossing = "open"
 
 [[borders]]
 a = "canada_new_france"
 b = "hudson_bay_territory"
-km = 1102.9
+km = 798.6
+crossing = "open"
 
 [[borders]]
 a = "canada_new_france"
 b = "new_england"
-km = 494.1
+km = 531.6
+crossing = "mountain"
 
 [[borders]]
 a = "carniola"
 b = "croatia"
-km = 246.2
+km = 236.4
+crossing = "mountain"
 
 [[borders]]
 a = "carniola"
 b = "republic_of_venice"
-km = 181.4
+km = 321.6
+crossing = "mountain"
 
 [[borders]]
 a = "carniola"
 b = "styria"
-km = 262.2
+km = 275.7
+crossing = "mountain"
 
 [[borders]]
 a = "carniola"
 b = "tyrol"
-km = 72.9
+km = 47.7
+crossing = "mountain"
 
 [[borders]]
 a = "carolinas"
 b = "cherokee_s_appalachia"
-km = 659.0
+km = 375.5
+crossing = "mountain"
 
 [[borders]]
 a = "carolinas"
 b = "creek_confederacy"
-km = 192.0
+km = 419.7
+crossing = "open"
 
 [[borders]]
 a = "carolinas"
 b = "timucua_la_florida"
 km = 98.5
+crossing = "open"
 
 [[borders]]
 a = "carolinas"
 b = "virginia_maryland"
-km = 591.0
+km = 686.1
+crossing = "open"
+
+[[borders]]
+a = "catalonia"
+b = "guyenne"
+km = 26.4
+crossing = "mountain"
+
+[[borders]]
+a = "catalonia"
+b = "navarre"
+km = 107.1
+crossing = "mountain"
 
 [[borders]]
 a = "catalonia"
 b = "roussillon"
-km = 198.1
+km = 151.4
+crossing = "mountain"
 
 [[borders]]
 a = "central_america"
 b = "central_mexico"
-km = 384.2
+km = 369.4
+crossing = "mountain"
 
 [[borders]]
 a = "central_america"
 b = "panama"
-km = 425.1
+km = 348.0
+crossing = "open"
 
 [[borders]]
 a = "central_anatolia"
 b = "eastern_anatolia"
-km = 269.2
+km = 88.6
+crossing = "mountain"
 
 [[borders]]
 a = "central_anatolia"
 b = "rumelia_thrace"
 km = 246.7
+crossing = "open"
 
 [[borders]]
 a = "central_anatolia"
 b = "southern_anatolia_cilicia"
-km = 925.6
+km = 774.6
+crossing = "mountain"
 
 [[borders]]
 a = "central_anatolia"
 b = "western_anatolia"
-km = 385.4
+km = 419.6
+crossing = "open"
+
+[[borders]]
+a = "central_mexico"
+b = "comancheria"
+km = 836.5
+crossing = "river"
 
 [[borders]]
 a = "central_mexico"
 b = "northern_mexico_mining_frontier"
-km = 2243.5
+km = 2665.3
+crossing = "mountain"
 
 [[borders]]
 a = "central_siberia"
 b = "dzungaria"
-km = 1470.5
+km = 895.0
+crossing = "mountain"
 
 [[borders]]
 a = "central_siberia"
 b = "eastern_siberia_yakutia"
-km = 3019.8
+km = 3438.9
+crossing = "open"
 
 [[borders]]
 a = "central_siberia"
 b = "mongolia"
-km = 1646.6
+km = 1941.4
+crossing = "mountain"
 
 [[borders]]
 a = "central_siberia"
 b = "transbaikal_dauria"
-km = 452.0
+km = 709.1
+crossing = "open"
 
 [[borders]]
 a = "central_siberia"
 b = "western_siberia"
-km = 3075.1
+km = 3279.4
+crossing = "open"
 
 [[borders]]
 a = "champagne"
 b = "ile_de_france"
-km = 139.8
+km = 136.5
+crossing = "open"
+
+[[borders]]
+a = "champagne"
+b = "liege"
+km = 11.2
+crossing = "mountain"
 
 [[borders]]
 a = "champagne"
 b = "lorraine"
 km = 127.0
+crossing = "open"
 
 [[borders]]
 a = "champagne"
 b = "luxembourg"
-km = 123.8
+km = 97.0
+crossing = "mountain"
 
 [[borders]]
 a = "champagne"
 b = "picardy"
-km = 206.2
+km = 246.1
+crossing = "open"
 
 [[borders]]
 a = "champagne"
 b = "spanish_netherlands"
-km = 25.5
+km = 20.6
+crossing = "mountain"
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "creek_confederacy"
-km = 727.5
-
-[[borders]]
-a = "cherokee_s_appalachia"
-b = "great_plains_nations"
-km = 75.5
-
-[[borders]]
-a = "cherokee_s_appalachia"
-b = "haudenosaunee_confederacy"
-km = 413.5
+km = 409.7
+crossing = "mountain"
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "louisiana_illinois_country"
-km = 1183.8
+km = 690.3
+crossing = "mountain"
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "pennsylvania_delaware"
-km = 377.1
+km = 283.2
+crossing = "river"
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "virginia_maryland"
-km = 762.8
+km = 492.5
+crossing = "mountain"
 
 [[borders]]
 a = "chile"
 b = "mapuche_araucania"
-km = 1064.2
+km = 792.2
+crossing = "river"
 
 [[borders]]
 a = "chile"
 b = "rio_de_la_plata"
-km = 1236.8
+km = 2550.7
+crossing = "mountain"
 
 [[borders]]
 a = "chile"
 b = "upper_peru_potosi"
-km = 1068.3
+km = 354.0
+crossing = "mountain"
 
 [[borders]]
 a = "circassia"
 b = "don_region"
-km = 196.4
+km = 200.2
+crossing = "open"
 
 [[borders]]
 a = "circassia"
 b = "georgia"
-km = 395.6
+km = 186.3
+crossing = "mountain"
 
 [[borders]]
 a = "circassia"
 b = "kalmyk_steppe"
-km = 420.1
+km = 630.8
+crossing = "open"
 
 [[borders]]
 a = "coastal_peru_lima"
 b = "quito"
-km = 1304.8
+km = 826.9
+crossing = "mountain"
 
 [[borders]]
 a = "coastal_peru_lima"
 b = "upper_peru_potosi"
-km = 1160.3
+km = 278.8
+crossing = "mountain"
 
 [[borders]]
 a = "comancheria"
 b = "great_plains_nations"
-km = 677.9
+km = 864.3
+crossing = "river"
 
 [[borders]]
 a = "comancheria"
 b = "louisiana_illinois_country"
-km = 1097.1
+km = 1157.2
+crossing = "open"
 
 [[borders]]
 a = "comancheria"
 b = "northern_mexico_mining_frontier"
-km = 1159.7
+km = 1386.1
+crossing = "river"
 
 [[borders]]
 a = "comancheria"
 b = "spanish_new_mexico"
-km = 1192.5
+km = 1161.4
+crossing = "open"
 
 [[borders]]
 a = "coromandel_coast"
 b = "golconda_hyderabad"
-km = 334.4
+km = 626.2
+crossing = "mountain"
 
 [[borders]]
 a = "coromandel_coast"
 b = "madurai_deep_south"
-km = 357.9
+km = 241.6
+crossing = "open"
 
 [[borders]]
 a = "coromandel_coast"
 b = "mysore"
-km = 283.2
+km = 413.2
+crossing = "mountain"
 
 [[borders]]
 a = "courland"
 b = "east_prussia"
 km = 145.4
+crossing = "open"
 
 [[borders]]
 a = "courland"
 b = "lithuania"
-km = 296.7
+km = 396.9
+crossing = "open"
 
 [[borders]]
 a = "courland"
 b = "swedish_baltic_provinces"
-km = 179.3
+km = 266.2
+crossing = "river"
 
 [[borders]]
 a = "creek_confederacy"
 b = "louisiana_illinois_country"
-km = 561.3
+km = 708.0
+crossing = "mountain"
 
 [[borders]]
 a = "creek_confederacy"
 b = "timucua_la_florida"
 km = 919.5
+crossing = "open"
 
 [[borders]]
 a = "crimea"
 b = "don_region"
-km = 628.4
+km = 510.8
+crossing = "open"
 
 [[borders]]
 a = "crimea"
 b = "moldavia"
-km = 183.1
+km = 183.2
+crossing = "open"
 
 [[borders]]
 a = "crimea"
 b = "ruthenia"
-km = 359.1
+km = 202.7
+crossing = "open"
 
 [[borders]]
 a = "croatia"
 b = "ottoman_hungary"
-km = 237.5
+km = 349.5
+crossing = "river"
+
+[[borders]]
+a = "croatia"
+b = "ragusa"
+km = 31.0
+crossing = "mountain"
+
+[[borders]]
+a = "croatia"
+b = "serbia"
+km = 127.0
+crossing = "open"
 
 [[borders]]
 a = "croatia"
 b = "styria"
-km = 191.6
+km = 221.8
+crossing = "open"
 
 [[borders]]
 a = "dagestan_north_caucasus"
 b = "georgia"
-km = 426.6
+km = 699.5
+crossing = "mountain"
 
 [[borders]]
 a = "dagestan_north_caucasus"
 b = "kalmyk_steppe"
-km = 430.0
+km = 508.1
+crossing = "open"
 
 [[borders]]
 a = "dauphine"
 b = "duchy_of_savoy_piedmont"
-km = 234.8
+km = 177.8
+crossing = "mountain"
 
 [[borders]]
 a = "dauphine"
 b = "franche_comte"
-km = 97.4
-
-[[borders]]
-a = "dauphine"
-b = "languedoc"
-km = 85.8
-
-[[borders]]
-a = "dauphine"
-b = "monaco"
-km = 20.2
+km = 122.5
+crossing = "mountain"
 
 [[borders]]
 a = "dauphine"
 b = "provence"
-km = 293.6
-
-[[borders]]
-a = "delhi_upper_doab"
-b = "golconda_hyderabad"
-km = 56.3
+km = 204.8
+crossing = "mountain"
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "gujarat"
-km = 180.3
+km = 251.5
+crossing = "mountain"
+
+[[borders]]
+a = "delhi_upper_doab"
+b = "kashmir"
+km = 107.0
+crossing = "mountain"
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "punjab"
-km = 1251.8
+km = 1356.7
+crossing = "desert"
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "rajputana"
-km = 820.8
+km = 927.2
+crossing = "open"
+
+[[borders]]
+a = "delhi_upper_doab"
+b = "tibet"
+km = 582.6
+crossing = "mountain"
 
 [[borders]]
 a = "denmark"
 b = "hanover"
 km = 76.5
+crossing = "open"
 
 [[borders]]
 a = "don_region"
 b = "kalmyk_steppe"
-km = 993.0
+km = 1061.4
+crossing = "open"
+
+[[borders]]
+a = "don_region"
+b = "kazakh_lesser_horde"
+km = 87.5
+crossing = "river"
 
 [[borders]]
 a = "don_region"
 b = "muscovy"
-km = 1135.6
+km = 1679.9
+crossing = "open"
 
 [[borders]]
 a = "don_region"
 b = "ruthenia"
-km = 356.4
+km = 340.2
+crossing = "open"
 
 [[borders]]
 a = "don_region"
 b = "smolensk"
-km = 62.9
+km = 59.8
+crossing = "open"
 
 [[borders]]
 a = "duchy_of_milan"
 b = "duchy_of_savoy_piedmont"
-km = 95.9
+km = 169.1
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_milan"
 b = "emilia"
-km = 149.0
+km = 170.0
+crossing = "open"
 
 [[borders]]
 a = "duchy_of_milan"
 b = "republic_of_genoa"
-km = 200.0
+km = 218.2
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_milan"
 b = "republic_of_venice"
-km = 110.3
+km = 178.4
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_milan"
 b = "swiss_confederation"
-km = 230.0
+km = 232.6
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_milan"
 b = "tyrol"
-km = 124.1
+km = 105.8
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "franche_comte"
-km = 99.6
+km = 117.9
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "monaco"
-km = 76.7
+km = 92.1
+crossing = "mountain"
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "republic_of_genoa"
-km = 191.2
+km = 189.8
+crossing = "open"
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "swiss_confederation"
-km = 113.2
+km = 75.5
+crossing = "mountain"
 
 [[borders]]
 a = "dutch_antilles"
 b = "guiana_coast"
-km = 504.9
+km = 218.4
+crossing = "open"
 
 [[borders]]
 a = "dutch_antilles"
 b = "new_granada"
-km = 1187.5
+km = 769.2
+crossing = "mountain"
+
+[[borders]]
+a = "dutch_antilles"
+b = "panama"
+km = 417.1
+crossing = "mountain"
 
 [[borders]]
 a = "dzungaria"
-b = "kashmir"
-km = 629.3
+b = "ferghana_valley"
+km = 730.5
+crossing = "desert"
 
 [[borders]]
 a = "dzungaria"
 b = "kazakh_great_horde"
-km = 2009.9
+km = 1946.0
+crossing = "mountain"
+
+[[borders]]
+a = "dzungaria"
+b = "kazakh_middle_horde"
+km = 66.5
+crossing = "open"
 
 [[borders]]
 a = "dzungaria"
 b = "mongolia"
-km = 1647.4
+km = 2108.6
+crossing = "mountain"
+
+[[borders]]
+a = "dzungaria"
+b = "sichuan"
+km = 84.4
+crossing = "mountain"
 
 [[borders]]
 a = "dzungaria"
 b = "tibet"
-km = 1522.3
+km = 1444.3
+crossing = "mountain"
 
 [[borders]]
 a = "dzungaria"
 b = "western_siberia"
-km = 71.8
+km = 64.2
+crossing = "open"
 
 [[borders]]
 a = "east_prussia"
 b = "lithuania"
-km = 254.5
+km = 260.2
+crossing = "open"
 
 [[borders]]
 a = "east_prussia"
 b = "masovia"
-km = 225.8
+km = 317.4
+crossing = "open"
 
 [[borders]]
 a = "east_prussia"
 b = "royal_prussia"
-km = 149.8
+km = 194.2
+crossing = "open"
 
 [[borders]]
 a = "eastern_anatolia"
 b = "georgia"
-km = 221.7
+km = 150.0
+crossing = "mountain"
 
 [[borders]]
 a = "eastern_anatolia"
 b = "iraq_baghdad"
-km = 274.7
+km = 264.4
+crossing = "open"
 
 [[borders]]
 a = "eastern_bengal_dhaka"
 b = "tibet"
-km = 841.3
+km = 1071.3
+crossing = "mountain"
 
 [[borders]]
 a = "eastern_bengal_dhaka"
 b = "toungoo_burma"
-km = 1370.3
+km = 1279.5
+crossing = "mountain"
 
 [[borders]]
 a = "eastern_bengal_dhaka"
 b = "western_bengal"
-km = 875.3
+km = 1026.0
+crossing = "open"
+
+[[borders]]
+a = "eastern_japan_kanto"
+b = "manchuria"
+km = 152.1
+crossing = "open"
 
 [[borders]]
 a = "eastern_japan_kanto"
 b = "western_japan_kansai"
 km = 435.9
+crossing = "open"
 
 [[borders]]
 a = "eastern_siberia_yakutia"
 b = "kamchatka_pacific_coast"
-km = 1862.6
+km = 1877.5
+crossing = "open"
+
+[[borders]]
+a = "eastern_siberia_yakutia"
+b = "manchuria"
+km = 200.8
+crossing = "open"
 
 [[borders]]
 a = "eastern_siberia_yakutia"
 b = "transbaikal_dauria"
-km = 3380.8
+km = 2642.3
+crossing = "mountain"
 
 [[borders]]
 a = "egypt"
 b = "ethiopia"
-km = 2068.9
+km = 1809.4
+crossing = "desert"
 
 [[borders]]
 a = "egypt"
 b = "palestine"
 km = 382.3
+crossing = "open"
 
 [[borders]]
 a = "egypt"
 b = "tripoli"
-km = 1974.3
+km = 1618.6
+crossing = "desert"
 
 [[borders]]
 a = "emilia"
 b = "grand_duchy_of_tuscany"
-km = 139.5
+km = 183.3
+crossing = "mountain"
 
 [[borders]]
 a = "emilia"
 b = "republic_of_genoa"
-km = 133.3
+km = 74.0
+crossing = "mountain"
 
 [[borders]]
 a = "emilia"
 b = "republic_of_venice"
 km = 210.6
+crossing = "open"
 
 [[borders]]
 a = "emilia"
 b = "san_marino"
 km = 138.1
+crossing = "open"
 
 [[borders]]
 a = "eora_eastern_nations"
 b = "yolngu_western_nations"
-km = 3183.7
+km = 2860.7
+crossing = "open"
 
 [[borders]]
 a = "ethiopia"
 b = "great_lakes"
-km = 2290.2
+km = 1474.2
+crossing = "open"
 
 [[borders]]
 a = "ethiopia"
 b = "horn_of_africa"
-km = 1598.8
+km = 1471.3
+crossing = "mountain"
 
 [[borders]]
 a = "ethiopia"
-b = "swahili_coast"
-km = 288.1
+b = "yemen"
+km = 253.4
+crossing = "desert"
 
 [[borders]]
 a = "fars"
 b = "isfahan_central_persia"
-km = 658.9
+km = 387.0
+crossing = "mountain"
 
 [[borders]]
 a = "fars"
 b = "khuzestan"
-km = 156.2
+km = 383.7
+crossing = "mountain"
 
 [[borders]]
 a = "fars"
 b = "persian_gulf_coast"
-km = 1104.5
+km = 806.2
+crossing = "mountain"
 
 [[borders]]
 a = "ferghana_valley"
 b = "kabul"
-km = 378.6
+km = 602.2
+crossing = "mountain"
 
 [[borders]]
 a = "ferghana_valley"
 b = "kashmir"
-km = 853.6
+km = 1384.3
+crossing = "mountain"
 
 [[borders]]
 a = "ferghana_valley"
 b = "kazakh_great_horde"
-km = 1205.0
+km = 1601.8
+crossing = "mountain"
 
 [[borders]]
 a = "ferghana_valley"
 b = "kazakh_middle_horde"
-km = 227.9
+km = 268.1
+crossing = "mountain"
 
 [[borders]]
 a = "ferghana_valley"
 b = "samarkand"
-km = 801.5
+km = 1175.6
+crossing = "open"
+
+[[borders]]
+a = "ferghana_valley"
+b = "tibet"
+km = 179.5
+crossing = "mountain"
 
 [[borders]]
 a = "finland"
 b = "novgorod"
-km = 612.4
+km = 432.3
+crossing = "open"
 
 [[borders]]
 a = "finland"
 b = "sweden"
-km = 1070.1
+km = 712.8
+crossing = "mountain"
 
 [[borders]]
 a = "franche_comte"
 b = "lorraine"
-km = 81.7
+km = 94.8
+crossing = "open"
 
 [[borders]]
 a = "franche_comte"
 b = "swiss_confederation"
-km = 276.0
+km = 233.3
+crossing = "mountain"
 
 [[borders]]
 a = "franconia"
 b = "hanover"
-km = 20.1
+km = 25.0
+crossing = "mountain"
 
 [[borders]]
 a = "franconia"
 b = "hesse"
-km = 253.6
-
-[[borders]]
-a = "franconia"
-b = "palatinate"
-km = 87.2
+km = 313.4
+crossing = "open"
 
 [[borders]]
 a = "franconia"
 b = "saxony"
-km = 242.2
+km = 234.6
+crossing = "open"
 
 [[borders]]
 a = "franconia"
 b = "wurttemberg"
-km = 134.0
+km = 313.7
+crossing = "open"
 
 [[borders]]
 a = "french_flanders"
 b = "spanish_netherlands"
 km = 139.9
+crossing = "open"
 
 [[borders]]
 a = "fujian_south_coast"
 b = "guangdong_canton"
-km = 702.0
+km = 627.1
+crossing = "open"
 
 [[borders]]
 a = "fujian_south_coast"
 b = "huguang_central_china"
-km = 582.2
+km = 543.8
+crossing = "open"
 
 [[borders]]
 a = "fujian_south_coast"
 b = "jiangnan_lower_yangtze"
 km = 517.3
+crossing = "open"
 
 [[borders]]
 a = "futa_jallon_upper_guinea"
 b = "middle_niger_bambara"
-km = 1094.1
+km = 1108.0
+crossing = "open"
 
 [[borders]]
 a = "futa_jallon_upper_guinea"
 b = "senegambia"
-km = 1245.6
+km = 1232.3
+crossing = "open"
 
 [[borders]]
 a = "galicia"
 b = "old_castile"
-km = 423.1
+km = 530.3
+crossing = "mountain"
 
 [[borders]]
 a = "galicia"
 b = "portugal"
 km = 193.3
+crossing = "open"
 
 [[borders]]
 a = "georgia"
 b = "kalmyk_steppe"
-km = 220.1
+km = 295.9
+crossing = "mountain"
 
 [[borders]]
 a = "golconda_hyderabad"
 b = "gujarat"
-km = 307.7
+km = 237.8
+crossing = "mountain"
 
 [[borders]]
 a = "golconda_hyderabad"
 b = "mysore"
-km = 163.2
+km = 282.9
+crossing = "open"
 
 [[borders]]
 a = "grand_duchy_of_tuscany"
 b = "papal_states"
-km = 146.4
+km = 210.9
+crossing = "open"
 
 [[borders]]
 a = "grand_duchy_of_tuscany"
 b = "republic_of_genoa"
-km = 11.9
+km = 43.4
+crossing = "mountain"
 
 [[borders]]
 a = "grand_duchy_of_tuscany"
 b = "san_marino"
-km = 196.2
+km = 264.7
+crossing = "mountain"
 
 [[borders]]
 a = "grao_para_amazon"
 b = "guiana_coast"
-km = 1807.3
+km = 1680.2
+crossing = "mountain"
 
 [[borders]]
 a = "grao_para_amazon"
 b = "ne_brazil_bahia_pernambuco"
-km = 1870.9
+km = 2247.7
+crossing = "open"
 
 [[borders]]
 a = "grao_para_amazon"
 b = "se_brazil_rio_sao_paulo"
-km = 995.8
+km = 554.4
+crossing = "river"
+
+[[borders]]
+a = "grao_para_amazon"
+b = "southern_brazil_colonia"
+km = 394.2
+crossing = "open"
 
 [[borders]]
 a = "grao_para_amazon"
 b = "upper_peru_potosi"
-km = 621.3
+km = 125.0
+crossing = "river"
+
+[[borders]]
+a = "great_lakes"
+b = "horn_of_africa"
+km = 107.2
+crossing = "mountain"
 
 [[borders]]
 a = "great_lakes"
 b = "kilwa_southern_swahili"
-km = 1142.9
+km = 1299.4
+crossing = "open"
 
 [[borders]]
 a = "great_lakes"
 b = "luba_lunda"
-km = 3924.6
+km = 2231.4
+crossing = "open"
 
 [[borders]]
 a = "great_lakes"
 b = "mutapa_zimbabwe"
-km = 62.9
+km = 101.5
+crossing = "open"
 
 [[borders]]
 a = "great_lakes"
 b = "swahili_coast"
-km = 1758.2
-
-[[borders]]
-a = "great_plains_nations"
-b = "haudenosaunee_confederacy"
-km = 916.9
+km = 2994.0
+crossing = "open"
 
 [[borders]]
 a = "great_plains_nations"
 b = "hudson_bay_territory"
-km = 2567.0
+km = 2815.3
+crossing = "open"
 
 [[borders]]
 a = "great_plains_nations"
 b = "louisiana_illinois_country"
-km = 1342.8
+km = 1635.8
+crossing = "river"
 
 [[borders]]
 a = "great_plains_nations"
 b = "pacific_northwest_nations"
-km = 1872.8
+km = 1582.6
+crossing = "mountain"
 
 [[borders]]
 a = "great_plains_nations"
 b = "spanish_new_mexico"
-km = 1486.6
+km = 1525.2
+crossing = "mountain"
+
+[[borders]]
+a = "greater_poland"
+b = "lesser_poland"
+km = 70.6
+crossing = "open"
 
 [[borders]]
 a = "greater_poland"
 b = "masovia"
-km = 117.3
+km = 191.3
+crossing = "river"
 
 [[borders]]
 a = "greater_poland"
 b = "pomerania"
-km = 289.2
+km = 344.4
+crossing = "open"
 
 [[borders]]
 a = "greater_poland"
 b = "royal_prussia"
-km = 243.3
-
-[[borders]]
-a = "greater_poland"
-b = "saxony"
-km = 10.9
+km = 211.7
+crossing = "river"
 
 [[borders]]
 a = "greater_poland"
 b = "silesia"
-km = 496.8
+km = 456.8
+crossing = "open"
 
 [[borders]]
 a = "greece"
 b = "macedonia"
-km = 169.9
+km = 203.5
+crossing = "open"
 
 [[borders]]
 a = "greece"
 b = "morea_peloponnese"
 km = 60.3
+crossing = "open"
 
 [[borders]]
 a = "guangdong_canton"
 b = "huguang_central_china"
-km = 1477.4
+km = 1317.1
+crossing = "mountain"
 
 [[borders]]
 a = "guangdong_canton"
 b = "yunnan"
-km = 121.2
+km = 71.0
+crossing = "open"
 
 [[borders]]
 a = "guiana_coast"
 b = "new_granada"
-km = 1285.8
+km = 1286.6
+crossing = "river"
 
 [[borders]]
 a = "gujarat"
 b = "maratha_homeland"
-km = 668.6
+km = 460.5
+crossing = "mountain"
 
 [[borders]]
 a = "gujarat"
 b = "rajputana"
-km = 737.2
+km = 705.0
+crossing = "open"
 
 [[borders]]
 a = "gujarat"
 b = "sindh"
-km = 707.8
+km = 776.3
+crossing = "open"
 
 [[borders]]
 a = "guyenne"
 b = "languedoc"
-km = 57.2
+km = 295.7
+crossing = "open"
 
 [[borders]]
 a = "guyenne"
 b = "navarre"
-km = 211.5
+km = 221.8
+crossing = "mountain"
 
 [[borders]]
 a = "guyenne"
 b = "poitou"
 km = 283.8
+crossing = "open"
 
 [[borders]]
 a = "hanover"
 b = "hesse"
-km = 273.8
+km = 335.2
+crossing = "open"
 
 [[borders]]
 a = "hanover"
 b = "mecklenburg"
-km = 319.6
-
-[[borders]]
-a = "hanover"
-b = "rhineland"
-km = 24.9
+km = 357.5
+crossing = "river"
 
 [[borders]]
 a = "hanover"
 b = "saxony"
-km = 108.4
+km = 115.4
+crossing = "mountain"
 
 [[borders]]
 a = "hanover"
 b = "united_provinces_east"
-km = 192.7
+km = 336.9
+crossing = "open"
+
+[[borders]]
+a = "haudenosaunee_confederacy"
+b = "louisiana_illinois_country"
+km = 143.0
+crossing = "open"
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "new_england"
-km = 213.2
+km = 143.5
+crossing = "mountain"
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "new_york_new_jersey"
-km = 271.7
+km = 261.9
+crossing = "mountain"
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "pennsylvania_delaware"
-km = 783.4
+km = 701.7
+crossing = "mountain"
 
 [[borders]]
 a = "hausaland"
 b = "middle_niger_bambara"
 km = 364.9
+crossing = "desert"
 
 [[borders]]
 a = "hausaland"
 b = "oyo"
-km = 2451.0
+km = 2148.1
+crossing = "open"
 
 [[borders]]
 a = "hausaland"
 b = "tripoli"
-km = 634.7
+km = 950.2
+crossing = "mountain"
 
 [[borders]]
 a = "hejaz"
 b = "inner_arabia_najd"
-km = 1223.5
-
-[[borders]]
-a = "hejaz"
-b = "iraq_baghdad"
-km = 127.9
+km = 1238.1
+crossing = "open"
 
 [[borders]]
 a = "hejaz"
 b = "palestine"
-km = 808.5
+km = 841.6
+crossing = "mountain"
 
 [[borders]]
 a = "hejaz"
 b = "yemen"
-km = 442.1
+km = 451.3
+crossing = "mountain"
 
 [[borders]]
 a = "herat"
 b = "kabul"
-km = 224.6
+km = 100.3
+crossing = "open"
 
 [[borders]]
 a = "herat"
 b = "kandahar"
-km = 968.1
+km = 1043.1
+crossing = "open"
 
 [[borders]]
 a = "herat"
 b = "khorasan"
-km = 1126.6
+km = 1236.2
+crossing = "open"
 
 [[borders]]
 a = "herat"
 b = "persian_gulf_coast"
-km = 140.3
+km = 158.6
+crossing = "open"
 
 [[borders]]
 a = "hesse"
 b = "palatinate"
-km = 306.7
+km = 144.2
+crossing = "river"
 
 [[borders]]
 a = "hesse"
 b = "rhineland"
-km = 196.3
+km = 203.5
+crossing = "river"
+
+[[borders]]
+a = "hesse"
+b = "united_provinces_east"
+km = 34.7
+crossing = "open"
+
+[[borders]]
+a = "hesse"
+b = "wurttemberg"
+km = 119.1
+crossing = "open"
 
 [[borders]]
 a = "highland_scotland"
 b = "lowland_scotland"
-km = 330.0
+km = 307.9
+crossing = "mountain"
 
 [[borders]]
 a = "holland"
 b = "liege"
-km = 68.8
+km = 49.0
+crossing = "river"
 
 [[borders]]
 a = "holland"
 b = "spanish_netherlands"
-km = 120.6
+km = 104.8
+crossing = "river"
 
 [[borders]]
 a = "holland"
 b = "united_provinces_east"
-km = 188.1
+km = 148.2
+crossing = "river"
 
 [[borders]]
 a = "horn_of_africa"
 b = "swahili_coast"
-km = 1381.9
+km = 1967.3
+crossing = "open"
+
+[[borders]]
+a = "horn_of_africa"
+b = "yemen"
+km = 177.7
+crossing = "desert"
 
 [[borders]]
 a = "hudson_bay_territory"
 b = "pacific_northwest_nations"
-km = 2507.0
+km = 3617.9
+crossing = "mountain"
 
 [[borders]]
 a = "huguang_central_china"
 b = "jiangnan_lower_yangtze"
-km = 990.9
+km = 987.8
+crossing = "mountain"
 
 [[borders]]
 a = "huguang_central_china"
 b = "shandong"
-km = 715.5
+km = 524.4
+crossing = "mountain"
 
 [[borders]]
 a = "huguang_central_china"
 b = "sichuan"
-km = 1115.2
+km = 1101.2
+crossing = "mountain"
 
 [[borders]]
 a = "huguang_central_china"
 b = "yunnan"
-km = 143.4
+km = 430.0
+crossing = "open"
 
 [[borders]]
 a = "ile_de_france"
 b = "normandy"
-km = 337.6
+km = 343.8
+crossing = "open"
 
 [[borders]]
 a = "ile_de_france"
 b = "picardy"
-km = 202.3
+km = 234.1
+crossing = "open"
 
 [[borders]]
 a = "ile_de_france"
 b = "poitou"
-km = 213.4
-
-[[borders]]
-a = "inner_arabia_najd"
-b = "iraq_baghdad"
-km = 319.9
+km = 123.1
+crossing = "river"
 
 [[borders]]
 a = "inner_arabia_najd"
 b = "oman"
-km = 777.8
+km = 849.7
+crossing = "desert"
 
 [[borders]]
 a = "inner_arabia_najd"
 b = "yemen"
-km = 862.3
+km = 833.6
+crossing = "desert"
+
+[[borders]]
+a = "iraq_baghdad"
+b = "isfahan_central_persia"
+km = 46.3
+crossing = "mountain"
 
 [[borders]]
 a = "iraq_baghdad"
 b = "khuzestan"
-km = 737.6
+km = 542.0
+crossing = "open"
 
 [[borders]]
 a = "iraq_baghdad"
 b = "palestine"
-km = 712.8
+km = 322.4
+crossing = "desert"
 
 [[borders]]
 a = "iraq_baghdad"
 b = "syria"
 km = 447.1
+crossing = "desert"
 
 [[borders]]
 a = "isfahan_central_persia"
 b = "khorasan"
-km = 914.3
+km = 899.5
+crossing = "open"
 
 [[borders]]
 a = "isfahan_central_persia"
 b = "khuzestan"
-km = 1031.4
+km = 898.0
+crossing = "mountain"
 
 [[borders]]
 a = "isfahan_central_persia"
 b = "persian_gulf_coast"
-km = 269.0
-
-[[borders]]
-a = "isfahan_central_persia"
-b = "turkmen_lands"
-km = 74.4
+km = 470.6
+crossing = "open"
 
 [[borders]]
 a = "java_dutch_voc"
 b = "mataram_java_interior"
 km = 155.8
+crossing = "open"
 
 [[borders]]
 a = "jiangnan_lower_yangtze"
 b = "shandong"
-km = 1013.9
+km = 1057.2
+crossing = "open"
 
 [[borders]]
 a = "kabul"
 b = "kandahar"
-km = 1076.5
+km = 1040.2
+crossing = "open"
 
 [[borders]]
 a = "kabul"
 b = "kashmir"
-km = 468.6
+km = 430.3
+crossing = "river"
+
+[[borders]]
+a = "kabul"
+b = "khorasan"
+km = 80.5
+crossing = "open"
 
 [[borders]]
 a = "kabul"
 b = "punjab"
-km = 699.8
+km = 775.6
+crossing = "river"
 
 [[borders]]
 a = "kabul"
 b = "samarkand"
-km = 678.8
+km = 763.1
+crossing = "mountain"
 
 [[borders]]
-a = "kashmir"
-b = "kazakh_great_horde"
-km = 384.5
+a = "kandahar"
+b = "punjab"
+km = 279.9
+crossing = "mountain"
 
 [[borders]]
 a = "kashmir"
 b = "punjab"
-km = 985.4
+km = 892.2
+crossing = "mountain"
 
 [[borders]]
 a = "kashmir"
 b = "tibet"
-km = 382.7
+km = 1191.8
+crossing = "mountain"
 
 [[borders]]
 a = "kazakh_great_horde"
 b = "kazakh_middle_horde"
-km = 2183.2
-
-[[borders]]
-a = "kazakh_great_horde"
-b = "western_siberia"
-km = 356.4
+km = 1765.0
+crossing = "open"
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "kazakh_middle_horde"
-km = 1219.0
+km = 1288.1
+crossing = "open"
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "khiva_khorezm"
-km = 1128.7
+km = 1064.3
+crossing = "open"
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "muscovy"
-km = 1080.6
+km = 1309.4
+crossing = "open"
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "turkmen_lands"
 km = 486.2
+crossing = "open"
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "western_siberia"
-km = 1979.8
+km = 1814.1
+crossing = "mountain"
 
 [[borders]]
 a = "kazakh_middle_horde"
 b = "khiva_khorezm"
-km = 192.6
+km = 118.5
+crossing = "river"
 
 [[borders]]
 a = "kazakh_middle_horde"
 b = "samarkand"
-km = 367.1
+km = 439.4
+crossing = "mountain"
 
 [[borders]]
 a = "kazakh_middle_horde"
 b = "western_siberia"
-km = 1920.9
+km = 1598.6
+crossing = "open"
 
 [[borders]]
 a = "khiva_khorezm"
 b = "turkmen_lands"
-km = 762.0
+km = 792.4
+crossing = "desert"
 
 [[borders]]
 a = "khoikhoi_lands_cape"
 b = "mutapa_zimbabwe"
-km = 3035.0
+km = 2842.9
+crossing = "desert"
 
 [[borders]]
 a = "khoikhoi_lands_cape"
 b = "ndongo_angola"
-km = 809.2
+km = 726.6
+crossing = "open"
 
 [[borders]]
 a = "khorasan"
 b = "persian_gulf_coast"
-km = 359.7
+km = 467.3
+crossing = "desert"
 
 [[borders]]
 a = "khorasan"
 b = "turkmen_lands"
-km = 1221.2
+km = 963.4
+crossing = "open"
+
+[[borders]]
+a = "khuzestan"
+b = "persian_gulf_coast"
+km = 13.5
+crossing = "open"
 
 [[borders]]
 a = "kilwa_southern_swahili"
 b = "makua_coast"
-km = 1227.3
+km = 1107.3
+crossing = "open"
 
 [[borders]]
 a = "kilwa_southern_swahili"
 b = "mutapa_zimbabwe"
-km = 372.8
+km = 367.2
+crossing = "mountain"
 
 [[borders]]
 a = "kilwa_southern_swahili"
 b = "swahili_coast"
 km = 715.3
+crossing = "open"
 
 [[borders]]
 a = "kingdom_of_naples"
 b = "kingdom_of_sicily"
-km = 71.3
+km = 79.2
+crossing = "mountain"
 
 [[borders]]
 a = "kingdom_of_naples"
 b = "papal_states"
-km = 264.5
+km = 165.9
+crossing = "mountain"
+
+[[borders]]
+a = "kingdom_of_naples"
+b = "san_marino"
+km = 57.1
+crossing = "open"
 
 [[borders]]
 a = "kongo"
 b = "loango_coast"
-km = 1709.3
+km = 1313.5
+crossing = "mountain"
 
 [[borders]]
 a = "kongo"
 b = "luba_lunda"
-km = 1810.3
+km = 1761.9
+crossing = "open"
 
 [[borders]]
 a = "kongo"
 b = "ndongo_angola"
-km = 1142.1
+km = 1180.9
+crossing = "open"
 
 [[borders]]
 a = "kongo"
 b = "niger_delta"
-km = 1181.4
+km = 1401.7
+crossing = "open"
 
 [[borders]]
 a = "korea"
 b = "manchuria"
 km = 811.3
+crossing = "mountain"
 
 [[borders]]
 a = "kyushu"
 b = "western_japan_kansai"
 km = 103.9
+crossing = "open"
 
 [[borders]]
 a = "lan_na"
 b = "lan_xang_laos"
-km = 688.7
+km = 953.2
+crossing = "river"
 
 [[borders]]
 a = "lan_na"
 b = "toungoo_burma"
-km = 1140.5
+km = 1455.1
+crossing = "river"
 
 [[borders]]
 a = "lan_na"
 b = "yunnan"
-km = 485.6
+km = 562.4
+crossing = "open"
 
 [[borders]]
 a = "lan_xang_laos"
 b = "yunnan"
-km = 642.6
+km = 599.9
+crossing = "open"
 
 [[borders]]
 a = "languedoc"
 b = "provence"
-km = 181.5
+km = 225.5
+crossing = "open"
 
 [[borders]]
 a = "languedoc"
 b = "roussillon"
-km = 125.8
-
-[[borders]]
-a = "lebanon"
-b = "palestine"
-km = 115.4
+km = 115.8
+crossing = "open"
 
 [[borders]]
 a = "lebanon"
 b = "syria"
-km = 365.9
+km = 309.4
+crossing = "mountain"
 
 [[borders]]
 a = "lesser_poland"
 b = "masovia"
-km = 437.2
+km = 572.1
+crossing = "open"
+
+[[borders]]
+a = "lesser_poland"
+b = "moldavia"
+km = 40.5
+crossing = "mountain"
 
 [[borders]]
 a = "lesser_poland"
 b = "moravia"
-km = 30.4
+km = 168.6
+crossing = "mountain"
+
+[[borders]]
+a = "lesser_poland"
+b = "ottoman_hungary"
+km = 461.9
+crossing = "mountain"
 
 [[borders]]
 a = "lesser_poland"
 b = "royal_hungary"
-km = 436.3
+km = 91.7
+crossing = "mountain"
 
 [[borders]]
 a = "lesser_poland"
 b = "ruthenia"
-km = 168.9
+km = 191.6
+crossing = "open"
 
 [[borders]]
 a = "lesser_poland"
 b = "silesia"
-km = 305.9
-
-[[borders]]
-a = "lesser_poland"
-b = "transylvania"
-km = 296.8
+km = 252.5
+crossing = "open"
 
 [[borders]]
 a = "liege"
 b = "luxembourg"
-km = 179.7
+km = 173.6
+crossing = "mountain"
 
 [[borders]]
 a = "liege"
 b = "rhineland"
-km = 126.6
+km = 155.9
+crossing = "open"
 
 [[borders]]
 a = "liege"
 b = "spanish_netherlands"
-km = 244.8
+km = 303.5
+crossing = "open"
 
 [[borders]]
 a = "liege"
 b = "united_provinces_east"
-km = 132.8
+km = 60.7
+crossing = "river"
 
 [[borders]]
 a = "lithuania"
 b = "masovia"
 km = 393.7
+crossing = "open"
 
 [[borders]]
 a = "lithuania"
 b = "ruthenia"
 km = 189.9
+crossing = "open"
 
 [[borders]]
 a = "lithuania"
 b = "smolensk"
-km = 304.4
+km = 275.1
+crossing = "open"
 
 [[borders]]
 a = "lithuania"
 b = "swedish_baltic_provinces"
-km = 301.6
+km = 211.9
+crossing = "river"
 
 [[borders]]
 a = "loango_coast"
 b = "niger_delta"
-km = 698.5
+km = 390.9
+crossing = "mountain"
 
 [[borders]]
 a = "london_southeast_england"
 b = "northern_england"
-km = 256.7
+km = 348.9
+crossing = "open"
 
 [[borders]]
 a = "london_southeast_england"
 b = "southwest_england"
-km = 252.0
+km = 275.8
+crossing = "open"
 
 [[borders]]
 a = "london_southeast_england"
 b = "wales"
-km = 195.4
+km = 143.1
+crossing = "open"
 
 [[borders]]
 a = "lorraine"
 b = "luxembourg"
-km = 237.2
+km = 272.1
+crossing = "open"
 
 [[borders]]
 a = "lorraine"
 b = "palatinate"
-km = 19.3
+km = 37.2
+crossing = "mountain"
+
+[[borders]]
+a = "louisiana_illinois_country"
+b = "pennsylvania_delaware"
+km = 359.3
+crossing = "open"
 
 [[borders]]
 a = "lowland_scotland"
 b = "northern_england"
 km = 174.8
+crossing = "open"
 
 [[borders]]
 a = "luba_lunda"
 b = "mutapa_zimbabwe"
-km = 2644.7
+km = 2093.0
+crossing = "open"
 
 [[borders]]
 a = "luba_lunda"
 b = "ndongo_angola"
-km = 1448.8
+km = 1092.4
+crossing = "open"
 
 [[borders]]
 a = "luba_lunda"
 b = "niger_delta"
-km = 444.2
+km = 571.0
+crossing = "open"
 
 [[borders]]
 a = "luxembourg"
 b = "palatinate"
-km = 112.7
+km = 90.6
+crossing = "mountain"
 
 [[borders]]
 a = "luxembourg"
 b = "rhineland"
 km = 128.6
-
-[[borders]]
-a = "luxembourg"
-b = "spanish_netherlands"
-km = 49.6
+crossing = "open"
 
 [[borders]]
 a = "macedonia"
 b = "rumelia_thrace"
-km = 230.8
+km = 297.9
+crossing = "open"
 
 [[borders]]
 a = "macedonia"
 b = "serbia"
-km = 340.5
+km = 374.8
+crossing = "mountain"
 
 [[borders]]
 a = "macedonia"
 b = "wallachia"
-km = 287.4
+km = 144.1
+crossing = "mountain"
 
 [[borders]]
 a = "madurai_deep_south"
 b = "malabar_coast"
-km = 359.9
+km = 442.2
+crossing = "mountain"
 
 [[borders]]
 a = "madurai_deep_south"
 b = "mysore"
-km = 135.4
+km = 96.8
+crossing = "open"
 
 [[borders]]
 a = "makua_coast"
 b = "mutapa_zimbabwe"
-km = 1573.1
+km = 1480.6
+crossing = "river"
 
 [[borders]]
 a = "malabar_coast"
 b = "mysore"
-km = 312.7
+km = 603.0
+crossing = "mountain"
 
 [[borders]]
 a = "manchuria"
 b = "transbaikal_dauria"
-km = 3978.6
+km = 2334.9
+crossing = "mountain"
 
 [[borders]]
 a = "manchuria"
 b = "zhili_northern_china"
-km = 1190.2
+km = 1417.4
+crossing = "mountain"
 
 [[borders]]
 a = "mapuche_araucania"
 b = "rio_de_la_plata"
-km = 737.0
+km = 918.2
+crossing = "river"
 
 [[borders]]
 a = "masovia"
 b = "royal_prussia"
-km = 125.2
+km = 85.0
+crossing = "open"
 
 [[borders]]
 a = "masovia"
 b = "ruthenia"
-km = 351.2
-
-[[borders]]
-a = "masovia"
-b = "silesia"
-km = 48.7
+km = 427.8
+crossing = "open"
 
 [[borders]]
 a = "mecklenburg"
 b = "pomerania"
 km = 49.8
+crossing = "open"
 
 [[borders]]
 a = "middle_niger_bambara"
 b = "morocco"
-km = 1562.4
+km = 1177.6
+crossing = "desert"
 
 [[borders]]
 a = "middle_niger_bambara"
 b = "oyo"
-km = 831.1
+km = 936.2
+crossing = "desert"
 
 [[borders]]
 a = "middle_niger_bambara"
 b = "senegambia"
-km = 937.1
+km = 1436.2
+crossing = "desert"
+
+[[borders]]
+a = "moldavia"
+b = "ottoman_hungary"
+km = 190.3
+crossing = "mountain"
 
 [[borders]]
 a = "moldavia"
 b = "ruthenia"
-km = 772.2
+km = 967.2
+crossing = "open"
 
 [[borders]]
 a = "moldavia"
 b = "transylvania"
-km = 554.0
+km = 333.2
+crossing = "mountain"
 
 [[borders]]
 a = "moldavia"
 b = "wallachia"
-km = 385.6
+km = 478.3
+crossing = "mountain"
 
 [[borders]]
 a = "monaco"
 b = "provence"
-km = 117.6
+km = 130.9
+crossing = "mountain"
 
 [[borders]]
 a = "monaco"
 b = "republic_of_genoa"
-km = 99.3
+km = 107.7
+crossing = "open"
 
 [[borders]]
 a = "mongolia"
 b = "sichuan"
-km = 865.2
-
-[[borders]]
-a = "mongolia"
-b = "tibet"
-km = 21.2
+km = 1359.7
+crossing = "desert"
 
 [[borders]]
 a = "mongolia"
 b = "transbaikal_dauria"
-km = 2148.9
+km = 2042.8
+crossing = "mountain"
 
 [[borders]]
 a = "mongolia"
 b = "zhili_northern_china"
-km = 1388.3
+km = 1592.1
+crossing = "desert"
 
 [[borders]]
 a = "moravia"
 b = "royal_hungary"
-km = 274.9
+km = 374.8
+crossing = "mountain"
 
 [[borders]]
 a = "moravia"
 b = "silesia"
-km = 290.7
+km = 357.6
+crossing = "mountain"
 
 [[borders]]
 a = "morocco"
 b = "senegambia"
-km = 1284.3
+km = 748.5
+crossing = "desert"
 
 [[borders]]
 a = "murcia"
 b = "new_castile_la_mancha"
-km = 250.6
+km = 200.5
+crossing = "mountain"
 
 [[borders]]
 a = "murcia"
 b = "valencia"
 km = 231.0
+crossing = "open"
 
 [[borders]]
 a = "muscovy"
 b = "novgorod"
-km = 666.8
+km = 1425.0
+crossing = "open"
 
 [[borders]]
 a = "muscovy"
 b = "smolensk"
-km = 1005.8
+km = 872.3
+crossing = "open"
 
 [[borders]]
 a = "muscovy"
 b = "western_siberia"
-km = 398.1
+km = 195.1
+crossing = "open"
 
 [[borders]]
 a = "mutapa_zimbabwe"
 b = "ndongo_angola"
-km = 840.4
+km = 913.7
+crossing = "open"
 
 [[borders]]
 a = "navarre"
 b = "old_castile"
-km = 340.3
+km = 455.2
+crossing = "mountain"
 
 [[borders]]
 a = "ne_brazil_bahia_pernambuco"
 b = "se_brazil_rio_sao_paulo"
-km = 2513.8
+km = 2216.5
+crossing = "open"
 
 [[borders]]
 a = "new_castile_la_mancha"
 b = "old_castile"
-km = 347.1
+km = 347.7
+crossing = "open"
 
 [[borders]]
 a = "new_castile_la_mancha"
 b = "portugal"
-km = 131.9
+km = 221.3
+crossing = "river"
 
 [[borders]]
 a = "new_castile_la_mancha"
 b = "valencia"
 km = 190.2
+crossing = "open"
 
 [[borders]]
 a = "new_england"
 b = "new_york_new_jersey"
-km = 407.6
+km = 259.2
+crossing = "mountain"
 
 [[borders]]
 a = "new_granada"
 b = "panama"
-km = 828.2
+km = 1606.9
+crossing = "mountain"
 
 [[borders]]
 a = "new_granada"
 b = "quito"
-km = 1509.7
+km = 1040.7
+crossing = "open"
 
 [[borders]]
 a = "new_york_new_jersey"
 b = "pennsylvania_delaware"
-km = 449.1
+km = 440.5
+crossing = "mountain"
 
 [[borders]]
 a = "normandy"
 b = "picardy"
-km = 115.7
+km = 83.9
+crossing = "open"
 
 [[borders]]
 a = "normandy"
 b = "poitou"
-km = 167.1
+km = 177.5
+crossing = "river"
 
 [[borders]]
 a = "northern_england"
 b = "wales"
-km = 240.0
+km = 348.8
+crossing = "open"
 
 [[borders]]
 a = "northern_mexico_mining_frontier"
 b = "spanish_new_mexico"
-km = 1164.6
+km = 938.0
+crossing = "mountain"
 
 [[borders]]
 a = "norway"
 b = "sweden"
-km = 1309.5
+km = 919.2
+crossing = "mountain"
 
 [[borders]]
 a = "novgorod"
 b = "smolensk"
-km = 354.5
+km = 422.7
+crossing = "river"
 
 [[borders]]
 a = "novgorod"
 b = "swedish_baltic_provinces"
-km = 453.3
+km = 429.8
+crossing = "open"
 
 [[borders]]
 a = "old_castile"
 b = "portugal"
-km = 168.0
+km = 227.2
+crossing = "open"
 
 [[borders]]
 a = "oman"
 b = "yemen"
-km = 628.3
+km = 727.5
+crossing = "desert"
 
 [[borders]]
 a = "ottoman_hungary"
 b = "royal_hungary"
-km = 649.2
+km = 388.8
+crossing = "open"
 
 [[borders]]
 a = "ottoman_hungary"
 b = "serbia"
-km = 352.7
+km = 456.5
+crossing = "open"
 
 [[borders]]
 a = "ottoman_hungary"
 b = "styria"
-km = 94.6
+km = 206.7
+crossing = "open"
 
 [[borders]]
 a = "ottoman_hungary"
 b = "transylvania"
-km = 289.8
+km = 473.2
+crossing = "mountain"
+
+[[borders]]
+a = "ottoman_hungary"
+b = "wallachia"
+km = 21.5
+crossing = "mountain"
+
+[[borders]]
+a = "oyo"
+b = "tripoli"
+km = 13.8
+crossing = "mountain"
 
 [[borders]]
 a = "pacific_northwest_nations"
 b = "spanish_new_mexico"
-km = 1065.4
+km = 1149.5
+crossing = "mountain"
 
 [[borders]]
 a = "palatinate"
 b = "rhineland"
-km = 41.5
+km = 27.2
+crossing = "open"
 
 [[borders]]
 a = "palatinate"
 b = "wurttemberg"
-km = 165.7
+km = 97.1
+crossing = "river"
 
 [[borders]]
 a = "palestine"
 b = "syria"
-km = 491.3
+km = 611.5
+crossing = "open"
+
+[[borders]]
+a = "panama"
+b = "quito"
+km = 151.3
+crossing = "mountain"
 
 [[borders]]
 a = "papal_states"
 b = "san_marino"
-km = 145.2
+km = 277.4
+crossing = "mountain"
 
 [[borders]]
 a = "pennsylvania_delaware"
 b = "virginia_maryland"
-km = 1020.5
+km = 1097.5
+crossing = "river"
 
 [[borders]]
 a = "philippines"
 b = "sulu_mindanao"
 km = 281.4
+crossing = "open"
 
 [[borders]]
 a = "picardy"
 b = "spanish_netherlands"
-km = 62.5
+km = 73.0
+crossing = "mountain"
 
 [[borders]]
 a = "pomerania"
 b = "royal_prussia"
 km = 169.7
+crossing = "open"
 
 [[borders]]
 a = "punjab"
 b = "rajputana"
-km = 422.7
+km = 186.6
+crossing = "desert"
 
 [[borders]]
-a = "ragusa"
-b = "serbia"
-km = 80.5
+a = "punjab"
+b = "sindh"
+km = 318.5
+crossing = "desert"
 
 [[borders]]
 a = "rajputana"
 b = "sindh"
-km = 430.3
+km = 274.7
+crossing = "desert"
 
 [[borders]]
 a = "republic_of_venice"
 b = "tyrol"
-km = 235.0
+km = 369.4
+crossing = "mountain"
 
 [[borders]]
 a = "rhineland"
 b = "united_provinces_east"
-km = 160.7
+km = 155.7
+crossing = "river"
 
 [[borders]]
 a = "rio_de_la_plata"
 b = "southern_brazil_colonia"
-km = 1881.5
+km = 2582.7
+crossing = "river"
 
 [[borders]]
 a = "rio_de_la_plata"
 b = "upper_peru_potosi"
-km = 1118.8
+km = 1790.1
+crossing = "open"
 
 [[borders]]
 a = "royal_hungary"
 b = "styria"
-km = 50.8
-
-[[borders]]
-a = "royal_hungary"
-b = "transylvania"
-km = 123.7
+km = 86.9
+crossing = "open"
 
 [[borders]]
 a = "rumelia_thrace"
 b = "wallachia"
-km = 588.0
+km = 524.2
+crossing = "mountain"
 
 [[borders]]
 a = "rumelia_thrace"
 b = "western_anatolia"
 km = 272.8
+crossing = "open"
 
 [[borders]]
 a = "ruthenia"
 b = "smolensk"
-km = 889.8
-
-[[borders]]
-a = "ruthenia"
-b = "transylvania"
-km = 256.8
+km = 865.1
+crossing = "open"
 
 [[borders]]
 a = "saint_domingue"
 b = "santo_domingo"
 km = 316.7
+crossing = "open"
 
 [[borders]]
 a = "saint_domingue"
 b = "tortuga"
 km = 79.6
+crossing = "open"
 
 [[borders]]
 a = "saxony"
 b = "silesia"
-km = 126.5
+km = 106.9
+crossing = "mountain"
 
 [[borders]]
 a = "scania"
 b = "sweden"
-km = 484.9
+km = 443.7
+crossing = "open"
 
 [[borders]]
 a = "se_brazil_rio_sao_paulo"
 b = "southern_brazil_colonia"
-km = 1254.5
-
-[[borders]]
-a = "se_brazil_rio_sao_paulo"
-b = "upper_peru_potosi"
-km = 1239.3
-
-[[borders]]
-a = "serbia"
-b = "transylvania"
-km = 266.8
+km = 1757.1
+crossing = "mountain"
 
 [[borders]]
 a = "serbia"
 b = "wallachia"
-km = 404.4
+km = 634.4
+crossing = "river"
 
 [[borders]]
 a = "shandong"
 b = "sichuan"
-km = 385.0
+km = 309.5
+crossing = "river"
 
 [[borders]]
 a = "shandong"
 b = "zhili_northern_china"
-km = 1520.3
+km = 1228.7
+crossing = "mountain"
 
 [[borders]]
 a = "sichuan"
 b = "tibet"
-km = 1133.7
+km = 1721.5
+crossing = "river"
 
 [[borders]]
 a = "sichuan"
 b = "yunnan"
-km = 3066.4
+km = 2667.5
+crossing = "river"
 
 [[borders]]
 a = "sichuan"
 b = "zhili_northern_china"
-km = 280.4
+km = 485.8
+crossing = "desert"
 
 [[borders]]
 a = "smolensk"
 b = "swedish_baltic_provinces"
-km = 87.4
-
-[[borders]]
-a = "southern_anatolia_cilicia"
-b = "western_anatolia"
-km = 57.6
+km = 87.7
+crossing = "open"
 
 [[borders]]
 a = "southern_brazil_colonia"
 b = "upper_peru_potosi"
-km = 257.3
+km = 1220.3
+crossing = "river"
 
 [[borders]]
-a = "styria"
-b = "tyrol"
-km = 81.7
+a = "southwest_england"
+b = "wales"
+km = 166.1
+crossing = "mountain"
 
 [[borders]]
 a = "swiss_confederation"
 b = "tyrol"
-km = 170.6
+km = 28.0
+crossing = "mountain"
 
 [[borders]]
 a = "swiss_confederation"
 b = "wurttemberg"
-km = 144.1
+km = 416.6
+crossing = "river"
 
 [[borders]]
 a = "the_pale_leinster"
 b = "western_ireland"
 km = 511.1
+crossing = "open"
 
 [[borders]]
 a = "tibet"
 b = "toungoo_burma"
-km = 35.6
+km = 115.2
+crossing = "open"
 
 [[borders]]
 a = "tibet"
 b = "western_bengal"
-km = 223.4
+km = 326.3
+crossing = "mountain"
 
 [[borders]]
 a = "tibet"
 b = "yunnan"
-km = 159.8
+km = 570.5
+crossing = "open"
 
 [[borders]]
 a = "toungoo_burma"
 b = "yunnan"
-km = 1275.5
+km = 813.4
+crossing = "open"
 
 [[borders]]
 a = "transbaikal_dauria"
 b = "zhili_northern_china"
-km = 485.6
+km = 337.9
+crossing = "open"
 
 [[borders]]
 a = "transylvania"
 b = "wallachia"
-km = 401.1
+km = 373.9
+crossing = "mountain"
 
 [[borders]]
 a = "tripoli"
 b = "tunis"
-km = 960.5
+km = 1067.8
+crossing = "desert"
 
 [[borders]]
 a = "tyrol"
 b = "wurttemberg"
-km = 122.7
+km = 50.8
+crossing = "mountain"
 

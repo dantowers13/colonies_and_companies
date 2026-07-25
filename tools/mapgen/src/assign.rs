@@ -19,6 +19,7 @@
 //! instead of on the geometric bisectors a raw flood would leave behind.
 
 use crate::atoms::Atom;
+use crate::features::{self, Features};
 use crate::geo_util::Grid;
 use crate::raster::{fill_polygon, ProvinceRaster, UNASSIGNED};
 use crate::seeds::Seeds;
@@ -37,9 +38,17 @@ const COST_SCALE: f64 = 100.0;
 pub struct AssignParams {
     /// How much dearer a kilometre of sea is than a kilometre of land.
     pub sea_penalty: f64,
+    /// How much dearer a kilometre of mountain range is than open country.
+    /// This is what puts a border on the ridge: the flood arrives from both
+    /// sides equally slowed, and meets in the middle of the range.
+    pub mountain_penalty: f64,
+    /// Flat cost of fording a river, in kilometres. Applied once at the
+    /// crossing rather than along the bank, because that is what a river is:
+    /// a line that is expensive to get over.
+    pub river_crossing_km: f64,
     /// Cost ceiling, in penalised kilometres. Land beyond every seed's reach
-    /// stays off the map — this is what keeps Greenland, Svalbard and the
-    /// Antarctic out without having to name them.
+    /// stays off the map — this is what keeps Svalbard and the Antarctic out
+    /// without having to name them.
     pub max_cost_km: f64,
     /// Share of an administrative unit that must fall to one province before
     /// the whole unit is snapped to it.
@@ -48,7 +57,13 @@ pub struct AssignParams {
 
 impl Default for AssignParams {
     fn default() -> Self {
-        AssignParams { sea_penalty: 12.0, max_cost_km: 3000.0, snap_share: 0.75 }
+        AssignParams {
+            sea_penalty: 12.0,
+            mountain_penalty: 3.0,
+            river_crossing_km: 60.0,
+            max_cost_km: 3000.0,
+            snap_share: 0.75,
+        }
     }
 }
 
@@ -60,6 +75,8 @@ pub struct AssignStats {
     pub atoms_per_pixel: usize,
     pub unreached_atoms: Vec<String>,
     pub wrapped_polygons: usize,
+    /// Pixels an administrative unit claimed that turned out to be lake.
+    pub lake_pixels_cut: u64,
 }
 
 /// A ring listed from −179° to +179° is one that crosses the antimeridian, not
@@ -67,7 +84,7 @@ pub struct AssignStats {
 /// and would paint the whole latitude band. Natural Earth splits such shapes
 /// upstream; the few that survive are dropped here, and the landmass layer
 /// covers the same ground anyway.
-fn wraps_antimeridian(polygon: &geo::Polygon<f64>) -> bool {
+pub fn wraps_antimeridian(polygon: &geo::Polygon<f64>) -> bool {
     use geo::algorithm::bounding_rect::BoundingRect;
     polygon
         .bounding_rect()
@@ -79,6 +96,7 @@ pub fn assign(
     grid: Grid,
     atoms: &[Atom],
     extra_land: &[geo::Polygon<f64>],
+    features: &Features,
     seeds: &Seeds,
     params: &AssignParams,
 ) -> (ProvinceRaster, AssignStats) {
@@ -110,10 +128,22 @@ pub fn assign(
         }
         fill_polygon(grid, polygon, |x, y| land[grid.index(x, y)] = true);
     }
+    // A lake is water. Administrative units are drawn over the top of them and
+    // the landmass layer does not cut them out, so without this Lake Superior
+    // is dry ground and Ontario borders Michigan across it.
+    for idx in 0..grid.len() {
+        if features.has(idx, features::LAKE) {
+            land[idx] = false;
+            if atom_of[idx] != NO_ATOM {
+                atom_of[idx] = NO_ATOM;
+                stats.lake_pixels_cut += 1;
+            }
+        }
+    }
     stats.land_pixels = land.iter().filter(|&&l| l).count() as u64;
 
     // ── Flood outward from every anchor ─────────────────────────────────────
-    let owner = flood(grid, &land, seeds, params);
+    let owner = flood(grid, &land, features, seeds, params);
 
     // ── Snap borders back onto administrative units ─────────────────────────
     let mut atom_majority: Vec<u16> = vec![UNASSIGNED; atoms.len()];
@@ -173,7 +203,19 @@ pub fn assign(
 
 /// Multi-source Dijkstra from every province anchor, over land cheaply and
 /// water dearly, stopping at the cost ceiling.
-fn flood(grid: Grid, land: &[bool], seeds: &Seeds, params: &AssignParams) -> Vec<u16> {
+///
+/// Mountains and rivers enter here. They are not obstacles to be routed around
+/// so much as prices to be paid, and pricing them is what makes the resulting
+/// borders look like real ones: the flood from either side of a range slows
+/// equally and meets along the ridge, and a river is a line the flood will
+/// only cross once it has run out of cheaper ground to take.
+fn flood(
+    grid: Grid,
+    land: &[bool],
+    features: &Features,
+    seeds: &Seeds,
+    params: &AssignParams,
+) -> Vec<u16> {
     let max_cost = (params.max_cost_km * COST_SCALE) as Cost;
 
     let mut cost: Vec<Cost> = vec![Cost::MAX; grid.len()];
@@ -186,7 +228,9 @@ fn flood(grid: Grid, land: &[bool], seeds: &Seeds, params: &AssignParams) -> Vec
     let step_h: Vec<Cost> = (0..grid.height)
         .map(|y| (grid.pixel_width_km(y) * COST_SCALE) as Cost)
         .collect();
-    let penalty = params.sea_penalty;
+    let sea_penalty = params.sea_penalty;
+    let mountain_penalty = params.mountain_penalty;
+    let ford = (params.river_crossing_km * COST_SCALE) as Cost;
 
     for seed in &seeds.list {
         for anchor in &seed.anchors {
@@ -215,11 +259,19 @@ fn flood(grid: Grid, land: &[bool], seeds: &Seeds, params: &AssignParams) -> Vec
 
         let relax = |nx: u32, ny: u32, base: Cost, cost: &mut Vec<Cost>, owner: &mut Vec<u16>, heap: &mut BinaryHeap<Reverse<(Cost, u32)>>| {
             let n = grid.index(nx, ny);
-            let step = if land[n] {
-                base
+            let mut step = if !land[n] {
+                (base as f64 * sea_penalty) as Cost
+            } else if features.has(n, features::MOUNTAIN) {
+                (base as f64 * mountain_penalty) as Cost
             } else {
-                (base as f64 * penalty) as Cost
+                base
             };
+            // Entering a river pixel from a non-river one is a ford. Moving
+            // along a river costs nothing extra — a river is a barrier across,
+            // not along, and historically it was a road along.
+            if features.has(n, features::RIVER) && !features.has(idx, features::RIVER) {
+                step = step.saturating_add(ford);
+            }
             let next = c.saturating_add(step);
             if next <= max_cost && next < cost[n] {
                 cost[n] = next;

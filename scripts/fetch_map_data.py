@@ -28,6 +28,15 @@ FILES = {
     "land.geojson": f"{BASE}/ne_10m_land.geojson",
     # Ocean outlines — for the sea zone partition.
     "ocean.geojson": f"{BASE}/ne_10m_ocean.geojson",
+    # ── Physical features ─────────────────────────────────────────────────────
+    # These do two jobs. They are cut out of or laid over the land so the map
+    # knows where water and high ground are, and they steer the assignment
+    # flood, so province borders settle on rivers and ridges the way real
+    # frontiers did instead of on geometric bisectors.
+    "lakes.geojson": f"{BASE}/ne_10m_lakes.geojson",
+    "rivers.geojson": f"{BASE}/ne_10m_rivers_lake_centerlines.geojson",
+    # Named physical regions: mountain ranges, deserts, plains, plateaux, basins.
+    "regions.geojson": f"{BASE}/ne_10m_geography_regions_polys.geojson",
 }
 
 

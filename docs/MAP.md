@@ -35,6 +35,7 @@ costs one palette upload, not a mesh rebuild.
 | `provinces.png` | mapgen, then you | **The map.** Authoritative. Paintable. |
 | `province_adjacency.toml` | mapgen | Land borders with lengths. Loaded by the engine. |
 | `province_geometry.toml` | mapgen | Area, centroid, extent, coastline pixels per province. |
+| `features.png` | mapgen | Lakes, rivers, ranges, deserts, wetlands as rasterised. For checking, not loaded by anything. |
 | `map_report.txt` | mapgen | Diagnostics. Read this after every run. |
 | `cache/` | fetch script | Natural Earth source vectors. Not committed. |
 
@@ -66,9 +67,10 @@ obviously synthetic anywhere the map is dense.
 Assignment runs in three stages.
 
 **1. Flood outward from the anchors.** Each province's seed points are the
-sources of a Dijkstra flood over the whole grid. Land costs its true ground
-distance; sea costs twelve times that. The flood stops at 3,000 penalised
-kilometres.
+sources of a Dijkstra flood over the whole grid, priced by what the ground
+costs to cross: open land at its true distance, mountain range at three times
+that, sea at twelve, and a flat 60 km to ford a river. The flood stops at 3,000
+penalised kilometres.
 
 Measuring distance through terrain rather than as the crow flies is what keeps
 the map sane. Straight-line nearest-seed gives Iceland the government of
@@ -77,6 +79,17 @@ not care that the ground between them is sea. Water is crossable rather than
 forbidden because many provinces are genuinely not one landmass — the
 Philippines, the Moluccas, Denmark — but it costs enough that a province will
 never reach across a sea for land something on the same shore could claim.
+
+Pricing terrain is also what makes the borders look right. Where the flood has
+no administrative unit to snap to — Siberia, the Sahara, the Australian
+interior — an untextured flood leaves smooth geometric arcs that read
+immediately as synthetic. Charging for height and for water instead settles
+those borders on the ridges and the rivers, which is where real frontiers went,
+and for the same reason: that is where movement was expensive. The flood from
+either side of a range arrives equally slowed and meets along the ridge.
+
+Fording is charged on entering a river, not on travelling along one. A river is
+a barrier across and was a road along, and the model should not confuse the two.
 
 The cost ceiling also does most of the work of an exclusion list. Svalbard, the
 Antarctic and most of the Pacific are simply beyond every seed's reach and drop
@@ -105,6 +118,35 @@ across.
 Border length is a weight, not decoration. A frontier hundreds of kilometres
 wide can carry an army group; a border of forty kilometres is a pass an
 outnumbered defender can hold.
+
+The same walk reads the feature layers along each frontier and classifies it
+`open`, `river`, `mountain` or `desert` — a border is a river border because a
+river runs along it, not because someone said so. The design data has wanted
+these crossing types since the original adjacency spreadsheet; they are now
+measured rather than asserted. Rivers win ties: a frontier that follows a river
+for a quarter of its length is a river frontier in every way that matters to an
+army, because the crossings are what the campaign turns on.
+
+The classification comes out where it should. Chile and the Río de la Plata are
+separated by mountains, which is the Andes. Archangelsk and Western Siberia by
+mountains, which is the Urals. Egypt and Tripoli by desert. The Río de la Plata
+and southern Brazil by river, which is the Uruguay and the Paraná.
+
+## Physical features
+
+`features.png` renders what the layers actually contain: lakes in dark blue,
+rivers in pale blue, mountain ranges in brown, wetland in green, desert in
+sand. It is written for inspection and read by nothing.
+
+The sources are Natural Earth's lake, river-centreline and physical-region
+layers. Significance thresholds keep the map usable: lakes down to scale rank 3
+and rivers to rank 5, which is 86 lakes and 637 rivers rather than every pond
+and stream. **Reservoirs are excluded** — they are twentieth-century dams, and
+there is no Lake Nasser in 1680.
+
+Lakes are cut out of the land. Administrative units are drawn straight over the
+top of them and the landmass layer does not punch them out, so without this
+Lake Superior is walkable ground and Ontario borders Michigan across it.
 
 ## Authoring
 
@@ -188,3 +230,10 @@ the map changes underneath them.
   hop across Siberia is a thousand kilometres and a hop in the Rhineland is
   fifty, so an army will march much further east than west. The map now
   supplies the border lengths and centroids needed to measure reach properly.
+- **Crossing types are derived but not yet used.** The engine loads them; no
+  rule reads them. A river frontier should be worth something to a defender and
+  a mountain frontier should slow a march.
+- Natural Earth's mountain-range polygons are **generalised label outlines**,
+  not precise extents, and the set is incomplete — the Altai and the
+  Scandinavian mountains are missing. Ranges steer borders well enough at 4 km
+  per pixel, but they are not a heightmap.

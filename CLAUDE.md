@@ -38,11 +38,22 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   dearer over sea, then snapped back onto administrative units wherever 75% of
   one fell to a single province — so borders sit on real rivers and watersheds
   rather than geometric bisectors. Adjacency is *measured* off the raster:
-  559 land borders, each carrying its true ground length in km. Islands are
+  565 land borders, each carrying its true ground length in km. Islands are
   correctly landlocked (Iceland 101,769 km² with no land neighbours), and
   `mapgen derive` re-measures a hand-painted raster, so correcting a border is
   a brush stroke. The engine loads only the derived TOML and never opens an
   image. Full details and the authoring workflow in [docs/MAP.md](docs/MAP.md)
+- **Physical features** — lakes, rivers, mountain ranges, deserts and wetlands
+  from Natural Earth's physical layers (reservoirs excluded — they are modern
+  dams). Lakes are cut out of the land, so the Great Lakes separate rather than
+  join. Ranges and rivers are priced into the assignment flood (mountain ×3, a
+  60 km ford), which pulls borders onto ridges and rivers wherever there is no
+  administrative line to follow — Siberia, the Sahara, the Australian interior.
+  Each border is then classified `open`/`river`/`mountain`/`desert` by reading
+  the feature layers along it, which is the crossing type the original design
+  spreadsheet always wanted; it comes out right unprompted (Chile|Río de la
+  Plata mountain = the Andes, Archangelsk|Western Siberia mountain = the Urals,
+  Egypt|Tripoli desert). Loaded by the engine; **no rule reads it yet**
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
   (capital first; 1,341 total seeded by `scripts/seed_towns.py`), some
@@ -136,6 +147,9 @@ Scoring was deliberately skipped — these games are played for the story.
   west — a Swedish army will chase a Russian one to Kamchatka. The map now
   supplies border lengths and province centroids
   (`data/map/province_geometry.toml`) to measure this properly
+- **Use the border crossing types.** They are derived and loaded but no rule
+  reads them: a river frontier should be worth something to a defender, a
+  mountain frontier should slow a march, a desert one should cost supply
 - **Godot integration** — the raster is the render primitive: one quad, the
   province-ID texture, and a palette texture rewritten each tick with owner
   colours. See [docs/MAP.md](docs/MAP.md)

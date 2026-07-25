@@ -6,6 +6,7 @@
 //! Alpine pass stop being the same kind of connection, which is the difference
 //! between an army front and a smuggling route.
 
+use crate::features::{self, Features};
 use crate::raster::{ProvinceRaster, UNASSIGNED};
 use crate::seeds::Seeds;
 use anyhow::{bail, Context, Result};
@@ -13,8 +14,66 @@ use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::Path;
 
-/// Shared-edge length between a pair of provinces, in kilometres.
-pub type Borders = BTreeMap<(u16, u16), f64>;
+/// Every pair of provinces whose pixels touch, and what lies along the join.
+pub type Borders = BTreeMap<(u16, u16), Border>;
+
+/// One shared frontier, measured off the raster.
+#[derive(Debug, Default, Clone)]
+pub struct Border {
+    /// Total shared edge length in kilometres.
+    pub km: f64,
+    /// Of that, how much runs along a river.
+    pub river_km: f64,
+    /// How much runs through a mountain range.
+    pub mountain_km: f64,
+    /// How much runs through desert.
+    pub desert_km: f64,
+}
+
+/// What an army has to get across. The design data has wanted this since the
+/// adjacency spreadsheet — it is now measured rather than asserted.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Crossing {
+    Open,
+    River,
+    Mountain,
+    Desert,
+}
+
+impl Crossing {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Crossing::Open => "open",
+            Crossing::River => "river",
+            Crossing::Mountain => "mountain",
+            Crossing::Desert => "desert",
+        }
+    }
+}
+
+impl Border {
+    /// Classify the frontier by whatever dominates it.
+    ///
+    /// Rivers win ties. A frontier that runs along a river for a quarter of
+    /// its length is a river frontier in every way that matters to an army,
+    /// even where the ground either side is unremarkable — the crossings are
+    /// what the campaign turns on.
+    pub fn crossing(&self) -> Crossing {
+        if self.km <= 0.0 {
+            return Crossing::Open;
+        }
+        let share = |part: f64| part / self.km;
+        if share(self.river_km) >= 0.25 {
+            Crossing::River
+        } else if share(self.mountain_km) >= 0.35 {
+            Crossing::Mountain
+        } else if share(self.desert_km) >= 0.50 {
+            Crossing::Desert
+        } else {
+            Crossing::Open
+        }
+    }
+}
 
 /// Per-province facts the raster is the only source of.
 pub struct ProvinceGeometry {
@@ -38,7 +97,10 @@ pub struct ProvinceGeometry {
 /// border segment precisely once. Diagonal contact is deliberately not
 /// adjacency — at a four-province corner it would invent two crossings that
 /// nothing can actually march across.
-pub fn derive(raster: &ProvinceRaster) -> (Borders, BTreeMap<u16, ProvinceGeometry>) {
+pub fn derive(
+    raster: &ProvinceRaster,
+    features: &Features,
+) -> (Borders, BTreeMap<u16, ProvinceGeometry>) {
     let grid = raster.grid;
     let mut borders: Borders = BTreeMap::new();
     let mut accum: BTreeMap<u16, Accum> = BTreeMap::new();
@@ -63,17 +125,20 @@ pub fn derive(raster: &ProvinceRaster) -> (Borders, BTreeMap<u16, ProvinceGeomet
             // East neighbour, wrapping at the antimeridian so a province on
             // one edge of the image still borders its true neighbour on the
             // other. Chukotka and Alaska are not on opposite sides of Earth.
+            let index = grid.index(x, y);
             let east_x = if x + 1 == grid.width { 0 } else { x + 1 };
-            let east = raster.cells[grid.index(east_x, y)];
-            note(&mut borders, here, east, pixel_height_km);
+            let east_index = grid.index(east_x, y);
+            let east = raster.cells[east_index];
+            note(&mut borders, here, east, pixel_height_km, features, index, east_index);
             if east == UNASSIGNED {
                 entry.edge_pixels += 1;
             }
 
             // South neighbour.
             if y + 1 < grid.height {
-                let south = raster.cells[grid.index(x, y + 1)];
-                note(&mut borders, here, south, pixel_width_km);
+                let south_index = grid.index(x, y + 1);
+                let south = raster.cells[south_index];
+                note(&mut borders, here, south, pixel_width_km, features, index, south_index);
                 if south == UNASSIGNED {
                     accum.entry(here).or_default().edge_pixels += 1;
                 }
@@ -88,12 +153,36 @@ pub fn derive(raster: &ProvinceRaster) -> (Borders, BTreeMap<u16, ProvinceGeomet
     (borders, geometry)
 }
 
-fn note(borders: &mut Borders, a: u16, b: u16, length_km: f64) {
+#[allow(clippy::too_many_arguments)]
+fn note(
+    borders: &mut Borders,
+    a: u16,
+    b: u16,
+    length_km: f64,
+    features: &Features,
+    index_a: usize,
+    index_b: usize,
+) {
     if a == b || a == UNASSIGNED || b == UNASSIGNED {
         return;
     }
     let key = if a < b { (a, b) } else { (b, a) };
-    *borders.entry(key).or_insert(0.0) += length_km;
+    let border = borders.entry(key).or_default();
+    border.km += length_km;
+
+    // A river need only be on one side: the watercourse is a single line of
+    // pixels and the frontier sits against it, not on both banks at once.
+    if features.has(index_a, features::RIVER) || features.has(index_b, features::RIVER) {
+        border.river_km += length_km;
+    }
+    // Range and desert must be on both sides, or the mere edge of the Sahara
+    // would make every border touching it a desert crossing.
+    if features.has(index_a, features::MOUNTAIN) && features.has(index_b, features::MOUNTAIN) {
+        border.mountain_km += length_km;
+    }
+    if features.has(index_a, features::DESERT) && features.has(index_b, features::DESERT) {
+        border.desert_km += length_km;
+    }
 }
 
 #[derive(Default)]
@@ -175,13 +264,18 @@ pub fn write_adjacency(
          #\n\
          # Produced by walking data/map/provinces.png and recording where two\n\
          # provinces' pixels share an edge. `km` is the true ground length of\n\
-         # that shared border, cosine-corrected for latitude. To change a\n\
-         # border, paint the raster and regenerate — edits here are overwritten.\n\n",
+         # that shared border, cosine-corrected for latitude.\n\
+         #\n\
+         # `crossing` is what an army has to get over, read off the physical\n\
+         # feature layers along the frontier: open, river, mountain or desert.\n\
+         #\n\
+         # To change a border, paint the raster and regenerate — edits here are\n\
+         # overwritten. To add or remove one, use border_overrides.toml.\n\n",
     );
 
     let mut written = 0;
-    for (&(a, b), &km) in borders {
-        if km < min_km {
+    for (&(a, b), border) in borders {
+        if border.km < min_km {
             continue;
         }
         let (Some(a_id), Some(b_id)) = (id_of(seeds, a), id_of(seeds, b)) else {
@@ -190,7 +284,8 @@ pub fn write_adjacency(
         writeln!(out, "[[borders]]").unwrap();
         writeln!(out, "a = \"{a_id}\"").unwrap();
         writeln!(out, "b = \"{b_id}\"").unwrap();
-        writeln!(out, "km = {km:.1}\n").unwrap();
+        writeln!(out, "km = {:.1}", border.km).unwrap();
+        writeln!(out, "crossing = \"{}\"\n", border.crossing().as_str()).unwrap();
         written += 1;
     }
 
@@ -317,7 +412,7 @@ impl Overrides {
                     o.b
                 );
             }
-            borders.insert(k, o.km);
+            borders.insert(k, Border { km: o.km, ..Border::default() });
             log.push(format!("added {} | {} ({:.0} km) — {}", o.a, o.b, o.km, o.why));
         }
         Ok(log)

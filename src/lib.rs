@@ -11,7 +11,7 @@ pub use simulation::events::EventDef;
 pub use simulation::turn::{GameDate, Season, TickResult};
 
 pub use data::adjacency::SubregionAdjacency;
-pub use data::province_adjacency::ProvinceAdjacency;
+pub use data::province_adjacency::{Border, BorderCrossing, ProvinceAdjacency};
 
 use anyhow::Result;
 use rand::{rngs::SmallRng, SeedableRng};
