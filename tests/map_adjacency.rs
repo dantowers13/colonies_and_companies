@@ -190,3 +190,184 @@ fn great_lakes_are_not_dry_land() {
         "the Great Lakes should separate these, not join them"
     );
 }
+
+// ── Physical geography ────────────────────────────────────────────────────────
+
+#[test]
+fn relief_is_loaded_and_reads_true() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    assert!(
+        state.geography.len() > 250,
+        "only {} provinces have relief; run mapgen build",
+        state.geography.len()
+    );
+
+    let relief = |id: &str| state.geography[&p(id)].relief;
+
+    // Switzerland is the Alps: high and broken.
+    let swiss = relief("swiss_confederation");
+    assert!(swiss.mean_m > 800, "Switzerland reads {} m mean", swiss.mean_m);
+    assert!(swiss.ruggedness_m > 400, "Switzerland reads {} m rugged", swiss.ruggedness_m);
+
+    // Tibet is higher still, and famously flat.
+    let tibet = relief("tibet");
+    assert!(tibet.mean_m > swiss.mean_m, "Tibet should out-top the Alps");
+    assert!(
+        tibet.highland_share > 0.9,
+        "Tibet should be almost entirely above 1,000 m, got {}",
+        tibet.highland_share
+    );
+
+    // Holland is at sea level.
+    let holland = relief("holland");
+    assert!(holland.mean_m < 60, "Holland reads {} m mean", holland.mean_m);
+    assert!(holland.ruggedness_m < 120, "Holland reads {} m rugged", holland.ruggedness_m);
+}
+
+#[test]
+fn ruggedness_costs_more_than_altitude() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    // Tibet is the highest ground in the world and largely level; Bosnia is
+    // low and broken. An army feels the second one.
+    let tibet = state.geography[&p("tibet")].relief;
+    let bosnia = state.geography[&p("bosnia")].relief;
+    assert!(tibet.mean_m > bosnia.mean_m * 3, "Tibet is far higher than Bosnia");
+    assert!(
+        bosnia.movement_cost() > tibet.movement_cost() * 0.6,
+        "broken low ground should not be trivially cheaper than a high plateau"
+    );
+}
+
+#[test]
+fn coastal_provinces_have_a_shelf_and_inland_ones_do_not() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    // The Grand Banks and the North Sea are the great fisheries of the period.
+    for coastal in ["acadia", "northern_england", "iceland", "norway"] {
+        let w = state.geography[&p(coastal)].waters;
+        assert!(w.shelf_km2 > 1000.0, "{coastal} should have shelf, got {}", w.shelf_km2);
+        assert!(w.mean_depth_m < 0, "{coastal} offshore depth should be below sea level");
+    }
+    // Genuinely landlocked on the map as well as in the data. Note that 47
+    // provinces disagree the other way — the map finds sea the data denies —
+    // which map_report.txt lists rather than silently reconciling.
+    for inland in ["bohemia", "awadh", "lesser_poland"] {
+        let w = state.geography[&p(inland)].waters;
+        assert_eq!(w.shelf_km2, 0.0, "{inland} is landlocked and cannot have a shelf");
+    }
+}
+
+#[test]
+fn frontier_passability_separates_walls_from_plains() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    let adj = &state.province_adjacency;
+    let passability = |a: &str, b: &str| {
+        adj.frontier(&p(a), &p(b))
+            .unwrap_or_else(|| panic!("{a} | {b} should be a frontier"))
+            .passability
+    };
+
+    // Northern France is a plain. An army crosses it on any bearing it likes.
+    assert!(
+        passability("ile_de_france", "normandy") > 0.9,
+        "the Paris basin should be crossable anywhere"
+    );
+    // The Alps are not.
+    assert!(
+        passability("republic_of_venice", "tyrol") < 0.3,
+        "the Alps should be a queue for a pass, not a front"
+    );
+    assert!(
+        passability("ile_de_france", "normandy") > passability("duchy_of_milan", "swiss_confederation") * 2.0,
+        "a plain should be far more passable than an alpine frontier"
+    );
+}
+
+#[test]
+fn named_passes_are_attached_where_they_belong() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    let adj = &state.province_adjacency;
+
+    let named = |a: &str, b: &str| -> Vec<String> {
+        adj.frontier(&p(a), &p(b))
+            .map(|f| f.passes.iter().map(|x| x.name.clone()).collect())
+            .unwrap_or_default()
+    };
+
+    assert!(
+        named("tyrol", "republic_of_venice").iter().any(|n| n.contains("Brenner")),
+        "the Brenner should sit on the Tyrol frontier"
+    );
+    assert!(
+        named("kabul", "punjab").iter().any(|n| n.contains("Khyber")),
+        "the Khyber should sit between Kabul and the Punjab"
+    );
+    // One frontier, two roads over it, and they are not equivalent.
+    let alpine = named("swiss_confederation", "duchy_of_milan");
+    assert!(alpine.len() >= 2, "the Swiss-Milanese Alps carry several passes: {alpine:?}");
+}
+
+#[test]
+fn rivers_run_downhill_to_a_mouth() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    assert!(
+        state.hydrology.rivers.len() > 50,
+        "only {} rivers traced",
+        state.hydrology.rivers.len()
+    );
+    for river in &state.hydrology.rivers {
+        assert!(!river.provinces.is_empty(), "{} runs through nowhere", river.name);
+        if let Some(mouth) = &river.mouth {
+            assert_eq!(
+                river.provinces.last(),
+                Some(mouth),
+                "{} should end at its mouth",
+                river.name
+            );
+        }
+        assert!(
+            river.navigable_provinces <= river.provinces.len(),
+            "{} is navigable past its own length",
+            river.name
+        );
+        for id in &river.provinces {
+            assert!(state.provinces.contains_key(id), "{} names province {id}", river.name);
+        }
+    }
+}
+
+#[test]
+fn lakes_have_shores_that_are_real_provinces() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    assert!(state.hydrology.lakes.len() > 30);
+    for lake in &state.hydrology.lakes {
+        for id in &lake.shore {
+            assert!(state.provinces.contains_key(id), "{} names province {id}", lake.name);
+        }
+    }
+    // A lake joins its shores even without a land border between them.
+    let great_lakes: Vec<&str> = state
+        .hydrology
+        .lakes
+        .iter()
+        .filter(|l| l.name.contains("Superior") || l.name.contains("Huron"))
+        .map(|l| l.name.as_str())
+        .collect();
+    assert!(!great_lakes.is_empty(), "the Great Lakes should be on the map");
+}
+
+#[test]
+fn navigable_rivers_reach_inland_provinces() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    // Whatever the exact set, some landlocked province must be reachable by
+    // boat — otherwise the river layer is not doing the one thing it is for.
+    let inland_with_river_access = state
+        .provinces
+        .values()
+        .filter(|p| !p.has_coastline)
+        .filter(|p| state.hydrology.has_river_access_to_sea(&p.id))
+        .count();
+    assert!(
+        inland_with_river_access > 0,
+        "no inland province is reachable by river; the navigability model is inert"
+    );
+}

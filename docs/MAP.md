@@ -35,13 +35,17 @@ costs one palette upload, not a mesh rebuild.
 | `provinces.png` | mapgen, then you | **The map.** Authoritative. Paintable. |
 | `province_adjacency.toml` | mapgen | Land borders with lengths. Loaded by the engine. |
 | `province_geometry.toml` | mapgen | Area, centroid, extent, coastline pixels per province. |
+| `passes.toml` | you | Named crossings with surveyed heights. |
 | `features.png` | mapgen | Lakes, rivers, ranges, deserts, wetlands as rasterised. For checking, not loaded by anything. |
+| `rivers.toml` | mapgen | Rivers as routes: their chain of provinces, and how far up a boat gets. |
+| `lakes.toml` | mapgen | Lakes with their shores. |
 | `map_report.txt` | mapgen | Diagnostics. Read this after every run. |
 | `cache/` | fetch script | Natural Earth source vectors. Not committed. |
 
-The simulation reads only `province_adjacency.toml`. It never opens an image,
-and `mapgen` is not a dependency of the engine — a headless campaign has the
-same light dependency tree it always had.
+The simulation reads `province_adjacency.toml`, `province_geometry.toml`,
+`rivers.toml` and `lakes.toml`. It never opens an image, and `mapgen` is not a
+dependency of the engine — a headless campaign has the same light dependency
+tree it always had.
 
 ## Regenerating
 
@@ -148,6 +152,109 @@ Lakes are cut out of the land. Administrative units are drawn straight over the
 top of them and the landmass layer does not punch them out, so without this
 Lake Superior is walkable ground and Ontario borders Michigan across it.
 
+## Heights and depths
+
+ETOPO2v2c supplies elevation and bathymetry in one grid: two arc-minutes,
+metres, as a headerless little-endian `i16` array. Depths are simply negative
+elevations, so how high a pass is and how deep an anchorage is come from the
+same file. It is fetched separately from the vectors because it is 73 MB, and
+the map builds without it — just with nothing to say about relief, depth or how
+hard a frontier is to cross.
+
+Two arc-minutes is about 3.7 km, slightly finer than the province raster. It
+does mean sharp features are averaged with their surroundings. Everest reads
+8,440 m against a true 8,848, and — the direction that matters here — **the
+Brenner Pass reads 2,144 m against a true 1,370**, because a cell straddling a
+narrow pass averages in the walls either side.
+
+So elevations along a frontier are a sound *relative* measure, and the lowest
+point of a border really is its easiest crossing. Absolute pass heights read
+high. That is why named passes are a curated overlay rather than something read
+off the grid.
+
+### What it produces
+
+Per province, in `province_geometry.toml`: mean, maximum and minimum elevation,
+the share above 1,000 m, and **ruggedness** — the standard deviation of
+elevation. Ruggedness rather than mean height is the figure that says how hard
+ground is to move through: Tibet is the highest place on Earth and largely
+level, while the Balkans are low and impossible, and an army feels the second
+one. `Relief::movement_cost` is built on it.
+
+Relief is sampled at the elevation grid's own resolution rather than the
+province raster's, so a small province is not measured off a handful of pixels.
+
+Also per province: **offshore depth and continental shelf**. Every sea pixel
+within about 120 km is claimed by whichever coastline is nearest, so a strait is
+divided between the shores facing it rather than counted twice, and the shelf —
+sea shallower than 200 m — is where the fishing is. A fishery port with no shelf
+behind it is a fishery in name only.
+
+## Traversable paths
+
+Every frontier carries an elevation profile, and three numbers are read off it.
+
+`saddle_m` is the lowest point along the frontier: its easiest crossing.
+`mean_m` is the average height of the whole line. **`passability`** is the
+useful one — the share of the frontier lying within 300 m of its easiest tenth.
+
+Passability measures *width*, not height: how much of the frontier is as good
+as the best of it. A frontier across the Paris basin is level throughout and
+reads 1.00, so an army crosses on any bearing it likes. The Venetian frontier
+with the Tyrol reads 0.17, because the Alps have a saddle or two and walls
+between them — the crossings exist, but an army has to file over them.
+`Border::usable_frontage_km` multiplies it by length to give the frontage an
+army can actually deploy across.
+
+The reference is the tenth percentile rather than the outright lowest point.
+Measuring against the minimum sounds more natural and is wrong: a frontier that
+touches the sea at one end has a minimum of zero, which would make a perfectly
+level plateau read as impassable. The Cape–Mutapa frontier did exactly that
+before the change, reading 0.01 for what is largely flat Kalahari.
+
+### Named passes
+
+`passes.toml` names crossings the grid cannot resolve, with surveyed heights: a
+place with a name, a road, and a history of armies using it. The Brenner is why
+the Empire could reach Italy; the Khyber is why Afghanistan and India were never
+quite separate countries; the Cumberland Gap is why the Appalachians stopped
+being the edge of the world.
+
+A frontier may carry several, and they were rarely equivalent — the
+Swiss-Milanese Alps take both the St Gotthard and the Simplon, and which one an
+army chooses is a decision. Twenty-five are listed at present.
+
+An entry naming a frontier the map does not have is a hard error. It means
+either the provinces stopped touching or the names are wrong, and both are worth
+being told about: a pass that silently vanishes is a road disappearing from the
+map with nobody noticing.
+
+## Rivers and lakes as routes
+
+Rivers were the cheapest way to move goods inland in this period, and how far a
+power could get up one is very often the whole story of its interior — the St
+Lawrence made New France, the Hudson made New York, and the reach of the Company
+up the Ganges made Bengal.
+
+So `rivers.toml` records each river as an ordered chain of provinces from source
+to mouth, with a mark at the point where boats stop. The ordering comes from
+elevation: water runs downhill, which is a more dependable guide than the order
+the source data happens to list its segments in.
+
+Navigability uses a 200 m ceiling standing in for the fall line, there being no
+discharge or gradient data behind it. The shape is right — the Rhine reaches
+Basel, no river climbs a mountain — but the exact head of navigation is an
+estimate.
+
+`lakes.toml` records each lake with its shore. Two provinces on the same shore
+are connected by the lake whether or not they share a land border, which is the
+whole point of writing it down.
+
+The engine exposes both through `Hydrology`: `has_river_access_to_sea` is what
+makes an inland province a port — Rouen, Bordeaux, Hamburg, Canton and Calcutta
+all worked that way — and `linked_by_water` answers whether two provinces share
+navigable water.
+
 ## Authoring
 
 ### Moving a border a long way: move the seed
@@ -226,13 +333,18 @@ the map changes underneath them.
   nothing smaller for it to claim. Their populations come from the province
   data and are unaffected, but they take territory from Provence and Emilia.
   Painting is the fix.
+- **The map and the province data disagree about 47 coastlines.** The raster
+  finds sea against provinces whose `has_coastline` is false, and the map is
+  usually the one to believe — Yakutia really does have an Arctic coast. But
+  `has_coastline` drives ports, sea zones and trade, so reconciling it is a
+  decision about the simulation rather than about the map. `map_report.txt`
+  lists them.
+- **None of the new geography is read by a rule yet.** Relief, passability,
+  named passes, shelf area and river navigability are all loaded and all inert.
 - Reach in the military layer is still counted in **hops, not kilometres**. A
   hop across Siberia is a thousand kilometres and a hop in the Rhineland is
   fifty, so an army will march much further east than west. The map now
   supplies the border lengths and centroids needed to measure reach properly.
-- **Crossing types are derived but not yet used.** The engine loads them; no
-  rule reads them. A river frontier should be worth something to a defender and
-  a mountain frontier should slow a march.
 - Natural Earth's mountain-range polygons are **generalised label outlines**,
   not precise extents, and the set is incomplete — the Altai and the
   Scandinavian mountains are missing. Ranges steer borders well enough at 4 km

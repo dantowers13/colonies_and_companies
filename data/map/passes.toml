@@ -1,0 +1,183 @@
+# Named crossings, with surveyed heights.
+#
+# The elevation grid is two arc-minutes — about 3.7 km — and a pass narrower
+# than a cell is averaged in with the walls either side. The Brenner reads
+# 2,144 m off the grid against a surveyed 1,370. So the grid is a sound
+# *relative* measure, and the `saddle_m` it produces really does mark the
+# easiest crossing of a frontier, but it cannot give the height of a road.
+#
+# These can. A pass here is a place with a name, a road, and a history of
+# armies using it: the Brenner is why the Empire could reach Italy, the Khyber
+# is why Afghanistan and India were never quite separate countries, and the
+# Cumberland Gap is why the Appalachians stopped being the edge of the world.
+#
+# A frontier may carry several. Which one an army takes is a decision, and the
+# alternatives were rarely equivalent — the St Gotthard is shorter and the
+# Simplon is easier.
+#
+# mapgen fails if an entry names a frontier the map does not have. That means
+# either the provinces stopped touching or the names are wrong, and both are
+# worth being told about: a pass that silently vanishes is a road disappearing
+# from the map with nobody noticing.
+
+# ── The Alps ──────────────────────────────────────────────────────────────────
+
+[[pass]]
+name = "Brenner Pass"
+a = "tyrol"
+b = "republic_of_venice"
+metres = 1370
+
+[[pass]]
+name = "Reschen Pass"
+a = "tyrol"
+b = "duchy_of_milan"
+metres = 1504
+
+[[pass]]
+name = "St Gotthard Pass"
+a = "swiss_confederation"
+b = "duchy_of_milan"
+metres = 2106
+
+[[pass]]
+name = "Simplon Pass"
+a = "swiss_confederation"
+b = "duchy_of_milan"
+metres = 2005
+
+[[pass]]
+name = "Great St Bernard Pass"
+a = "swiss_confederation"
+b = "duchy_of_savoy_piedmont"
+metres = 2469
+
+[[pass]]
+name = "Mont Cenis"
+a = "dauphine"
+b = "duchy_of_savoy_piedmont"
+metres = 2083
+
+[[pass]]
+name = "Col de Tende"
+a = "republic_of_genoa"
+b = "duchy_of_savoy_piedmont"
+metres = 1871
+
+[[pass]]
+name = "Semmering Pass"
+a = "austria"
+b = "styria"
+metres = 985
+
+# ── The Pyrenees ──────────────────────────────────────────────────────────────
+
+[[pass]]
+name = "Col du Perthus"
+a = "roussillon"
+b = "catalonia"
+metres = 290
+
+[[pass]]
+name = "Roncesvalles"
+a = "navarre"
+b = "guyenne"
+metres = 1057
+
+# ── Central Europe and the Carpathians ────────────────────────────────────────
+
+[[pass]]
+name = "Moravian Gate"
+a = "moravia"
+b = "silesia"
+metres = 310
+
+[[pass]]
+name = "Jablunkov Pass"
+a = "moravia"
+b = "lesser_poland"
+metres = 553
+
+[[pass]]
+name = "Dukla Pass"
+a = "lesser_poland"
+b = "royal_hungary"
+metres = 502
+
+[[pass]]
+name = "Predeal Pass"
+a = "transylvania"
+b = "wallachia"
+metres = 1033
+
+[[pass]]
+name = "The Iron Gates"
+a = "serbia"
+b = "wallachia"
+metres = 50
+
+# ── The Caucasus and Anatolia ─────────────────────────────────────────────────
+
+[[pass]]
+name = "Darial Gorge"
+a = "circassia"
+b = "georgia"
+metres = 1200
+
+[[pass]]
+name = "Caspian Gates"
+a = "dagestan_north_caucasus"
+b = "azerbaijan_nw_persia"
+metres = 40
+
+[[pass]]
+name = "Cilician Gates"
+a = "southern_anatolia_cilicia"
+b = "central_anatolia"
+metres = 1000
+
+[[pass]]
+name = "Belen Pass"
+a = "southern_anatolia_cilicia"
+b = "aleppo"
+metres = 740
+
+# ── Persia, Afghanistan and India ─────────────────────────────────────────────
+
+[[pass]]
+name = "Persian Gates"
+a = "fars"
+b = "isfahan_central_persia"
+metres = 2000
+
+[[pass]]
+name = "Khyber Pass"
+a = "kabul"
+b = "punjab"
+metres = 1070
+
+[[pass]]
+name = "Bolan Pass"
+a = "baluchistan"
+b = "sindh"
+metres = 1798
+
+[[pass]]
+name = "Nathu La"
+a = "kashmir"
+b = "tibet"
+metres = 4310
+
+# ── The Americas ──────────────────────────────────────────────────────────────
+
+[[pass]]
+name = "Cumberland Gap"
+a = "cherokee_s_appalachia"
+b = "virginia_maryland"
+metres = 490
+
+[[pass]]
+name = "Uspallata Pass"
+a = "chile"
+b = "rio_de_la_plata"
+metres = 3810

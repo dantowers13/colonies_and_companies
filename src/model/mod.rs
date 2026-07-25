@@ -2,6 +2,7 @@ pub mod diplomacy;
 pub mod economy;
 pub mod enlightenment;
 pub mod faction;
+pub mod geography;
 pub mod military;
 pub mod population;
 pub mod province;

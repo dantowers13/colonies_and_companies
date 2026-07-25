@@ -28,6 +28,90 @@ pub struct Border {
     pub mountain_km: f64,
     /// How much runs through desert.
     pub desert_km: f64,
+    /// Elevation sampled at every point along the frontier, in metres, so the
+    /// shape of the ground can be read afterwards rather than guessed at.
+    pub profile: Vec<(i16, f64)>,
+    /// Named crossings supplied by hand, with surveyed heights. A frontier can
+    /// have several — the Alps between Switzerland and Milan carry both the St
+    /// Gotthard and the Simplon, and which one an army takes is a decision.
+    pub passes: Vec<(String, i16)>,
+}
+
+/// How a frontier reads once its elevation profile has been measured.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Traverse {
+    /// The lowest point along the frontier: its easiest crossing.
+    pub saddle_m: i16,
+    pub mean_m: i16,
+    pub max_m: i16,
+    /// Share of the frontier lying within `EASY_GROUND_M` of its easiest
+    /// tenth.
+    ///
+    /// This is the useful number, and it is a measure of *width* rather than
+    /// height: how much of the frontier is as good as the best of it. A
+    /// frontier across the Beauce is level throughout, so an army can cross on
+    /// any bearing. A frontier along the Alps has a saddle or two and walls
+    /// between them — the crossings exist, but an army has to file over them.
+    ///
+    /// The reference is the tenth percentile rather than the outright lowest
+    /// point, because a frontier that touches the sea at one end has a minimum
+    /// of zero, and measuring against that would call a perfectly level
+    /// plateau impassable. What makes ground hard to cross is a wall, not
+    /// altitude: Tibet is high and level, and the Balkans are low and broken.
+    pub passability: f32,
+}
+
+/// How much higher than the easy ground can be and still be walkable. Roughly
+/// the difference between a pass and the shoulders either side of it.
+const EASY_GROUND_M: i16 = 300;
+
+/// Where to take "the easy part of this frontier" from, as a share of length.
+const EASY_PERCENTILE: f64 = 0.10;
+
+impl Border {
+    /// Read the shape of the ground along the frontier.
+    pub fn traverse(&self) -> Traverse {
+        if self.profile.is_empty() || self.km <= 0.0 {
+            return Traverse { passability: 1.0, ..Traverse::default() };
+        }
+        let total: f64 = self.profile.iter().map(|&(_, km)| km).sum();
+        if total <= 0.0 {
+            return Traverse { passability: 1.0, ..Traverse::default() };
+        }
+
+        let saddle = self.profile.iter().map(|&(m, _)| m).min().unwrap_or(0);
+        let max = self.profile.iter().map(|&(m, _)| m).max().unwrap_or(0);
+        let weighted: f64 = self.profile.iter().map(|&(m, km)| m as f64 * km).sum();
+
+        // Length-weighted low percentile: walk the profile from the bottom up
+        // until a tenth of the frontier is behind us.
+        let mut sorted = self.profile.clone();
+        sorted.sort_by_key(|&(m, _)| m);
+        let mut run = 0.0;
+        let mut reference = saddle;
+        for &(m, km) in &sorted {
+            run += km;
+            if run >= total * EASY_PERCENTILE {
+                reference = m;
+                break;
+            }
+        }
+
+        let ceiling = reference.saturating_add(EASY_GROUND_M);
+        let easy: f64 = self
+            .profile
+            .iter()
+            .filter(|&&(m, _)| m <= ceiling)
+            .map(|&(_, km)| km)
+            .sum();
+
+        Traverse {
+            saddle_m: saddle,
+            mean_m: (weighted / total) as i16,
+            max_m: max,
+            passability: (easy / total) as f32,
+        }
+    }
 }
 
 /// What an army has to get across. The design data has wanted this since the
@@ -100,6 +184,7 @@ pub struct ProvinceGeometry {
 pub fn derive(
     raster: &ProvinceRaster,
     features: &Features,
+    elevation: Option<&crate::elevation::ElevationGrid>,
 ) -> (Borders, BTreeMap<u16, ProvinceGeometry>) {
     let grid = raster.grid;
     let mut borders: Borders = BTreeMap::new();
@@ -126,10 +211,11 @@ pub fn derive(
             // one edge of the image still borders its true neighbour on the
             // other. Chukotka and Alaska are not on opposite sides of Earth.
             let index = grid.index(x, y);
+            let metres = elevation.and_then(|e| e.at(lat, lon));
             let east_x = if x + 1 == grid.width { 0 } else { x + 1 };
             let east_index = grid.index(east_x, y);
             let east = raster.cells[east_index];
-            note(&mut borders, here, east, pixel_height_km, features, index, east_index);
+            note(&mut borders, here, east, pixel_height_km, features, index, east_index, metres);
             if east == UNASSIGNED {
                 entry.edge_pixels += 1;
             }
@@ -138,7 +224,7 @@ pub fn derive(
             if y + 1 < grid.height {
                 let south_index = grid.index(x, y + 1);
                 let south = raster.cells[south_index];
-                note(&mut borders, here, south, pixel_width_km, features, index, south_index);
+                note(&mut borders, here, south, pixel_width_km, features, index, south_index, metres);
                 if south == UNASSIGNED {
                     accum.entry(here).or_default().edge_pixels += 1;
                 }
@@ -162,6 +248,7 @@ fn note(
     features: &Features,
     index_a: usize,
     index_b: usize,
+    metres: Option<i16>,
 ) {
     if a == b || a == UNASSIGNED || b == UNASSIGNED {
         return;
@@ -182,6 +269,9 @@ fn note(
     }
     if features.has(index_a, features::DESERT) && features.has(index_b, features::DESERT) {
         border.desert_km += length_km;
+    }
+    if let Some(m) = metres {
+        border.profile.push((m, length_km));
     }
 }
 
@@ -284,8 +374,21 @@ pub fn write_adjacency(
         writeln!(out, "[[borders]]").unwrap();
         writeln!(out, "a = \"{a_id}\"").unwrap();
         writeln!(out, "b = \"{b_id}\"").unwrap();
+        let t = border.traverse();
         writeln!(out, "km = {:.1}", border.km).unwrap();
-        writeln!(out, "crossing = \"{}\"\n", border.crossing().as_str()).unwrap();
+        writeln!(out, "crossing = \"{}\"", border.crossing().as_str()).unwrap();
+        writeln!(out, "saddle_m = {}", t.saddle_m).unwrap();
+        writeln!(out, "mean_m = {}", t.mean_m).unwrap();
+        writeln!(out, "passability = {:.3}", t.passability).unwrap();
+        if !border.passes.is_empty() {
+            let listed: Vec<String> = border
+                .passes
+                .iter()
+                .map(|(n, m)| format!("{{ name = \"{n}\", metres = {m} }}"))
+                .collect();
+            writeln!(out, "passes = [{}]", listed.join(", ")).unwrap();
+        }
+        out.push('\n');
         written += 1;
     }
 
@@ -297,9 +400,12 @@ pub fn write_adjacency(
 }
 
 /// Write per-province geometry: area, centroid, extent, coastline pixels.
+#[allow(clippy::too_many_arguments)]
 pub fn write_geometry(
     path: &Path,
     geometry: &BTreeMap<u16, ProvinceGeometry>,
+    relief: &BTreeMap<u16, crate::elevation::ProvinceRelief>,
+    waters: &BTreeMap<u16, crate::elevation::CoastalWaters>,
     seeds: &Seeds,
 ) -> Result<()> {
     let mut out = String::new();
@@ -309,7 +415,17 @@ pub fn write_geometry(
          # Measured off data/map/provinces.png. Areas are cosine-corrected, so\n\
          # they are true ground areas rather than pixel counts. Centroids are\n\
          # averaged as vectors on the sphere and are safe across the\n\
-         # antimeridian.\n\n",
+         # antimeridian.\n\
+         #\n\
+         # Relief comes from the ETOPO2 elevation grid, sampled at its own two\n\
+         # arc-minute resolution rather than the province raster's, so a small\n\
+         # province is not measured off a handful of pixels. `ruggedness_m` is\n\
+         # the standard deviation of elevation, and is the figure that actually\n\
+         # says how hard ground is to cross: Tibet is high and level, the\n\
+         # Balkans are low and broken.\n\
+         #\n\
+         # `shelf_km2` is nearby sea shallower than 200 m — the continental\n\
+         # shelf, and so where the fishing is.\n\n",
     );
 
     for seed in &seeds.list {
@@ -327,7 +443,19 @@ pub fn write_geometry(
             g.min_lat, g.min_lon, g.max_lat, g.max_lon
         )
         .unwrap();
-        writeln!(out, "edge_pixels = {}\n", g.edge_pixels).unwrap();
+        writeln!(out, "edge_pixels = {}", g.edge_pixels).unwrap();
+        if let Some(r) = relief.get(&(seed.index as u16 + 1)) {
+            writeln!(out, "elevation_mean_m = {:.0}", r.mean_m).unwrap();
+            writeln!(out, "elevation_max_m = {}", r.max_m).unwrap();
+            writeln!(out, "elevation_min_m = {}", r.min_m).unwrap();
+            writeln!(out, "ruggedness_m = {:.0}", r.ruggedness_m).unwrap();
+            writeln!(out, "highland_share = {:.3}", r.highland_share).unwrap();
+        }
+        if let Some(w) = waters.get(&(seed.index as u16 + 1)) {
+            writeln!(out, "offshore_depth_m = {:.0}", w.mean_depth_m).unwrap();
+            writeln!(out, "shelf_km2 = {:.0}", w.shelf_km2).unwrap();
+        }
+        out.push('\n');
     }
 
     if let Some(parent) = path.parent() {
@@ -416,6 +544,68 @@ impl Overrides {
             log.push(format!("added {} | {} ({:.0} km) — {}", o.a, o.b, o.km, o.why));
         }
         Ok(log)
+    }
+}
+
+/// Surveyed names and heights for crossings the elevation grid cannot resolve.
+#[derive(Debug, Default, serde::Deserialize)]
+pub struct Passes {
+    #[serde(default)]
+    pub pass: Vec<NamedPass>,
+}
+
+#[derive(Debug, serde::Deserialize)]
+pub struct NamedPass {
+    pub name: String,
+    pub a: String,
+    pub b: String,
+    /// Surveyed height in metres.
+    pub metres: i16,
+}
+
+impl Passes {
+    pub fn load(path: &Path) -> Result<Self> {
+        if !path.exists() {
+            return Ok(Passes::default());
+        }
+        let text = std::fs::read_to_string(path)
+            .with_context(|| format!("reading {}", path.display()))?;
+        toml::from_str(&text).with_context(|| format!("parsing {}", path.display()))
+    }
+
+    /// Attach names to the borders they cross.
+    ///
+    /// A pass naming a frontier that does not exist is a hard error. It means
+    /// either the two provinces stopped touching or the names are wrong, and
+    /// both are worth knowing about — a silently dropped pass is a road that
+    /// vanishes from the map without anyone noticing.
+    pub fn apply(&self, borders: &mut Borders, seeds: &Seeds) -> Result<usize> {
+        let index: BTreeMap<&str, u16> = seeds
+            .list
+            .iter()
+            .map(|s| (s.id.as_str(), s.index as u16 + 1))
+            .collect();
+        let mut applied = 0;
+        for pass in &self.pass {
+            let a = *index
+                .get(pass.a.as_str())
+                .with_context(|| format!("pass '{}' names unknown province '{}'", pass.name, pass.a))?;
+            let b = *index
+                .get(pass.b.as_str())
+                .with_context(|| format!("pass '{}' names unknown province '{}'", pass.name, pass.b))?;
+            let key = if a < b { (a, b) } else { (b, a) };
+            let Some(border) = borders.get_mut(&key) else {
+                bail!(
+                    "pass '{}' sits on the frontier {} | {}, but those provinces do                      not share a border on the map.",
+                    pass.name,
+                    pass.a,
+                    pass.b
+                );
+            };
+            border.passes.push((pass.name.clone(), pass.metres));
+            applied += 1;
+        }
+        Ok(applied)
     }
 }
 

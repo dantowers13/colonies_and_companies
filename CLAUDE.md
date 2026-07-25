@@ -53,7 +53,31 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   the feature layers along it, which is the crossing type the original design
   spreadsheet always wanted; it comes out right unprompted (Chile|Río de la
   Plata mountain = the Andes, Archangelsk|Western Siberia mountain = the Urals,
-  Egypt|Tripoli desert). Loaded by the engine; **no rule reads it yet**
+  Egypt|Tripoli desert)
+- **Heights and depths** — ETOPO2v2c (2 arc-minute, elevation and bathymetry in
+  one `i16` grid, fetched separately at 73 MB; the map builds without it).
+  Per province: mean/max/min elevation, highland share, and **ruggedness** (the
+  standard deviation) — which is the figure that says how hard ground is to
+  cross, since Tibet is the highest place on Earth and largely level while the
+  Balkans are low and impossible. Also offshore depth and **continental shelf
+  area**, which is where the fishing is and what a fishery port is working
+- **Traversable paths** — every frontier carries an elevation profile, giving
+  `saddle_m` (its lowest point, the easiest crossing), `mean_m`, and
+  **`passability`**: the share of the frontier within 300 m of its easiest
+  tenth. That measures *width* not height — the Paris basin reads 1.00 and an
+  army crosses on any bearing; Venice|Tyrol reads 0.17 because the Alps have a
+  saddle or two and walls between them. `usable_frontage_km` = km ×
+  passability. 25 named passes with surveyed heights in `data/map/passes.toml`
+  (Brenner, Khyber, Cumberland Gap…) — the grid cannot resolve them, reading
+  the Brenner at 2,144 m against a true 1,370. A frontier may carry several,
+  and they were rarely equivalent
+- **Rivers and lakes as routes** — 160 rivers as ordered province chains from
+  source to mouth (ordered by elevation: water runs downhill), each with a head
+  of navigation; 83 lakes with their shores. `Hydrology::has_river_access_to_sea`
+  is what makes an inland province a port — Rouen, Bordeaux, Hamburg, Canton
+  and Calcutta all worked that way — and `linked_by_water` answers whether two
+  provinces share navigable water. **None of the geography above is read by a
+  rule yet**: it is all loaded and all inert
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
   (capital first; 1,341 total seeded by `scripts/seed_towns.py`), some
@@ -147,9 +171,17 @@ Scoring was deliberately skipped — these games are played for the story.
   west — a Swedish army will chase a Russian one to Kamchatka. The map now
   supplies border lengths and province centroids
   (`data/map/province_geometry.toml`) to measure this properly
-- **Use the border crossing types.** They are derived and loaded but no rule
-  reads them: a river frontier should be worth something to a defender, a
-  mountain frontier should slow a march, a desert one should cost supply
+- **Use the physical geography.** All of it is derived and loaded, and no rule
+  reads any of it. A river frontier should be worth something to a defender;
+  `passability` should decide how much of an army can engage across a frontier;
+  `Relief::movement_cost` should slow a march through broken ground; shelf area
+  should drive fishery yield; navigable rivers should carry trade inland at
+  something near sea rates, which is the mechanism behind Rouen, Hamburg and
+  Calcutta
+- **47 coastline disagreements.** The map finds sea against provinces whose
+  `has_coastline` is false, and the map is usually right — Yakutia has an Arctic
+  coast. But that flag drives ports, sea zones and trade, so reconciling it is a
+  simulation decision. Listed in `data/map/map_report.txt`
 - **Godot integration** — the raster is the render primitive: one quad, the
   province-ID texture, and a palette texture rewritten each tick with owner
   colours. See [docs/MAP.md](docs/MAP.md)

@@ -11,8 +11,10 @@ derived from it — this script only refills the cache the raster was built from
 Natural Earth is public domain (https://www.naturalearthdata.com/about/terms-of-use/).
 """
 
+import io
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent.parent / "data" / "map" / "cache"
@@ -39,6 +41,38 @@ FILES = {
     "regions.geojson": f"{BASE}/ne_10m_geography_regions_polys.geojson",
 }
 
+# ETOPO2v2c: elevation and bathymetry in one grid, two arc-minutes, metres,
+# as a headerless little-endian int16 array. Depths are negative elevations, so
+# how high a pass is and how deep an anchorage is come from the same file.
+#
+# 73 MB compressed, 117 MB on disk. Everything else here is a few megabytes, so
+# it is fetched separately and the map still builds without it — just with
+# nothing to say about relief, depth or how hard a frontier is to cross.
+ETOPO_URL = (
+    "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2/ETOPO2v2-2006/"
+    "ETOPO2v2c/raw_binary/ETOPO2v2c_i2_LSB.zip"
+)
+ETOPO_MEMBER = "ETOPO2v2c_i2_LSB.bin"
+
+
+def fetch_etopo() -> bool:
+    target = CACHE / ETOPO_MEMBER
+    if target.exists():
+        print(f"  have {ETOPO_MEMBER} ({target.stat().st_size / 1e6:.0f} MB)")
+        return True
+    print(f"  fetching {ETOPO_MEMBER} (73 MB compressed) …", flush=True)
+    try:
+        with urllib.request.urlopen(ETOPO_URL, timeout=600) as response:
+            payload = response.read()
+        with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+            archive.extract(ETOPO_MEMBER, CACHE)
+    except Exception as exc:  # noqa: BLE001 - report and carry on without relief
+        print(f"  failed: {exc}", file=sys.stderr)
+        print("  the map will build, but without relief, depths or passability.")
+        return False
+    print(f"    {target.stat().st_size / 1e6:.0f} MB")
+    return True
+
 
 def main() -> int:
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -55,6 +89,7 @@ def main() -> int:
             target.unlink(missing_ok=True)
             return 1
         print(f"    {target.stat().st_size / 1e6:.1f} MB")
+    fetch_etopo()
     print(f"Cache ready: {CACHE}")
     return 0
 

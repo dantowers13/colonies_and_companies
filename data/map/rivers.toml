@@ -1,0 +1,1293 @@
+# Rivers — DERIVED, do not hand-edit.
+#
+# `provinces` runs source to mouth, ordered by the elevation at which
+# the river passes through each — water runs downhill, which is a more
+# dependable guide than the order the source data lists its segments
+# in.
+#
+# `navigable_provinces` counts back from the mouth: how far up a boat
+# gets. It is derived from a 200 m ceiling standing in for the fall
+# line, there being no discharge or gradient data behind it. The shape
+# is right — the Rhine reaches Basel, no river climbs a mountain — but
+# the exact head of navigation is an estimate.
+
+[[rivers]]
+name = "Paraná"
+length_km = 5036
+source_m = 442
+provinces = ["grao_para_amazon", "se_brazil_rio_sao_paulo", "amazon_basin_peoples", "upper_peru_potosi", "southern_brazil_colonia", "rio_de_la_plata"]
+navigable_provinces = 4
+mouth = "rio_de_la_plata"
+
+[[rivers]]
+name = "Huang"
+length_km = 4807
+source_m = 4538
+provinces = ["tibet", "sichuan", "mongolia", "zhili_northern_china", "shandong"]
+navigable_provinces = 1
+mouth = "shandong"
+
+[[rivers]]
+name = "Niger"
+length_km = 4630
+source_m = 768
+provinces = ["futa_jallon_upper_guinea", "middle_niger_bambara", "aja_coast", "oyo", "niger_delta", "benin"]
+navigable_provinces = 4
+mouth = "benin"
+
+[[rivers]]
+name = "Lena"
+length_km = 3946
+source_m = 1348
+provinces = ["mongolia", "central_siberia", "eastern_siberia_yakutia"]
+navigable_provinces = 1
+mouth = "eastern_siberia_yakutia"
+
+[[rivers]]
+name = "Ganges"
+length_km = 3642
+source_m = 4516
+provinces = ["delhi_upper_doab", "awadh", "bihar", "western_bengal", "eastern_bengal_dhaka"]
+navigable_provinces = 4
+mouth = "eastern_bengal_dhaka"
+
+[[rivers]]
+name = "Volga"
+length_km = 3422
+source_m = 268
+provinces = ["smolensk", "novgorod", "muscovy", "kazakh_lesser_horde", "don_region", "astrakhan", "kalmyk_steppe"]
+navigable_provinces = 5
+mouth = "kalmyk_steppe"
+
+[[rivers]]
+name = "Ob"
+length_km = 3388
+source_m = 214
+provinces = ["central_siberia", "western_siberia"]
+navigable_provinces = 2
+mouth = "western_siberia"
+
+[[rivers]]
+name = "Mississippi"
+length_km = 3350
+source_m = 476
+provinces = ["great_plains_nations", "louisiana_illinois_country"]
+navigable_provinces = 1
+mouth = "louisiana_illinois_country"
+
+[[rivers]]
+name = "Missouri"
+length_km = 3227
+source_m = 1484
+provinces = ["great_plains_nations", "louisiana_illinois_country"]
+navigable_provinces = 0
+mouth = "louisiana_illinois_country"
+
+[[rivers]]
+name = "Amazonas"
+length_km = 3145
+source_m = 112
+provinces = ["amazon_basin_peoples", "grao_para_amazon"]
+navigable_provinces = 2
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Columbia"
+length_km = 3076
+source_m = 2664
+provinces = ["great_plains_nations", "spanish_new_mexico", "pacific_northwest_nations"]
+navigable_provinces = 0
+mouth = "pacific_northwest_nations"
+
+[[rivers]]
+name = "Colorado"
+length_km = 2951
+source_m = 2940
+provinces = ["great_plains_nations", "chile", "spanish_new_mexico", "mapuche_araucania", "rio_de_la_plata"]
+navigable_provinces = 1
+mouth = "rio_de_la_plata"
+
+[[rivers]]
+name = "Indus"
+length_km = 2811
+source_m = 4806
+provinces = ["tibet", "kashmir", "kabul", "punjab", "sindh"]
+navigable_provinces = 2
+mouth = "sindh"
+
+[[rivers]]
+name = "Zambezi"
+length_km = 2764
+source_m = 1496
+provinces = ["luba_lunda", "mutapa_zimbabwe", "makua_coast"]
+navigable_provinces = 1
+mouth = "makua_coast"
+
+[[rivers]]
+name = "Nile"
+length_km = 2764
+source_m = 488
+provinces = ["ethiopia", "egypt"]
+navigable_provinces = 1
+mouth = "egypt"
+
+[[rivers]]
+name = "Yukon"
+length_km = 2763
+source_m = 920
+provinces = ["pacific_northwest_nations"]
+navigable_provinces = 0
+mouth = "pacific_northwest_nations"
+
+[[rivers]]
+name = "Lower Tunguska"
+length_km = 2519
+source_m = 620
+provinces = ["central_siberia", "eastern_siberia_yakutia"]
+navigable_provinces = 0
+mouth = "eastern_siberia_yakutia"
+
+[[rivers]]
+name = "Rio Grande"
+length_km = 2426
+source_m = 3860
+provinces = ["spanish_new_mexico", "northern_mexico_mining_frontier", "comancheria", "central_mexico"]
+navigable_provinces = 1
+mouth = "central_mexico"
+
+[[rivers]]
+name = "Lancang"
+length_km = 2361
+source_m = 4466
+provinces = ["tibet", "yunnan", "lan_na", "lan_xang_laos"]
+navigable_provinces = 0
+mouth = "lan_xang_laos"
+
+[[rivers]]
+name = "Negro"
+length_km = 2326
+source_m = 254
+provinces = ["new_granada", "mapuche_araucania", "amazon_basin_peoples", "guiana_coast", "rio_de_la_plata"]
+navigable_provinces = 5
+mouth = "rio_de_la_plata"
+
+[[rivers]]
+name = "Congo"
+length_km = 2262
+source_m = 628
+provinces = ["luba_lunda", "kongo"]
+navigable_provinces = 0
+mouth = "kongo"
+
+[[rivers]]
+name = "Ucayali"
+length_km = 2192
+source_m = 4598
+provinces = ["coastal_peru_lima", "amazon_basin_peoples"]
+navigable_provinces = 0
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "São  Francisco"
+length_km = 2178
+source_m = 618
+provinces = ["se_brazil_rio_sao_paulo", "ne_brazil_bahia_pernambuco"]
+navigable_provinces = 0
+mouth = "ne_brazil_bahia_pernambuco"
+
+[[rivers]]
+name = "Kolyma"
+length_km = 2099
+source_m = 1160
+provinces = ["eastern_siberia_yakutia"]
+navigable_provinces = 0
+mouth = "eastern_siberia_yakutia"
+
+[[rivers]]
+name = "Grande"
+length_km = 2095
+source_m = 2856
+provinces = ["upper_peru_potosi", "se_brazil_rio_sao_paulo"]
+navigable_provinces = 0
+mouth = "se_brazil_rio_sao_paulo"
+
+[[rivers]]
+name = "Orinoco"
+length_km = 2089
+source_m = 840
+provinces = ["amazon_basin_peoples", "guiana_coast", "new_granada"]
+navigable_provinces = 3
+mouth = "new_granada"
+
+[[rivers]]
+name = "Nu"
+length_km = 2083
+source_m = 4942
+provinces = ["tibet", "yunnan", "lan_na"]
+navigable_provinces = 0
+mouth = "lan_na"
+
+[[rivers]]
+name = "Aldan"
+length_km = 2071
+source_m = 1308
+provinces = ["eastern_siberia_yakutia"]
+navigable_provinces = 0
+mouth = "eastern_siberia_yakutia"
+
+[[rivers]]
+name = "Arkansas"
+length_km = 1981
+source_m = 2936
+provinces = ["spanish_new_mexico", "great_plains_nations", "comancheria", "louisiana_illinois_country"]
+navigable_provinces = 1
+mouth = "louisiana_illinois_country"
+
+[[rivers]]
+name = "Mackenzie"
+length_km = 1929
+source_m = 168
+provinces = ["hudson_bay_territory"]
+navigable_provinces = 1
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Mekong"
+length_km = 1878
+source_m = 578
+provinces = ["lan_xang_laos", "cambodia"]
+navigable_provinces = 2
+mouth = "cambodia"
+
+[[rivers]]
+name = "Araguaia"
+length_km = 1864
+source_m = 786
+provinces = ["se_brazil_rio_sao_paulo", "grao_para_amazon"]
+navigable_provinces = 1
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Yenisey"
+length_km = 1797
+source_m = 190
+provinces = ["central_siberia"]
+navigable_provinces = 1
+mouth = "central_siberia"
+
+[[rivers]]
+name = "Amur"
+length_km = 1777
+source_m = 362
+provinces = ["manchuria"]
+navigable_provinces = 1
+mouth = "manchuria"
+
+[[rivers]]
+name = "Jinsha"
+length_km = 1763
+source_m = 4246
+provinces = ["tibet", "sichuan", "yunnan"]
+navigable_provinces = 0
+mouth = "yunnan"
+
+[[rivers]]
+name = "Ural"
+length_km = 1744
+source_m = 844
+provinces = ["kazakh_lesser_horde"]
+navigable_provinces = 1
+mouth = "kazakh_lesser_horde"
+
+[[rivers]]
+name = "Pechora"
+length_km = 1712
+source_m = 378
+provinces = ["archangelsk"]
+navigable_provinces = 1
+mouth = "archangelsk"
+
+[[rivers]]
+name = "Danube"
+length_km = 1705
+source_m = 570
+provinces = ["royal_hungary", "serbia", "ottoman_hungary", "croatia", "wallachia", "moldavia"]
+navigable_provinces = 6
+mouth = "moldavia"
+
+[[rivers]]
+name = "Irtysh"
+length_km = 1688
+source_m = 128
+provinces = ["western_siberia"]
+navigable_provinces = 1
+mouth = "western_siberia"
+
+[[rivers]]
+name = "Syr  Darya"
+length_km = 1652
+source_m = 602
+provinces = ["ferghana_valley", "samarkand", "bukhara", "kazakh_middle_horde", "khiva_khorezm"]
+navigable_provinces = 4
+mouth = "khiva_khorezm"
+
+[[rivers]]
+name = "Dnipro"
+length_km = 1647
+source_m = 238
+provinces = ["smolensk", "ruthenia", "crimea"]
+navigable_provinces = 3
+mouth = "crimea"
+
+[[rivers]]
+name = "Lualaba"
+length_km = 1556
+source_m = 1460
+provinces = ["luba_lunda", "great_lakes"]
+navigable_provinces = 0
+mouth = "great_lakes"
+
+[[rivers]]
+name = "Amu  Darya"
+length_km = 1556
+source_m = 342
+provinces = ["samarkand", "bukhara", "khiva_khorezm"]
+navigable_provinces = 2
+mouth = "khiva_khorezm"
+
+[[rivers]]
+name = "Indigirka"
+length_km = 1545
+source_m = 1158
+provinces = ["eastern_siberia_yakutia"]
+navigable_provinces = 0
+mouth = "eastern_siberia_yakutia"
+
+[[rivers]]
+name = "Kasai"
+length_km = 1545
+source_m = 1116
+provinces = ["luba_lunda", "kongo"]
+navigable_provinces = 0
+mouth = "kongo"
+
+[[rivers]]
+name = "Xingu"
+length_km = 1526
+source_m = 326
+provinces = ["grao_para_amazon"]
+navigable_provinces = 1
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Uele"
+length_km = 1519
+source_m = 714
+provinces = ["great_lakes", "luba_lunda", "bornu", "niger_delta"]
+navigable_provinces = 0
+mouth = "niger_delta"
+
+[[rivers]]
+name = "Ohio"
+length_km = 1490
+source_m = 358
+provinces = ["virginia_maryland", "pennsylvania_delaware", "cherokee_s_appalachia", "louisiana_illinois_country"]
+navigable_provinces = 2
+mouth = "louisiana_illinois_country"
+
+[[rivers]]
+name = "Murray"
+length_km = 1485
+source_m = 1172
+provinces = ["eora_eastern_nations"]
+navigable_provinces = 1
+mouth = "eora_eastern_nations"
+
+[[rivers]]
+name = "Ayeyarwady"
+length_km = 1476
+source_m = 322
+provinces = ["yunnan", "toungoo_burma"]
+navigable_provinces = 2
+mouth = "toungoo_burma"
+
+[[rivers]]
+name = "Chang Jiang"
+length_km = 1464
+source_m = 1168
+provinces = ["yunnan", "sichuan", "huguang_central_china"]
+navigable_provinces = 1
+mouth = "huguang_central_china"
+
+[[rivers]]
+name = "Marañón"
+length_km = 1448
+source_m = 4002
+provinces = ["coastal_peru_lima", "quito", "amazon_basin_peoples"]
+navigable_provinces = 1
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "Ertis"
+length_km = 1425
+source_m = 732
+provinces = ["dzungaria", "kazakh_great_horde", "kazakh_middle_horde", "western_siberia"]
+navigable_provinces = 3
+mouth = "western_siberia"
+
+[[rivers]]
+name = "Godävari"
+length_km = 1411
+source_m = 606
+provinces = ["maratha_homeland", "bijapur", "golconda_hyderabad", "coromandel_coast"]
+navigable_provinces = 2
+mouth = "coromandel_coast"
+
+[[rivers]]
+name = "Peace"
+length_km = 1406
+source_m = 878
+provinces = ["pacific_northwest_nations", "hudson_bay_territory"]
+navigable_provinces = 0
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Madeira"
+length_km = 1374
+source_m = 198
+provinces = ["amazon_basin_peoples"]
+navigable_provinces = 1
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "Magdalena"
+length_km = 1371
+source_m = 2638
+provinces = ["quito", "new_granada", "panama"]
+navigable_provinces = 2
+mouth = "panama"
+
+[[rivers]]
+name = "Athabasca"
+length_km = 1330
+source_m = 2068
+provinces = ["pacific_northwest_nations", "hudson_bay_territory"]
+navigable_provinces = 0
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Tapajós"
+length_km = 1301
+source_m = 372
+provinces = ["amazon_basin_peoples", "grao_para_amazon"]
+navigable_provinces = 2
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Mouhoun"
+length_km = 1278
+source_m = 458
+provinces = ["middle_niger_bambara", "akan_coast"]
+navigable_provinces = 1
+mouth = "akan_coast"
+
+[[rivers]]
+name = "North Saskatchewan"
+length_km = 1255
+source_m = 2460
+provinces = ["pacific_northwest_nations", "great_plains_nations", "hudson_bay_territory"]
+navigable_provinces = 0
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Verkhniy Yenisey"
+length_km = 1216
+source_m = 1374
+provinces = ["mongolia", "central_siberia"]
+navigable_provinces = 0
+mouth = "central_siberia"
+
+[[rivers]]
+name = "Brahmaputra"
+length_km = 1201
+source_m = 180
+provinces = ["tibet", "eastern_bengal_dhaka"]
+navigable_provinces = 2
+mouth = "eastern_bengal_dhaka"
+
+[[rivers]]
+name = "Tobol"
+length_km = 1173
+source_m = 312
+provinces = ["kazakh_lesser_horde", "kazakh_middle_horde", "western_siberia"]
+navigable_provinces = 1
+mouth = "western_siberia"
+
+[[rivers]]
+name = "Tigris"
+length_km = 1157
+source_m = 430
+provinces = ["eastern_anatolia", "azerbaijan_nw_persia", "iraq_baghdad", "khuzestan", "basra"]
+navigable_provinces = 3
+mouth = "basra"
+
+[[rivers]]
+name = "Fraser"
+length_km = 1154
+source_m = 2462
+provinces = ["pacific_northwest_nations"]
+navigable_provinces = 0
+mouth = "pacific_northwest_nations"
+
+[[rivers]]
+name = "Orange"
+length_km = 1087
+source_m = 1138
+provinces = ["khoikhoi_lands_cape"]
+navigable_provinces = 0
+mouth = "khoikhoi_lands_cape"
+
+[[rivers]]
+name = "Vaal"
+length_km = 1073
+source_m = 1712
+provinces = ["mutapa_zimbabwe", "khoikhoi_lands_cape"]
+navigable_provinces = 0
+mouth = "khoikhoi_lands_cape"
+
+[[rivers]]
+name = "Caquetá"
+length_km = 1069
+source_m = 902
+provinces = ["quito", "amazon_basin_peoples"]
+navigable_provinces = 2
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "Euphrates"
+length_km = 1048
+source_m = 192
+provinces = ["aleppo", "iraq_baghdad", "basra"]
+navigable_provinces = 3
+mouth = "basra"
+
+[[rivers]]
+name = "Yangtze"
+length_km = 1006
+source_m = 182
+provinces = ["huguang_central_china", "jiangnan_lower_yangtze"]
+navigable_provinces = 2
+mouth = "jiangnan_lower_yangtze"
+
+[[rivers]]
+name = "Angara"
+length_km = 1003
+source_m = 484
+provinces = ["central_siberia"]
+navigable_provinces = 0
+mouth = "central_siberia"
+
+[[rivers]]
+name = "Thelon"
+length_km = 956
+source_m = 332
+provinces = ["hudson_bay_territory"]
+navigable_provinces = 1
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Vistula"
+length_km = 949
+source_m = 722
+provinces = ["lesser_poland", "masovia", "greater_poland", "royal_prussia"]
+navigable_provinces = 3
+mouth = "royal_prussia"
+
+[[rivers]]
+name = "Nelson"
+length_km = 949
+source_m = 216
+provinces = ["hudson_bay_territory"]
+navigable_provinces = 1
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Sénégal"
+length_km = 947
+source_m = 236
+provinces = ["senegambia"]
+navigable_provinces = 1
+mouth = "senegambia"
+
+[[rivers]]
+name = "Darling"
+length_km = 925
+source_m = 164
+provinces = ["eora_eastern_nations"]
+navigable_provinces = 1
+mouth = "eora_eastern_nations"
+
+[[rivers]]
+name = "Elbe"
+length_km = 921
+source_m = 728
+provinces = ["bohemia", "saxony", "brandenburg", "mecklenburg", "hanover"]
+navigable_provinces = 4
+mouth = "hanover"
+
+[[rivers]]
+name = "Tennessee"
+length_km = 913
+source_m = 552
+provinces = ["cherokee_s_appalachia", "creek_confederacy", "louisiana_illinois_country"]
+navigable_provinces = 2
+mouth = "louisiana_illinois_country"
+
+[[rivers]]
+name = "Daugava"
+length_km = 900
+source_m = 262
+provinces = ["novgorod", "smolensk", "lithuania", "swedish_baltic_provinces", "courland"]
+navigable_provinces = 4
+mouth = "courland"
+
+[[rivers]]
+name = "Bahr el Jebel"
+length_km = 898
+source_m = 962
+provinces = ["great_lakes", "ethiopia"]
+navigable_provinces = 0
+mouth = "ethiopia"
+
+[[rivers]]
+name = "Firat"
+length_km = 893
+source_m = 2038
+provinces = ["eastern_anatolia", "aleppo"]
+navigable_provinces = 0
+mouth = "aleppo"
+
+[[rivers]]
+name = "Abay"
+length_km = 887
+source_m = 2438
+provinces = ["ethiopia"]
+navigable_provinces = 0
+mouth = "ethiopia"
+
+[[rivers]]
+name = "El Bahr el Abyad"
+length_km = 883
+source_m = 392
+provinces = ["ethiopia"]
+navigable_provinces = 0
+mouth = "ethiopia"
+
+[[rivers]]
+name = "Nanpan"
+length_km = 883
+source_m = 2254
+provinces = ["yunnan", "ang_ngoai_tonkin"]
+navigable_provinces = 0
+mouth = "ang_ngoai_tonkin"
+
+[[rivers]]
+name = "El Bahr el Azraq"
+length_km = 872
+source_m = 896
+provinces = ["ethiopia"]
+navigable_provinces = 0
+mouth = "ethiopia"
+
+[[rivers]]
+name = "Irrawaddy Delta"
+length_km = 871
+source_m = 22
+provinces = ["toungoo_burma"]
+navigable_provinces = 1
+mouth = "toungoo_burma"
+
+[[rivers]]
+name = "Selenga"
+length_km = 861
+source_m = 1414
+provinces = ["mongolia"]
+navigable_provinces = 0
+mouth = "mongolia"
+
+[[rivers]]
+name = "Donau"
+length_km = 861
+source_m = 970
+provinces = ["wurttemberg", "bavaria", "austria", "royal_hungary"]
+navigable_provinces = 1
+mouth = "royal_hungary"
+
+[[rivers]]
+name = "Vychegda"
+length_km = 850
+source_m = 216
+provinces = ["archangelsk"]
+navigable_provinces = 1
+mouth = "archangelsk"
+
+[[rivers]]
+name = "Tongtian"
+length_km = 830
+source_m = 4870
+provinces = ["tibet", "sichuan"]
+navigable_provinces = 0
+mouth = "sichuan"
+
+[[rivers]]
+name = "Heilong Jiang"
+length_km = 828
+source_m = 408
+provinces = ["transbaikal_dauria", "manchuria"]
+navigable_provinces = 0
+mouth = "manchuria"
+
+[[rivers]]
+name = "Naryn"
+length_km = 821
+source_m = 4228
+provinces = ["kazakh_great_horde", "ferghana_valley"]
+navigable_provinces = 0
+mouth = "ferghana_valley"
+
+[[rivers]]
+name = "Panj"
+length_km = 820
+source_m = 3922
+provinces = ["ferghana_valley", "samarkand"]
+navigable_provinces = 0
+mouth = "samarkand"
+
+[[rivers]]
+name = "Loire"
+length_km = 815
+source_m = 1280
+provinces = ["auvergne", "burgundy", "ile_de_france", "poitou"]
+navigable_provinces = 2
+mouth = "poitou"
+
+[[rivers]]
+name = "Yarlung"
+length_km = 756
+source_m = 5186
+provinces = ["tibet"]
+navigable_provinces = 0
+mouth = "tibet"
+
+[[rivers]]
+name = "Oder"
+length_km = 743
+source_m = 568
+provinces = ["moravia", "lesser_poland", "silesia", "greater_poland", "brandenburg", "pomerania"]
+navigable_provinces = 5
+mouth = "pomerania"
+
+[[rivers]]
+name = "Japurá"
+length_km = 720
+source_m = 82
+provinces = ["amazon_basin_peoples"]
+navigable_provinces = 1
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "La Grande"
+length_km = 710
+source_m = 600
+provinces = ["canada_new_france"]
+navigable_provinces = 0
+mouth = "canada_new_france"
+
+[[rivers]]
+name = "Argun’"
+length_km = 679
+source_m = 694
+provinces = ["transbaikal_dauria"]
+navigable_provinces = 0
+mouth = "transbaikal_dauria"
+
+[[rivers]]
+name = "Victoria Nile"
+length_km = 673
+source_m = 1136
+provinces = ["great_lakes"]
+navigable_provinces = 0
+mouth = "great_lakes"
+
+[[rivers]]
+name = "Paranaíba"
+length_km = 671
+source_m = 916
+provinces = ["se_brazil_rio_sao_paulo"]
+navigable_provinces = 0
+mouth = "se_brazil_rio_sao_paulo"
+
+[[rivers]]
+name = "Benue"
+length_km = 668
+source_m = 232
+provinces = ["oyo", "bornu", "hausaland", "benin"]
+navigable_provinces = 4
+mouth = "benin"
+
+[[rivers]]
+name = "Ebro"
+length_km = 664
+source_m = 1322
+provinces = ["old_castile", "navarre", "aragon", "catalonia"]
+navigable_provinces = 2
+mouth = "catalonia"
+
+[[rivers]]
+name = "Saskatchewan"
+length_km = 660
+source_m = 418
+provinces = ["hudson_bay_territory"]
+navigable_provinces = 0
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Salween"
+length_km = 653
+source_m = 886
+provinces = ["lan_na"]
+navigable_provinces = 0
+mouth = "lan_na"
+
+[[rivers]]
+name = "Bafing"
+length_km = 642
+source_m = 764
+provinces = ["futa_jallon_upper_guinea", "senegambia"]
+navigable_provinces = 1
+mouth = "senegambia"
+
+[[rivers]]
+name = "Kagera"
+length_km = 642
+source_m = 1860
+provinces = ["great_lakes"]
+navigable_provinces = 0
+mouth = "great_lakes"
+
+[[rivers]]
+name = "Severnaya Dvina"
+length_km = 636
+source_m = 132
+provinces = ["archangelsk"]
+navigable_provinces = 1
+mouth = "archangelsk"
+
+[[rivers]]
+name = "Seine"
+length_km = 635
+source_m = 466
+provinces = ["burgundy", "champagne", "ile_de_france", "normandy"]
+navigable_provinces = 3
+mouth = "normandy"
+
+[[rivers]]
+name = "Maquan"
+length_km = 620
+source_m = 5490
+provinces = ["tibet"]
+navigable_provinces = 0
+mouth = "tibet"
+
+[[rivers]]
+name = "Tajo"
+length_km = 583
+source_m = 1568
+provinces = ["aragon", "new_castile_la_mancha", "portugal"]
+navigable_provinces = 0
+mouth = "portugal"
+
+[[rivers]]
+name = "Mamoré"
+length_km = 580
+source_m = 168
+provinces = ["upper_peru_potosi", "amazon_basin_peoples"]
+navigable_provinces = 2
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "Rhine"
+length_km = 576
+source_m = 306
+provinces = ["hesse", "palatinate", "wurttemberg", "rhineland", "united_provinces_east", "liege", "holland"]
+navigable_provinces = 7
+mouth = "holland"
+
+[[rivers]]
+name = "Culuene"
+length_km = 565
+source_m = 778
+provinces = ["grao_para_amazon"]
+navigable_provinces = 0
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Sukhona"
+length_km = 555
+source_m = 154
+provinces = ["archangelsk", "novgorod"]
+navigable_provinces = 2
+mouth = "novgorod"
+
+[[rivers]]
+name = "Al Furat"
+length_km = 550
+source_m = 430
+provinces = ["aleppo"]
+navigable_provinces = 0
+mouth = "aleppo"
+
+[[rivers]]
+name = "Stikine"
+length_km = 535
+source_m = 1718
+provinces = ["pacific_northwest_nations"]
+navigable_provinces = 0
+mouth = "pacific_northwest_nations"
+
+[[rivers]]
+name = "Ubangi"
+length_km = 505
+source_m = 356
+provinces = ["niger_delta", "kongo"]
+navigable_provinces = 0
+mouth = "kongo"
+
+[[rivers]]
+name = "Hongshui"
+length_km = 496
+source_m = 926
+provinces = ["ang_ngoai_tonkin", "guangdong_canton"]
+navigable_provinces = 1
+mouth = "guangdong_canton"
+
+[[rivers]]
+name = "Ertix"
+length_km = 493
+source_m = 3120
+provinces = ["dzungaria"]
+navigable_provinces = 0
+mouth = "dzungaria"
+
+[[rivers]]
+name = "Sacramento"
+length_km = 479
+source_m = 1566
+provinces = ["spanish_new_mexico"]
+navigable_provinces = 1
+mouth = "spanish_new_mexico"
+
+[[rivers]]
+name = "Neuquén"
+length_km = 474
+source_m = 1766
+provinces = ["mapuche_araucania"]
+navigable_provinces = 0
+mouth = "mapuche_araucania"
+
+[[rivers]]
+name = "Bénoué"
+length_km = 457
+source_m = 888
+provinces = ["bornu"]
+navigable_provinces = 0
+mouth = "bornu"
+
+[[rivers]]
+name = "Dihang"
+length_km = 450
+source_m = 4352
+provinces = ["tibet"]
+navigable_provinces = 0
+mouth = "tibet"
+
+[[rivers]]
+name = "Volta"
+length_km = 450
+source_m = 206
+provinces = ["akan_coast", "aja_coast"]
+navigable_provinces = 2
+mouth = "aja_coast"
+
+[[rivers]]
+name = "Xi"
+length_km = 449
+source_m = 330
+provinces = ["guangdong_canton"]
+navigable_provinces = 1
+mouth = "guangdong_canton"
+
+[[rivers]]
+name = "Braco Menor"
+length_km = 447
+source_m = 236
+provinces = ["grao_para_amazon"]
+navigable_provinces = 1
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Nmai"
+length_km = 444
+source_m = 3772
+provinces = ["tibet", "yunnan"]
+navigable_provinces = 0
+mouth = "yunnan"
+
+[[rivers]]
+name = "Shire"
+length_km = 434
+source_m = 586
+provinces = ["makua_coast"]
+navigable_provinces = 1
+mouth = "makua_coast"
+
+[[rivers]]
+name = "Juruena"
+length_km = 429
+source_m = 614
+provinces = ["amazon_basin_peoples"]
+navigable_provinces = 0
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "Dicle"
+length_km = 425
+source_m = 1612
+provinces = ["eastern_anatolia"]
+navigable_provinces = 0
+mouth = "eastern_anatolia"
+
+[[rivers]]
+name = "Allegheny"
+length_km = 424
+source_m = 746
+provinces = ["haudenosaunee_confederacy", "pennsylvania_delaware"]
+navigable_provinces = 0
+mouth = "pennsylvania_delaware"
+
+[[rivers]]
+name = "Slave"
+length_km = 413
+source_m = 220
+provinces = ["hudson_bay_territory"]
+navigable_provinces = 0
+mouth = "hudson_bay_territory"
+
+[[rivers]]
+name = "Hailar"
+length_km = 406
+source_m = 860
+provinces = ["manchuria", "transbaikal_dauria"]
+navigable_provinces = 0
+mouth = "transbaikal_dauria"
+
+[[rivers]]
+name = "Barwon"
+length_km = 401
+source_m = 252
+provinces = ["eora_eastern_nations"]
+navigable_provinces = 1
+mouth = "eora_eastern_nations"
+
+[[rivers]]
+name = "Ideriyn"
+length_km = 390
+source_m = 2852
+provinces = ["mongolia"]
+navigable_provinces = 0
+mouth = "mongolia"
+
+[[rivers]]
+name = "Teslin"
+length_km = 373
+source_m = 1198
+provinces = ["pacific_northwest_nations"]
+navigable_provinces = 0
+mouth = "pacific_northwest_nations"
+
+[[rivers]]
+name = "San Juan"
+length_km = 370
+source_m = 124
+provinces = ["central_america", "panama"]
+navigable_provinces = 2
+mouth = "panama"
+
+[[rivers]]
+name = "Za"
+length_km = 358
+source_m = 4712
+provinces = ["tibet"]
+navigable_provinces = 0
+mouth = "tibet"
+
+[[rivers]]
+name = "Tocantins"
+length_km = 346
+source_m = 94
+provinces = ["grao_para_amazon"]
+navigable_provinces = 1
+mouth = "grao_para_amazon"
+
+[[rivers]]
+name = "Klamath"
+length_km = 344
+source_m = 1422
+provinces = ["pacific_northwest_nations", "spanish_new_mexico"]
+navigable_provinces = 0
+mouth = "spanish_new_mexico"
+
+[[rivers]]
+name = "Bío-Bío"
+length_km = 342
+source_m = 1306
+provinces = ["mapuche_araucania"]
+navigable_provinces = 0
+mouth = "mapuche_araucania"
+
+[[rivers]]
+name = "Kibali"
+length_km = 327
+source_m = 1452
+provinces = ["great_lakes"]
+navigable_provinces = 0
+mouth = "great_lakes"
+
+[[rivers]]
+name = "Chixoy"
+length_km = 310
+source_m = 1990
+provinces = ["central_america"]
+navigable_provinces = 0
+mouth = "central_america"
+
+[[rivers]]
+name = "Rhin"
+length_km = 305
+source_m = 502
+provinces = ["swiss_confederation", "wurttemberg", "alsace", "palatinate"]
+navigable_provinces = 2
+mouth = "palatinate"
+
+[[rivers]]
+name = "Shiquan"
+length_km = 302
+source_m = 5428
+provinces = ["tibet"]
+navigable_provinces = 0
+mouth = "tibet"
+
+[[rivers]]
+name = "Holston"
+length_km = 299
+source_m = 858
+provinces = ["virginia_maryland", "cherokee_s_appalachia"]
+navigable_provinces = 0
+mouth = "cherokee_s_appalachia"
+
+[[rivers]]
+name = "Indaiá"
+length_km = 286
+source_m = 914
+provinces = ["se_brazil_rio_sao_paulo"]
+navigable_provinces = 0
+mouth = "se_brazil_rio_sao_paulo"
+
+[[rivers]]
+name = "Madison"
+length_km = 273
+source_m = 2546
+provinces = ["great_plains_nations"]
+navigable_provinces = 0
+mouth = "great_plains_nations"
+
+[[rivers]]
+name = "Svir"
+length_km = 261
+source_m = 80
+provinces = ["novgorod"]
+navigable_provinces = 1
+mouth = "novgorod"
+
+[[rivers]]
+name = "Shishhid Gol"
+length_km = 258
+source_m = 2252
+provinces = ["mongolia"]
+navigable_provinces = 0
+mouth = "mongolia"
+
+[[rivers]]
+name = "Santa Cruz"
+length_km = 241
+source_m = 304
+provinces = ["mapuche_araucania"]
+navigable_provinces = 1
+mouth = "mapuche_araucania"
+
+[[rivers]]
+name = "Rosetta Branch"
+length_km = 235
+source_m = 28
+provinces = ["egypt"]
+navigable_provinces = 1
+mouth = "egypt"
+
+[[rivers]]
+name = "Guaporé"
+length_km = 235
+source_m = 206
+provinces = ["amazon_basin_peoples"]
+navigable_provinces = 1
+mouth = "amazon_basin_peoples"
+
+[[rivers]]
+name = "Albert Nile"
+length_km = 227
+source_m = 706
+provinces = ["great_lakes"]
+navigable_provinces = 0
+mouth = "great_lakes"
+
+[[rivers]]
+name = "Damietta Branch"
+length_km = 226
+source_m = 30
+provinces = ["egypt", "palestine"]
+navigable_provinces = 2
+mouth = "palestine"
+
+[[rivers]]
+name = "Tuotuo"
+length_km = 225
+source_m = 5024
+provinces = ["tibet"]
+navigable_provinces = 0
+mouth = "tibet"
+
+[[rivers]]
+name = "Rhein"
+length_km = 211
+source_m = 2454
+provinces = ["swiss_confederation", "wurttemberg"]
+navigable_provinces = 0
+mouth = "wurttemberg"
+
+[[rivers]]
+name = "Gharraf Canal"
+length_km = 210
+source_m = 18
+provinces = ["iraq_baghdad", "khuzestan", "basra"]
+navigable_provinces = 3
+mouth = "basra"
+

@@ -22,6 +22,14 @@ pub enum BorderCrossing {
     Desert,
 }
 
+/// A crossing with a name and a surveyed height: a place with a road, and a
+/// history of armies using it.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Pass {
+    pub name: String,
+    pub metres: i32,
+}
+
 /// One neighbour, and the frontier shared with it.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Border {
@@ -29,6 +37,34 @@ pub struct Border {
     /// Shared border length in kilometres.
     pub km: f32,
     pub crossing: BorderCrossing,
+    /// Lowest point along the frontier: its easiest crossing.
+    #[serde(default)]
+    pub saddle_m: i32,
+    /// Mean height of the whole line.
+    #[serde(default)]
+    pub mean_m: i32,
+    /// Share of the frontier as low as its easiest tenth — how *wide* the easy
+    /// crossing is. A frontier across a plain is passable on any bearing; one
+    /// along the Alps has a saddle or two and walls between them.
+    #[serde(default = "one")]
+    pub passability: f32,
+    /// Named crossings, where the map has been told about them.
+    #[serde(default)]
+    pub passes: Vec<Pass>,
+}
+
+fn one() -> f32 {
+    1.0
+}
+
+impl Border {
+    /// Frontage an army can actually deploy across, in kilometres.
+    ///
+    /// The number a combat rule wants: a 400 km frontier at 5% passability is
+    /// not a front, it is a queue for a pass.
+    pub fn usable_frontage_km(&self) -> f32 {
+        self.km * self.passability
+    }
 }
 
 /// Which provinces share a land border, how long that border is, and what runs
@@ -46,19 +82,13 @@ pub struct ProvinceAdjacency {
 }
 
 impl ProvinceAdjacency {
-    pub fn from_borders(
-        borders: impl IntoIterator<Item = (ProvinceId, ProvinceId, f32, BorderCrossing)>,
-    ) -> Self {
+    pub fn from_borders(borders: impl IntoIterator<Item = (ProvinceId, ProvinceId, Border)>) -> Self {
         let mut index: BTreeMap<ProvinceId, Vec<Border>> = BTreeMap::new();
-        for (a, b, km, crossing) in borders {
-            index
-                .entry(a.clone())
-                .or_default()
-                .push(Border { to: b.clone(), km, crossing });
-            index
-                .entry(b)
-                .or_default()
-                .push(Border { to: a, km, crossing });
+        for (a, b, border) in borders {
+            let mut reverse = border.clone();
+            reverse.to = a.clone();
+            index.entry(a).or_default().push(Border { to: b.clone(), ..border });
+            index.entry(b).or_default().push(reverse);
         }
         for list in index.values_mut() {
             list.sort_by(|x, y| y.km.total_cmp(&x.km).then_with(|| x.to.cmp(&y.to)));
@@ -89,6 +119,11 @@ impl ProvinceAdjacency {
         self.border(a, b).map(|n| n.crossing)
     }
 
+    /// The whole frontier record, or None if they do not touch.
+    pub fn frontier(&self, a: &ProvinceId, b: &ProvinceId) -> Option<&Border> {
+        self.border(a, b)
+    }
+
     /// Number of provinces that have at least one land neighbour.
     pub fn len(&self) -> usize {
         self.index.len()
@@ -114,12 +149,44 @@ mod tests {
         ProvinceId(s.into())
     }
 
+    fn edge(to: &str, km: f32, crossing: BorderCrossing, passability: f32) -> Border {
+        Border {
+            to: p(to),
+            km,
+            crossing,
+            saddle_m: 0,
+            mean_m: 0,
+            passability,
+            passes: Vec::new(),
+        }
+    }
+
     fn sample() -> ProvinceAdjacency {
         ProvinceAdjacency::from_borders([
-            (p("normandy"), p("brittany"), 134.0, BorderCrossing::Open),
-            (p("normandy"), p("ile_de_france"), 239.0, BorderCrossing::River),
-            (p("brittany"), p("poitou"), 166.0, BorderCrossing::Open),
+            (
+                p("normandy"),
+                p("brittany"),
+                edge("", 134.0, BorderCrossing::Open, 1.0),
+            ),
+            (
+                p("normandy"),
+                p("ile_de_france"),
+                edge("", 239.0, BorderCrossing::River, 1.0),
+            ),
+            (
+                p("brittany"),
+                p("poitou"),
+                edge("", 166.0, BorderCrossing::Open, 1.0),
+            ),
         ])
+    }
+
+    #[test]
+    fn usable_frontage_is_length_times_passability() {
+        let alpine = edge("tyrol", 400.0, BorderCrossing::Mountain, 0.05);
+        assert_eq!(alpine.usable_frontage_km(), 20.0);
+        let plain = edge("picardy", 400.0, BorderCrossing::Open, 1.0);
+        assert_eq!(plain.usable_frontage_km(), 400.0);
     }
 
     #[test]

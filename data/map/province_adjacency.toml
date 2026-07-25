@@ -17,3388 +17,5107 @@ a = "acadia"
 b = "canada_new_france"
 km = 735.1
 crossing = "mountain"
+saddle_m = 38
+mean_m = 296
+passability = 0.993
 
 [[borders]]
 a = "acadia"
 b = "new_england"
 km = 285.4
 crossing = "open"
+saddle_m = 14
+mean_m = 183
+passability = 0.769
 
 [[borders]]
 a = "aceh"
 b = "banten"
 km = 302.9
 crossing = "mountain"
+saddle_m = 32
+mean_m = 676
+passability = 0.500
 
 [[borders]]
 a = "aceh"
 b = "johor_malay_peninsula"
 km = 400.7
 crossing = "open"
+saddle_m = 4
+mean_m = 80
+passability = 0.988
 
 [[borders]]
 a = "aja_coast"
 b = "akan_coast"
 km = 989.2
 crossing = "river"
+saddle_m = 40
+mean_m = 146
+passability = 0.995
 
 [[borders]]
 a = "aja_coast"
 b = "benin"
 km = 19.5
 crossing = "open"
+saddle_m = 50
+mean_m = 52
+passability = 1.000
 
 [[borders]]
 a = "aja_coast"
 b = "middle_niger_bambara"
 km = 732.0
 crossing = "open"
+saddle_m = 200
+mean_m = 274
+passability = 1.000
 
 [[borders]]
 a = "aja_coast"
 b = "oyo"
 km = 1117.0
 crossing = "open"
+saddle_m = 54
+mean_m = 242
+passability = 1.000
 
 [[borders]]
 a = "akan_coast"
 b = "futa_jallon_upper_guinea"
 km = 881.0
 crossing = "mountain"
+saddle_m = 18
+mean_m = 343
+passability = 0.697
 
 [[borders]]
 a = "akan_coast"
 b = "middle_niger_bambara"
 km = 1315.5
 crossing = "open"
+saddle_m = 216
+mean_m = 311
+passability = 1.000
 
 [[borders]]
 a = "albania"
 b = "bosnia"
 km = 8.4
 crossing = "mountain"
+saddle_m = 1196
+mean_m = 1196
+passability = 1.000
 
 [[borders]]
 a = "albania"
 b = "greece"
 km = 136.2
 crossing = "mountain"
+saddle_m = 6
+mean_m = 609
+passability = 0.235
 
 [[borders]]
 a = "albania"
 b = "macedonia"
 km = 399.6
 crossing = "open"
+saddle_m = 342
+mean_m = 979
+passability = 0.443
 
 [[borders]]
 a = "albania"
 b = "ragusa"
 km = 170.3
 crossing = "mountain"
+saddle_m = 2
+mean_m = 849
+passability = 0.278
 
 [[borders]]
 a = "albania"
 b = "serbia"
 km = 213.6
 crossing = "mountain"
+saddle_m = 518
+mean_m = 975
+passability = 0.394
 
 [[borders]]
 a = "aleppo"
 b = "central_anatolia"
 km = 276.2
 crossing = "open"
+saddle_m = 40
+mean_m = 1449
+passability = 0.124
 
 [[borders]]
 a = "aleppo"
 b = "eastern_anatolia"
 km = 1065.7
 crossing = "open"
+saddle_m = 6
+mean_m = 939
+passability = 0.376
 
 [[borders]]
 a = "aleppo"
 b = "iraq_baghdad"
 km = 272.2
 crossing = "open"
+saddle_m = 144
+mean_m = 236
+passability = 1.000
 
 [[borders]]
 a = "aleppo"
 b = "lebanon"
 km = 104.8
 crossing = "open"
+saddle_m = 146
+mean_m = 699
+passability = 0.330
 
 [[borders]]
 a = "aleppo"
 b = "southern_anatolia_cilicia"
 km = 355.7
 crossing = "open"
+saddle_m = 76
+mean_m = 1050
+passability = 0.275
+passes = [{ name = "Belen Pass", metres = 740 }]
 
 [[borders]]
 a = "aleppo"
 b = "syria"
 km = 471.4
 crossing = "open"
+saddle_m = 366
+mean_m = 490
+passability = 0.880
 
 [[borders]]
 a = "algarve"
 b = "andalusia"
 km = 263.4
 crossing = "mountain"
+saddle_m = 8
+mean_m = 387
+passability = 0.404
 
 [[borders]]
 a = "algarve"
 b = "new_castile_la_mancha"
 km = 47.3
 crossing = "open"
+saddle_m = 230
+mean_m = 310
+passability = 1.000
 
 [[borders]]
 a = "algarve"
 b = "portugal"
 km = 414.5
 crossing = "open"
+saddle_m = 22
+mean_m = 171
+passability = 0.982
 
 [[borders]]
 a = "algiers"
 b = "middle_niger_bambara"
 km = 630.1
 crossing = "desert"
+saddle_m = 250
+mean_m = 363
+passability = 0.993
 
 [[borders]]
 a = "algiers"
 b = "morocco"
 km = 1383.6
 crossing = "desert"
+saddle_m = 218
+mean_m = 695
+passability = 0.440
 
 [[borders]]
 a = "algiers"
 b = "oyo"
 km = 187.6
 crossing = "mountain"
+saddle_m = 556
+mean_m = 729
+passability = 0.780
 
 [[borders]]
 a = "algiers"
 b = "tripoli"
 km = 807.0
 crossing = "desert"
+saddle_m = 174
+mean_m = 465
+passability = 0.577
 
 [[borders]]
 a = "algiers"
 b = "tunis"
 km = 932.9
 crossing = "mountain"
+saddle_m = 150
+mean_m = 497
+passability = 0.649
 
 [[borders]]
 a = "alsace"
 b = "franche_comte"
 km = 117.7
 crossing = "mountain"
+saddle_m = 348
+mean_m = 594
+passability = 0.639
 
 [[borders]]
 a = "alsace"
 b = "lorraine"
 km = 278.6
 crossing = "mountain"
+saddle_m = 214
+mean_m = 405
+passability = 0.772
 
 [[borders]]
 a = "alsace"
 b = "palatinate"
 km = 67.6
 crossing = "mountain"
+saddle_m = 128
+mean_m = 267
+passability = 1.000
 
 [[borders]]
 a = "alsace"
 b = "swiss_confederation"
 km = 108.3
 crossing = "mountain"
+saddle_m = 292
+mean_m = 712
+passability = 0.454
 
 [[borders]]
 a = "alsace"
 b = "wurttemberg"
 km = 234.5
 crossing = "river"
+saddle_m = 114
+mean_m = 179
+passability = 0.986
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "coastal_peru_lima"
 km = 1479.0
 crossing = "mountain"
+saddle_m = 122
+mean_m = 1824
+passability = 0.430
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "grao_para_amazon"
 km = 2709.2
 crossing = "open"
+saddle_m = 12
+mean_m = 166
+passability = 0.837
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "guiana_coast"
 km = 1846.8
 crossing = "open"
+saddle_m = 38
+mean_m = 305
+passability = 0.722
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "new_granada"
 km = 2271.6
 crossing = "open"
+saddle_m = 78
+mean_m = 221
+passability = 0.914
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "quito"
 km = 1382.1
 crossing = "open"
+saddle_m = 90
+mean_m = 127
+passability = 0.996
 
 [[borders]]
 a = "amazon_basin_peoples"
 b = "upper_peru_potosi"
 km = 2160.9
 crossing = "open"
+saddle_m = 132
+mean_m = 909
+passability = 0.698
 
 [[borders]]
 a = "andalusia"
 b = "murcia"
 km = 225.3
 crossing = "mountain"
+saddle_m = 102
+mean_m = 936
+passability = 0.312
 
 [[borders]]
 a = "andalusia"
 b = "new_castile_la_mancha"
 km = 280.7
 crossing = "mountain"
+saddle_m = 386
+mean_m = 566
+passability = 0.874
 
 [[borders]]
 a = "andorra"
 b = "catalonia"
 km = 209.7
 crossing = "mountain"
+saddle_m = 638
+mean_m = 1460
+passability = 0.503
 
 [[borders]]
 a = "andorra"
 b = "guyenne"
 km = 58.3
 crossing = "mountain"
+saddle_m = 340
+mean_m = 610
+passability = 0.855
 
 [[borders]]
 a = "andorra"
 b = "languedoc"
 km = 113.4
 crossing = "open"
+saddle_m = 200
+mean_m = 258
+passability = 1.000
 
 [[borders]]
 a = "andorra"
 b = "roussillon"
 km = 198.3
 crossing = "mountain"
+saddle_m = 340
+mean_m = 1370
+passability = 0.238
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "ang_trong_cochinchina"
 km = 105.1
 crossing = "mountain"
+saddle_m = 12
+mean_m = 266
+passability = 0.680
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "cambodia"
 km = 123.8
 crossing = "mountain"
+saddle_m = 214
+mean_m = 447
+passability = 0.768
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "guangdong_canton"
 km = 572.0
 crossing = "open"
+saddle_m = 10
+mean_m = 252
+passability = 0.747
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "lan_xang_laos"
 km = 1422.8
 crossing = "mountain"
+saddle_m = 214
+mean_m = 910
+passability = 0.362
 
 [[borders]]
 a = "ang_ngoai_tonkin"
 b = "yunnan"
 km = 1396.8
 crossing = "open"
+saddle_m = 110
+mean_m = 876
+passability = 0.351
 
 [[borders]]
 a = "ang_trong_cochinchina"
 b = "cambodia"
 km = 1086.4
 crossing = "mountain"
+saddle_m = 38
+mean_m = 638
+passability = 0.455
 
 [[borders]]
 a = "aragon"
 b = "catalonia"
 km = 249.5
 crossing = "river"
+saddle_m = 2
+mean_m = 234
+passability = 0.692
 
 [[borders]]
 a = "aragon"
 b = "navarre"
 km = 495.0
 crossing = "open"
+saddle_m = 218
+mean_m = 639
+passability = 0.611
 
 [[borders]]
 a = "aragon"
 b = "new_castile_la_mancha"
 km = 159.7
 crossing = "river"
+saddle_m = 810
+mean_m = 1130
+passability = 0.485
 
 [[borders]]
 a = "aragon"
 b = "old_castile"
 km = 179.4
 crossing = "open"
+saddle_m = 814
+mean_m = 1109
+passability = 0.864
 
 [[borders]]
 a = "aragon"
 b = "valencia"
 km = 284.9
 crossing = "open"
+saddle_m = 184
+mean_m = 1078
+passability = 0.277
 
 [[borders]]
 a = "archangelsk"
 b = "finland"
 km = 526.1
 crossing = "open"
+saddle_m = 2
+mean_m = 124
+passability = 1.000
 
 [[borders]]
 a = "archangelsk"
 b = "novgorod"
 km = 1280.0
 crossing = "open"
+saddle_m = 38
+mean_m = 158
+passability = 1.000
 
 [[borders]]
 a = "archangelsk"
 b = "western_siberia"
 km = 2269.2
 crossing = "mountain"
+saddle_m = 4
+mean_m = 466
+passability = 0.471
 
 [[borders]]
 a = "armenia"
 b = "azerbaijan_nw_persia"
 km = 575.3
 crossing = "mountain"
+saddle_m = 706
+mean_m = 1695
+passability = 0.321
 
 [[borders]]
 a = "armenia"
 b = "eastern_anatolia"
 km = 509.1
 crossing = "open"
+saddle_m = 1538
+mean_m = 2152
+passability = 0.421
 
 [[borders]]
 a = "armenia"
 b = "georgia"
 km = 573.6
 crossing = "mountain"
+saddle_m = 452
+mean_m = 1558
+passability = 0.255
 
 [[borders]]
 a = "artois"
 b = "french_flanders"
 km = 197.3
 crossing = "open"
+saddle_m = 2
+mean_m = 23
+passability = 1.000
 
 [[borders]]
 a = "artois"
 b = "picardy"
 km = 188.5
 crossing = "open"
+saddle_m = 2
+mean_m = 117
+passability = 1.000
 
 [[borders]]
 a = "artois"
 b = "spanish_netherlands"
 km = 56.4
 crossing = "open"
+saddle_m = 44
+mean_m = 131
+passability = 1.000
 
 [[borders]]
 a = "astrakhan"
 b = "don_region"
 km = 803.7
 crossing = "river"
+saddle_m = 6
+mean_m = 61
+passability = 0.994
 
 [[borders]]
 a = "astrakhan"
 b = "kalmyk_steppe"
 km = 566.4
 crossing = "open"
+saddle_m = -31
+mean_m = -9
+passability = 1.000
 
 [[borders]]
 a = "astrakhan"
 b = "kazakh_lesser_horde"
 km = 792.0
 crossing = "open"
+saddle_m = -31
+mean_m = 27
+passability = 1.000
 
 [[borders]]
 a = "astrakhan"
 b = "muscovy"
 km = 48.0
 crossing = "river"
+saddle_m = 24
+mean_m = 30
+passability = 1.000
 
 [[borders]]
 a = "austria"
 b = "bavaria"
 km = 169.3
 crossing = "mountain"
+saddle_m = 342
+mean_m = 750
+passability = 0.538
 
 [[borders]]
 a = "austria"
 b = "bohemia"
 km = 134.6
 crossing = "open"
+saddle_m = 378
+mean_m = 694
+passability = 0.687
 
 [[borders]]
 a = "austria"
 b = "carniola"
 km = 38.0
 crossing = "mountain"
+saddle_m = 1052
+mean_m = 1611
+passability = 0.261
 
 [[borders]]
 a = "austria"
 b = "moravia"
 km = 235.2
 crossing = "river"
+saddle_m = 116
+mean_m = 307
+passability = 0.739
 
 [[borders]]
 a = "austria"
 b = "royal_hungary"
 km = 114.2
 crossing = "river"
+saddle_m = 108
+mean_m = 139
+passability = 1.000
 
 [[borders]]
 a = "austria"
 b = "styria"
 km = 350.2
 crossing = "mountain"
+saddle_m = 106
+mean_m = 1000
+passability = 0.263
+passes = [{ name = "Semmering Pass", metres = 985 }]
 
 [[borders]]
 a = "auvergne"
 b = "burgundy"
 km = 493.8
 crossing = "river"
+saddle_m = 138
+mean_m = 338
+passability = 0.741
 
 [[borders]]
 a = "auvergne"
 b = "dauphine"
 km = 95.2
 crossing = "open"
+saddle_m = 266
+mean_m = 689
+passability = 0.562
 
 [[borders]]
 a = "auvergne"
 b = "guyenne"
 km = 230.3
 crossing = "open"
+saddle_m = 114
+mean_m = 309
+passability = 0.985
 
 [[borders]]
 a = "auvergne"
 b = "ile_de_france"
 km = 157.7
 crossing = "open"
+saddle_m = 88
+mean_m = 148
+passability = 1.000
 
 [[borders]]
 a = "auvergne"
 b = "languedoc"
 km = 358.2
 crossing = "open"
+saddle_m = 176
+mean_m = 884
+passability = 0.251
 
 [[borders]]
 a = "auvergne"
 b = "poitou"
 km = 392.2
 crossing = "open"
+saddle_m = 100
+mean_m = 283
+passability = 0.937
 
 [[borders]]
 a = "auvergne"
 b = "provence"
 km = 8.4
 crossing = "open"
+saddle_m = 278
+mean_m = 278
+passability = 1.000
 
 [[borders]]
 a = "awadh"
 b = "bihar"
 km = 1213.2
 crossing = "open"
+saddle_m = 62
+mean_m = 553
+passability = 0.684
 
 [[borders]]
 a = "awadh"
 b = "delhi_upper_doab"
 km = 1203.4
 crossing = "mountain"
+saddle_m = 114
+mean_m = 599
+passability = 0.665
 
 [[borders]]
 a = "awadh"
 b = "golconda_hyderabad"
 km = 589.9
 crossing = "mountain"
+saddle_m = 274
+mean_m = 445
+passability = 0.780
 
 [[borders]]
 a = "awadh"
 b = "gujarat"
 km = 104.4
 crossing = "mountain"
+saddle_m = 298
+mean_m = 361
+passability = 1.000
 
 [[borders]]
 a = "awadh"
 b = "tibet"
 km = 596.5
 crossing = "mountain"
+saddle_m = 3748
+mean_m = 5293
+passability = 0.252
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "cambodia"
 km = 892.3
 crossing = "open"
+saddle_m = 2
+mean_m = 115
+passability = 0.989
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "johor_malay_peninsula"
 km = 189.5
 crossing = "open"
+saddle_m = 2
+mean_m = 115
+passability = 0.897
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "lan_na"
 km = 781.8
 crossing = "open"
+saddle_m = 2
+mean_m = 438
+passability = 0.478
 
 [[borders]]
 a = "ayutthaya_siam"
 b = "lan_xang_laos"
 km = 804.9
 crossing = "open"
+saddle_m = 128
+mean_m = 362
+passability = 0.727
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "dagestan_north_caucasus"
 km = 222.1
 crossing = "mountain"
+saddle_m = 76
+mean_m = 2012
+passability = 0.166
+passes = [{ name = "Caspian Gates", metres = 40 }]
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "eastern_anatolia"
 km = 278.6
 crossing = "open"
+saddle_m = 220
+mean_m = 1565
+passability = 0.210
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "georgia"
 km = 203.6
 crossing = "open"
+saddle_m = 74
+mean_m = 444
+passability = 0.650
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "iraq_baghdad"
 km = 900.5
 crossing = "mountain"
+saddle_m = 226
+mean_m = 1333
+passability = 0.245
 
 [[borders]]
 a = "azerbaijan_nw_persia"
 b = "isfahan_central_persia"
 km = 602.9
 crossing = "open"
+saddle_m = -39
+mean_m = 1790
+passability = 0.291
 
 [[borders]]
 a = "baluchistan"
 b = "herat"
 km = 202.1
 crossing = "open"
+saddle_m = 446
+mean_m = 795
+passability = 0.664
 
 [[borders]]
 a = "baluchistan"
 b = "kandahar"
 km = 826.2
 crossing = "open"
+saddle_m = 150
+mean_m = 1071
+passability = 0.209
 
 [[borders]]
 a = "baluchistan"
 b = "persian_gulf_coast"
 km = 594.2
 crossing = "open"
+saddle_m = 4
+mean_m = 1129
+passability = 0.173
 
 [[borders]]
 a = "baluchistan"
 b = "punjab"
 km = 186.2
 crossing = "open"
+saddle_m = 78
+mean_m = 520
+passability = 0.378
 
 [[borders]]
 a = "baluchistan"
 b = "sindh"
 km = 998.2
 crossing = "open"
+saddle_m = 10
+mean_m = 440
+passability = 0.471
+passes = [{ name = "Bolan Pass", metres = 1798 }]
 
 [[borders]]
 a = "banten"
 b = "java_dutch_voc"
 km = 180.4
 crossing = "open"
+saddle_m = 2
+mean_m = 308
+passability = 0.649
 
 [[borders]]
 a = "banten"
 b = "johor_malay_peninsula"
 km = 273.6
 crossing = "open"
+saddle_m = 2
+mean_m = 148
+passability = 0.875
 
 [[borders]]
 a = "basra"
 b = "hejaz"
 km = 118.6
 crossing = "open"
+saddle_m = 768
+mean_m = 798
+passability = 1.000
 
 [[borders]]
 a = "basra"
 b = "inner_arabia_najd"
 km = 1066.9
 crossing = "open"
+saddle_m = 8
+mean_m = 405
+passability = 0.654
 
 [[borders]]
 a = "basra"
 b = "iraq_baghdad"
 km = 764.4
 crossing = "open"
+saddle_m = 6
+mean_m = 202
+passability = 0.598
 
 [[borders]]
 a = "basra"
 b = "khuzestan"
 km = 454.4
 crossing = "river"
+saddle_m = 2
+mean_m = 6
+passability = 1.000
 
 [[borders]]
 a = "basra"
 b = "palestine"
 km = 376.0
 crossing = "open"
+saddle_m = 478
+mean_m = 593
+passability = 0.974
 
 [[borders]]
 a = "bavaria"
 b = "bohemia"
 km = 147.3
 crossing = "mountain"
+saddle_m = 486
+mean_m = 721
+passability = 0.902
 
 [[borders]]
 a = "bavaria"
 b = "franconia"
 km = 213.8
 crossing = "open"
+saddle_m = 354
+mean_m = 454
+passability = 1.000
 
 [[borders]]
 a = "bavaria"
 b = "tyrol"
 km = 410.5
 crossing = "mountain"
+saddle_m = 458
+mean_m = 1067
+passability = 0.412
 
 [[borders]]
 a = "bavaria"
 b = "wurttemberg"
 km = 260.4
 crossing = "river"
+saddle_m = 410
+mean_m = 579
+passability = 0.843
 
 [[borders]]
 a = "benin"
 b = "bornu"
 km = 209.4
 crossing = "open"
+saddle_m = 360
+mean_m = 1373
+passability = 0.139
 
 [[borders]]
 a = "benin"
 b = "hausaland"
 km = 650.2
 crossing = "river"
+saddle_m = 78
+mean_m = 225
+passability = 0.873
 
 [[borders]]
 a = "benin"
 b = "niger_delta"
 km = 1124.4
 crossing = "river"
+saddle_m = -3
+mean_m = 304
+passability = 0.771
 
 [[borders]]
 a = "benin"
 b = "oyo"
 km = 563.3
 crossing = "open"
+saddle_m = 20
+mean_m = 274
+passability = 0.612
 
 [[borders]]
 a = "bihar"
 b = "golconda_hyderabad"
 km = 505.6
 crossing = "mountain"
+saddle_m = 18
+mean_m = 381
+passability = 0.602
 
 [[borders]]
 a = "bihar"
 b = "tibet"
 km = 616.5
 crossing = "mountain"
+saddle_m = 2168
+mean_m = 5048
+passability = 0.133
 
 [[borders]]
 a = "bihar"
 b = "western_bengal"
 km = 1490.8
 crossing = "open"
+saddle_m = 16
+mean_m = 345
+passability = 0.685
 
 [[borders]]
 a = "bijapur"
 b = "golconda_hyderabad"
 km = 821.5
 crossing = "open"
+saddle_m = 248
+mean_m = 445
+passability = 0.923
 
 [[borders]]
 a = "bijapur"
 b = "gujarat"
 km = 243.3
 crossing = "mountain"
+saddle_m = 166
+mean_m = 419
+passability = 0.674
 
 [[borders]]
 a = "bijapur"
 b = "maratha_homeland"
 km = 643.9
 crossing = "open"
+saddle_m = 68
+mean_m = 565
+passability = 0.374
 
 [[borders]]
 a = "bijapur"
 b = "mysore"
 km = 438.8
 crossing = "open"
+saddle_m = 10
+mean_m = 514
+passability = 0.564
 
 [[borders]]
 a = "bohemia"
 b = "franconia"
 km = 202.9
 crossing = "mountain"
+saddle_m = 412
+mean_m = 571
+passability = 1.000
 
 [[borders]]
 a = "bohemia"
 b = "moravia"
 km = 468.9
 crossing = "open"
+saddle_m = 234
+mean_m = 463
+passability = 0.787
 
 [[borders]]
 a = "bohemia"
 b = "saxony"
 km = 403.7
 crossing = "mountain"
+saddle_m = 260
+mean_m = 584
+passability = 0.572
 
 [[borders]]
 a = "bohemia"
 b = "silesia"
 km = 190.3
 crossing = "mountain"
+saddle_m = 228
+mean_m = 678
+passability = 0.451
 
 [[borders]]
 a = "bornu"
 b = "egypt"
 km = 978.6
 crossing = "desert"
+saddle_m = 554
+mean_m = 693
+passability = 0.985
 
 [[borders]]
 a = "bornu"
 b = "ethiopia"
 km = 924.3
 crossing = "desert"
+saddle_m = 420
+mean_m = 558
+passability = 0.911
 
 [[borders]]
 a = "bornu"
 b = "great_lakes"
 km = 880.2
 crossing = "open"
+saddle_m = 486
+mean_m = 712
+passability = 0.846
 
 [[borders]]
 a = "bornu"
 b = "hausaland"
 km = 2125.8
 crossing = "open"
+saddle_m = 126
+mean_m = 431
+passability = 0.949
 
 [[borders]]
 a = "bornu"
 b = "luba_lunda"
 km = 375.1
 crossing = "open"
+saddle_m = 568
+mean_m = 601
+passability = 1.000
 
 [[borders]]
 a = "bornu"
 b = "niger_delta"
 km = 1753.1
 crossing = "open"
+saddle_m = 338
+mean_m = 694
+passability = 0.456
 
 [[borders]]
 a = "bornu"
 b = "tripoli"
 km = 1844.9
 crossing = "mountain"
+saddle_m = 454
+mean_m = 1004
+passability = 0.603
 
 [[borders]]
 a = "bosnia"
 b = "croatia"
 km = 618.1
 crossing = "mountain"
+saddle_m = 90
+mean_m = 606
+passability = 0.466
 
 [[borders]]
 a = "bosnia"
 b = "ragusa"
 km = 339.4
 crossing = "mountain"
+saddle_m = 230
+mean_m = 917
+passability = 0.392
 
 [[borders]]
 a = "bosnia"
 b = "serbia"
 km = 219.3
 crossing = "mountain"
+saddle_m = 120
+mean_m = 531
+passability = 0.497
 
 [[borders]]
 a = "brandenburg"
 b = "greater_poland"
 km = 143.3
 crossing = "river"
+saddle_m = 24
+mean_m = 50
+passability = 1.000
 
 [[borders]]
 a = "brandenburg"
 b = "hanover"
 km = 130.5
 crossing = "river"
+saddle_m = 14
+mean_m = 38
+passability = 1.000
 
 [[borders]]
 a = "brandenburg"
 b = "mecklenburg"
 km = 501.7
 crossing = "open"
+saddle_m = 10
+mean_m = 53
+passability = 1.000
 
 [[borders]]
 a = "brandenburg"
 b = "pomerania"
 km = 162.7
 crossing = "river"
+saddle_m = 2
+mean_m = 18
+passability = 1.000
 
 [[borders]]
 a = "brandenburg"
 b = "saxony"
 km = 331.4
 crossing = "river"
+saddle_m = 50
+mean_m = 94
+passability = 1.000
 
 [[borders]]
 a = "brandenburg"
 b = "silesia"
 km = 97.3
 crossing = "open"
+saddle_m = 82
+mean_m = 124
+passability = 1.000
 
 [[borders]]
 a = "brittany"
 b = "normandy"
 km = 183.8
 crossing = "open"
+saddle_m = 8
+mean_m = 105
+passability = 1.000
 
 [[borders]]
 a = "brittany"
 b = "poitou"
 km = 175.8
 crossing = "river"
+saddle_m = 2
+mean_m = 44
+passability = 1.000
 
 [[borders]]
 a = "bukhara"
 b = "kabul"
 km = 22.5
 crossing = "open"
+saddle_m = 526
+mean_m = 603
+passability = 1.000
 
 [[borders]]
 a = "bukhara"
 b = "kazakh_middle_horde"
 km = 341.1
 crossing = "river"
+saddle_m = 82
+mean_m = 112
+passability = 1.000
 
 [[borders]]
 a = "bukhara"
 b = "khiva_khorezm"
 km = 1010.8
 crossing = "desert"
+saddle_m = 8
+mean_m = 145
+passability = 0.995
 
 [[borders]]
 a = "bukhara"
 b = "khorasan"
 km = 566.3
 crossing = "desert"
+saddle_m = 182
+mean_m = 469
+passability = 0.570
 
 [[borders]]
 a = "bukhara"
 b = "samarkand"
 km = 1046.7
 crossing = "desert"
+saddle_m = 134
+mean_m = 301
+passability = 0.897
 
 [[borders]]
 a = "bukhara"
 b = "turkmen_lands"
 km = 90.7
 crossing = "desert"
+saddle_m = 148
+mean_m = 166
+passability = 1.000
 
 [[borders]]
 a = "burgundy"
 b = "champagne"
 km = 164.7
 crossing = "river"
+saddle_m = 124
+mean_m = 249
+passability = 1.000
 
 [[borders]]
 a = "burgundy"
 b = "dauphine"
 km = 91.0
 crossing = "open"
+saddle_m = 164
+mean_m = 359
+passability = 0.909
 
 [[borders]]
 a = "burgundy"
 b = "franche_comte"
 km = 313.2
 crossing = "open"
+saddle_m = 188
+mean_m = 377
+passability = 0.766
 
 [[borders]]
 a = "burgundy"
 b = "ile_de_france"
 km = 148.7
 crossing = "open"
+saddle_m = 84
+mean_m = 180
+passability = 1.000
 
 [[borders]]
 a = "burgundy"
 b = "lorraine"
 km = 27.7
 crossing = "open"
+saddle_m = 342
+mean_m = 379
+passability = 1.000
 
 [[borders]]
 a = "cambodia"
 b = "lan_xang_laos"
 km = 217.9
 crossing = "mountain"
+saddle_m = 120
+mean_m = 195
+passability = 0.957
 
 [[borders]]
 a = "canada_new_france"
 b = "great_plains_nations"
 km = 202.8
 crossing = "open"
+saddle_m = 169
+mean_m = 368
+passability = 0.904
 
 [[borders]]
 a = "canada_new_france"
 b = "haudenosaunee_confederacy"
 km = 1178.6
 crossing = "open"
+saddle_m = 26
+mean_m = 234
+passability = 0.842
 
 [[borders]]
 a = "canada_new_france"
 b = "hudson_bay_territory"
 km = 798.6
 crossing = "open"
+saddle_m = -1
+mean_m = 203
+passability = 0.793
 
 [[borders]]
 a = "canada_new_france"
 b = "new_england"
 km = 531.6
 crossing = "mountain"
+saddle_m = 38
+mean_m = 488
+passability = 0.698
 
 [[borders]]
 a = "carniola"
 b = "croatia"
 km = 236.4
 crossing = "mountain"
+saddle_m = 148
+mean_m = 516
+passability = 0.535
 
 [[borders]]
 a = "carniola"
 b = "republic_of_venice"
 km = 321.6
 crossing = "mountain"
+saddle_m = 24
+mean_m = 572
+passability = 0.474
 
 [[borders]]
 a = "carniola"
 b = "styria"
 km = 275.7
 crossing = "mountain"
+saddle_m = 246
+mean_m = 828
+passability = 0.408
 
 [[borders]]
 a = "carniola"
 b = "tyrol"
 km = 47.7
 crossing = "mountain"
+saddle_m = 1052
+mean_m = 1606
+passability = 0.344
 
 [[borders]]
 a = "carolinas"
 b = "cherokee_s_appalachia"
 km = 375.5
 crossing = "mountain"
+saddle_m = 240
+mean_m = 672
+passability = 0.556
 
 [[borders]]
 a = "carolinas"
 b = "creek_confederacy"
 km = 419.7
 crossing = "open"
+saddle_m = 26
+mean_m = 135
+passability = 1.000
 
 [[borders]]
 a = "carolinas"
 b = "timucua_la_florida"
 km = 98.5
 crossing = "open"
+saddle_m = -7
+mean_m = 6
+passability = 1.000
 
 [[borders]]
 a = "carolinas"
 b = "virginia_maryland"
 km = 686.1
 crossing = "open"
+saddle_m = 2
+mean_m = 262
+passability = 0.717
 
 [[borders]]
 a = "catalonia"
 b = "guyenne"
 km = 26.4
 crossing = "mountain"
+saddle_m = 868
+mean_m = 1303
+passability = 0.272
 
 [[borders]]
 a = "catalonia"
 b = "navarre"
 km = 107.1
 crossing = "mountain"
+saddle_m = 536
+mean_m = 1192
+passability = 0.510
 
 [[borders]]
 a = "catalonia"
 b = "roussillon"
 km = 151.4
 crossing = "mountain"
+saddle_m = 4
+mean_m = 910
+passability = 0.481
+passes = [{ name = "Col du Perthus", metres = 290 }]
 
 [[borders]]
 a = "central_america"
 b = "central_mexico"
 km = 369.4
 crossing = "mountain"
+saddle_m = 2
+mean_m = 405
+passability = 0.543
 
 [[borders]]
 a = "central_america"
 b = "panama"
 km = 348.0
 crossing = "open"
+saddle_m = 2
+mean_m = 114
+passability = 0.986
 
 [[borders]]
 a = "central_anatolia"
 b = "eastern_anatolia"
 km = 88.6
 crossing = "mountain"
+saddle_m = 880
+mean_m = 1338
+passability = 0.473
 
 [[borders]]
 a = "central_anatolia"
 b = "rumelia_thrace"
 km = 246.7
 crossing = "open"
+saddle_m = 152
+mean_m = 796
+passability = 0.283
 
 [[borders]]
 a = "central_anatolia"
 b = "southern_anatolia_cilicia"
 km = 774.6
 crossing = "mountain"
+saddle_m = 70
+mean_m = 1560
+passability = 0.323
+passes = [{ name = "Cilician Gates", metres = 1000 }]
 
 [[borders]]
 a = "central_anatolia"
 b = "western_anatolia"
 km = 419.6
 crossing = "open"
+saddle_m = 10
+mean_m = 1008
+passability = 0.228
 
 [[borders]]
 a = "central_mexico"
 b = "comancheria"
 km = 836.5
 crossing = "river"
+saddle_m = -3
+mean_m = 110
+passability = 0.967
 
 [[borders]]
 a = "central_mexico"
 b = "northern_mexico_mining_frontier"
 km = 2665.3
 crossing = "mountain"
+saddle_m = -3
+mean_m = 1731
+passability = 0.120
 
 [[borders]]
 a = "central_siberia"
 b = "dzungaria"
 km = 895.0
 crossing = "mountain"
+saddle_m = 122
+mean_m = 1060
+passability = 0.363
 
 [[borders]]
 a = "central_siberia"
 b = "eastern_siberia_yakutia"
 km = 3438.9
 crossing = "open"
+saddle_m = 4
+mean_m = 400
+passability = 0.431
 
 [[borders]]
 a = "central_siberia"
 b = "mongolia"
 km = 1941.4
 crossing = "mountain"
+saddle_m = 358
+mean_m = 1218
+passability = 0.377
 
 [[borders]]
 a = "central_siberia"
 b = "transbaikal_dauria"
 km = 709.1
 crossing = "open"
+saddle_m = 152
+mean_m = 509
+passability = 0.866
 
 [[borders]]
 a = "central_siberia"
 b = "western_siberia"
 km = 3279.4
 crossing = "open"
+saddle_m = 2
+mean_m = 104
+passability = 1.000
 
 [[borders]]
 a = "champagne"
 b = "ile_de_france"
 km = 136.5
 crossing = "open"
+saddle_m = 60
+mean_m = 151
+passability = 1.000
 
 [[borders]]
 a = "champagne"
 b = "liege"
 km = 11.2
 crossing = "mountain"
+saddle_m = 334
+mean_m = 339
+passability = 1.000
 
 [[borders]]
 a = "champagne"
 b = "lorraine"
 km = 127.0
 crossing = "open"
+saddle_m = 194
+mean_m = 313
+passability = 1.000
 
 [[borders]]
 a = "champagne"
 b = "luxembourg"
 km = 97.0
 crossing = "mountain"
+saddle_m = 168
+mean_m = 238
+passability = 1.000
 
 [[borders]]
 a = "champagne"
 b = "picardy"
 km = 246.1
 crossing = "open"
+saddle_m = 46
+mean_m = 152
+passability = 1.000
 
 [[borders]]
 a = "champagne"
 b = "spanish_netherlands"
 km = 20.6
 crossing = "mountain"
+saddle_m = 174
+mean_m = 274
+passability = 0.848
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "creek_confederacy"
 km = 409.7
 crossing = "mountain"
+saddle_m = 180
+mean_m = 348
+passability = 0.947
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "louisiana_illinois_country"
 km = 690.3
 crossing = "mountain"
+saddle_m = 122
+mean_m = 216
+passability = 1.000
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "pennsylvania_delaware"
 km = 283.2
 crossing = "river"
+saddle_m = 134
+mean_m = 215
+passability = 1.000
 
 [[borders]]
 a = "cherokee_s_appalachia"
 b = "virginia_maryland"
 km = 492.5
 crossing = "mountain"
+saddle_m = 204
+mean_m = 486
+passability = 0.665
+passes = [{ name = "Cumberland Gap", metres = 490 }]
 
 [[borders]]
 a = "chile"
 b = "mapuche_araucania"
 km = 792.2
 crossing = "river"
+saddle_m = 48
+mean_m = 1430
+passability = 0.284
 
 [[borders]]
 a = "chile"
 b = "rio_de_la_plata"
 km = 2550.7
 crossing = "mountain"
+saddle_m = 166
+mean_m = 1669
+passability = 0.521
+passes = [{ name = "Uspallata Pass", metres = 3810 }]
 
 [[borders]]
 a = "chile"
 b = "upper_peru_potosi"
 km = 354.0
 crossing = "mountain"
+saddle_m = 106
+mean_m = 1660
+passability = 0.369
 
 [[borders]]
 a = "circassia"
 b = "don_region"
 km = 200.2
 crossing = "open"
+saddle_m = 4
+mean_m = 49
+passability = 1.000
 
 [[borders]]
 a = "circassia"
 b = "georgia"
 km = 186.3
 crossing = "mountain"
+saddle_m = 58
+mean_m = 1652
+passability = 0.117
+passes = [{ name = "Darial Gorge", metres = 1200 }]
 
 [[borders]]
 a = "circassia"
 b = "kalmyk_steppe"
 km = 630.8
 crossing = "open"
+saddle_m = 40
+mean_m = 281
+passability = 0.754
 
 [[borders]]
 a = "coastal_peru_lima"
 b = "quito"
 km = 826.9
 crossing = "mountain"
+saddle_m = 18
+mean_m = 1356
+passability = 0.388
 
 [[borders]]
 a = "coastal_peru_lima"
 b = "upper_peru_potosi"
 km = 278.8
 crossing = "mountain"
+saddle_m = 90
+mean_m = 3241
+passability = 0.242
 
 [[borders]]
 a = "comancheria"
 b = "great_plains_nations"
 km = 864.3
 crossing = "river"
+saddle_m = 290
+mean_m = 746
+passability = 0.516
 
 [[borders]]
 a = "comancheria"
 b = "louisiana_illinois_country"
 km = 1157.2
 crossing = "open"
+saddle_m = -5
+mean_m = 165
+passability = 0.875
 
 [[borders]]
 a = "comancheria"
 b = "northern_mexico_mining_frontier"
 km = 1386.1
 crossing = "river"
+saddle_m = 360
+mean_m = 846
+passability = 0.446
 
 [[borders]]
 a = "comancheria"
 b = "spanish_new_mexico"
 km = 1161.4
 crossing = "open"
+saddle_m = 898
+mean_m = 1266
+passability = 0.618
 
 [[borders]]
 a = "coromandel_coast"
 b = "golconda_hyderabad"
 km = 626.2
 crossing = "mountain"
+saddle_m = 2
+mean_m = 127
+passability = 0.876
 
 [[borders]]
 a = "coromandel_coast"
 b = "madurai_deep_south"
 km = 241.6
 crossing = "open"
+saddle_m = 2
+mean_m = 90
+passability = 1.000
 
 [[borders]]
 a = "coromandel_coast"
 b = "mysore"
 km = 413.2
 crossing = "mountain"
+saddle_m = 154
+mean_m = 445
+passability = 0.800
 
 [[borders]]
 a = "courland"
 b = "east_prussia"
 km = 145.4
 crossing = "open"
+saddle_m = 8
+mean_m = 85
+passability = 1.000
 
 [[borders]]
 a = "courland"
 b = "lithuania"
 km = 396.9
 crossing = "open"
+saddle_m = 36
+mean_m = 107
+passability = 1.000
 
 [[borders]]
 a = "courland"
 b = "swedish_baltic_provinces"
 km = 266.2
 crossing = "river"
+saddle_m = 6
+mean_m = 61
+passability = 1.000
 
 [[borders]]
 a = "creek_confederacy"
 b = "louisiana_illinois_country"
 km = 708.0
 crossing = "mountain"
+saddle_m = 2
+mean_m = 119
+passability = 1.000
 
 [[borders]]
 a = "creek_confederacy"
 b = "timucua_la_florida"
 km = 919.5
 crossing = "open"
+saddle_m = 12
+mean_m = 61
+passability = 1.000
 
 [[borders]]
 a = "crimea"
 b = "don_region"
 km = 510.8
 crossing = "open"
+saddle_m = 50
+mean_m = 121
+passability = 1.000
 
 [[borders]]
 a = "crimea"
 b = "moldavia"
 km = 183.2
 crossing = "open"
+saddle_m = 2
+mean_m = 70
+passability = 1.000
 
 [[borders]]
 a = "crimea"
 b = "ruthenia"
 km = 202.7
 crossing = "open"
+saddle_m = 62
+mean_m = 150
+passability = 1.000
 
 [[borders]]
 a = "croatia"
 b = "ottoman_hungary"
 km = 349.5
 crossing = "river"
+saddle_m = 78
+mean_m = 131
+passability = 0.990
 
 [[borders]]
 a = "croatia"
 b = "ragusa"
 km = 31.0
 crossing = "mountain"
+saddle_m = 136
+mean_m = 264
+passability = 1.000
 
 [[borders]]
 a = "croatia"
 b = "serbia"
 km = 127.0
 crossing = "open"
+saddle_m = 78
+mean_m = 117
+passability = 1.000
 
 [[borders]]
 a = "croatia"
 b = "styria"
 km = 221.8
 crossing = "open"
+saddle_m = 98
+mean_m = 211
+passability = 1.000
 
 [[borders]]
 a = "dagestan_north_caucasus"
 b = "georgia"
 km = 699.5
 crossing = "mountain"
+saddle_m = 124
+mean_m = 1802
+passability = 0.255
 
 [[borders]]
 a = "dagestan_north_caucasus"
 b = "kalmyk_steppe"
 km = 508.1
 crossing = "open"
+saddle_m = -27
+mean_m = 58
+passability = 0.979
 
 [[borders]]
 a = "dauphine"
 b = "duchy_of_savoy_piedmont"
 km = 177.8
 crossing = "mountain"
+saddle_m = 860
+mean_m = 1877
+passability = 0.165
+passes = [{ name = "Mont Cenis", metres = 2083 }]
 
 [[borders]]
 a = "dauphine"
 b = "franche_comte"
 km = 122.5
 crossing = "mountain"
+saddle_m = 272
+mean_m = 718
+passability = 0.558
 
 [[borders]]
 a = "dauphine"
 b = "provence"
 km = 204.8
 crossing = "mountain"
+saddle_m = 98
+mean_m = 848
+passability = 0.193
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "gujarat"
 km = 251.5
 crossing = "mountain"
+saddle_m = 398
+mean_m = 471
+passability = 1.000
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "kashmir"
 km = 107.0
 crossing = "mountain"
+saddle_m = 4078
+mean_m = 5047
+passability = 0.361
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "punjab"
 km = 1356.7
 crossing = "desert"
+saddle_m = 118
+mean_m = 640
+passability = 0.828
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "rajputana"
 km = 927.2
 crossing = "open"
+saddle_m = 114
+mean_m = 302
+passability = 0.986
 
 [[borders]]
 a = "delhi_upper_doab"
 b = "tibet"
 km = 582.6
 crossing = "mountain"
+saddle_m = 3108
+mean_m = 5198
+passability = 0.152
 
 [[borders]]
 a = "denmark"
 b = "hanover"
 km = 76.5
 crossing = "open"
+saddle_m = 0
+mean_m = 13
+passability = 1.000
 
 [[borders]]
 a = "don_region"
 b = "kalmyk_steppe"
 km = 1061.4
 crossing = "open"
+saddle_m = -23
+mean_m = 61
+passability = 1.000
 
 [[borders]]
 a = "don_region"
 b = "kazakh_lesser_horde"
 km = 87.5
 crossing = "river"
+saddle_m = 28
+mean_m = 59
+passability = 1.000
 
 [[borders]]
 a = "don_region"
 b = "muscovy"
 km = 1679.9
 crossing = "open"
+saddle_m = 50
+mean_m = 198
+passability = 1.000
 
 [[borders]]
 a = "don_region"
 b = "ruthenia"
 km = 340.2
 crossing = "open"
+saddle_m = 56
+mean_m = 142
+passability = 1.000
 
 [[borders]]
 a = "don_region"
 b = "smolensk"
 km = 59.8
 crossing = "open"
+saddle_m = 140
+mean_m = 176
+passability = 1.000
 
 [[borders]]
 a = "duchy_of_milan"
 b = "duchy_of_savoy_piedmont"
 km = 169.1
 crossing = "mountain"
+saddle_m = 128
+mean_m = 1423
+passability = 0.376
 
 [[borders]]
 a = "duchy_of_milan"
 b = "emilia"
 km = 170.0
 crossing = "open"
+saddle_m = 36
+mean_m = 158
+passability = 0.885
 
 [[borders]]
 a = "duchy_of_milan"
 b = "republic_of_genoa"
 km = 218.2
 crossing = "mountain"
+saddle_m = 74
+mean_m = 515
+passability = 0.470
 
 [[borders]]
 a = "duchy_of_milan"
 b = "republic_of_venice"
 km = 178.4
 crossing = "mountain"
+saddle_m = 30
+mean_m = 1603
+passability = 0.268
 
 [[borders]]
 a = "duchy_of_milan"
 b = "swiss_confederation"
 km = 232.6
 crossing = "mountain"
+saddle_m = 608
+mean_m = 1831
+passability = 0.264
+passes = [{ name = "St Gotthard Pass", metres = 2106 }, { name = "Simplon Pass", metres = 2005 }]
 
 [[borders]]
 a = "duchy_of_milan"
 b = "tyrol"
 km = 105.8
 crossing = "mountain"
+saddle_m = 1418
+mean_m = 2347
+passability = 0.187
+passes = [{ name = "Reschen Pass", metres = 1504 }]
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "franche_comte"
 km = 117.9
 crossing = "mountain"
+saddle_m = 602
+mean_m = 2161
+passability = 0.182
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "monaco"
 km = 92.1
 crossing = "mountain"
+saddle_m = 374
+mean_m = 1453
+passability = 0.318
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "republic_of_genoa"
 km = 189.8
 crossing = "open"
+saddle_m = 106
+mean_m = 212
+passability = 1.000
+passes = [{ name = "Col de Tende", metres = 1871 }]
 
 [[borders]]
 a = "duchy_of_savoy_piedmont"
 b = "swiss_confederation"
 km = 75.5
 crossing = "mountain"
+saddle_m = 508
+mean_m = 1732
+passability = 0.358
+passes = [{ name = "Great St Bernard Pass", metres = 2469 }]
 
 [[borders]]
 a = "dutch_antilles"
 b = "guiana_coast"
 km = 218.4
 crossing = "open"
+saddle_m = 80
+mean_m = 186
+passability = 0.889
 
 [[borders]]
 a = "dutch_antilles"
 b = "new_granada"
 km = 769.2
 crossing = "mountain"
+saddle_m = -1
+mean_m = 577
+passability = 0.742
 
 [[borders]]
 a = "dutch_antilles"
 b = "panama"
 km = 417.1
 crossing = "mountain"
+saddle_m = 2
+mean_m = 1143
+passability = 0.512
 
 [[borders]]
 a = "dzungaria"
 b = "ferghana_valley"
 km = 730.5
 crossing = "desert"
+saddle_m = 950
+mean_m = 1182
+passability = 0.801
 
 [[borders]]
 a = "dzungaria"
 b = "kazakh_great_horde"
 km = 1946.0
 crossing = "mountain"
+saddle_m = 192
+mean_m = 1254
+passability = 0.386
 
 [[borders]]
 a = "dzungaria"
 b = "kazakh_middle_horde"
 km = 66.5
 crossing = "open"
+saddle_m = 150
+mean_m = 166
+passability = 1.000
 
 [[borders]]
 a = "dzungaria"
 b = "mongolia"
 km = 2108.6
 crossing = "mountain"
+saddle_m = 990
+mean_m = 1910
+passability = 0.348
 
 [[borders]]
 a = "dzungaria"
 b = "sichuan"
 km = 84.4
 crossing = "mountain"
+saddle_m = 3662
+mean_m = 3905
+passability = 0.703
 
 [[borders]]
 a = "dzungaria"
 b = "tibet"
 km = 1444.3
 crossing = "mountain"
+saddle_m = 2702
+mean_m = 3814
+passability = 0.261
 
 [[borders]]
 a = "dzungaria"
 b = "western_siberia"
 km = 64.2
 crossing = "open"
+saddle_m = 122
+mean_m = 165
+passability = 1.000
 
 [[borders]]
 a = "east_prussia"
 b = "lithuania"
 km = 260.2
 crossing = "open"
+saddle_m = 32
+mean_m = 112
+passability = 1.000
 
 [[borders]]
 a = "east_prussia"
 b = "masovia"
 km = 317.4
 crossing = "open"
+saddle_m = 98
+mean_m = 150
+passability = 1.000
 
 [[borders]]
 a = "east_prussia"
 b = "royal_prussia"
 km = 194.2
 crossing = "open"
+saddle_m = 10
+mean_m = 76
+passability = 1.000
 
 [[borders]]
 a = "eastern_anatolia"
 b = "georgia"
 km = 150.0
 crossing = "mountain"
+saddle_m = 184
+mean_m = 976
+passability = 0.358
 
 [[borders]]
 a = "eastern_anatolia"
 b = "iraq_baghdad"
 km = 264.4
 crossing = "open"
+saddle_m = 220
+mean_m = 288
+passability = 1.000
 
 [[borders]]
 a = "eastern_bengal_dhaka"
 b = "tibet"
 km = 1071.3
 crossing = "mountain"
+saddle_m = 122
+mean_m = 2582
+passability = 0.202
 
 [[borders]]
 a = "eastern_bengal_dhaka"
 b = "toungoo_burma"
 km = 1279.5
 crossing = "mountain"
+saddle_m = 2
+mean_m = 806
+passability = 0.450
 
 [[borders]]
 a = "eastern_bengal_dhaka"
 b = "western_bengal"
 km = 1026.0
 crossing = "open"
+saddle_m = 2
+mean_m = 219
+passability = 0.870
 
 [[borders]]
 a = "eastern_japan_kanto"
 b = "manchuria"
 km = 152.1
 crossing = "open"
+saddle_m = 26
+mean_m = 203
+passability = 0.813
 
 [[borders]]
 a = "eastern_japan_kanto"
 b = "western_japan_kansai"
 km = 435.9
 crossing = "open"
+saddle_m = 10
+mean_m = 656
+passability = 0.278
 
 [[borders]]
 a = "eastern_siberia_yakutia"
 b = "kamchatka_pacific_coast"
 km = 1877.5
 crossing = "open"
+saddle_m = -3
+mean_m = 483
+passability = 0.374
 
 [[borders]]
 a = "eastern_siberia_yakutia"
 b = "manchuria"
 km = 200.8
 crossing = "open"
+saddle_m = 8
+mean_m = 433
+passability = 0.448
 
 [[borders]]
 a = "eastern_siberia_yakutia"
 b = "transbaikal_dauria"
 km = 2642.3
 crossing = "mountain"
+saddle_m = 132
+mean_m = 841
+passability = 0.362
 
 [[borders]]
 a = "egypt"
 b = "ethiopia"
 km = 1809.4
 crossing = "desert"
+saddle_m = 6
+mean_m = 493
+passability = 0.920
 
 [[borders]]
 a = "egypt"
 b = "palestine"
 km = 382.3
 crossing = "open"
+saddle_m = 2
+mean_m = 72
+passability = 1.000
 
 [[borders]]
 a = "egypt"
 b = "tripoli"
 km = 1618.6
 crossing = "desert"
+saddle_m = -3
+mean_m = 256
+passability = 0.792
 
 [[borders]]
 a = "emilia"
 b = "grand_duchy_of_tuscany"
 km = 183.3
 crossing = "mountain"
+saddle_m = 390
+mean_m = 1012
+passability = 0.336
 
 [[borders]]
 a = "emilia"
 b = "republic_of_genoa"
 km = 74.0
 crossing = "mountain"
+saddle_m = 348
+mean_m = 1008
+passability = 0.207
 
 [[borders]]
 a = "emilia"
 b = "republic_of_venice"
 km = 210.6
 crossing = "open"
+saddle_m = 2
+mean_m = 32
+passability = 1.000
 
 [[borders]]
 a = "emilia"
 b = "san_marino"
 km = 138.1
 crossing = "open"
+saddle_m = -5
+mean_m = 65
+passability = 0.929
 
 [[borders]]
 a = "eora_eastern_nations"
 b = "yolngu_western_nations"
 km = 2860.7
 crossing = "open"
+saddle_m = 2
+mean_m = 189
+passability = 0.919
 
 [[borders]]
 a = "ethiopia"
 b = "great_lakes"
 km = 1474.2
 crossing = "open"
+saddle_m = 288
+mean_m = 579
+passability = 0.779
 
 [[borders]]
 a = "ethiopia"
 b = "horn_of_africa"
 km = 1471.3
 crossing = "mountain"
+saddle_m = 194
+mean_m = 1592
+passability = 0.194
 
 [[borders]]
 a = "ethiopia"
 b = "yemen"
 km = 253.4
 crossing = "desert"
+saddle_m = -11
+mean_m = 252
+passability = 0.711
 
 [[borders]]
 a = "fars"
 b = "isfahan_central_persia"
 km = 387.0
 crossing = "mountain"
+saddle_m = 930
+mean_m = 2051
+passability = 0.403
+passes = [{ name = "Persian Gates", metres = 2000 }]
 
 [[borders]]
 a = "fars"
 b = "khuzestan"
 km = 383.7
 crossing = "mountain"
+saddle_m = 20
+mean_m = 442
+passability = 0.503
 
 [[borders]]
 a = "fars"
 b = "persian_gulf_coast"
 km = 806.2
 crossing = "mountain"
+saddle_m = 8
+mean_m = 1229
+passability = 0.231
 
 [[borders]]
 a = "ferghana_valley"
 b = "kabul"
 km = 602.2
 crossing = "mountain"
+saddle_m = 1556
+mean_m = 4330
+passability = 0.158
 
 [[borders]]
 a = "ferghana_valley"
 b = "kashmir"
 km = 1384.3
 crossing = "mountain"
+saddle_m = 2566
+mean_m = 4294
+passability = 0.227
 
 [[borders]]
 a = "ferghana_valley"
 b = "kazakh_great_horde"
 km = 1601.8
 crossing = "mountain"
+saddle_m = 336
+mean_m = 2089
+passability = 0.255
 
 [[borders]]
 a = "ferghana_valley"
 b = "kazakh_middle_horde"
 km = 268.1
 crossing = "mountain"
+saddle_m = 304
+mean_m = 519
+passability = 0.701
 
 [[borders]]
 a = "ferghana_valley"
 b = "samarkand"
 km = 1175.6
 crossing = "open"
+saddle_m = 192
+mean_m = 1382
+passability = 0.374
 
 [[borders]]
 a = "ferghana_valley"
 b = "tibet"
 km = 179.5
 crossing = "mountain"
+saddle_m = 3108
+mean_m = 4271
+passability = 0.256
 
 [[borders]]
 a = "finland"
 b = "novgorod"
 km = 432.3
 crossing = "open"
+saddle_m = 2
+mean_m = 74
+passability = 1.000
 
 [[borders]]
 a = "finland"
 b = "sweden"
 km = 712.8
 crossing = "mountain"
+saddle_m = 26
+mean_m = 639
+passability = 0.467
 
 [[borders]]
 a = "franche_comte"
 b = "lorraine"
 km = 94.8
 crossing = "open"
+saddle_m = 256
+mean_m = 418
+passability = 0.966
 
 [[borders]]
 a = "franche_comte"
 b = "swiss_confederation"
 km = 233.3
 crossing = "mountain"
+saddle_m = 426
+mean_m = 973
+passability = 0.359
 
 [[borders]]
 a = "franconia"
 b = "hanover"
 km = 25.0
 crossing = "mountain"
+saddle_m = 274
+mean_m = 338
+passability = 1.000
 
 [[borders]]
 a = "franconia"
 b = "hesse"
 km = 313.4
 crossing = "open"
+saddle_m = 184
+mean_m = 357
+passability = 0.953
 
 [[borders]]
 a = "franconia"
 b = "saxony"
 km = 234.6
 crossing = "open"
+saddle_m = 172
+mean_m = 375
+passability = 0.845
 
 [[borders]]
 a = "franconia"
 b = "wurttemberg"
 km = 313.7
 crossing = "open"
+saddle_m = 156
+mean_m = 381
+passability = 1.000
 
 [[borders]]
 a = "french_flanders"
 b = "spanish_netherlands"
 km = 139.9
 crossing = "open"
+saddle_m = 2
+mean_m = 24
+passability = 1.000
 
 [[borders]]
 a = "fujian_south_coast"
 b = "guangdong_canton"
 km = 627.1
 crossing = "open"
+saddle_m = -1
+mean_m = 342
+passability = 0.742
 
 [[borders]]
 a = "fujian_south_coast"
 b = "huguang_central_china"
 km = 543.8
 crossing = "open"
+saddle_m = 4
+mean_m = 169
+passability = 0.815
 
 [[borders]]
 a = "fujian_south_coast"
 b = "jiangnan_lower_yangtze"
 km = 517.3
 crossing = "open"
+saddle_m = -5
+mean_m = 343
+passability = 0.574
 
 [[borders]]
 a = "futa_jallon_upper_guinea"
 b = "middle_niger_bambara"
 km = 1108.0
 crossing = "open"
+saddle_m = 172
+mean_m = 361
+passability = 0.996
 
 [[borders]]
 a = "futa_jallon_upper_guinea"
 b = "senegambia"
 km = 1232.3
 crossing = "open"
+saddle_m = 2
+mean_m = 104
+passability = 0.969
 
 [[borders]]
 a = "galicia"
 b = "old_castile"
 km = 530.3
 crossing = "mountain"
+saddle_m = 54
+mean_m = 1090
+passability = 0.206
 
 [[borders]]
 a = "galicia"
 b = "portugal"
 km = 193.3
 crossing = "open"
+saddle_m = 32
+mean_m = 463
+passability = 0.519
 
 [[borders]]
 a = "georgia"
 b = "kalmyk_steppe"
 km = 295.9
 crossing = "mountain"
+saddle_m = 122
+mean_m = 825
+passability = 0.528
 
 [[borders]]
 a = "golconda_hyderabad"
 b = "gujarat"
 km = 237.8
 crossing = "mountain"
+saddle_m = 362
+mean_m = 499
+passability = 0.902
 
 [[borders]]
 a = "golconda_hyderabad"
 b = "mysore"
 km = 282.9
 crossing = "open"
+saddle_m = 278
+mean_m = 361
+passability = 1.000
 
 [[borders]]
 a = "grand_duchy_of_tuscany"
 b = "papal_states"
 km = 210.9
 crossing = "open"
+saddle_m = 4
+mean_m = 328
+passability = 0.835
 
 [[borders]]
 a = "grand_duchy_of_tuscany"
 b = "republic_of_genoa"
 km = 43.4
 crossing = "mountain"
+saddle_m = 338
+mean_m = 767
+passability = 0.419
 
 [[borders]]
 a = "grand_duchy_of_tuscany"
 b = "san_marino"
 km = 264.7
 crossing = "mountain"
+saddle_m = 266
+mean_m = 735
+passability = 0.607
 
 [[borders]]
 a = "grao_para_amazon"
 b = "guiana_coast"
 km = 1680.2
 crossing = "mountain"
+saddle_m = 16
+mean_m = 330
+passability = 0.520
 
 [[borders]]
 a = "grao_para_amazon"
 b = "ne_brazil_bahia_pernambuco"
 km = 2247.7
 crossing = "open"
+saddle_m = 2
+mean_m = 243
+passability = 0.836
 
 [[borders]]
 a = "grao_para_amazon"
 b = "se_brazil_rio_sao_paulo"
 km = 554.4
 crossing = "river"
+saddle_m = 266
+mean_m = 381
+passability = 0.905
 
 [[borders]]
 a = "grao_para_amazon"
 b = "southern_brazil_colonia"
 km = 394.2
 crossing = "open"
+saddle_m = 218
+mean_m = 614
+passability = 0.988
 
 [[borders]]
 a = "grao_para_amazon"
 b = "upper_peru_potosi"
 km = 125.0
 crossing = "river"
+saddle_m = 154
+mean_m = 190
+passability = 1.000
 
 [[borders]]
 a = "great_lakes"
 b = "horn_of_africa"
 km = 107.2
 crossing = "mountain"
+saddle_m = 894
+mean_m = 1504
+passability = 0.364
 
 [[borders]]
 a = "great_lakes"
 b = "kilwa_southern_swahili"
 km = 1299.4
 crossing = "open"
+saddle_m = 752
+mean_m = 1197
+passability = 0.307
 
 [[borders]]
 a = "great_lakes"
 b = "luba_lunda"
 km = 2231.4
 crossing = "open"
+saddle_m = 430
+mean_m = 723
+passability = 0.681
 
 [[borders]]
 a = "great_lakes"
 b = "mutapa_zimbabwe"
 km = 101.5
 crossing = "open"
+saddle_m = 1198
+mean_m = 1278
+passability = 1.000
 
 [[borders]]
 a = "great_lakes"
 b = "swahili_coast"
 km = 2994.0
 crossing = "open"
+saddle_m = 376
+mean_m = 1373
+passability = 0.300
 
 [[borders]]
 a = "great_plains_nations"
 b = "hudson_bay_territory"
 km = 2815.3
 crossing = "open"
+saddle_m = 240
+mean_m = 509
+passability = 0.800
 
 [[borders]]
 a = "great_plains_nations"
 b = "louisiana_illinois_country"
 km = 1635.8
 crossing = "river"
+saddle_m = 158
+mean_m = 257
+passability = 1.000
 
 [[borders]]
 a = "great_plains_nations"
 b = "pacific_northwest_nations"
 km = 1582.6
 crossing = "mountain"
+saddle_m = 664
+mean_m = 1840
+passability = 0.286
 
 [[borders]]
 a = "great_plains_nations"
 b = "spanish_new_mexico"
 km = 1525.2
 crossing = "mountain"
+saddle_m = 1394
+mean_m = 2063
+passability = 0.320
 
 [[borders]]
 a = "greater_poland"
 b = "lesser_poland"
 km = 70.6
 crossing = "open"
+saddle_m = 138
+mean_m = 180
+passability = 1.000
 
 [[borders]]
 a = "greater_poland"
 b = "masovia"
 km = 191.3
 crossing = "river"
+saddle_m = 40
+mean_m = 96
+passability = 1.000
 
 [[borders]]
 a = "greater_poland"
 b = "pomerania"
 km = 344.4
 crossing = "open"
+saddle_m = 18
+mean_m = 84
+passability = 1.000
 
 [[borders]]
 a = "greater_poland"
 b = "royal_prussia"
 km = 211.7
 crossing = "river"
+saddle_m = 30
+mean_m = 101
+passability = 1.000
 
 [[borders]]
 a = "greater_poland"
 b = "silesia"
 km = 456.8
 crossing = "open"
+saddle_m = 58
+mean_m = 131
+passability = 1.000
 
 [[borders]]
 a = "greece"
 b = "macedonia"
 km = 203.5
 crossing = "open"
+saddle_m = 4
+mean_m = 1016
+passability = 0.391
 
 [[borders]]
 a = "greece"
 b = "morea_peloponnese"
 km = 60.3
 crossing = "open"
+saddle_m = 64
+mean_m = 325
+passability = 0.790
 
 [[borders]]
 a = "guangdong_canton"
 b = "huguang_central_china"
 km = 1317.1
 crossing = "mountain"
+saddle_m = 62
+mean_m = 630
+passability = 0.448
 
 [[borders]]
 a = "guangdong_canton"
 b = "yunnan"
 km = 71.0
 crossing = "open"
+saddle_m = 294
+mean_m = 658
+passability = 0.200
 
 [[borders]]
 a = "guiana_coast"
 b = "new_granada"
 km = 1286.6
 crossing = "river"
+saddle_m = 6
+mean_m = 947
+passability = 0.413
 
 [[borders]]
 a = "gujarat"
 b = "maratha_homeland"
 km = 460.5
 crossing = "mountain"
+saddle_m = 2
+mean_m = 408
+passability = 0.471
 
 [[borders]]
 a = "gujarat"
 b = "rajputana"
 km = 705.0
 crossing = "open"
+saddle_m = 100
+mean_m = 381
+passability = 0.657
 
 [[borders]]
 a = "gujarat"
 b = "sindh"
 km = 776.3
 crossing = "open"
+saddle_m = 0
+mean_m = 28
+passability = 1.000
 
 [[borders]]
 a = "guyenne"
 b = "languedoc"
 km = 295.7
 crossing = "open"
+saddle_m = 78
+mean_m = 203
+passability = 1.000
 
 [[borders]]
 a = "guyenne"
 b = "navarre"
 km = 221.8
 crossing = "mountain"
+saddle_m = 14
+mean_m = 858
+passability = 0.459
+passes = [{ name = "Roncesvalles", metres = 1057 }]
 
 [[borders]]
 a = "guyenne"
 b = "poitou"
 km = 283.8
 crossing = "open"
+saddle_m = 4
+mean_m = 99
+passability = 0.988
 
 [[borders]]
 a = "hanover"
 b = "hesse"
 km = 335.2
 crossing = "open"
+saddle_m = 78
+mean_m = 224
+passability = 0.976
 
 [[borders]]
 a = "hanover"
 b = "mecklenburg"
 km = 357.5
 crossing = "river"
+saddle_m = 2
+mean_m = 19
+passability = 1.000
 
 [[borders]]
 a = "hanover"
 b = "saxony"
 km = 115.4
 crossing = "mountain"
+saddle_m = 68
+mean_m = 237
+passability = 0.705
 
 [[borders]]
 a = "hanover"
 b = "united_provinces_east"
 km = 336.9
 crossing = "open"
+saddle_m = -1
+mean_m = 33
+passability = 1.000
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "louisiana_illinois_country"
 km = 143.0
 crossing = "open"
+saddle_m = 188
+mean_m = 223
+passability = 1.000
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "new_england"
 km = 143.5
 crossing = "mountain"
+saddle_m = -1
+mean_m = 112
+passability = 0.966
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "new_york_new_jersey"
 km = 261.9
 crossing = "mountain"
+saddle_m = -1
+mean_m = 409
+passability = 0.427
 
 [[borders]]
 a = "haudenosaunee_confederacy"
 b = "pennsylvania_delaware"
 km = 701.7
 crossing = "mountain"
+saddle_m = 178
+mean_m = 370
+passability = 0.850
 
 [[borders]]
 a = "hausaland"
 b = "middle_niger_bambara"
 km = 364.9
 crossing = "desert"
+saddle_m = 256
+mean_m = 362
+passability = 1.000
 
 [[borders]]
 a = "hausaland"
 b = "oyo"
 km = 2148.1
 crossing = "open"
+saddle_m = 94
+mean_m = 362
+passability = 0.757
 
 [[borders]]
 a = "hausaland"
 b = "tripoli"
 km = 950.2
 crossing = "mountain"
+saddle_m = 598
+mean_m = 1142
+passability = 0.350
 
 [[borders]]
 a = "hejaz"
 b = "inner_arabia_najd"
 km = 1238.1
 crossing = "open"
+saddle_m = 802
+mean_m = 935
+passability = 0.964
 
 [[borders]]
 a = "hejaz"
 b = "palestine"
 km = 841.6
 crossing = "mountain"
+saddle_m = 38
+mean_m = 911
+passability = 0.164
 
 [[borders]]
 a = "hejaz"
 b = "yemen"
 km = 451.3
 crossing = "mountain"
+saddle_m = 6
+mean_m = 1161
+passability = 0.265
 
 [[borders]]
 a = "herat"
 b = "kabul"
 km = 100.3
 crossing = "open"
+saddle_m = 1330
+mean_m = 2472
+passability = 0.243
 
 [[borders]]
 a = "herat"
 b = "kandahar"
 km = 1043.1
 crossing = "open"
+saddle_m = 436
+mean_m = 1760
+passability = 0.334
 
 [[borders]]
 a = "herat"
 b = "khorasan"
 km = 1236.2
 crossing = "open"
+saddle_m = 382
+mean_m = 1048
+passability = 0.486
 
 [[borders]]
 a = "herat"
 b = "persian_gulf_coast"
 km = 158.6
 crossing = "open"
+saddle_m = 980
+mean_m = 1440
+passability = 0.287
 
 [[borders]]
 a = "hesse"
 b = "palatinate"
 km = 144.2
 crossing = "river"
+saddle_m = 86
+mean_m = 148
+passability = 1.000
 
 [[borders]]
 a = "hesse"
 b = "rhineland"
 km = 203.5
 crossing = "river"
+saddle_m = 62
+mean_m = 233
+passability = 0.928
 
 [[borders]]
 a = "hesse"
 b = "united_provinces_east"
 km = 34.7
 crossing = "open"
+saddle_m = 58
+mean_m = 68
+passability = 1.000
 
 [[borders]]
 a = "hesse"
 b = "wurttemberg"
 km = 119.1
 crossing = "open"
+saddle_m = 90
+mean_m = 268
+passability = 0.838
 
 [[borders]]
 a = "highland_scotland"
 b = "lowland_scotland"
 km = 307.9
 crossing = "mountain"
+saddle_m = 10
+mean_m = 415
+passability = 0.586
 
 [[borders]]
 a = "holland"
 b = "liege"
 km = 49.0
 crossing = "river"
+saddle_m = 2
+mean_m = 5
+passability = 1.000
 
 [[borders]]
 a = "holland"
 b = "spanish_netherlands"
 km = 104.8
 crossing = "river"
+saddle_m = -3
+mean_m = 0
+passability = 1.000
 
 [[borders]]
 a = "holland"
 b = "united_provinces_east"
 km = 148.2
 crossing = "river"
+saddle_m = -5
+mean_m = 21
+passability = 1.000
 
 [[borders]]
 a = "horn_of_africa"
 b = "swahili_coast"
 km = 1967.3
 crossing = "open"
+saddle_m = 22
+mean_m = 709
+passability = 0.420
 
 [[borders]]
 a = "horn_of_africa"
 b = "yemen"
 km = 177.7
 crossing = "desert"
+saddle_m = 4
+mean_m = 510
+passability = 0.566
 
 [[borders]]
 a = "hudson_bay_territory"
 b = "pacific_northwest_nations"
 km = 3617.9
 crossing = "mountain"
+saddle_m = 0
+mean_m = 974
+passability = 0.299
 
 [[borders]]
 a = "huguang_central_china"
 b = "jiangnan_lower_yangtze"
 km = 987.8
 crossing = "mountain"
+saddle_m = 0
+mean_m = 242
+passability = 0.735
 
 [[borders]]
 a = "huguang_central_china"
 b = "shandong"
 km = 524.4
 crossing = "mountain"
+saddle_m = 44
+mean_m = 340
+passability = 0.644
 
 [[borders]]
 a = "huguang_central_china"
 b = "sichuan"
 km = 1101.2
 crossing = "mountain"
+saddle_m = 122
+mean_m = 987
+passability = 0.361
 
 [[borders]]
 a = "huguang_central_china"
 b = "yunnan"
 km = 430.0
 crossing = "open"
+saddle_m = 544
+mean_m = 919
+passability = 0.624
 
 [[borders]]
 a = "ile_de_france"
 b = "normandy"
 km = 343.8
 crossing = "open"
+saddle_m = 10
+mean_m = 148
+passability = 1.000
 
 [[borders]]
 a = "ile_de_france"
 b = "picardy"
 km = 234.1
 crossing = "open"
+saddle_m = 30
+mean_m = 121
+passability = 1.000
 
 [[borders]]
 a = "ile_de_france"
 b = "poitou"
 km = 123.1
 crossing = "river"
+saddle_m = 60
+mean_m = 97
+passability = 1.000
 
 [[borders]]
 a = "inner_arabia_najd"
 b = "oman"
 km = 849.7
 crossing = "desert"
+saddle_m = -3
+mean_m = 187
+passability = 1.000
 
 [[borders]]
 a = "inner_arabia_najd"
 b = "yemen"
 km = 833.6
 crossing = "desert"
+saddle_m = 304
+mean_m = 675
+passability = 0.494
 
 [[borders]]
 a = "iraq_baghdad"
 b = "isfahan_central_persia"
 km = 46.3
 crossing = "mountain"
+saddle_m = 1456
+mean_m = 1847
+passability = 0.491
 
 [[borders]]
 a = "iraq_baghdad"
 b = "khuzestan"
 km = 542.0
 crossing = "open"
+saddle_m = 2
+mean_m = 601
+passability = 0.585
 
 [[borders]]
 a = "iraq_baghdad"
 b = "palestine"
 km = 322.4
 crossing = "desert"
+saddle_m = 582
+mean_m = 713
+passability = 0.961
 
 [[borders]]
 a = "iraq_baghdad"
 b = "syria"
 km = 447.1
 crossing = "desert"
+saddle_m = 420
+mean_m = 742
+passability = 0.688
 
 [[borders]]
 a = "isfahan_central_persia"
 b = "khorasan"
 km = 899.5
 crossing = "open"
+saddle_m = -27
+mean_m = 936
+passability = 0.442
 
 [[borders]]
 a = "isfahan_central_persia"
 b = "khuzestan"
 km = 898.0
 crossing = "mountain"
+saddle_m = 850
+mean_m = 2089
+passability = 0.254
 
 [[borders]]
 a = "isfahan_central_persia"
 b = "persian_gulf_coast"
 km = 470.6
 crossing = "open"
+saddle_m = 970
+mean_m = 1490
+passability = 0.371
 
 [[borders]]
 a = "java_dutch_voc"
 b = "mataram_java_interior"
 km = 155.8
 crossing = "open"
+saddle_m = 4
+mean_m = 168
+passability = 0.875
 
 [[borders]]
 a = "jiangnan_lower_yangtze"
 b = "shandong"
 km = 1057.2
 crossing = "open"
+saddle_m = 8
+mean_m = 39
+passability = 1.000
 
 [[borders]]
 a = "kabul"
 b = "kandahar"
 km = 1040.2
 crossing = "open"
+saddle_m = 738
+mean_m = 2581
+passability = 0.149
 
 [[borders]]
 a = "kabul"
 b = "kashmir"
 km = 430.3
 crossing = "river"
+saddle_m = 310
+mean_m = 3007
+passability = 0.185
 
 [[borders]]
 a = "kabul"
 b = "khorasan"
 km = 80.5
 crossing = "open"
+saddle_m = 780
+mean_m = 1352
+passability = 0.280
 
 [[borders]]
 a = "kabul"
 b = "punjab"
 km = 775.6
 crossing = "river"
+saddle_m = 186
+mean_m = 460
+passability = 0.678
+passes = [{ name = "Khyber Pass", metres = 1070 }]
 
 [[borders]]
 a = "kabul"
 b = "samarkand"
 km = 763.1
 crossing = "mountain"
+saddle_m = 438
+mean_m = 1335
+passability = 0.221
 
 [[borders]]
 a = "kandahar"
 b = "punjab"
 km = 279.9
 crossing = "mountain"
+saddle_m = 888
+mean_m = 1314
+passability = 0.676
 
 [[borders]]
 a = "kashmir"
 b = "punjab"
 km = 892.2
 crossing = "mountain"
+saddle_m = 236
+mean_m = 1173
+passability = 0.560
 
 [[borders]]
 a = "kashmir"
 b = "tibet"
 km = 1191.8
 crossing = "mountain"
+saddle_m = 4244
+mean_m = 5465
+passability = 0.261
+passes = [{ name = "Nathu La", metres = 4310 }]
 
 [[borders]]
 a = "kazakh_great_horde"
 b = "kazakh_middle_horde"
 km = 1765.0
 crossing = "open"
+saddle_m = 96
+mean_m = 434
+passability = 0.582
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "kazakh_middle_horde"
 km = 1288.1
 crossing = "open"
+saddle_m = 50
+mean_m = 146
+passability = 1.000
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "khiva_khorezm"
 km = 1064.3
 crossing = "open"
+saddle_m = -33
+mean_m = 102
+passability = 1.000
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "muscovy"
 km = 1309.4
 crossing = "open"
+saddle_m = 54
+mean_m = 154
+passability = 1.000
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "turkmen_lands"
 km = 486.2
 crossing = "open"
+saddle_m = -33
+mean_m = 143
+passability = 1.000
 
 [[borders]]
 a = "kazakh_lesser_horde"
 b = "western_siberia"
 km = 1814.1
 crossing = "mountain"
+saddle_m = 84
+mean_m = 372
+passability = 0.856
 
 [[borders]]
 a = "kazakh_middle_horde"
 b = "khiva_khorezm"
 km = 118.5
 crossing = "river"
+saddle_m = 64
+mean_m = 75
+passability = 1.000
 
 [[borders]]
 a = "kazakh_middle_horde"
 b = "samarkand"
 km = 439.4
 crossing = "mountain"
+saddle_m = 116
+mean_m = 447
+passability = 0.547
 
 [[borders]]
 a = "kazakh_middle_horde"
 b = "western_siberia"
 km = 1598.6
 crossing = "open"
+saddle_m = 52
+mean_m = 158
+passability = 1.000
 
 [[borders]]
 a = "khiva_khorezm"
 b = "turkmen_lands"
 km = 792.4
 crossing = "desert"
+saddle_m = -27
+mean_m = 121
+passability = 1.000
 
 [[borders]]
 a = "khoikhoi_lands_cape"
 b = "mutapa_zimbabwe"
 km = 2842.9
 crossing = "desert"
+saddle_m = 48
+mean_m = 1385
+passability = 0.580
 
 [[borders]]
 a = "khoikhoi_lands_cape"
 b = "ndongo_angola"
 km = 726.6
 crossing = "open"
+saddle_m = 78
+mean_m = 1086
+passability = 0.207
 
 [[borders]]
 a = "khorasan"
 b = "persian_gulf_coast"
 km = 467.3
 crossing = "desert"
+saddle_m = 566
+mean_m = 811
+passability = 0.630
 
 [[borders]]
 a = "khorasan"
 b = "turkmen_lands"
 km = 963.4
 crossing = "open"
+saddle_m = 6
+mean_m = 698
+passability = 0.462
 
 [[borders]]
 a = "khuzestan"
 b = "persian_gulf_coast"
 km = 13.5
 crossing = "open"
+saddle_m = 32
+mean_m = 165
+passability = 1.000
 
 [[borders]]
 a = "kilwa_southern_swahili"
 b = "makua_coast"
 km = 1107.3
 crossing = "open"
+saddle_m = 2
+mean_m = 470
+passability = 0.709
 
 [[borders]]
 a = "kilwa_southern_swahili"
 b = "mutapa_zimbabwe"
 km = 367.2
 crossing = "mountain"
+saddle_m = 818
+mean_m = 1172
+passability = 0.540
 
 [[borders]]
 a = "kilwa_southern_swahili"
 b = "swahili_coast"
 km = 715.3
 crossing = "open"
+saddle_m = 10
+mean_m = 894
+passability = 0.265
 
 [[borders]]
 a = "kingdom_of_naples"
 b = "kingdom_of_sicily"
 km = 79.2
 crossing = "mountain"
+saddle_m = 66
+mean_m = 671
+passability = 0.206
 
 [[borders]]
 a = "kingdom_of_naples"
 b = "papal_states"
 km = 165.9
 crossing = "mountain"
+saddle_m = 24
+mean_m = 958
+passability = 0.228
 
 [[borders]]
 a = "kingdom_of_naples"
 b = "san_marino"
 km = 57.1
 crossing = "open"
+saddle_m = 18
+mean_m = 469
+passability = 0.743
 
 [[borders]]
 a = "kongo"
 b = "loango_coast"
 km = 1313.5
 crossing = "mountain"
+saddle_m = 8
+mean_m = 455
+passability = 0.405
 
 [[borders]]
 a = "kongo"
 b = "luba_lunda"
 km = 1761.9
 crossing = "open"
+saddle_m = 266
+mean_m = 495
+passability = 0.856
 
 [[borders]]
 a = "kongo"
 b = "ndongo_angola"
 km = 1180.9
 crossing = "open"
+saddle_m = 24
+mean_m = 708
+passability = 0.494
 
 [[borders]]
 a = "kongo"
 b = "niger_delta"
 km = 1401.7
 crossing = "open"
+saddle_m = 232
+mean_m = 420
+passability = 1.000
 
 [[borders]]
 a = "korea"
 b = "manchuria"
 km = 811.3
 crossing = "mountain"
+saddle_m = 2
+mean_m = 1110
+passability = 0.157
 
 [[borders]]
 a = "kyushu"
 b = "western_japan_kansai"
 km = 103.9
 crossing = "open"
+saddle_m = 8
+mean_m = 310
+passability = 0.750
 
 [[borders]]
 a = "lan_na"
 b = "lan_xang_laos"
 km = 953.2
 crossing = "river"
+saddle_m = 340
+mean_m = 715
+passability = 0.515
 
 [[borders]]
 a = "lan_na"
 b = "toungoo_burma"
 km = 1455.1
 crossing = "river"
+saddle_m = 10
+mean_m = 693
+passability = 0.279
 
 [[borders]]
 a = "lan_na"
 b = "yunnan"
 km = 562.4
 crossing = "open"
+saddle_m = 532
+mean_m = 1200
+passability = 0.483
 
 [[borders]]
 a = "lan_xang_laos"
 b = "yunnan"
 km = 599.9
 crossing = "open"
+saddle_m = 446
+mean_m = 1140
+passability = 0.171
 
 [[borders]]
 a = "languedoc"
 b = "provence"
 km = 225.5
 crossing = "open"
+saddle_m = 2
+mean_m = 87
+passability = 0.892
 
 [[borders]]
 a = "languedoc"
 b = "roussillon"
 km = 115.8
 crossing = "open"
+saddle_m = 2
+mean_m = 149
+passability = 1.000
 
 [[borders]]
 a = "lebanon"
 b = "syria"
 km = 309.4
 crossing = "mountain"
+saddle_m = 2
+mean_m = 1279
+passability = 0.273
 
 [[borders]]
 a = "lesser_poland"
 b = "masovia"
 km = 572.1
 crossing = "open"
+saddle_m = 120
+mean_m = 213
+passability = 1.000
 
 [[borders]]
 a = "lesser_poland"
 b = "moldavia"
 km = 40.5
 crossing = "mountain"
+saddle_m = 588
+mean_m = 853
+passability = 0.520
 
 [[borders]]
 a = "lesser_poland"
 b = "moravia"
 km = 168.6
 crossing = "mountain"
+saddle_m = 212
+mean_m = 464
+passability = 0.562
+passes = [{ name = "Jablunkov Pass", metres = 553 }]
 
 [[borders]]
 a = "lesser_poland"
 b = "ottoman_hungary"
 km = 461.9
 crossing = "mountain"
+saddle_m = 104
+mean_m = 671
+passability = 0.389
 
 [[borders]]
 a = "lesser_poland"
 b = "royal_hungary"
 km = 91.7
 crossing = "mountain"
+saddle_m = 556
+mean_m = 771
+passability = 0.770
+passes = [{ name = "Dukla Pass", metres = 502 }]
 
 [[borders]]
 a = "lesser_poland"
 b = "ruthenia"
 km = 191.6
 crossing = "open"
+saddle_m = 188
+mean_m = 285
+passability = 0.949
 
 [[borders]]
 a = "lesser_poland"
 b = "silesia"
 km = 252.5
 crossing = "open"
+saddle_m = 156
+mean_m = 219
+passability = 1.000
 
 [[borders]]
 a = "liege"
 b = "luxembourg"
 km = 173.6
 crossing = "mountain"
+saddle_m = 350
+mean_m = 456
+passability = 1.000
 
 [[borders]]
 a = "liege"
 b = "rhineland"
 km = 155.9
 crossing = "open"
+saddle_m = 20
+mean_m = 215
+passability = 0.690
 
 [[borders]]
 a = "liege"
 b = "spanish_netherlands"
 km = 303.5
 crossing = "open"
+saddle_m = 2
+mean_m = 85
+passability = 0.952
 
 [[borders]]
 a = "liege"
 b = "united_provinces_east"
 km = 60.7
 crossing = "river"
+saddle_m = 8
+mean_m = 22
+passability = 1.000
 
 [[borders]]
 a = "lithuania"
 b = "masovia"
 km = 393.7
 crossing = "open"
+saddle_m = 112
+mean_m = 158
+passability = 1.000
 
 [[borders]]
 a = "lithuania"
 b = "ruthenia"
 km = 189.9
 crossing = "open"
+saddle_m = 122
+mean_m = 149
+passability = 1.000
 
 [[borders]]
 a = "lithuania"
 b = "smolensk"
 km = 275.1
 crossing = "open"
+saddle_m = 112
+mean_m = 170
+passability = 1.000
 
 [[borders]]
 a = "lithuania"
 b = "swedish_baltic_provinces"
 km = 211.9
 crossing = "river"
+saddle_m = 78
+mean_m = 122
+passability = 1.000
 
 [[borders]]
 a = "loango_coast"
 b = "niger_delta"
 km = 390.9
 crossing = "mountain"
+saddle_m = 98
+mean_m = 400
+passability = 0.638
 
 [[borders]]
 a = "london_southeast_england"
 b = "northern_england"
 km = 348.9
 crossing = "open"
+saddle_m = 2
+mean_m = 50
+passability = 1.000
 
 [[borders]]
 a = "london_southeast_england"
 b = "southwest_england"
 km = 275.8
 crossing = "open"
+saddle_m = 2
+mean_m = 86
+passability = 1.000
 
 [[borders]]
 a = "london_southeast_england"
 b = "wales"
 km = 143.1
 crossing = "open"
+saddle_m = 70
+mean_m = 104
+passability = 1.000
 
 [[borders]]
 a = "lorraine"
 b = "luxembourg"
 km = 272.1
 crossing = "open"
+saddle_m = 158
+mean_m = 284
+passability = 1.000
 
 [[borders]]
 a = "lorraine"
 b = "palatinate"
 km = 37.2
 crossing = "mountain"
+saddle_m = 270
+mean_m = 298
+passability = 1.000
 
 [[borders]]
 a = "louisiana_illinois_country"
 b = "pennsylvania_delaware"
 km = 359.3
 crossing = "open"
+saddle_m = 148
+mean_m = 270
+passability = 1.000
 
 [[borders]]
 a = "lowland_scotland"
 b = "northern_england"
 km = 174.8
 crossing = "open"
+saddle_m = 4
+mean_m = 211
+passability = 0.661
 
 [[borders]]
 a = "luba_lunda"
 b = "mutapa_zimbabwe"
 km = 2093.0
 crossing = "open"
+saddle_m = 984
+mean_m = 1167
+passability = 0.910
 
 [[borders]]
 a = "luba_lunda"
 b = "ndongo_angola"
 km = 1092.4
 crossing = "open"
+saddle_m = 998
+mean_m = 1200
+passability = 0.915
 
 [[borders]]
 a = "luba_lunda"
 b = "niger_delta"
 km = 571.0
 crossing = "open"
+saddle_m = 362
+mean_m = 507
+passability = 0.966
 
 [[borders]]
 a = "luxembourg"
 b = "palatinate"
 km = 90.6
 crossing = "mountain"
+saddle_m = 174
+mean_m = 336
+passability = 1.000
 
 [[borders]]
 a = "luxembourg"
 b = "rhineland"
 km = 128.6
 crossing = "open"
+saddle_m = 170
+mean_m = 417
+passability = 0.827
 
 [[borders]]
 a = "macedonia"
 b = "rumelia_thrace"
 km = 297.9
 crossing = "open"
+saddle_m = 12
+mean_m = 645
+passability = 0.324
 
 [[borders]]
 a = "macedonia"
 b = "serbia"
 km = 374.8
 crossing = "mountain"
+saddle_m = 212
+mean_m = 840
+passability = 0.369
 
 [[borders]]
 a = "macedonia"
 b = "wallachia"
 km = 144.1
 crossing = "mountain"
+saddle_m = 274
+mean_m = 554
+passability = 0.573
 
 [[borders]]
 a = "madurai_deep_south"
 b = "malabar_coast"
 km = 442.2
 crossing = "mountain"
+saddle_m = 26
+mean_m = 842
+passability = 0.341
 
 [[borders]]
 a = "madurai_deep_south"
 b = "mysore"
 km = 96.8
 crossing = "open"
+saddle_m = 134
+mean_m = 185
+passability = 1.000
 
 [[borders]]
 a = "makua_coast"
 b = "mutapa_zimbabwe"
 km = 1480.6
 crossing = "river"
+saddle_m = 2
+mean_m = 623
+passability = 0.365
 
 [[borders]]
 a = "malabar_coast"
 b = "mysore"
 km = 603.0
 crossing = "mountain"
+saddle_m = 4
+mean_m = 575
+passability = 0.488
 
 [[borders]]
 a = "manchuria"
 b = "transbaikal_dauria"
 km = 2334.9
 crossing = "mountain"
+saddle_m = 198
+mean_m = 665
+passability = 0.434
 
 [[borders]]
 a = "manchuria"
 b = "zhili_northern_china"
 km = 1417.4
 crossing = "mountain"
+saddle_m = 14
+mean_m = 792
+passability = 0.470
 
 [[borders]]
 a = "mapuche_araucania"
 b = "rio_de_la_plata"
 km = 918.2
 crossing = "river"
+saddle_m = 2
+mean_m = 168
+passability = 0.904
 
 [[borders]]
 a = "masovia"
 b = "royal_prussia"
 km = 85.0
 crossing = "open"
+saddle_m = 60
+mean_m = 93
+passability = 1.000
 
 [[borders]]
 a = "masovia"
 b = "ruthenia"
 km = 427.8
 crossing = "open"
+saddle_m = 112
+mean_m = 158
+passability = 1.000
 
 [[borders]]
 a = "mecklenburg"
 b = "pomerania"
 km = 49.8
 crossing = "open"
+saddle_m = 6
+mean_m = 21
+passability = 1.000
 
 [[borders]]
 a = "middle_niger_bambara"
 b = "morocco"
 km = 1177.6
 crossing = "desert"
+saddle_m = 234
+mean_m = 355
+passability = 1.000
 
 [[borders]]
 a = "middle_niger_bambara"
 b = "oyo"
 km = 936.2
 crossing = "desert"
+saddle_m = 236
+mean_m = 483
+passability = 0.656
 
 [[borders]]
 a = "middle_niger_bambara"
 b = "senegambia"
 km = 1436.2
 crossing = "desert"
+saddle_m = 106
+mean_m = 270
+passability = 0.976
 
 [[borders]]
 a = "moldavia"
 b = "ottoman_hungary"
 km = 190.3
 crossing = "mountain"
+saddle_m = 812
+mean_m = 1178
+passability = 0.521
 
 [[borders]]
 a = "moldavia"
 b = "ruthenia"
 km = 967.2
 crossing = "open"
+saddle_m = 44
+mean_m = 203
+passability = 0.980
 
 [[borders]]
 a = "moldavia"
 b = "transylvania"
 km = 333.2
 crossing = "mountain"
+saddle_m = 650
+mean_m = 1032
+passability = 0.567
 
 [[borders]]
 a = "moldavia"
 b = "wallachia"
 km = 478.3
 crossing = "mountain"
+saddle_m = -3
+mean_m = 397
+passability = 0.606
 
 [[borders]]
 a = "monaco"
 b = "provence"
 km = 130.9
 crossing = "mountain"
+saddle_m = 110
+mean_m = 1200
+passability = 0.257
 
 [[borders]]
 a = "monaco"
 b = "republic_of_genoa"
 km = 107.7
 crossing = "open"
+saddle_m = 102
+mean_m = 601
+passability = 0.598
 
 [[borders]]
 a = "mongolia"
 b = "sichuan"
 km = 1359.7
 crossing = "desert"
+saddle_m = 1086
+mean_m = 2104
+passability = 0.565
 
 [[borders]]
 a = "mongolia"
 b = "transbaikal_dauria"
 km = 2042.8
 crossing = "mountain"
+saddle_m = 508
+mean_m = 1025
+passability = 0.562
 
 [[borders]]
 a = "mongolia"
 b = "zhili_northern_china"
 km = 1592.1
 crossing = "desert"
+saddle_m = 692
+mean_m = 1132
+passability = 0.715
 
 [[borders]]
 a = "moravia"
 b = "royal_hungary"
 km = 374.8
 crossing = "mountain"
+saddle_m = 124
+mean_m = 393
+passability = 0.605
 
 [[borders]]
 a = "moravia"
 b = "silesia"
 km = 357.6
 crossing = "mountain"
+saddle_m = 242
+mean_m = 582
+passability = 0.545
+passes = [{ name = "Moravian Gate", metres = 310 }]
 
 [[borders]]
 a = "morocco"
 b = "senegambia"
 km = 748.5
 crossing = "desert"
+saddle_m = 46
+mean_m = 316
+passability = 0.864
 
 [[borders]]
 a = "murcia"
 b = "new_castile_la_mancha"
 km = 200.5
 crossing = "mountain"
+saddle_m = 492
+mean_m = 817
+passability = 0.620
 
 [[borders]]
 a = "murcia"
 b = "valencia"
 km = 231.0
 crossing = "open"
+saddle_m = 44
+mean_m = 706
+passability = 0.238
 
 [[borders]]
 a = "muscovy"
 b = "novgorod"
 km = 1425.0
 crossing = "open"
+saddle_m = 92
+mean_m = 164
+passability = 1.000
 
 [[borders]]
 a = "muscovy"
 b = "smolensk"
 km = 872.3
 crossing = "open"
+saddle_m = 118
+mean_m = 216
+passability = 1.000
 
 [[borders]]
 a = "muscovy"
 b = "western_siberia"
 km = 195.1
 crossing = "open"
+saddle_m = 148
+mean_m = 198
+passability = 1.000
 
 [[borders]]
 a = "mutapa_zimbabwe"
 b = "ndongo_angola"
 km = 913.7
 crossing = "open"
+saddle_m = 1080
+mean_m = 1249
+passability = 0.837
 
 [[borders]]
 a = "navarre"
 b = "old_castile"
 km = 455.2
 crossing = "mountain"
+saddle_m = 128
+mean_m = 637
+passability = 0.567
 
 [[borders]]
 a = "ne_brazil_bahia_pernambuco"
 b = "se_brazil_rio_sao_paulo"
 km = 2216.5
 crossing = "open"
+saddle_m = 6
+mean_m = 615
+passability = 0.466
 
 [[borders]]
 a = "new_castile_la_mancha"
 b = "old_castile"
 km = 347.7
 crossing = "open"
+saddle_m = 296
+mean_m = 812
+passability = 0.312
 
 [[borders]]
 a = "new_castile_la_mancha"
 b = "portugal"
 km = 221.3
 crossing = "river"
+saddle_m = 200
+mean_m = 366
+passability = 0.934
 
 [[borders]]
 a = "new_castile_la_mancha"
 b = "valencia"
 km = 190.2
 crossing = "open"
+saddle_m = 732
+mean_m = 992
+passability = 0.555
 
 [[borders]]
 a = "new_england"
 b = "new_york_new_jersey"
 km = 259.2
 crossing = "mountain"
+saddle_m = 56
+mean_m = 293
+passability = 0.827
 
 [[borders]]
 a = "new_granada"
 b = "panama"
 km = 1606.9
 crossing = "mountain"
+saddle_m = 16
+mean_m = 1029
+passability = 0.309
 
 [[borders]]
 a = "new_granada"
 b = "quito"
 km = 1040.7
 crossing = "open"
+saddle_m = 92
+mean_m = 635
+passability = 0.671
 
 [[borders]]
 a = "new_york_new_jersey"
 b = "pennsylvania_delaware"
 km = 440.5
 crossing = "mountain"
+saddle_m = 6
+mean_m = 224
+passability = 0.685
 
 [[borders]]
 a = "normandy"
 b = "picardy"
 km = 83.9
 crossing = "open"
+saddle_m = 52
+mean_m = 126
+passability = 1.000
 
 [[borders]]
 a = "normandy"
 b = "poitou"
 km = 177.5
 crossing = "river"
+saddle_m = 20
+mean_m = 70
+passability = 1.000
 
 [[borders]]
 a = "northern_england"
 b = "wales"
 km = 348.8
 crossing = "open"
+saddle_m = 12
+mean_m = 130
+passability = 0.955
 
 [[borders]]
 a = "northern_mexico_mining_frontier"
 b = "spanish_new_mexico"
 km = 938.0
 crossing = "mountain"
+saddle_m = 12
+mean_m = 1108
+passability = 0.188
 
 [[borders]]
 a = "norway"
 b = "sweden"
 km = 919.2
 crossing = "mountain"
+saddle_m = 2
+mean_m = 473
+passability = 0.507
 
 [[borders]]
 a = "novgorod"
 b = "smolensk"
 km = 422.7
 crossing = "river"
+saddle_m = 132
+mean_m = 201
+passability = 1.000
 
 [[borders]]
 a = "novgorod"
 b = "swedish_baltic_provinces"
 km = 429.8
 crossing = "open"
+saddle_m = -7
+mean_m = 68
+passability = 1.000
 
 [[borders]]
 a = "old_castile"
 b = "portugal"
 km = 227.2
 crossing = "open"
+saddle_m = 332
+mean_m = 858
+passability = 0.724
 
 [[borders]]
 a = "oman"
 b = "yemen"
 km = 727.5
 crossing = "desert"
+saddle_m = 240
+mean_m = 480
+passability = 0.671
 
 [[borders]]
 a = "ottoman_hungary"
 b = "royal_hungary"
 km = 388.8
 crossing = "open"
+saddle_m = 110
+mean_m = 300
+passability = 0.853
 
 [[borders]]
 a = "ottoman_hungary"
 b = "serbia"
 km = 456.5
 crossing = "open"
+saddle_m = 44
+mean_m = 256
+passability = 0.794
 
 [[borders]]
 a = "ottoman_hungary"
 b = "styria"
 km = 206.7
 crossing = "open"
+saddle_m = 80
+mean_m = 208
+passability = 0.921
 
 [[borders]]
 a = "ottoman_hungary"
 b = "transylvania"
 km = 473.2
 crossing = "mountain"
+saddle_m = 140
+mean_m = 643
+passability = 0.402
 
 [[borders]]
 a = "ottoman_hungary"
 b = "wallachia"
 km = 21.5
 crossing = "mountain"
+saddle_m = 474
+mean_m = 617
+passability = 0.773
 
 [[borders]]
 a = "oyo"
 b = "tripoli"
 km = 13.8
 crossing = "mountain"
+saddle_m = 794
+mean_m = 821
+passability = 1.000
 
 [[borders]]
 a = "pacific_northwest_nations"
 b = "spanish_new_mexico"
 km = 1149.5
 crossing = "mountain"
+saddle_m = 136
+mean_m = 1583
+passability = 0.209
 
 [[borders]]
 a = "palatinate"
 b = "rhineland"
 km = 27.2
 crossing = "open"
+saddle_m = 316
+mean_m = 402
+passability = 1.000
 
 [[borders]]
 a = "palatinate"
 b = "wurttemberg"
 km = 97.1
 crossing = "river"
+saddle_m = 90
+mean_m = 99
+passability = 1.000
 
 [[borders]]
 a = "palestine"
 b = "syria"
 km = 611.5
 crossing = "open"
+saddle_m = -221
+mean_m = 601
+passability = 0.175
 
 [[borders]]
 a = "panama"
 b = "quito"
 km = 151.3
 crossing = "mountain"
+saddle_m = 2
+mean_m = 675
+passability = 0.484
 
 [[borders]]
 a = "papal_states"
 b = "san_marino"
 km = 277.4
 crossing = "mountain"
+saddle_m = 286
+mean_m = 1187
+passability = 0.441
 
 [[borders]]
 a = "pennsylvania_delaware"
 b = "virginia_maryland"
 km = 1097.5
 crossing = "river"
+saddle_m = 76
+mean_m = 285
+passability = 0.914
 
 [[borders]]
 a = "philippines"
 b = "sulu_mindanao"
 km = 281.4
 crossing = "open"
+saddle_m = 6
+mean_m = 493
+passability = 0.396
 
 [[borders]]
 a = "picardy"
 b = "spanish_netherlands"
 km = 73.0
 crossing = "mountain"
+saddle_m = 174
+mean_m = 277
+passability = 1.000
 
 [[borders]]
 a = "pomerania"
 b = "royal_prussia"
 km = 169.7
 crossing = "open"
+saddle_m = 2
+mean_m = 111
+passability = 1.000
 
 [[borders]]
 a = "punjab"
 b = "rajputana"
 km = 186.6
 crossing = "desert"
+saddle_m = 98
+mean_m = 115
+passability = 1.000
 
 [[borders]]
 a = "punjab"
 b = "sindh"
 km = 318.5
 crossing = "desert"
+saddle_m = 66
+mean_m = 92
+passability = 1.000
 
 [[borders]]
 a = "rajputana"
 b = "sindh"
 km = 274.7
 crossing = "desert"
+saddle_m = 116
+mean_m = 209
+passability = 1.000
 
 [[borders]]
 a = "republic_of_venice"
 b = "tyrol"
 km = 369.4
 crossing = "mountain"
+saddle_m = 200
+mean_m = 1897
+passability = 0.165
+passes = [{ name = "Brenner Pass", metres = 1370 }]
 
 [[borders]]
 a = "rhineland"
 b = "united_provinces_east"
 km = 155.7
 crossing = "river"
+saddle_m = 16
+mean_m = 43
+passability = 1.000
 
 [[borders]]
 a = "rio_de_la_plata"
 b = "southern_brazil_colonia"
 km = 2582.7
 crossing = "river"
+saddle_m = 4
+mean_m = 75
+passability = 1.000
 
 [[borders]]
 a = "rio_de_la_plata"
 b = "upper_peru_potosi"
 km = 1790.1
 crossing = "open"
+saddle_m = 78
+mean_m = 1001
+passability = 0.669
 
 [[borders]]
 a = "royal_hungary"
 b = "styria"
 km = 86.9
 crossing = "open"
+saddle_m = 114
+mean_m = 212
+passability = 1.000
 
 [[borders]]
 a = "rumelia_thrace"
 b = "wallachia"
 km = 524.2
 crossing = "mountain"
+saddle_m = 40
+mean_m = 369
+passability = 0.705
 
 [[borders]]
 a = "rumelia_thrace"
 b = "western_anatolia"
 km = 272.8
 crossing = "open"
+saddle_m = 46
+mean_m = 435
+passability = 0.475
 
 [[borders]]
 a = "ruthenia"
 b = "smolensk"
 km = 865.1
 crossing = "open"
+saddle_m = 104
+mean_m = 129
+passability = 1.000
 
 [[borders]]
 a = "saint_domingue"
 b = "santo_domingo"
 km = 316.7
 crossing = "open"
+saddle_m = -3
+mean_m = 581
+passability = 0.453
 
 [[borders]]
 a = "saint_domingue"
 b = "tortuga"
 km = 79.6
 crossing = "open"
+saddle_m = 150
+mean_m = 354
+passability = 0.942
 
 [[borders]]
 a = "saxony"
 b = "silesia"
 km = 106.9
 crossing = "mountain"
+saddle_m = 120
+mean_m = 197
+passability = 1.000
 
 [[borders]]
 a = "scania"
 b = "sweden"
 km = 443.7
 crossing = "open"
+saddle_m = 14
+mean_m = 147
+passability = 1.000
 
 [[borders]]
 a = "se_brazil_rio_sao_paulo"
 b = "southern_brazil_colonia"
 km = 1757.1
 crossing = "mountain"
+saddle_m = 10
+mean_m = 535
+passability = 0.511
 
 [[borders]]
 a = "serbia"
 b = "wallachia"
 km = 634.4
 crossing = "river"
+saddle_m = 4
+mean_m = 391
+passability = 0.635
+passes = [{ name = "The Iron Gates", metres = 50 }]
 
 [[borders]]
 a = "shandong"
 b = "sichuan"
 km = 309.5
 crossing = "river"
+saddle_m = 328
+mean_m = 485
+passability = 0.832
 
 [[borders]]
 a = "shandong"
 b = "zhili_northern_china"
 km = 1228.7
 crossing = "mountain"
+saddle_m = -1
+mean_m = 501
+passability = 0.575
 
 [[borders]]
 a = "sichuan"
 b = "tibet"
 km = 1721.5
 crossing = "river"
+saddle_m = 2674
+mean_m = 3998
+passability = 0.203
 
 [[borders]]
 a = "sichuan"
 b = "yunnan"
 km = 2667.5
 crossing = "river"
+saddle_m = 316
+mean_m = 1940
+passability = 0.223
 
 [[borders]]
 a = "sichuan"
 b = "zhili_northern_china"
 km = 485.8
 crossing = "desert"
+saddle_m = 546
+mean_m = 1125
+passability = 0.284
 
 [[borders]]
 a = "smolensk"
 b = "swedish_baltic_provinces"
 km = 87.7
 crossing = "open"
+saddle_m = 124
+mean_m = 142
+passability = 1.000
 
 [[borders]]
 a = "southern_brazil_colonia"
 b = "upper_peru_potosi"
 km = 1220.3
 crossing = "river"
+saddle_m = 64
+mean_m = 120
+passability = 0.992
 
 [[borders]]
 a = "southwest_england"
 b = "wales"
 km = 166.1
 crossing = "mountain"
+saddle_m = 56
+mean_m = 214
+passability = 0.905
 
 [[borders]]
 a = "swiss_confederation"
 b = "tyrol"
 km = 28.0
 crossing = "mountain"
+saddle_m = 976
+mean_m = 1745
+passability = 0.175
 
 [[borders]]
 a = "swiss_confederation"
 b = "wurttemberg"
 km = 416.6
 crossing = "river"
+saddle_m = 288
+mean_m = 640
+passability = 0.795
 
 [[borders]]
 a = "the_pale_leinster"
 b = "western_ireland"
 km = 511.1
 crossing = "open"
+saddle_m = 24
+mean_m = 125
+passability = 0.970
 
 [[borders]]
 a = "tibet"
 b = "toungoo_burma"
 km = 115.2
 crossing = "open"
+saddle_m = 134
+mean_m = 822
+passability = 0.625
 
 [[borders]]
 a = "tibet"
 b = "western_bengal"
 km = 326.3
 crossing = "mountain"
+saddle_m = 2854
+mean_m = 5036
+passability = 0.241
 
 [[borders]]
 a = "tibet"
 b = "yunnan"
 km = 570.5
 crossing = "open"
+saddle_m = 1078
+mean_m = 3927
+passability = 0.171
 
 [[borders]]
 a = "toungoo_burma"
 b = "yunnan"
 km = 813.4
 crossing = "open"
+saddle_m = 112
+mean_m = 963
+passability = 0.387
 
 [[borders]]
 a = "transbaikal_dauria"
 b = "zhili_northern_china"
 km = 337.9
 crossing = "open"
+saddle_m = 604
+mean_m = 724
+passability = 0.922
 
 [[borders]]
 a = "transylvania"
 b = "wallachia"
 km = 373.9
 crossing = "mountain"
+saddle_m = 274
+mean_m = 1018
+passability = 0.531
+passes = [{ name = "Predeal Pass", metres = 1033 }]
 
 [[borders]]
 a = "tripoli"
 b = "tunis"
 km = 1067.8
 crossing = "desert"
+saddle_m = 8
+mean_m = 262
+passability = 0.894
 
 [[borders]]
 a = "tyrol"
 b = "wurttemberg"
 km = 50.8
 crossing = "mountain"
+saddle_m = 492
+mean_m = 1392
+passability = 0.192
 

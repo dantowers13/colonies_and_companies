@@ -108,8 +108,16 @@ impl Seeds {
     }
 }
 
-/// Read just the province ids out of data/provinces/*.toml.
-pub fn load_province_ids(provinces_dir: &Path) -> Result<Vec<String>> {
+/// What the hand-authored province data claims, for cross-checking against
+/// what the map actually shows.
+pub struct ProvinceFact {
+    pub id: String,
+    pub has_coastline: bool,
+}
+
+/// Read the province ids and their claimed coastlines out of
+/// data/provinces/*.toml.
+pub fn load_province_facts(provinces_dir: &Path) -> Result<Vec<ProvinceFact>> {
     #[derive(Deserialize)]
     struct ProvinceFile {
         #[serde(default)]
@@ -118,6 +126,8 @@ pub fn load_province_ids(provinces_dir: &Path) -> Result<Vec<String>> {
     #[derive(Deserialize)]
     struct IdOnly {
         id: String,
+        #[serde(default)]
+        has_coastline: bool,
     }
 
     let mut ids = Vec::new();
@@ -135,7 +145,10 @@ pub fn load_province_ids(provinces_dir: &Path) -> Result<Vec<String>> {
             .with_context(|| format!("reading {}", path.display()))?;
         let parsed: ProvinceFile = toml::from_str(&text)
             .with_context(|| format!("parsing {}", path.display()))?;
-        ids.extend(parsed.provinces.into_iter().map(|p| p.id));
+        ids.extend(parsed.provinces.into_iter().map(|p| ProvinceFact {
+            id: p.id,
+            has_coastline: p.has_coastline,
+        }));
     }
 
     if ids.is_empty() {

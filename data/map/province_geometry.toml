@@ -4,6 +4,16 @@
 # they are true ground areas rather than pixel counts. Centroids are
 # averaged as vectors on the sphere and are safe across the
 # antimeridian.
+#
+# Relief comes from the ETOPO2 elevation grid, sampled at its own two
+# arc-minute resolution rather than the province raster's, so a small
+# province is not measured off a handful of pixels. `ruggedness_m` is
+# the standard deviation of elevation, and is the figure that actually
+# says how hard ground is to cross: Tibet is high and level, the
+# Balkans are low and broken.
+#
+# `shelf_km2` is nearby sea shallower than 200 m — the continental
+# shelf, and so where the fishing is.
 
 [[province]]
 id = "acadia"
@@ -12,6 +22,13 @@ pixels = 9862
 centroid = [45.9701, -65.5921]
 bounds = [43.4839, -69.9390, 48.0542, -59.6997]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 889
+elevation_mean_m = 156
+elevation_max_m = 1122
+elevation_min_m = -81
+ruggedness_m = 127
+highland_share = 0.000
+offshore_depth_m = -174
+shelf_km2 = 167800
 
 [[province]]
 id = "aceh"
@@ -20,6 +37,13 @@ pixels = 8396
 centroid = [1.9837, 98.9846]
 bounds = [-3.2739, 95.0317, 5.8667, 101.7993]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 480
+elevation_mean_m = 446
+elevation_max_m = 3054
+elevation_min_m = -241
+ruggedness_m = 530
+highland_share = 0.165
+offshore_depth_m = -1232
+shelf_km2 = 118689
 
 [[province]]
 id = "aja_coast"
@@ -28,6 +52,13 @@ pixels = 11489
 centroid = [9.8805, 1.4018]
 bounds = [5.7788, -0.3735, 15.1392, 3.6694]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 89
+elevation_mean_m = 233
+elevation_max_m = 848
+elevation_min_m = -7
+ruggedness_m = 113
+highland_share = 0.000
+offshore_depth_m = -2023
+shelf_km2 = 7122
 
 [[province]]
 id = "akan_coast"
@@ -36,6 +67,13 @@ pixels = 22563
 centroid = [7.6752, -3.7753]
 bounds = [4.3726, -8.8989, 12.1509, 0.6812]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 312
+elevation_mean_m = 222
+elevation_max_m = 1062
+elevation_min_m = -19
+ruggedness_m = 102
+highland_share = 0.000
+offshore_depth_m = -1916
+shelf_km2 = 37069
 
 [[province]]
 id = "albania"
@@ -44,6 +82,13 @@ pixels = 2945
 centroid = [41.4806, 20.2378]
 bounds = [39.0894, 19.0942, 43.3081, 21.2915]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 89
+elevation_mean_m = 774
+elevation_max_m = 2558
+elevation_min_m = -105
+ruggedness_m = 527
+highland_share = 0.328
+offshore_depth_m = -619
+shelf_km2 = 10456
 
 [[province]]
 id = "aleppo"
@@ -52,6 +97,13 @@ pixels = 9539
 centroid = [36.4338, 38.5227]
 bounds = [34.1235, 35.7495, 41.1108, 41.3745]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 11
+elevation_mean_m = 628
+elevation_max_m = 2788
+elevation_min_m = -147
+ruggedness_m = 452
+highland_share = 0.171
+offshore_depth_m = -869
+shelf_km2 = 1693
 
 [[province]]
 id = "algarve"
@@ -60,6 +112,13 @@ pixels = 2107
 centroid = [38.0298, -7.6246]
 bounds = [37.0239, -8.9429, 39.0015, -5.9985]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 69
+elevation_mean_m = 223
+elevation_max_m = 862
+elevation_min_m = -41
+ruggedness_m = 141
+highland_share = 0.000
+offshore_depth_m = -1237
+shelf_km2 = 8366
 
 [[province]]
 id = "algiers"
@@ -68,6 +127,13 @@ pixels = 35315
 centroid = [31.0410, 2.0486]
 bounds = [23.8843, -2.3511, 36.8921, 6.2183]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 19
+elevation_mean_m = 599
+elevation_max_m = 2024
+elevation_min_m = -99
+ruggedness_m = 325
+highland_share = 0.161
+offshore_depth_m = -2191
+shelf_km2 = 5817
 
 [[province]]
 id = "alsace"
@@ -76,6 +142,11 @@ pixels = 635
 centroid = [48.2386, 7.3964]
 bounds = [47.2632, 6.8335, 49.1089, 8.1519]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 369
+elevation_max_m = 1244
+elevation_min_m = 114
+ruggedness_m = 238
+highland_share = 0.022
 
 [[province]]
 id = "amazon_basin_peoples"
@@ -84,6 +155,11 @@ pixels = 129897
 centroid = [-6.8992, -65.4139]
 bounds = [-15.8862, -75.3442, 4.3286, -55.6128]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 22
+elevation_mean_m = 252
+elevation_max_m = 5828
+elevation_min_m = 8
+ruggedness_m = 585
+highland_share = 0.028
 
 [[province]]
 id = "andalusia"
@@ -92,6 +168,13 @@ pixels = 6147
 centroid = [36.0978, -4.7411]
 bounds = [33.5522, -6.7896, 38.6938, -2.2632]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 140
+elevation_mean_m = 483
+elevation_max_m = 3130
+elevation_min_m = -153
+ruggedness_m = 412
+highland_share = 0.113
+offshore_depth_m = -573
+shelf_km2 = 17499
 
 [[province]]
 id = "andorra"
@@ -100,6 +183,11 @@ pixels = 639
 centroid = [42.7891, 1.2934]
 bounds = [42.2095, 0.5933, 43.2642, 2.1313]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1212
+elevation_max_m = 2852
+elevation_min_m = 214
+ruggedness_m = 727
+highland_share = 0.572
 
 [[province]]
 id = "ang_ngoai_tonkin"
@@ -108,6 +196,13 @@ pixels = 12049
 centroid = [21.7783, 106.2110]
 bounds = [16.3257, 103.2056, 25.2466, 109.8413]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 310
+elevation_mean_m = 451
+elevation_max_m = 2760
+elevation_min_m = -13
+ruggedness_m = 400
+highland_share = 0.098
+offshore_depth_m = -31
+shelf_km2 = 74536
 
 [[province]]
 id = "ang_trong_cochinchina"
@@ -116,6 +211,13 @@ pixels = 4402
 centroid = [13.5707, 108.2446]
 bounds = [10.5249, 107.0728, 16.7212, 109.4458]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 217
+elevation_mean_m = 516
+elevation_max_m = 2232
+elevation_min_m = -27
+ruggedness_m = 391
+highland_share = 0.116
+offshore_depth_m = -474
+shelf_km2 = 68626
 
 [[province]]
 id = "aotearoa_new_zealand"
@@ -124,6 +226,13 @@ pixels = 15024
 centroid = [-41.6825, 172.8832]
 bounds = [-47.2632, 166.4868, -34.4312, 178.5278]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1135
+elevation_mean_m = 485
+elevation_max_m = 2950
+elevation_min_m = -433
+ruggedness_m = 434
+highland_share = 0.140
+offshore_depth_m = -761
+shelf_km2 = 203772
 
 [[province]]
 id = "aragon"
@@ -132,6 +241,13 @@ pixels = 2578
 centroid = [41.3264, -1.2147]
 bounds = [40.4077, -2.8784, 42.6929, 0.8130]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 9
+elevation_mean_m = 763
+elevation_max_m = 1900
+elevation_min_m = -5
+ruggedness_m = 386
+highland_share = 0.348
+offshore_depth_m = -133
+shelf_km2 = 2225
 
 [[province]]
 id = "archangelsk"
@@ -140,6 +256,13 @@ pixels = 123810
 centroid = [64.8777, 49.5600]
 bounds = [58.5132, 32.7173, 81.8481, 68.9722]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 3542
+elevation_mean_m = 152
+elevation_max_m = 1372
+elevation_min_m = -431
+ruggedness_m = 125
+highland_share = 0.001
+offshore_depth_m = -160
+shelf_km2 = 363108
 
 [[province]]
 id = "armenia"
@@ -148,6 +271,11 @@ pixels = 4030
 centroid = [39.9465, 44.4519]
 bounds = [38.4302, 42.1655, 41.4185, 46.7358]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1875
+elevation_max_m = 4570
+elevation_min_m = 504
+ruggedness_m = 560
+highland_share = 0.909
 
 [[province]]
 id = "artois"
@@ -156,6 +284,13 @@ pixels = 736
 centroid = [50.3890, 2.5070]
 bounds = [50.0317, 1.4282, 50.9985, 3.8892]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 4
+elevation_mean_m = 80
+elevation_max_m = 208
+elevation_min_m = -23
+ruggedness_m = 50
+highland_share = 0.000
+offshore_depth_m = -25
+shelf_km2 = 4114
 
 [[province]]
 id = "astrakhan"
@@ -164,6 +299,13 @@ pixels = 11430
 centroid = [49.1901, 48.6475]
 bounds = [45.1978, 46.7358, 53.2397, 51.4819]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 187
+elevation_mean_m = 23
+elevation_max_m = 186
+elevation_min_m = -51
+ruggedness_m = 43
+highland_share = 0.000
+offshore_depth_m = -32
+shelf_km2 = 35619
 
 [[province]]
 id = "austria"
@@ -172,6 +314,11 @@ pixels = 1902
 centroid = [48.0029, 15.1662]
 bounds = [47.2632, 13.4253, 48.7573, 17.5562]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 590
+elevation_max_m = 2482
+elevation_min_m = 86
+ruggedness_m = 412
+highland_share = 0.142
 
 [[province]]
 id = "auvergne"
@@ -180,6 +327,11 @@ pixels = 3331
 centroid = [45.8285, 2.8338]
 bounds = [44.5825, 0.8130, 47.6147, 4.7241]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 546
+elevation_max_m = 1694
+elevation_min_m = 96
+ruggedness_m = 300
+highland_share = 0.100
 
 [[province]]
 id = "awadh"
@@ -188,6 +340,11 @@ pixels = 17455
 centroid = [25.8878, 81.0303]
 bounds = [20.9839, 77.8491, 30.3882, 84.3970]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 745
+elevation_max_m = 7458
+elevation_min_m = 60
+ruggedness_m = 1223
+highland_share = 0.163
 
 [[province]]
 id = "ayutthaya_siam"
@@ -196,6 +353,13 @@ pixels = 12592
 centroid = [13.8392, 100.5490]
 bounds = [7.8003, 97.4487, 17.3364, 104.8315]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 512
+elevation_mean_m = 198
+elevation_max_m = 1670
+elevation_min_m = -23
+ruggedness_m = 219
+highland_share = 0.007
+offshore_depth_m = -80
+shelf_km2 = 196563
 
 [[province]]
 id = "azerbaijan_nw_persia"
@@ -204,6 +368,13 @@ pixels = 14830
 centroid = [37.6331, 47.0474]
 bounds = [34.3872, 43.0005, 41.1987, 51.4380]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 154
+elevation_mean_m = 1366
+elevation_max_m = 4462
+elevation_min_m = -89
+ruggedness_m = 788
+highland_share = 0.708
+offshore_depth_m = -377
+shelf_km2 = 30255
 
 [[province]]
 id = "balearic_islands"
@@ -212,6 +383,13 @@ pixels = 281
 centroid = [39.5738, 2.9041]
 bounds = [38.6499, 1.2524, 40.0562, 4.3286]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 88
+elevation_mean_m = 133
+elevation_max_m = 944
+elevation_min_m = -109
+ruggedness_m = 151
+highland_share = 0.000
+offshore_depth_m = -1546
+shelf_km2 = 10219
 
 [[province]]
 id = "baluchistan"
@@ -220,6 +398,13 @@ pixels = 13804
 centroid = [27.8949, 64.4085]
 bounds = [25.0269, 60.5347, 29.7729, 69.7192]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 54
+elevation_mean_m = 936
+elevation_max_m = 3352
+elevation_min_m = -5
+ruggedness_m = 529
+highland_share = 0.425
+offshore_depth_m = -1606
+shelf_km2 = 4565
 
 [[province]]
 id = "banten"
@@ -228,6 +413,13 @@ pixels = 9106
 centroid = [-3.2398, 104.0649]
 bounds = [-7.0093, 101.0522, -0.3735, 108.2593]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 520
+elevation_mean_m = 199
+elevation_max_m = 3184
+elevation_min_m = -203
+ruggedness_m = 344
+highland_share = 0.051
+offshore_depth_m = -626
+shelf_km2 = 158740
 
 [[province]]
 id = "barbados"
@@ -236,6 +428,13 @@ pixels = 17
 centroid = [13.1823, -59.5549]
 bounds = [13.0737, -59.6118, 13.3374, -59.4360]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 12
+elevation_mean_m = 81
+elevation_max_m = 298
+elevation_min_m = -467
+ruggedness_m = 149
+highland_share = 0.000
+offshore_depth_m = -1903
+shelf_km2 = 326
 
 [[province]]
 id = "basra"
@@ -244,6 +443,13 @@ pixels = 11753
 centroid = [29.2709, 45.5501]
 bounds = [26.5649, 40.7593, 31.7065, 50.0757]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 155
+elevation_mean_m = 286
+elevation_max_m = 848
+elevation_min_m = -13
+ruggedness_m = 209
+highland_share = 0.000
+offshore_depth_m = -26
+shelf_km2 = 35275
 
 [[province]]
 id = "bavaria"
@@ -252,6 +458,11 @@ pixels = 2587
 centroid = [48.2673, 11.9821]
 bounds = [47.2632, 9.9536, 49.1968, 13.8208]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 588
+elevation_max_m = 2664
+elevation_min_m = 302
+ruggedness_m = 269
+highland_share = 0.072
 
 [[province]]
 id = "benin"
@@ -260,6 +471,13 @@ pixels = 5743
 centroid = [6.9477, 7.4583]
 bounds = [5.0317, 3.4937, 8.1079, 11.8433]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 70
+elevation_mean_m = 254
+elevation_max_m = 2156
+elevation_min_m = -5
+ruggedness_m = 293
+highland_share = 0.040
+offshore_depth_m = -671
+shelf_km2 = 10832
 
 [[province]]
 id = "bermuda"
@@ -268,6 +486,13 @@ pixels = 5
 centroid = [32.3306, -64.7447]
 bounds = [32.2778, -64.8413, 32.3657, -64.6655]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 8
+elevation_mean_m = -7
+elevation_max_m = 16
+elevation_min_m = -65
+ruggedness_m = 21
+highland_share = 0.000
+offshore_depth_m = -4027
+shelf_km2 = 383
 
 [[province]]
 id = "bihar"
@@ -276,6 +501,13 @@ pixels = 17326
 centroid = [23.8887, 84.5071]
 bounds = [18.2153, 82.0679, 28.8940, 88.2642]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 86
+elevation_mean_m = 451
+elevation_max_m = 7480
+elevation_min_m = -29
+ruggedness_m = 795
+highland_share = 0.075
+offshore_depth_m = -970
+shelf_km2 = 9250
 
 [[province]]
 id = "bijapur"
@@ -284,6 +516,13 @@ pixels = 8679
 centroid = [17.2575, 75.6096]
 bounds = [14.2603, 73.2788, 21.6431, 77.3657]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 42
+elevation_mean_m = 504
+elevation_max_m = 1048
+elevation_min_m = -15
+ruggedness_m = 161
+highland_share = 0.000
+offshore_depth_m = -131
+shelf_km2 = 31106
 
 [[province]]
 id = "bohemia"
@@ -292,6 +531,11 @@ pixels = 3092
 centroid = [49.8378, 14.2029]
 bounds = [48.4497, 12.1069, 50.9985, 16.1060]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 462
+elevation_max_m = 1314
+elevation_min_m = 122
+ruggedness_m = 191
+highland_share = 0.016
 
 [[province]]
 id = "borneo"
@@ -300,6 +544,13 @@ pixels = 31423
 centroid = [0.9597, 114.2651]
 bounds = [-5.5591, 108.8306, 10.4810, 119.3774]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1144
+elevation_mean_m = 261
+elevation_max_m = 3748
+elevation_min_m = -375
+ruggedness_m = 320
+highland_share = 0.048
+offshore_depth_m = -443
+shelf_km2 = 458139
 
 [[province]]
 id = "bornu"
@@ -308,6 +559,11 @@ pixels = 121875
 centroid = [13.4541, 18.2581]
 bounds = [4.5483, 9.6899, 22.6099, 27.8833]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 23
+elevation_mean_m = 537
+elevation_max_m = 3100
+elevation_min_m = 124
+ruggedness_m = 245
+highland_share = 0.046
 
 [[province]]
 id = "bosnia"
@@ -316,6 +572,11 @@ pixels = 1712
 centroid = [43.9545, 18.1557]
 bounds = [43.2642, 16.3257, 44.8901, 19.5776]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 846
+elevation_max_m = 2064
+elevation_min_m = 94
+ruggedness_m = 379
+highland_share = 0.355
 
 [[province]]
 id = "brandenburg"
@@ -324,6 +585,11 @@ pixels = 2541
 centroid = [52.3983, 13.3790]
 bounds = [51.3501, 11.3159, 53.5034, 15.4468]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 63
+elevation_max_m = 178
+elevation_min_m = -1
+ruggedness_m = 30
+highland_share = 0.000
 
 [[province]]
 id = "brittany"
@@ -332,6 +598,13 @@ pixels = 2177
 centroid = [48.0674, -2.5303]
 bounds = [47.1313, -4.7681, 48.8452, -0.6372]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 152
+elevation_mean_m = 89
+elevation_max_m = 342
+elevation_min_m = -29
+ruggedness_m = 58
+highland_share = 0.000
+offshore_depth_m = -84
+shelf_km2 = 50150
 
 [[province]]
 id = "bukhara"
@@ -340,6 +613,11 @@ pixels = 13586
 centroid = [40.5934, 64.1076]
 bounds = [36.2329, 61.7212, 45.6372, 65.7202]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 229
+elevation_max_m = 1104
+elevation_min_m = 10
+ruggedness_m = 111
+highland_share = 0.000
 
 [[province]]
 id = "burgundy"
@@ -348,6 +626,11 @@ pixels = 2598
 centroid = [46.9494, 4.4872]
 bounds = [45.2856, 2.8784, 48.1421, 5.5151]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 307
+elevation_max_m = 952
+elevation_min_m = 84
+ruggedness_m = 121
+highland_share = 0.000
 
 [[province]]
 id = "cambodia"
@@ -356,6 +639,13 @@ pixels = 13748
 centroid = [12.8673, 105.3976]
 bounds = [8.5913, 102.2827, 16.5454, 107.9956]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 407
+elevation_mean_m = 169
+elevation_max_m = 1858
+elevation_min_m = -9
+ruggedness_m = 241
+highland_share = 0.022
+offshore_depth_m = -21
+shelf_km2 = 152880
 
 [[province]]
 id = "canada_new_france"
@@ -364,6 +654,13 @@ pixels = 150404
 centroid = [52.4901, -70.9287]
 bounds = [44.0112, -87.9565, 62.5562, -52.6685]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 3908
+elevation_mean_m = 327
+elevation_max_m = 1444
+elevation_min_m = -163
+ruggedness_m = 172
+highland_share = 0.000
+offshore_depth_m = -158
+shelf_km2 = 361251
 
 [[province]]
 id = "carniola"
@@ -372,6 +669,13 @@ pixels = 1773
 centroid = [46.1629, 14.2099]
 bounds = [44.3628, 13.0298, 47.2632, 15.6226]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 89
+elevation_mean_m = 806
+elevation_max_m = 2938
+elevation_min_m = -7
+ruggedness_m = 535
+highland_share = 0.295
+offshore_depth_m = -42
+shelf_km2 = 6853
 
 [[province]]
 id = "carolinas"
@@ -380,6 +684,13 @@ pixels = 9243
 centroid = [34.6786, -80.2486]
 bounds = [32.0581, -83.4741, 36.5845, -75.9155]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 323
+elevation_mean_m = 153
+elevation_max_m = 1630
+elevation_min_m = -11
+ruggedness_m = 192
+highland_share = 0.012
+offshore_depth_m = -45
+shelf_km2 = 57796
 
 [[province]]
 id = "caroline_marshall_islands"
@@ -388,6 +699,13 @@ pixels = 21
 centroid = [7.0041, 157.7884]
 bounds = [3.7573, 151.6333, 9.8218, 169.2993]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 19
+elevation_mean_m = 36
+elevation_max_m = 470
+elevation_min_m = -1713
+ruggedness_m = 331
+highland_share = 0.000
+offshore_depth_m = -3588
+shelf_km2 = 4751
 
 [[province]]
 id = "catalonia"
@@ -396,6 +714,13 @@ pixels = 1702
 centroid = [41.8054, 1.3394]
 bounds = [40.7153, -0.0220, 42.8687, 3.2300]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 93
+elevation_mean_m = 580
+elevation_max_m = 2904
+elevation_min_m = -91
+ruggedness_m = 460
+highland_share = 0.143
+offshore_depth_m = -1094
+shelf_km2 = 8000
 
 [[province]]
 id = "central_america"
@@ -404,6 +729,13 @@ pixels = 27059
 centroid = [16.1041, -88.6336]
 bounds = [10.9644, -94.1089, 22.5659, -82.7271]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 861
+elevation_mean_m = 413
+elevation_max_m = 3838
+elevation_min_m = -203
+ruggedness_m = 543
+highland_share = 0.131
+offshore_depth_m = -754
+shelf_km2 = 285246
 
 [[province]]
 id = "central_anatolia"
@@ -412,6 +744,13 @@ pixels = 13013
 centroid = [39.5129, 33.7170]
 bounds = [36.4087, 30.6079, 42.0776, 37.5952]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 59
+elevation_mean_m = 1097
+elevation_max_m = 2962
+elevation_min_m = -47
+ruggedness_m = 388
+highland_share = 0.635
+offshore_depth_m = -1626
+shelf_km2 = 7940
 
 [[province]]
 id = "central_mexico"
@@ -420,6 +759,13 @@ pixels = 30564
 centroid = [20.2176, -99.5870]
 bounds = [15.6665, -114.7632, 27.6196, -93.6255]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 599
+elevation_mean_m = 1162
+elevation_max_m = 5130
+elevation_min_m = -277
+ruggedness_m = 867
+highland_share = 0.553
+offshore_depth_m = -2142
+shelf_km2 = 69067
 
 [[province]]
 id = "central_siberia"
@@ -428,6 +774,13 @@ pixels = 356209
 centroid = [63.5699, 93.4755]
 bounds = [50.0317, 73.0591, 81.2769, 113.8403]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 3287
+elevation_mean_m = 313
+elevation_max_m = 3340
+elevation_min_m = -213
+ruggedness_m = 323
+highland_share = 0.036
+offshore_depth_m = -111
+shelf_km2 = 332850
 
 [[province]]
 id = "ceylon"
@@ -436,6 +789,13 @@ pixels = 2801
 centroid = [7.6095, 80.7057]
 bounds = [5.9546, 79.6948, 9.8218, 81.8481]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 201
+elevation_mean_m = 191
+elevation_max_m = 2248
+elevation_min_m = -87
+ruggedness_m = 307
+highland_share = 0.041
+offshore_depth_m = -2284
+shelf_km2 = 29337
 
 [[province]]
 id = "champagne"
@@ -444,6 +804,11 @@ pixels = 1333
 centroid = [48.8677, 4.5111]
 bounds = [47.9663, 3.4058, 49.8999, 5.3394]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 179
+elevation_max_m = 404
+elevation_min_m = 62
+ruggedness_m = 71
+highland_share = 0.000
 
 [[province]]
 id = "cherokee_s_appalachia"
@@ -452,6 +817,11 @@ pixels = 7839
 centroid = [36.4985, -84.4665]
 bounds = [34.2554, -87.0337, 39.0894, -82.1997]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 400
+elevation_max_m = 1828
+elevation_min_m = 124
+ruggedness_m = 230
+highland_share = 0.034
 
 [[province]]
 id = "chile"
@@ -460,6 +830,13 @@ pixels = 25895
 centroid = [-31.0647, -69.0821]
 bounds = [-37.5513, -109.4458, -23.3569, -65.4126]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 66
+elevation_mean_m = 1711
+elevation_max_m = 6546
+elevation_min_m = -279
+ruggedness_m = 1333
+highland_share = 0.584
+offshore_depth_m = -3328
+shelf_km2 = 10526
 
 [[province]]
 id = "circassia"
@@ -468,6 +845,13 @@ pixels = 5593
 centroid = [45.0030, 39.7302]
 bounds = [43.0005, 36.5845, 46.8237, 42.0776]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 166
+elevation_mean_m = 367
+elevation_max_m = 3200
+elevation_min_m = -225
+ruggedness_m = 561
+highland_share = 0.121
+offshore_depth_m = -1123
+shelf_km2 = 16594
 
 [[province]]
 id = "coastal_peru_lima"
@@ -476,6 +860,13 @@ pixels = 21334
 centroid = [-11.7762, -74.9758]
 bounds = [-17.2925, -79.6509, -6.7896, -70.8618]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 203
+elevation_mean_m = 2369
+elevation_max_m = 6470
+elevation_min_m = -65
+ruggedness_m = 1605
+highland_share = 0.675
+offshore_depth_m = -1400
+shelf_km2 = 60808
 
 [[province]]
 id = "comancheria"
@@ -484,6 +875,13 @@ pixels = 50516
 centroid = [32.5839, -99.1673]
 bounds = [25.8618, -106.6333, 39.0015, -93.5376]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 347
+elevation_mean_m = 518
+elevation_max_m = 2406
+elevation_min_m = -15
+ruggedness_m = 395
+highland_share = 0.153
+offshore_depth_m = -67
+shelf_km2 = 55666
 
 [[province]]
 id = "coromandel_coast"
@@ -492,6 +890,13 @@ pixels = 3908
 centroid = [13.3354, 79.5616]
 bounds = [10.3052, 78.1128, 16.5015, 82.0679]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 239
+elevation_mean_m = 144
+elevation_max_m = 1288
+elevation_min_m = -9
+ruggedness_m = 186
+highland_share = 0.003
+offshore_depth_m = -1465
+shelf_km2 = 27694
 
 [[province]]
 id = "corsica"
@@ -500,6 +905,13 @@ pixels = 488
 centroid = [42.1543, 9.1036]
 bounds = [41.3745, 8.5913, 43.0005, 9.5581]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 75
+elevation_mean_m = 574
+elevation_max_m = 2416
+elevation_min_m = -125
+ruggedness_m = 494
+highland_share = 0.205
+offshore_depth_m = -1565
+shelf_km2 = 4286
 
 [[province]]
 id = "courland"
@@ -508,6 +920,13 @@ pixels = 3365
 centroid = [56.4595, 23.0379]
 bounds = [55.4370, 20.9839, 57.7222, 26.2573]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 22
+elevation_mean_m = 76
+elevation_max_m = 204
+elevation_min_m = -13
+ruggedness_m = 44
+highland_share = 0.000
+offshore_depth_m = -50
+shelf_km2 = 20014
 
 [[province]]
 id = "creek_confederacy"
@@ -516,6 +935,13 @@ pixels = 11468
 centroid = [32.7667, -85.6051]
 bounds = [30.2563, -88.4839, 35.0024, -81.3647]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 47
+elevation_mean_m = 148
+elevation_max_m = 664
+elevation_min_m = -15
+ruggedness_m = 90
+highland_share = 0.000
+offshore_depth_m = -112
+shelf_km2 = 9836
 
 [[province]]
 id = "crete"
@@ -524,6 +950,13 @@ pixels = 447
 centroid = [35.2608, 24.9629]
 bounds = [34.8267, 23.5327, 36.4526, 27.2241]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 134
+elevation_mean_m = 460
+elevation_max_m = 2298
+elevation_min_m = -309
+ruggedness_m = 428
+highland_share = 0.109
+offshore_depth_m = -1753
+shelf_km2 = 5038
 
 [[province]]
 id = "crimea"
@@ -532,6 +965,13 @@ pixels = 6528
 centroid = [46.8281, 34.3292]
 bounds = [44.4067, 31.5308, 48.7573, 37.1997]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 434
+elevation_mean_m = 90
+elevation_max_m = 1482
+elevation_min_m = -31
+ruggedness_m = 111
+highland_share = 0.003
+offshore_depth_m = -678
+shelf_km2 = 50244
 
 [[province]]
 id = "croatia"
@@ -540,6 +980,13 @@ pixels = 4270
 centroid = [45.2505, 16.8377]
 bounds = [43.5278, 14.7437, 46.6040, 19.4019]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 98
+elevation_mean_m = 311
+elevation_max_m = 1626
+elevation_min_m = -5
+ruggedness_m = 289
+highland_share = 0.043
+offshore_depth_m = -111
+shelf_km2 = 9981
 
 [[province]]
 id = "cuba"
@@ -548,6 +995,13 @@ pixels = 5213
 centroid = [21.7610, -78.9562]
 bounds = [19.2700, -84.9243, 25.2026, -74.1577]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 736
+elevation_mean_m = 90
+elevation_max_m = 1476
+elevation_min_m = -535
+ruggedness_m = 148
+highland_share = 0.002
+offshore_depth_m = -1942
+shelf_km2 = 111336
 
 [[province]]
 id = "dagestan_north_caucasus"
@@ -556,6 +1010,13 @@ pixels = 4402
 centroid = [42.8924, 46.7595]
 bounds = [40.7593, 44.1431, 44.9780, 49.3286]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 123
+elevation_mean_m = 842
+elevation_max_m = 4066
+elevation_min_m = -35
+ruggedness_m = 1003
+highland_share = 0.348
+offshore_depth_m = -149
+shelf_km2 = 32481
 
 [[province]]
 id = "danish_west_indies"
@@ -564,6 +1025,13 @@ pixels = 421
 centroid = [18.2238, -66.3652]
 bounds = [17.6880, -67.9175, 18.7427, -64.3140]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 101
+elevation_mean_m = 218
+elevation_max_m = 1110
+elevation_min_m = -453
+ruggedness_m = 225
+highland_share = 0.001
+offshore_depth_m = -3301
+shelf_km2 = 10359
 
 [[province]]
 id = "dauphine"
@@ -572,6 +1040,11 @@ pixels = 1038
 centroid = [45.0487, 5.7678]
 bounds = [44.3628, 4.4604, 45.7251, 6.7017]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1089
+elevation_max_m = 3498
+elevation_min_m = 92
+ruggedness_m = 712
+highland_share = 0.474
 
 [[province]]
 id = "delhi_upper_doab"
@@ -580,6 +1053,11 @@ pixels = 14551
 centroid = [28.0390, 77.5757]
 bounds = [23.0493, 72.2681, 32.3657, 80.9692]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 834
+elevation_max_m = 6854
+elevation_min_m = 110
+ruggedness_m = 1305
+highland_share = 0.194
 
 [[province]]
 id = "denmark"
@@ -588,6 +1066,13 @@ pixels = 3504
 centroid = [55.8313, 9.9880]
 bounds = [54.2944, 8.1079, 57.7222, 15.1392]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 665
+elevation_mean_m = 29
+elevation_max_m = 154
+elevation_min_m = -37
+ruggedness_m = 24
+highland_share = 0.000
+offshore_depth_m = -37
+shelf_km2 = 75536
 
 [[province]]
 id = "don_region"
@@ -596,6 +1081,13 @@ pixels = 34179
 centroid = [50.2757, 41.2091]
 bounds = [46.6040, 33.9917, 53.8110, 50.1196]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 72
+elevation_mean_m = 142
+elevation_max_m = 370
+elevation_min_m = -27
+ruggedness_m = 64
+highland_share = 0.000
+offshore_depth_m = -7
+shelf_km2 = 6030
 
 [[province]]
 id = "duchy_of_milan"
@@ -604,6 +1096,11 @@ pixels = 2194
 centroid = [45.8315, 9.3579]
 bounds = [44.6265, 7.8882, 46.8677, 10.7886]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 951
+elevation_max_m = 3542
+elevation_min_m = 24
+ruggedness_m = 886
+highland_share = 0.406
 
 [[province]]
 id = "duchy_of_savoy_piedmont"
@@ -612,6 +1109,11 @@ pixels = 1271
 centroid = [45.2727, 7.3601]
 bounds = [44.4507, 6.5259, 46.2524, 8.3716]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1495
+elevation_max_m = 4086
+elevation_min_m = 106
+ruggedness_m = 996
+highland_share = 0.621
 
 [[province]]
 id = "dutch_antilles"
@@ -620,6 +1122,13 @@ pixels = 7236
 centroid = [10.3649, -69.6615]
 bounds = [8.9868, -73.6304, 12.5903, -65.4565]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 248
+elevation_mean_m = 413
+elevation_max_m = 4362
+elevation_min_m = -351
+ruggedness_m = 497
+highland_share = 0.093
+offshore_depth_m = -1130
+shelf_km2 = 53436
 
 [[province]]
 id = "dzungaria"
@@ -628,6 +1137,11 @@ pixels = 87800
 centroid = [44.0968, 88.3644]
 bounds = [36.7163, 80.1782, 53.5474, 97.0093]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1415
+elevation_max_m = 5972
+elevation_min_m = -155
+ruggedness_m = 924
+highland_share = 0.583
 
 [[province]]
 id = "east_prussia"
@@ -636,6 +1150,13 @@ pixels = 3070
 centroid = [54.2894, 21.0957]
 bounds = [53.1079, 19.1382, 55.9644, 22.8296]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 60
+elevation_mean_m = 98
+elevation_max_m = 280
+elevation_min_m = -17
+ruggedness_m = 60
+highland_share = 0.000
+offshore_depth_m = -54
+shelf_km2 = 12938
 
 [[province]]
 id = "eastern_anatolia"
@@ -644,6 +1165,13 @@ pixels = 11052
 centroid = [39.0256, 40.8517]
 bounds = [35.4858, 37.3755, 41.5942, 43.4839]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 13
+elevation_mean_m = 1436
+elevation_max_m = 3778
+elevation_min_m = -381
+ruggedness_m = 685
+highland_share = 0.695
+offshore_depth_m = -1576
+shelf_km2 = 1385
 
 [[province]]
 id = "eastern_bengal_dhaka"
@@ -652,6 +1180,13 @@ pixels = 16202
 centroid = [25.0908, 91.9970]
 bounds = [20.7642, 88.8354, 28.0591, 95.9985]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 292
+elevation_mean_m = 599
+elevation_max_m = 5558
+elevation_min_m = -15
+ruggedness_m = 900
+highland_share = 0.218
+offshore_depth_m = -42
+shelf_km2 = 45251
 
 [[province]]
 id = "eastern_japan_kanto"
@@ -660,6 +1195,13 @@ pixels = 14231
 centroid = [40.6454, 140.9456]
 bounds = [24.7632, 136.7798, 49.6802, 148.8208]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1193
+elevation_mean_m = 389
+elevation_max_m = 2976
+elevation_min_m = -339
+ruggedness_m = 412
+highland_share = 0.090
+offshore_depth_m = -1080
+shelf_km2 = 189998
 
 [[province]]
 id = "eastern_siberia_yakutia"
@@ -668,6 +1210,13 @@ pixels = 393045
 centroid = [64.7176, 131.8440]
 bounds = [53.4155, 105.5786, 77.1021, 162.7954]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 2850
+elevation_mean_m = 446
+elevation_max_m = 2794
+elevation_min_m = -33
+ruggedness_m = 391
+highland_share = 0.114
+offshore_depth_m = -32
+shelf_km2 = 555706
 
 [[province]]
 id = "egypt"
@@ -676,6 +1225,13 @@ pixels = 80843
 centroid = [23.5313, 28.9846]
 bounds = [15.4468, 22.5220, 31.6187, 37.0679]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 280
+elevation_mean_m = 363
+elevation_max_m = 1914
+elevation_min_m = -155
+ruggedness_m = 195
+highland_share = 0.003
+offshore_depth_m = -1103
+shelf_km2 = 28315
 
 [[province]]
 id = "emilia"
@@ -684,6 +1240,13 @@ pixels = 1062
 centroid = [44.7452, 10.8966]
 bounds = [44.0991, 9.8218, 45.4614, 12.2388]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1
+elevation_mean_m = 204
+elevation_max_m = 1756
+elevation_min_m = -5
+ruggedness_m = 313
+highland_share = 0.037
+offshore_depth_m = -5
+shelf_km2 = 34
 
 [[province]]
 id = "eora_eastern_nations"
@@ -692,6 +1255,13 @@ pixels = 131943
 centroid = [-29.9256, 144.6139]
 bounds = [-43.6157, 132.6489, -19.3140, 153.6108]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 2169
+elevation_mean_m = 244
+elevation_max_m = 1986
+elevation_min_m = -81
+ruggedness_m = 201
+highland_share = 0.010
+offshore_depth_m = -831
+shelf_km2 = 471914
 
 [[province]]
 id = "ethiopia"
@@ -700,6 +1270,13 @@ pixels = 67745
 centroid = [13.1043, 34.1868]
 bounds = [6.5259, 26.6968, 21.2476, 41.6382]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 268
+elevation_mean_m = 802
+elevation_max_m = 4358
+elevation_min_m = -141
+ruggedness_m = 633
+highland_share = 0.229
+offshore_depth_m = -296
+shelf_km2 = 54613
 
 [[province]]
 id = "faroe_islands"
@@ -708,6 +1285,13 @@ pixels = 116
 centroid = [62.0665, -6.8715]
 bounds = [61.4136, -7.4048, 62.3804, -6.3062]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 94
+elevation_mean_m = 137
+elevation_max_m = 560
+elevation_min_m = -55
+ruggedness_m = 144
+highland_share = 0.000
+offshore_depth_m = -368
+shelf_km2 = 16884
 
 [[province]]
 id = "fars"
@@ -716,6 +1300,11 @@ pixels = 4553
 centroid = [29.3567, 53.0035]
 bounds = [27.8394, 50.9546, 30.8716, 54.9536]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1514
+elevation_max_m = 3458
+elevation_min_m = 6
+ruggedness_m = 639
+highland_share = 0.765
 
 [[province]]
 id = "ferghana_valley"
@@ -724,6 +1313,11 @@ pixels = 41010
 centroid = [39.5120, 75.8305]
 bounds = [35.4858, 68.7085, 44.2749, 83.8257]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 2132
+elevation_max_m = 7204
+elevation_min_m = 198
+ruggedness_m = 1361
+highland_share = 0.849
 
 [[province]]
 id = "fiji"
@@ -732,6 +1326,13 @@ pixels = 829
 centroid = [-17.4487, 178.5303]
 bounds = [-21.6870, -179.9780, -15.7544, 179.9780]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 264
+elevation_mean_m = 176
+elevation_max_m = 1146
+elevation_min_m = -697
+ruggedness_m = 195
+highland_share = 0.002
+offshore_depth_m = -1821
+shelf_km2 = 29060
 
 [[province]]
 id = "finland"
@@ -740,6 +1341,13 @@ pixels = 76106
 centroid = [66.0114, 27.1967]
 bounds = [59.8315, 12.1069, 71.1255, 41.3745]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 3760
+elevation_mean_m = 241
+elevation_max_m = 1586
+elevation_min_m = -133
+ruggedness_m = 196
+highland_share = 0.010
+offshore_depth_m = -223
+shelf_km2 = 173437
 
 [[province]]
 id = "franche_comte"
@@ -748,6 +1356,11 @@ pixels = 1795
 centroid = [46.8500, 6.2778]
 bounds = [45.5054, 5.3833, 47.9663, 7.2290]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 675
+elevation_max_m = 3936
+elevation_min_m = 178
+ruggedness_m = 447
+highland_share = 0.188
 
 [[province]]
 id = "franconia"
@@ -756,6 +1369,11 @@ pixels = 2210
 centroid = [49.8398, 11.0602]
 bounds = [48.7573, 9.1187, 51.5698, 12.9419]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 421
+elevation_max_m = 988
+elevation_min_m = 130
+ruggedness_m = 118
+highland_share = 0.000
 
 [[province]]
 id = "french_flanders"
@@ -764,6 +1382,13 @@ pixels = 525
 centroid = [50.8846, 3.0941]
 bounds = [50.4712, 2.0874, 51.3501, 3.7134]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 22
+elevation_max_m = 98
+elevation_min_m = -9
+ruggedness_m = 19
+highland_share = 0.000
+offshore_depth_m = -24
+shelf_km2 = 9605
 
 [[province]]
 id = "fujian_south_coast"
@@ -772,6 +1397,13 @@ pixels = 9956
 centroid = [26.7347, 117.8209]
 bounds = [23.5767, 115.1147, 29.2896, 121.6187]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 432
+elevation_mean_m = 423
+elevation_max_m = 2032
+elevation_min_m = -17
+ruggedness_m = 300
+highland_share = 0.047
+offshore_depth_m = -34
+shelf_km2 = 77317
 
 [[province]]
 id = "futa_jallon_upper_guinea"
@@ -780,6 +1412,13 @@ pixels = 21486
 centroid = [9.9503, -10.5188]
 bounds = [4.8999, -15.0513, 14.0405, -6.4819]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 234
+elevation_mean_m = 360
+elevation_max_m = 1838
+elevation_min_m = -11
+ruggedness_m = 209
+highland_share = 0.003
+offshore_depth_m = -851
+shelf_km2 = 64557
 
 [[province]]
 id = "galicia"
@@ -788,6 +1427,13 @@ pixels = 3281
 centroid = [42.6154, -7.4077]
 bounds = [41.1548, -9.2505, 43.7476, -4.5483]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 64
+elevation_mean_m = 585
+elevation_max_m = 2166
+elevation_min_m = -29
+ruggedness_m = 384
+highland_share = 0.148
+offshore_depth_m = -2007
+shelf_km2 = 19475
 
 [[province]]
 id = "georgia"
@@ -796,6 +1442,13 @@ pixels = 5681
 centroid = [42.2104, 44.0159]
 bounds = [40.4956, 41.0229, 43.7915, 47.6147]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 18
+elevation_mean_m = 1255
+elevation_max_m = 5470
+elevation_min_m = -79
+ruggedness_m = 923
+highland_share = 0.529
+offshore_depth_m = -693
+shelf_km2 = 1536
 
 [[province]]
 id = "golconda_hyderabad"
@@ -804,6 +1457,13 @@ pixels = 18672
 centroid = [18.7107, 79.6266]
 bounds = [14.0845, 76.7944, 22.5659, 83.8257]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 81
+elevation_mean_m = 369
+elevation_max_m = 1442
+elevation_min_m = -9
+ruggedness_m = 204
+highland_share = 0.008
+offshore_depth_m = -1122
+shelf_km2 = 9803
 
 [[province]]
 id = "grand_duchy_of_tuscany"
@@ -812,6 +1472,13 @@ pixels = 1364
 centroid = [43.3979, 11.2738]
 bounds = [42.2534, 9.8218, 44.2749, 12.7222]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 62
+elevation_mean_m = 352
+elevation_max_m = 1748
+elevation_min_m = -175
+ruggedness_m = 288
+highland_share = 0.037
+offshore_depth_m = -532
+shelf_km2 = 10096
 
 [[province]]
 id = "grao_para_amazon"
@@ -820,6 +1487,13 @@ pixels = 93107
 centroid = [-5.8057, -51.9710]
 bounds = [-16.5015, -58.9526, 4.4165, -41.9897]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 938
+elevation_mean_m = 215
+elevation_max_m = 922
+elevation_min_m = -5
+ruggedness_m = 141
+highland_share = 0.000
+offshore_depth_m = -77
+shelf_km2 = 176362
 
 [[province]]
 id = "great_lakes"
@@ -828,6 +1502,11 @@ pixels = 79830
 centroid = [1.3725, 30.8314]
 bounds = [-11.7114, 24.2798, 9.2065, 38.0347]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 630
+elevation_mean_m = 967
+elevation_max_m = 4456
+elevation_min_m = -81
+ruggedness_m = 465
+highland_share = 0.444
 
 [[province]]
 id = "great_plains_nations"
@@ -836,6 +1515,13 @@ pixels = 143996
 centroid = [45.6879, -102.1843]
 bounds = [37.8149, -116.0376, 53.1958, -86.9019]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 412
+elevation_mean_m = 881
+elevation_max_m = 3992
+elevation_min_m = 98
+ruggedness_m = 604
+highland_share = 0.289
+offshore_depth_m = -49
+shelf_km2 = 12189
 
 [[province]]
 id = "greater_poland"
@@ -844,6 +1530,11 @@ pixels = 3431
 centroid = [52.3281, 17.3722]
 bounds = [51.0864, 14.6118, 53.5913, 19.4897]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 99
+elevation_max_m = 248
+elevation_min_m = 20
+ruggedness_m = 35
+highland_share = 0.000
 
 [[province]]
 id = "greece"
@@ -852,6 +1543,13 @@ pixels = 2601
 centroid = [38.9142, 22.3923]
 bounds = [36.1450, 20.3687, 40.1440, 25.9058]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 491
+elevation_mean_m = 513
+elevation_max_m = 2296
+elevation_min_m = -303
+ruggedness_m = 452
+highland_share = 0.158
+offshore_depth_m = -679
+shelf_km2 = 25388
 
 [[province]]
 id = "greenland"
@@ -860,6 +1558,13 @@ pixels = 341743
 centroid = [73.1275, -41.7758]
 bounds = [59.8315, -72.9712, 83.6060, -11.4478]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 10599
+elevation_mean_m = 1714
+elevation_max_m = 3230
+elevation_min_m = -1343
+ruggedness_m = 901
+highland_share = 0.732
+offshore_depth_m = -349
+shelf_km2 = 241364
 
 [[province]]
 id = "guangdong_canton"
@@ -868,6 +1573,13 @@ pixels = 15293
 centroid = [23.2559, 112.0903]
 bounds = [18.2153, 108.3472, 26.6528, 117.1362]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 640
+elevation_mean_m = 249
+elevation_max_m = 1918
+elevation_min_m = -13
+ruggedness_m = 238
+highland_share = 0.014
+offshore_depth_m = -59
+shelf_km2 = 189667
 
 [[province]]
 id = "guiana_coast"
@@ -876,6 +1588,13 @@ pixels = 46233
 centroid = [4.9449, -60.4257]
 bounds = [-1.3843, -67.3901, 11.8433, -51.6577]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 517
+elevation_mean_m = 340
+elevation_max_m = 2722
+elevation_min_m = -267
+ruggedness_m = 383
+highland_share = 0.072
+offshore_depth_m = -582
+shelf_km2 = 193964
 
 [[province]]
 id = "gujarat"
@@ -884,6 +1603,13 @@ pixels = 14804
 centroid = [22.7769, 73.0189]
 bounds = [19.1382, 68.1812, 25.9937, 78.1567]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 292
+elevation_mean_m = 197
+elevation_max_m = 1552
+elevation_min_m = -7
+ruggedness_m = 182
+highland_share = 0.001
+offshore_depth_m = -43
+shelf_km2 = 91052
 
 [[province]]
 id = "guyenne"
@@ -892,6 +1618,13 @@ pixels = 3312
 centroid = [44.2870, 0.0716]
 bounds = [42.8687, -1.5601, 45.6812, 1.9116]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 27
+elevation_mean_m = 172
+elevation_max_m = 2406
+elevation_min_m = -21
+ruggedness_m = 225
+highland_share = 0.019
+offshore_depth_m = -174
+shelf_km2 = 14467
 
 [[province]]
 id = "hanover"
@@ -900,6 +1633,13 @@ pixels = 4562
 centroid = [52.7164, 9.3943]
 bounds = [51.3062, 6.7017, 54.4263, 11.9751]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 72
+elevation_mean_m = 78
+elevation_max_m = 890
+elevation_min_m = -3
+ruggedness_m = 99
+highland_share = 0.000
+offshore_depth_m = -23
+shelf_km2 = 13244
 
 [[province]]
 id = "haudenosaunee_confederacy"
@@ -908,6 +1648,13 @@ pixels = 19598
 centroid = [43.7755, -80.2610]
 bounds = [41.0229, -87.0337, 46.2085, -73.3667]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 738
+elevation_mean_m = 283
+elevation_max_m = 1398
+elevation_min_m = -1
+ruggedness_m = 125
+highland_share = 0.001
+offshore_depth_m = -55
+shelf_km2 = 13531
 
 [[province]]
 id = "hausaland"
@@ -916,6 +1663,11 @@ pixels = 48663
 centroid = [15.7352, 7.6366]
 bounds = [7.6245, 3.8892, 24.7632, 11.9312]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 549
+elevation_max_m = 2550
+elevation_min_m = 82
+ruggedness_m = 262
+highland_share = 0.068
 
 [[province]]
 id = "hawai_i"
@@ -924,6 +1676,13 @@ pixels = 752
 centroid = [20.2522, -156.3259]
 bounds = [18.9185, -160.2026, 22.2144, -154.8413]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 178
+elevation_mean_m = 879
+elevation_max_m = 3998
+elevation_min_m = -803
+ruggedness_m = 877
+highland_share = 0.345
+offshore_depth_m = -3621
+shelf_km2 = 5996
 
 [[province]]
 id = "hejaz"
@@ -932,6 +1691,13 @@ pixels = 19062
 centroid = [23.8271, 40.3614]
 bounds = [18.1274, 36.4087, 28.9819, 43.6597]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 159
+elevation_mean_m = 884
+elevation_max_m = 2630
+elevation_min_m = -337
+ruggedness_m = 404
+highland_share = 0.379
+offshore_depth_m = -548
+shelf_km2 = 31123
 
 [[province]]
 id = "herat"
@@ -940,6 +1706,11 @@ pixels = 12196
 centroid = [33.0710, 62.1473]
 bounds = [29.6411, 59.6997, 36.0132, 65.5005]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1293
+elevation_max_m = 3680
+elevation_min_m = 292
+ruggedness_m = 723
+highland_share = 0.546
 
 [[province]]
 id = "hesse"
@@ -948,6 +1719,11 @@ pixels = 2509
 centroid = [50.7686, 8.9476]
 bounds = [49.4165, 7.5366, 51.7456, 10.5249]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 316
+elevation_max_m = 828
+elevation_min_m = 60
+ruggedness_m = 131
+highland_share = 0.000
 
 [[province]]
 id = "highland_scotland"
@@ -956,6 +1732,13 @@ pixels = 3458
 centroid = [57.5746, -4.3927]
 bounds = [56.0522, -8.5913, 60.8423, -0.7690]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 657
+elevation_mean_m = 242
+elevation_max_m = 1164
+elevation_min_m = -63
+ruggedness_m = 201
+highland_share = 0.001
+offshore_depth_m = -124
+shelf_km2 = 136376
 
 [[province]]
 id = "holland"
@@ -964,6 +1747,13 @@ pixels = 608
 centroid = [52.2458, 5.0390]
 bounds = [51.7896, 4.0210, 53.1519, 6.1304]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 49
+elevation_mean_m = 4
+elevation_max_m = 84
+elevation_min_m = -7
+ruggedness_m = 13
+highland_share = 0.000
+offshore_depth_m = -24
+shelf_km2 = 13659
 
 [[province]]
 id = "horn_of_africa"
@@ -972,6 +1762,13 @@ pixels = 49485
 centroid = [6.9840, 43.9982]
 bounds = [0.3735, 37.0679, 12.1509, 51.3940]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 524
+elevation_mean_m = 771
+elevation_max_m = 4310
+elevation_min_m = -225
+ruggedness_m = 623
+highland_share = 0.278
+offshore_depth_m = -1444
+shelf_km2 = 44994
 
 [[province]]
 id = "hudson_bay_territory"
@@ -980,6 +1777,13 @@ pixels = 546316
 centroid = [63.6092, -100.7552]
 bounds = [47.8784, -136.4282, 83.0786, -61.1060]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 23701
+elevation_mean_m = 334
+elevation_max_m = 2510
+elevation_min_m = -507
+ruggedness_m = 305
+highland_share = 0.046
+offshore_depth_m = -217
+shelf_km2 = 1228541
 
 [[province]]
 id = "huguang_central_china"
@@ -988,6 +1792,11 @@ pixels = 33008
 centroid = [29.3710, 111.7707]
 bounds = [24.6753, 106.8970, 34.5630, 117.2681]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 466
+elevation_max_m = 2740
+elevation_min_m = -9
+ruggedness_m = 425
+highland_share = 0.123
 
 [[province]]
 id = "iceland"
@@ -996,6 +1805,13 @@ pixels = 10085
 centroid = [65.0004, -18.6072]
 bounds = [63.4351, -24.4995, 66.5552, -13.5571]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 801
+elevation_mean_m = 504
+elevation_max_m = 1948
+elevation_min_m = -177
+ruggedness_m = 364
+highland_share = 0.094
+offshore_depth_m = -358
+shelf_km2 = 89997
 
 [[province]]
 id = "ile_de_france"
@@ -1004,6 +1820,11 @@ pixels = 2313
 centroid = [48.3668, 2.1938]
 bounds = [47.2632, 0.8130, 49.3726, 3.8452]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 128
+elevation_max_m = 286
+elevation_min_m = 8
+ruggedness_m = 42
+highland_share = 0.000
 
 [[province]]
 id = "inner_arabia_najd"
@@ -1012,6 +1833,13 @@ pixels = 33785
 centroid = [23.9577, 46.1613]
 bounds = [19.2700, 41.3745, 28.4546, 51.6138]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 141
+elevation_mean_m = 587
+elevation_max_m = 1370
+elevation_min_m = -37
+ruggedness_m = 272
+highland_share = 0.051
+offshore_depth_m = -23
+shelf_km2 = 35689
 
 [[province]]
 id = "iraq_baghdad"
@@ -1020,6 +1848,11 @@ pixels = 17244
 centroid = [33.4113, 43.4245]
 bounds = [30.5640, 38.8257, 36.4526, 47.9663]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 27
+elevation_mean_m = 417
+elevation_max_m = 3190
+elevation_min_m = 2
+ruggedness_m = 439
+highland_share = 0.093
 
 [[province]]
 id = "isfahan_central_persia"
@@ -1028,6 +1861,13 @@ pixels = 17488
 centroid = [33.5230, 52.4082]
 bounds = [30.3882, 47.8784, 36.7163, 57.1509]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 2
+elevation_mean_m = 1562
+elevation_max_m = 5410
+elevation_min_m = -111
+ruggedness_m = 655
+highland_share = 0.748
+offshore_depth_m = -552
+shelf_km2 = 1377
 
 [[province]]
 id = "jamaica"
@@ -1036,6 +1876,13 @@ pixels = 491
 centroid = [18.1541, -77.3230]
 bounds = [17.7319, -78.3325, 18.5229, -76.2231]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 75
+elevation_mean_m = 320
+elevation_max_m = 1796
+elevation_min_m = -329
+ruggedness_m = 274
+highland_share = 0.015
+offshore_depth_m = -2174
+shelf_km2 = 6556
 
 [[province]]
 id = "java_dutch_voc"
@@ -1044,6 +1891,13 @@ pixels = 1608
 centroid = [-6.9092, 107.5946]
 bounds = [-7.8003, 106.4136, -5.9546, 108.8745]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 89
+elevation_mean_m = 427
+elevation_max_m = 2500
+elevation_min_m = -145
+ruggedness_m = 444
+highland_share = 0.113
+offshore_depth_m = -1265
+shelf_km2 = 35095
 
 [[province]]
 id = "jiangnan_lower_yangtze"
@@ -1052,6 +1906,13 @@ pixels = 16773
 centroid = [31.6947, 118.4544]
 bounds = [28.4546, 114.1479, 35.0903, 122.4536]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 517
+elevation_mean_m = 107
+elevation_max_m = 1634
+elevation_min_m = -21
+ruggedness_m = 183
+highland_share = 0.004
+offshore_depth_m = -21
+shelf_km2 = 95558
 
 [[province]]
 id = "johor_malay_peninsula"
@@ -1060,6 +1921,13 @@ pixels = 9970
 centroid = [3.4806, 102.0341]
 bounds = [-1.0767, 98.9429, 8.7231, 109.0942]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 885
+elevation_mean_m = 149
+elevation_max_m = 1958
+elevation_min_m = -27
+ruggedness_m = 242
+highland_share = 0.020
+offshore_depth_m = -45
+shelf_km2 = 437970
 
 [[province]]
 id = "kabul"
@@ -1068,6 +1936,11 @@ pixels = 12102
 centroid = [34.4790, 69.4238]
 bounds = [31.0913, 65.2368, 36.5405, 72.9712]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 2243
+elevation_max_m = 7432
+elevation_min_m = 184
+ruggedness_m = 1152
+highland_share = 0.813
 
 [[province]]
 id = "kalmyk_steppe"
@@ -1076,6 +1949,13 @@ pixels = 11624
 centroid = [46.0211, 44.1707]
 bounds = [43.5278, 40.0562, 48.8452, 47.5269]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 36
+elevation_mean_m = 126
+elevation_max_m = 2496
+elevation_min_m = -31
+ruggedness_m = 215
+highland_share = 0.014
+offshore_depth_m = -30
+shelf_km2 = 3141
 
 [[province]]
 id = "kamchatka_pacific_coast"
@@ -1084,6 +1964,13 @@ pixels = 123845
 centroid = [63.5206, 167.2398]
 bounds = [48.7573, -179.9780, 71.5649, 179.9780]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 2961
+elevation_mean_m = 380
+elevation_max_m = 4332
+elevation_min_m = -325
+ruggedness_m = 297
+highland_share = 0.035
+offshore_depth_m = -527
+shelf_km2 = 556572
 
 [[province]]
 id = "kandahar"
@@ -1092,6 +1979,11 @@ pixels = 13431
 centroid = [31.4439, 66.1285]
 bounds = [29.4214, 62.4243, 35.1782, 70.0708]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1554
+elevation_max_m = 4046
+elevation_min_m = 132
+ruggedness_m = 690
+highland_share = 0.739
 
 [[province]]
 id = "kashmir"
@@ -1100,6 +1992,11 @@ pixels = 15547
 centroid = [34.8968, 76.5464]
 bounds = [32.3218, 72.5317, 37.7710, 82.4194]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 4153
+elevation_max_m = 8068
+elevation_min_m = 238
+ruggedness_m = 1420
+highland_share = 0.953
 
 [[province]]
 id = "kazakh_great_horde"
@@ -1108,6 +2005,11 @@ pixels = 35666
 centroid = [45.8632, 77.8070]
 bounds = [41.1548, 70.4663, 52.7124, 82.5952]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 197
+elevation_mean_m = 1040
+elevation_max_m = 6524
+elevation_min_m = 52
+ruggedness_m = 1084
+highland_share = 0.280
 
 [[province]]
 id = "kazakh_lesser_horde"
@@ -1116,6 +2018,13 @@ pixels = 66510
 centroid = [49.5792, 55.9391]
 bounds = [41.2866, 49.3726, 57.3706, 64.1821]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 281
+elevation_mean_m = 173
+elevation_max_m = 1370
+elevation_min_m = -135
+ruggedness_m = 143
+highland_share = 0.000
+offshore_depth_m = -71
+shelf_km2 = 74948
 
 [[province]]
 id = "kazakh_middle_horde"
@@ -1124,6 +2033,11 @@ pixels = 62816
 centroid = [49.3646, 69.7985]
 bounds = [43.4839, 61.5454, 53.7671, 81.3647]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 129
+elevation_mean_m = 344
+elevation_max_m = 1898
+elevation_min_m = 28
+ruggedness_m = 203
+highland_share = 0.005
 
 [[province]]
 id = "khiva_khorezm"
@@ -1132,6 +2046,11 @@ pixels = 20542
 centroid = [42.8099, 59.7589]
 bounds = [39.0894, 56.0083, 46.3403, 63.1714]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 45
+elevation_mean_m = 96
+elevation_max_m = 412
+elevation_min_m = -83
+ruggedness_m = 50
+highland_share = 0.000
 
 [[province]]
 id = "khoikhoi_lands_cape"
@@ -1140,6 +2059,13 @@ pixels = 67638
 centroid = [-28.4294, 21.9859]
 bounds = [-46.9556, 14.4800, -21.3794, 37.9468]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 575
+elevation_mean_m = 1077
+elevation_max_m = 3354
+elevation_min_m = -175
+ruggedness_m = 436
+highland_share = 0.617
+offshore_depth_m = -899
+shelf_km2 = 167792
 
 [[province]]
 id = "khorasan"
@@ -1148,6 +2074,13 @@ pixels = 20076
 centroid = [35.4435, 58.5363]
 bounds = [30.3442, 52.7563, 38.2983, 65.5005]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 12
+elevation_mean_m = 1026
+elevation_max_m = 3854
+elevation_min_m = -37
+ruggedness_m = 536
+highland_share = 0.495
+offshore_depth_m = -141
+shelf_km2 = 5122
 
 [[province]]
 id = "khuzestan"
@@ -1156,6 +2089,13 @@ pixels = 6281
 centroid = [31.4611, 48.9677]
 bounds = [27.9272, 46.1206, 34.1235, 51.6577]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 104
+elevation_mean_m = 526
+elevation_max_m = 3658
+elevation_min_m = -27
+ruggedness_m = 714
+highland_share = 0.223
+offshore_depth_m = -37
+shelf_km2 = 38988
 
 [[province]]
 id = "kilwa_southern_swahili"
@@ -1164,6 +2104,13 @@ pixels = 22212
 centroid = [-9.2805, 36.0131]
 bounds = [-12.7222, 31.2671, -5.8228, 40.5835]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 314
+elevation_mean_m = 811
+elevation_max_m = 2770
+elevation_min_m = -171
+ruggedness_m = 508
+highland_share = 0.398
+offshore_depth_m = -1398
+shelf_km2 = 15927
 
 [[province]]
 id = "kingdom_of_naples"
@@ -1172,6 +2119,13 @@ pixels = 3274
 centroid = [40.7411, 15.8503]
 bounds = [38.9136, 13.7769, 42.4292, 18.4790]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 232
+elevation_mean_m = 414
+elevation_max_m = 2300
+elevation_min_m = -115
+ruggedness_m = 363
+highland_share = 0.081
+offshore_depth_m = -817
+shelf_km2 = 33987
 
 [[province]]
 id = "kingdom_of_sicily"
@@ -1180,6 +2134,13 @@ pixels = 1680
 centroid = [37.7599, 14.5264]
 bounds = [36.6724, 11.9312, 39.0015, 16.8970]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 207
+elevation_mean_m = 423
+elevation_max_m = 3034
+elevation_min_m = -471
+ruggedness_m = 345
+highland_share = 0.066
+offshore_depth_m = -1352
+shelf_km2 = 22213
 
 [[province]]
 id = "kongo"
@@ -1188,6 +2149,13 @@ pixels = 39542
 centroid = [-2.6489, 16.3494]
 bounds = [-8.3716, 11.3159, 2.7905, 20.9839]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 52
+elevation_mean_m = 485
+elevation_max_m = 1320
+elevation_min_m = -41
+ruggedness_m = 188
+highland_share = 0.020
+offshore_depth_m = -275
+shelf_km2 = 17143
 
 [[province]]
 id = "korea"
@@ -1196,6 +2164,13 @@ pixels = 8516
 centroid = [37.4718, 127.4361]
 bounds = [33.2007, 124.6509, 41.1548, 130.8911]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 774
+elevation_mean_m = 320
+elevation_max_m = 2046
+elevation_min_m = -257
+ruggedness_m = 344
+highland_share = 0.057
+offshore_depth_m = -467
+shelf_km2 = 169865
 
 [[province]]
 id = "kyushu"
@@ -1204,6 +2179,13 @@ pixels = 2224
 centroid = [32.7485, 130.8242]
 bounds = [29.6411, 128.6060, 34.6948, 132.0776]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 453
+elevation_mean_m = 271
+elevation_max_m = 1674
+elevation_min_m = -353
+ruggedness_m = 277
+highland_share = 0.024
+offshore_depth_m = -497
+shelf_km2 = 85117
 
 [[province]]
 id = "lan_na"
@@ -1212,6 +2194,13 @@ pixels = 9872
 centroid = [18.7903, 99.0295]
 bounds = [15.2271, 96.4380, 23.2690, 101.3159]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 34
+elevation_mean_m = 620
+elevation_max_m = 2506
+elevation_min_m = -9
+ruggedness_m = 411
+highland_share = 0.192
+offshore_depth_m = -11
+shelf_km2 = 6101
 
 [[province]]
 id = "lan_xang_laos"
@@ -1220,6 +2209,11 @@ pixels = 11396
 centroid = [18.7895, 102.9911]
 bounds = [15.6665, 100.1294, 22.4780, 106.3696]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 598
+elevation_max_m = 2464
+elevation_min_m = 118
+ruggedness_m = 401
+highland_share = 0.184
 
 [[province]]
 id = "languedoc"
@@ -1228,6 +2222,13 @@ pixels = 2525
 centroid = [43.9710, 2.8995]
 bounds = [43.0005, 0.7690, 44.9341, 4.8120]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 40
+elevation_mean_m = 441
+elevation_max_m = 1616
+elevation_min_m = -7
+ruggedness_m = 348
+highland_share = 0.091
+offshore_depth_m = -131
+shelf_km2 = 5579
 
 [[province]]
 id = "lebanon"
@@ -1236,6 +2237,13 @@ pixels = 305
 centroid = [34.4038, 35.9214]
 bounds = [33.5522, 35.3979, 35.2222, 36.4087]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 3
+elevation_mean_m = 682
+elevation_max_m = 2890
+elevation_min_m = -325
+ruggedness_m = 635
+highland_share = 0.244
+offshore_depth_m = -1497
+shelf_km2 = 1121
 
 [[province]]
 id = "leeward_islands_english"
@@ -1244,6 +2252,13 @@ pixels = 48
 centroid = [17.3790, -62.3232]
 bounds = [16.6772, -63.0835, 18.2593, -61.7212]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 47
+elevation_mean_m = 8
+elevation_max_m = 462
+elevation_min_m = -211
+ruggedness_m = 80
+highland_share = 0.000
+offshore_depth_m = -2084
+shelf_km2 = 11149
 
 [[province]]
 id = "lesser_poland"
@@ -1252,6 +2267,11 @@ pixels = 5826
 centroid = [50.0440, 20.9721]
 bounds = [48.7134, 18.0396, 51.7017, 24.0601]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 373
+elevation_max_m = 2212
+elevation_min_m = 100
+ruggedness_m = 233
+highland_share = 0.021
 
 [[province]]
 id = "liege"
@@ -1260,6 +2280,11 @@ pixels = 1119
 centroid = [50.8839, 5.6189]
 bounds = [49.8999, 4.8999, 51.8774, 6.3501]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 166
+elevation_max_m = 668
+elevation_min_m = 2
+ruggedness_m = 167
+highland_share = 0.000
 
 [[province]]
 id = "lithuania"
@@ -1268,6 +2293,11 @@ pixels = 8674
 centroid = [54.3535, 25.5300]
 bounds = [52.5806, 22.3022, 56.1401, 28.3228]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 153
+elevation_max_m = 350
+elevation_min_m = 24
+ruggedness_m = 46
+highland_share = 0.000
 
 [[province]]
 id = "loango_coast"
@@ -1276,6 +2306,13 @@ pixels = 7393
 centroid = [-2.1456, 11.2111]
 bounds = [-5.7349, 8.7231, 1.0327, 13.5571]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 174
+elevation_mean_m = 270
+elevation_max_m = 1008
+elevation_min_m = -53
+ruggedness_m = 221
+highland_share = 0.000
+offshore_depth_m = -625
+shelf_km2 = 49940
 
 [[province]]
 id = "london_southeast_england"
@@ -1284,6 +2321,13 @@ pixels = 3945
 centroid = [51.9737, -0.3585]
 bounds = [50.6030, -2.6587, 53.5913, 1.7358]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 224
+elevation_mean_m = 67
+elevation_max_m = 292
+elevation_min_m = -19
+ruggedness_m = 45
+highland_share = 0.000
+offshore_depth_m = -28
+shelf_km2 = 39739
 
 [[province]]
 id = "lorraine"
@@ -1292,6 +2336,11 @@ pixels = 1306
 centroid = [48.7474, 6.2742]
 bounds = [48.0103, 5.3833, 49.5044, 7.6245]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 306
+elevation_max_m = 876
+elevation_min_m = 150
+ruggedness_m = 87
+highland_share = 0.000
 
 [[province]]
 id = "louisiana_illinois_country"
@@ -1300,6 +2349,13 @@ pixels = 45665
 centroid = [36.2261, -90.6251]
 bounds = [28.9380, -95.8667, 42.4731, -84.6606]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 340
+elevation_mean_m = 167
+elevation_max_m = 718
+elevation_min_m = -25
+ruggedness_m = 103
+highland_share = 0.000
+offshore_depth_m = -174
+shelf_km2 = 67822
 
 [[province]]
 id = "lowland_scotland"
@@ -1308,6 +2364,13 @@ pixels = 2554
 centroid = [55.7731, -3.9035]
 bounds = [54.0747, -6.4819, 56.9751, -2.0874]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 329
+elevation_mean_m = 204
+elevation_max_m = 938
+elevation_min_m = -73
+ruggedness_m = 150
+highland_share = 0.000
+offshore_depth_m = -46
+shelf_km2 = 21132
 
 [[province]]
 id = "luba_lunda"
@@ -1316,6 +2379,11 @@ pixels = 82776
 centroid = [-6.6260, 24.0905]
 bounds = [-16.3257, 18.9185, 6.7017, 30.8716]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 141
+elevation_mean_m = 846
+elevation_max_m = 2420
+elevation_min_m = 266
+ruggedness_m = 336
+highland_share = 0.417
 
 [[province]]
 id = "luxembourg"
@@ -1324,6 +2392,11 @@ pixels = 925
 centroid = [49.7474, 6.2985]
 bounds = [49.2847, 4.9878, 50.3394, 7.6245]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 361
+elevation_max_m = 768
+elevation_min_m = 126
+ruggedness_m = 104
+highland_share = 0.000
 
 [[province]]
 id = "macedonia"
@@ -1332,6 +2405,13 @@ pixels = 5493
 centroid = [41.6332, 22.8735]
 bounds = [39.9243, 20.6323, 43.3960, 25.1147]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 163
+elevation_mean_m = 736
+elevation_max_m = 2664
+elevation_min_m = -99
+ruggedness_m = 465
+highland_share = 0.263
+offshore_depth_m = -328
+shelf_km2 = 9185
 
 [[province]]
 id = "madagascar"
@@ -1340,6 +2420,13 @@ pixels = 26439
 centroid = [-19.3173, 46.7443]
 bounds = [-25.5542, 43.2642, -11.9751, 50.4712]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 653
+elevation_mean_m = 562
+elevation_max_m = 2842
+elevation_min_m = -169
+ruggedness_m = 456
+highland_share = 0.187
+offshore_depth_m = -1774
+shelf_km2 = 125854
 
 [[province]]
 id = "madurai_deep_south"
@@ -1348,6 +2435,13 @@ pixels = 2153
 centroid = [9.7655, 78.1297]
 bounds = [8.1079, 77.1460, 11.1401, 79.4312]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 118
+elevation_mean_m = 198
+elevation_max_m = 2412
+elevation_min_m = -7
+ruggedness_m = 293
+highland_share = 0.035
+offshore_depth_m = -387
+shelf_km2 = 23000
 
 [[province]]
 id = "makassar_sulawesi"
@@ -1356,6 +2450,13 @@ pixels = 7844
 centroid = [-2.1028, 121.2865]
 bounds = [-7.4048, 117.6636, 4.5483, 126.8921]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1034
+elevation_mean_m = 546
+elevation_max_m = 3156
+elevation_min_m = -365
+ruggedness_m = 545
+highland_share = 0.188
+offshore_depth_m = -1778
+shelf_km2 = 99544
 
 [[province]]
 id = "makua_coast"
@@ -1364,6 +2465,13 @@ pixels = 19744
 centroid = [-14.6097, 36.7758]
 bounds = [-18.8745, 32.6733, -11.2720, 40.8472]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 381
+elevation_mean_m = 537
+elevation_max_m = 2780
+elevation_min_m = -293
+ruggedness_m = 360
+highland_share = 0.123
+offshore_depth_m = -1253
+shelf_km2 = 31183
 
 [[province]]
 id = "malabar_coast"
@@ -1372,6 +2480,13 @@ pixels = 1885
 centroid = [10.4600, 76.5219]
 bounds = [8.3276, 74.8608, 12.7661, 77.6733]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 74
+elevation_mean_m = 344
+elevation_max_m = 2574
+elevation_min_m = -5
+ruggedness_m = 437
+highland_share = 0.095
+offshore_depth_m = -485
+shelf_km2 = 38728
 
 [[province]]
 id = "malta"
@@ -1380,6 +2495,13 @@ pixels = 15
 centroid = [35.9135, 14.4069]
 bounds = [35.8374, 14.2163, 36.0571, 14.5239]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 12
+elevation_mean_m = 72
+elevation_max_m = 160
+elevation_min_m = -61
+ruggedness_m = 53
+highland_share = 0.000
+offshore_depth_m = -476
+shelf_km2 = 5594
 
 [[province]]
 id = "maluku_spice_islands"
@@ -1388,6 +2510,13 @@ pixels = 20461
 centroid = [-3.8137, 135.9712]
 bounds = [-9.0747, 124.3433, 2.6147, 140.9546]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 2093
+elevation_mean_m = 474
+elevation_max_m = 5088
+elevation_min_m = -1029
+ruggedness_m = 745
+highland_share = 0.152
+offshore_depth_m = -1766
+shelf_km2 = 294550
 
 [[province]]
 id = "manchuria"
@@ -1396,6 +2525,13 @@ pixels = 118408
 centroid = [47.3917, 129.1381]
 bounds = [38.7378, 118.3228, 54.4263, 144.1187]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1274
+elevation_mean_m = 401
+elevation_max_m = 2556
+elevation_min_m = -33
+ruggedness_m = 316
+highland_share = 0.055
+offshore_depth_m = -570
+shelf_km2 = 223737
 
 [[province]]
 id = "mapuche_araucania"
@@ -1404,6 +2540,13 @@ pixels = 69581
 centroid = [-44.4630, -69.9511]
 bounds = [-55.8765, -75.6958, -34.7827, -62.8198]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 4479
+elevation_mean_m = 567
+elevation_max_m = 4424
+elevation_min_m = -465
+ruggedness_m = 496
+highland_share = 0.180
+offshore_depth_m = -642
+shelf_km2 = 346948
 
 [[province]]
 id = "maratha_homeland"
@@ -1412,6 +2555,13 @@ pixels = 3548
 centroid = [19.0880, 74.1693]
 bounds = [16.9849, 72.7954, 20.7642, 75.3442]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 33
+elevation_mean_m = 523
+elevation_max_m = 1392
+elevation_min_m = -29
+ruggedness_m = 242
+highland_share = 0.015
+offshore_depth_m = -63
+shelf_km2 = 28877
 
 [[province]]
 id = "mariana_islands"
@@ -1420,6 +2570,13 @@ pixels = 54
 centroid = [15.1156, 145.1939]
 bounds = [13.2495, 144.6460, 20.5444, 145.8325]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 58
+elevation_mean_m = -6
+elevation_max_m = 504
+elevation_min_m = -953
+ruggedness_m = 200
+highland_share = 0.000
+offshore_depth_m = -3007
+shelf_km2 = 1978
 
 [[province]]
 id = "martinique_guadeloupe"
@@ -1428,6 +2585,13 @@ pixels = 206
 centroid = [14.9184, -61.2996]
 bounds = [12.0190, -61.7651, 16.5015, -60.8423]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 117
+elevation_mean_m = 139
+elevation_max_m = 1280
+elevation_min_m = -353
+ruggedness_m = 205
+highland_share = 0.006
+offshore_depth_m = -2102
+shelf_km2 = 8555
 
 [[province]]
 id = "masovia"
@@ -1436,6 +2600,11 @@ pixels = 7297
 centroid = [52.0715, 22.6055]
 bounds = [50.3394, 18.9185, 53.6353, 26.6968]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 156
+elevation_max_m = 384
+elevation_min_m = 38
+ruggedness_m = 42
+highland_share = 0.000
 
 [[province]]
 id = "mataram_java_interior"
@@ -1444,6 +2613,13 @@ pixels = 6645
 centroid = [-8.2504, 115.6338]
 bounds = [-10.9204, 108.5669, -5.7349, 125.1343]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1044
+elevation_mean_m = 350
+elevation_max_m = 3442
+elevation_min_m = -873
+ruggedness_m = 383
+highland_share = 0.063
+offshore_depth_m = -1482
+shelf_km2 = 164761
 
 [[province]]
 id = "mecklenburg"
@@ -1452,6 +2628,13 @@ pixels = 2246
 centroid = [53.7734, 11.9849]
 bounds = [52.6685, 9.8657, 54.6460, 14.3481]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 136
+elevation_mean_m = 35
+elevation_max_m = 150
+elevation_min_m = -23
+ruggedness_m = 25
+highland_share = 0.000
+offshore_depth_m = -19
+shelf_km2 = 12533
 
 [[province]]
 id = "middle_niger_bambara"
@@ -1460,6 +2643,11 @@ pixels = 95418
 centroid = [18.3604, -3.7135]
 bounds = [9.0308, -11.0522, 25.9497, 4.1968]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 328
+elevation_max_m = 952
+elevation_min_m = 124
+ruggedness_m = 84
+highland_share = 0.000
 
 [[province]]
 id = "moldavia"
@@ -1468,6 +2656,13 @@ pixels = 9862
 centroid = [47.1237, 28.2368]
 bounds = [44.9341, 23.6646, 48.8892, 32.4097]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 134
+elevation_mean_m = 266
+elevation_max_m = 1948
+elevation_min_m = -11
+ruggedness_m = 312
+highland_share = 0.058
+offshore_depth_m = -24
+shelf_km2 = 14707
 
 [[province]]
 id = "monaco"
@@ -1476,6 +2671,13 @@ pixels = 519
 centroid = [44.0568, 7.2532]
 bounds = [43.5278, 6.6138, 44.4507, 8.1079]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 37
+elevation_mean_m = 1169
+elevation_max_m = 2820
+elevation_min_m = -251
+ruggedness_m = 690
+highland_share = 0.568
+offshore_depth_m = -2202
+shelf_km2 = 380
 
 [[province]]
 id = "mongolia"
@@ -1484,6 +2686,11 @@ pixels = 128837
 centroid = [46.8828, 102.8470]
 bounds = [38.2983, 88.9233, 55.9644, 115.9058]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 316
+elevation_mean_m = 1396
+elevation_max_m = 5144
+elevation_min_m = 336
+ruggedness_m = 544
+highland_share = 0.791
 
 [[province]]
 id = "moravia"
@@ -1492,6 +2699,11 @@ pixels = 2396
 centroid = [49.3400, 16.6982]
 bounds = [48.1860, 14.9194, 50.5591, 19.0503]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 418
+elevation_max_m = 1430
+elevation_min_m = 116
+ruggedness_m = 174
+highland_share = 0.006
 
 [[province]]
 id = "morea_peloponnese"
@@ -1500,6 +2712,13 @@ pixels = 1147
 centroid = [37.5065, 22.2383]
 bounds = [36.4526, 20.6323, 38.2983, 23.4009]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 164
+elevation_mean_m = 526
+elevation_max_m = 2096
+elevation_min_m = -463
+ruggedness_m = 419
+highland_share = 0.143
+offshore_depth_m = -2145
+shelf_km2 = 4872
 
 [[province]]
 id = "morocco"
@@ -1508,6 +2727,13 @@ pixels = 43849
 centroid = [29.1384, -5.8733]
 bounds = [24.5874, -12.5464, 34.2993, 0.3735]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 9
+elevation_mean_m = 636
+elevation_max_m = 3890
+elevation_min_m = -25
+ruggedness_m = 456
+highland_share = 0.159
+offshore_depth_m = -864
+shelf_km2 = 31451
 
 [[province]]
 id = "murcia"
@@ -1516,6 +2742,13 @@ pixels = 2431
 centroid = [37.9291, -2.1773]
 bounds = [36.7163, -3.7134, 38.9575, -0.4175]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 108
+elevation_mean_m = 740
+elevation_max_m = 2668
+elevation_min_m = -55
+ruggedness_m = 424
+highland_share = 0.260
+offshore_depth_m = -1466
+shelf_km2 = 4981
 
 [[province]]
 id = "muscovy"
@@ -1524,6 +2757,11 @@ pixels = 50035
 centroid = [55.7725, 43.3601]
 bounds = [51.5259, 33.9917, 58.9087, 54.1626]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 158
+elevation_max_m = 378
+elevation_min_m = 24
+ruggedness_m = 48
+highland_share = 0.000
 
 [[province]]
 id = "mutapa_zimbabwe"
@@ -1532,6 +2770,13 @@ pixels = 94504
 centroid = [-20.2255, 27.9241]
 bounds = [-29.5532, 17.6001, -11.3159, 36.1450]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 446
+elevation_mean_m = 889
+elevation_max_m = 3114
+elevation_min_m = -35
+ruggedness_m = 407
+highland_share = 0.499
+offshore_depth_m = -713
+shelf_km2 = 49373
 
 [[province]]
 id = "mysore"
@@ -1540,6 +2785,13 @@ pixels = 6199
 centroid = [13.1138, 76.9093]
 bounds = [10.7446, 74.4214, 15.1392, 78.9038]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 13
+elevation_mean_m = 648
+elevation_max_m = 2386
+elevation_min_m = -1
+ruggedness_m = 270
+highland_share = 0.041
+offshore_depth_m = -101
+shelf_km2 = 19611
 
 [[province]]
 id = "navarre"
@@ -1548,6 +2800,13 @@ pixels = 1708
 centroid = [42.7331, -1.5645]
 bounds = [41.9458, -3.4058, 43.4399, 0.2856]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 6
+elevation_mean_m = 739
+elevation_max_m = 3032
+elevation_min_m = -41
+ruggedness_m = 497
+highland_share = 0.223
+offshore_depth_m = -1012
+shelf_km2 = 2753
 
 [[province]]
 id = "ndongo_angola"
@@ -1556,6 +2815,13 @@ pixels = 47506
 centroid = [-14.6707, 16.0254]
 bounds = [-23.7964, 11.7114, -7.3608, 20.1489]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 112
+elevation_mean_m = 1080
+elevation_max_m = 2478
+elevation_min_m = -155
+ruggedness_m = 400
+highland_share = 0.715
+offshore_depth_m = -968
+shelf_km2 = 79541
 
 [[province]]
 id = "ne_brazil_bahia_pernambuco"
@@ -1564,6 +2830,13 @@ pixels = 64711
 centroid = [-9.7995, -41.9707]
 bounds = [-18.3032, -50.2954, 0.8569, -29.3774]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 573
+elevation_mean_m = 424
+elevation_max_m = 1606
+elevation_min_m = -1433
+ruggedness_m = 232
+highland_share = 0.013
+offshore_depth_m = -1852
+shelf_km2 = 106038
 
 [[province]]
 id = "new_castile_la_mancha"
@@ -1572,6 +2845,11 @@ pixels = 4030
 centroid = [39.5295, -3.9933]
 bounds = [38.2983, -6.3062, 40.8032, -1.9556]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 674
+elevation_max_m = 2032
+elevation_min_m = 198
+ruggedness_m = 214
+highland_share = 0.059
 
 [[province]]
 id = "new_england"
@@ -1580,6 +2858,13 @@ pixels = 6245
 centroid = [43.4559, -71.3135]
 bounds = [41.0669, -73.6304, 45.5493, -67.9614]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 391
+elevation_mean_m = 242
+elevation_max_m = 1550
+elevation_min_m = -47
+ruggedness_m = 205
+highland_share = 0.003
+offshore_depth_m = -93
+shelf_km2 = 71747
 
 [[province]]
 id = "new_granada"
@@ -1588,6 +2873,13 @@ pixels = 39909
 centroid = [4.6935, -71.0510]
 bounds = [-1.2085, -76.3989, 9.4263, -65.1489]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 12
+elevation_mean_m = 566
+elevation_max_m = 5172
+elevation_min_m = -1
+ruggedness_m = 803
+highland_share = 0.187
+offshore_depth_m = -4
+shelf_km2 = 1579
 
 [[province]]
 id = "new_york_new_jersey"
@@ -1596,6 +2888,13 @@ pixels = 2808
 centroid = [41.1351, -74.2623]
 bounds = [38.9575, -75.8716, 42.6929, -72.0044]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 233
+elevation_mean_m = 201
+elevation_max_m = 1094
+elevation_min_m = -33
+ruggedness_m = 209
+highland_share = 0.001
+offshore_depth_m = -38
+shelf_km2 = 35800
 
 [[province]]
 id = "niger_delta"
@@ -1604,6 +2903,13 @@ pixels = 25695
 centroid = [4.0595, 13.2281]
 bounds = [0.2417, 5.4272, 6.8774, 22.3462]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 258
+elevation_mean_m = 533
+elevation_max_m = 3614
+elevation_min_m = -147
+ruggedness_m = 286
+highland_share = 0.045
+offshore_depth_m = -758
+shelf_km2 = 47148
 
 [[province]]
 id = "normandy"
@@ -1612,6 +2918,13 @@ pixels = 2454
 centroid = [48.6821, -0.0635]
 bounds = [47.3511, -2.6147, 49.8999, 1.4282]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 51
+elevation_mean_m = 124
+elevation_max_m = 392
+elevation_min_m = -17
+ruggedness_m = 69
+highland_share = 0.000
+offshore_depth_m = -43
+shelf_km2 = 24254
 
 [[province]]
 id = "northern_england"
@@ -1620,6 +2933,13 @@ pixels = 3376
 centroid = [53.9969, -1.9092]
 bounds = [52.4487, -3.7573, 55.7886, 0.1099]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 116
+elevation_mean_m = 149
+elevation_max_m = 858
+elevation_min_m = -11
+ruggedness_m = 133
+highland_share = 0.000
+offshore_depth_m = -49
+shelf_km2 = 30022
 
 [[province]]
 id = "northern_mexico_mining_frontier"
@@ -1628,6 +2948,13 @@ pixels = 33719
 centroid = [26.6701, -105.2113]
 bounds = [21.0718, -110.8081, 31.7505, -99.5142]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 205
+elevation_mean_m = 1440
+elevation_max_m = 3308
+elevation_min_m = -31
+ruggedness_m = 675
+highland_share = 0.783
+offshore_depth_m = -1062
+shelf_km2 = 36325
 
 [[province]]
 id = "norway"
@@ -1636,6 +2963,13 @@ pixels = 13437
 centroid = [60.8972, 8.2828]
 bounds = [58.0298, 4.6802, 64.5337, 11.8433]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1079
+elevation_mean_m = 704
+elevation_max_m = 2182
+elevation_min_m = -65
+ruggedness_m = 439
+highland_share = 0.275
+offshore_depth_m = -216
+shelf_km2 = 38283
 
 [[province]]
 id = "novgorod"
@@ -1644,6 +2978,13 @@ pixels = 25789
 centroid = [59.1049, 34.5032]
 bounds = [56.1841, 26.9604, 61.9409, 52.1411]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 258
+elevation_mean_m = 120
+elevation_max_m = 344
+elevation_min_m = -49
+ruggedness_m = 64
+highland_share = 0.000
+offshore_depth_m = -29
+shelf_km2 = 10060
 
 [[province]]
 id = "old_castile"
@@ -1652,6 +2993,13 @@ pixels = 5278
 centroid = [41.7954, -4.7187]
 bounds = [40.1001, -7.0093, 43.4839, -2.5269]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 7
+elevation_mean_m = 918
+elevation_max_m = 2368
+elevation_min_m = -79
+ruggedness_m = 293
+highland_share = 0.283
+offshore_depth_m = -2466
+shelf_km2 = 1593
 
 [[province]]
 id = "oman"
@@ -1660,6 +3008,13 @@ pixels = 28835
 centroid = [21.1381, 54.3480]
 bounds = [16.5015, 49.3726, 26.3452, 59.8315]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 520
+elevation_mean_m = 216
+elevation_max_m = 2662
+elevation_min_m = -175
+ruggedness_m = 216
+highland_share = 0.015
+offshore_depth_m = -1314
+shelf_km2 = 96274
 
 [[province]]
 id = "ottoman_hungary"
@@ -1668,6 +3023,11 @@ pixels = 8276
 centroid = [47.1271, 20.9435]
 bounds = [45.1099, 17.8198, 49.0649, 24.6313]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 217
+elevation_max_m = 1788
+elevation_min_m = 28
+ruggedness_m = 229
+highland_share = 0.020
 
 [[province]]
 id = "oyo"
@@ -1676,6 +3036,11 @@ pixels = 13585
 centroid = [12.6271, 4.0684]
 bounds = [6.7456, 2.4829, 24.8071, 7.6245]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 322
+elevation_max_m = 1388
+elevation_min_m = 20
+ruggedness_m = 172
+highland_share = 0.002
 
 [[province]]
 id = "pacific_northwest_nations"
@@ -1684,6 +3049,13 @@ pixels = 297673
 centroid = [59.1542, -134.3227]
 bounds = [42.0337, -179.0991, 71.3892, 179.7583]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 7843
+elevation_mean_m = 769
+elevation_max_m = 5682
+elevation_min_m = -253
+ruggedness_m = 584
+highland_share = 0.329
+offshore_depth_m = -762
+shelf_km2 = 858008
 
 [[province]]
 id = "palatinate"
@@ -1692,6 +3064,11 @@ pixels = 437
 centroid = [49.5040, 7.9797]
 bounds = [48.9771, 7.4487, 50.0757, 8.4595]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 248
+elevation_max_m = 618
+elevation_min_m = 80
+ruggedness_m = 114
+highland_share = 0.000
 
 [[province]]
 id = "palestine"
@@ -1700,6 +3077,13 @@ pixels = 17602
 centroid = [29.8903, 36.8182]
 bounds = [26.3892, 31.4429, 33.0688, 41.8579]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 200
+elevation_mean_m = 685
+elevation_max_m = 2278
+elevation_min_m = -417
+ruggedness_m = 339
+highland_share = 0.128
+offshore_depth_m = -577
+shelf_km2 = 26850
 
 [[province]]
 id = "panama"
@@ -1708,6 +3092,13 @@ pixels = 14352
 centroid = [8.3858, -77.9162]
 bounds = [3.2300, -85.8472, 11.3599, -72.3120]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 596
+elevation_mean_m = 435
+elevation_max_m = 5012
+elevation_min_m = -71
+ruggedness_m = 657
+highland_share = 0.146
+offshore_depth_m = -1582
+shelf_km2 = 89622
 
 [[province]]
 id = "papal_states"
@@ -1716,6 +3107,13 @@ pixels = 1587
 centroid = [42.1842, 12.8667]
 bounds = [40.9351, 11.4917, 43.1763, 14.1724]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 59
+elevation_mean_m = 549
+elevation_max_m = 2608
+elevation_min_m = -111
+ruggedness_m = 469
+highland_share = 0.179
+offshore_depth_m = -1545
+shelf_km2 = 5904
 
 [[province]]
 id = "pennsylvania_delaware"
@@ -1724,6 +3122,11 @@ pixels = 13024
 centroid = [40.6361, -80.4118]
 bounds = [38.4302, -86.1987, 42.2534, -74.7290]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 31
+elevation_mean_m = 334
+elevation_max_m = 926
+elevation_min_m = 0
+ruggedness_m = 130
+highland_share = 0.000
 
 [[province]]
 id = "persian_gulf_coast"
@@ -1732,6 +3135,13 @@ pixels = 18578
 centroid = [28.5091, 57.5501]
 bounds = [25.0708, 51.5698, 32.3657, 61.4136]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 320
+elevation_mean_m = 1017
+elevation_max_m = 4064
+elevation_min_m = -81
+ruggedness_m = 722
+highland_share = 0.425
+offshore_depth_m = -545
+shelf_km2 = 73826
 
 [[province]]
 id = "philippines"
@@ -1740,6 +3150,13 @@ pixels = 8922
 centroid = [13.4979, 122.5127]
 bounds = [7.9321, 119.2456, 19.5337, 126.4526]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1540
+elevation_mean_m = 284
+elevation_max_m = 2636
+elevation_min_m = -839
+ruggedness_m = 363
+highland_share = 0.059
+offshore_depth_m = -1948
+shelf_km2 = 150623
 
 [[province]]
 id = "picardy"
@@ -1748,6 +3165,13 @@ pixels = 1248
 centroid = [49.6552, 2.7876]
 bounds = [48.8892, 0.9448, 50.0317, 4.6362]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 126
+elevation_max_m = 400
+elevation_min_m = 4
+ruggedness_m = 54
+highland_share = 0.000
+offshore_depth_m = -20
+shelf_km2 = 1239
 
 [[province]]
 id = "poitou"
@@ -1756,6 +3180,13 @@ pixels = 3228
 centroid = [46.5847, 0.0325]
 bounds = [45.1099, -2.2632, 47.7026, 2.1753]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 66
+elevation_mean_m = 107
+elevation_max_m = 496
+elevation_min_m = -5
+ruggedness_m = 74
+highland_share = 0.000
+offshore_depth_m = -45
+shelf_km2 = 12817
 
 [[province]]
 id = "pomerania"
@@ -1764,6 +3195,13 @@ pixels = 1813
 centroid = [53.5146, 15.5734]
 bounds = [52.4927, 14.1724, 54.5581, 17.0288]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 16
+elevation_mean_m = 70
+elevation_max_m = 224
+elevation_min_m = -11
+ruggedness_m = 48
+highland_share = 0.000
+offshore_depth_m = -37
+shelf_km2 = 12973
 
 [[province]]
 id = "portugal"
@@ -1772,6 +3210,13 @@ pixels = 3554
 centroid = [39.9266, -7.6351]
 bounds = [38.4302, -9.4702, 41.2866, -5.6470]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 51
+elevation_mean_m = 367
+elevation_max_m = 2246
+elevation_min_m = -61
+ruggedness_m = 272
+highland_share = 0.022
+offshore_depth_m = -1196
+shelf_km2 = 15068
 
 [[province]]
 id = "provence"
@@ -1780,6 +3225,13 @@ pixels = 1424
 centroid = [43.8652, 5.6217]
 bounds = [43.0005, 4.2407, 44.7583, 6.9214]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 95
+elevation_mean_m = 482
+elevation_max_m = 2642
+elevation_min_m = -63
+ruggedness_m = 436
+highland_share = 0.129
+offshore_depth_m = -1649
+shelf_km2 = 6098
 
 [[province]]
 id = "punjab"
@@ -1788,6 +3240,11 @@ pixels = 15096
 centroid = [30.7986, 73.1020]
 bounds = [27.7075, 69.3677, 33.9917, 77.5415]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 359
+elevation_max_m = 6540
+elevation_min_m = 60
+ruggedness_m = 659
+highland_share = 0.058
 
 [[province]]
 id = "quito"
@@ -1796,6 +3253,13 @@ pixels = 32690
 centroid = [-2.3053, -76.9694]
 bounds = [-7.8442, -81.3208, 3.4937, -70.5981]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 188
+elevation_mean_m = 752
+elevation_max_m = 5974
+elevation_min_m = -343
+ruggedness_m = 970
+highland_share = 0.243
+offshore_depth_m = -1628
+shelf_km2 = 49025
 
 [[province]]
 id = "ragusa"
@@ -1804,6 +3268,13 @@ pixels = 1085
 centroid = [42.9756, 18.2695]
 bounds = [42.1655, 16.0620, 43.5718, 19.4897]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 169
+elevation_mean_m = 742
+elevation_max_m = 2194
+elevation_min_m = -79
+ruggedness_m = 503
+highland_share = 0.319
+offshore_depth_m = -420
+shelf_km2 = 15905
 
 [[province]]
 id = "rajputana"
@@ -1812,6 +3283,11 @@ pixels = 8717
 centroid = [26.3217, 74.0553]
 bounds = [23.9722, 71.2134, 28.5425, 76.4429]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 319
+elevation_max_m = 1116
+elevation_min_m = 90
+ruggedness_m = 121
+highland_share = 0.001
 
 [[province]]
 id = "republic_of_genoa"
@@ -1820,6 +3296,13 @@ pixels = 726
 centroid = [44.5407, 8.9012]
 bounds = [43.9673, 7.7124, 45.1978, 10.2173]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 59
+elevation_mean_m = 486
+elevation_max_m = 1616
+elevation_min_m = -55
+ruggedness_m = 334
+highland_share = 0.084
+offshore_depth_m = -1248
+shelf_km2 = 1768
 
 [[province]]
 id = "republic_of_venice"
@@ -1828,6 +3311,13 @@ pixels = 1879
 centroid = [45.8218, 12.1146]
 bounds = [44.7583, 10.4810, 46.9995, 14.0845]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 98
+elevation_mean_m = 644
+elevation_max_m = 3282
+elevation_min_m = -21
+ruggedness_m = 736
+highland_share = 0.304
+offshore_depth_m = -33
+shelf_km2 = 14391
 
 [[province]]
 id = "rhineland"
@@ -1836,6 +3326,11 @@ pixels = 1069
 centroid = [50.8400, 6.9830]
 bounds = [49.9878, 6.2622, 51.7017, 7.7124]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 212
+elevation_max_m = 644
+elevation_min_m = 16
+ruggedness_m = 155
+highland_share = 0.000
 
 [[province]]
 id = "rio_de_la_plata"
@@ -1844,6 +3339,13 @@ pixels = 75169
 centroid = [-31.4215, -62.3541]
 bounds = [-41.0229, -69.1040, -22.1265, -54.9097]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 497
+elevation_mean_m = 413
+elevation_max_m = 6544
+elevation_min_m = -65
+ruggedness_m = 888
+highland_share = 0.086
+offshore_depth_m = -34
+shelf_km2 = 118975
 
 [[province]]
 id = "roussillon"
@@ -1852,6 +3354,13 @@ pixels = 529
 centroid = [42.6673, 2.5495]
 bounds = [42.1216, 1.7358, 43.1323, 3.2739]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 24
+elevation_mean_m = 600
+elevation_max_m = 2682
+elevation_min_m = -21
+ruggedness_m = 609
+highland_share = 0.200
+offshore_depth_m = -661
+shelf_km2 = 3078
 
 [[province]]
 id = "royal_hungary"
@@ -1860,6 +3369,11 @@ pixels = 1906
 centroid = [48.4094, 18.4621]
 bounds = [47.3511, 16.9849, 49.2847, 19.8413]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 361
+elevation_max_m = 1706
+elevation_min_m = 88
+ruggedness_m = 266
+highland_share = 0.032
 
 [[province]]
 id = "royal_prussia"
@@ -1868,6 +3382,13 @@ pixels = 1779
 centroid = [53.9226, 18.1466]
 bounds = [52.9321, 16.8091, 54.8218, 19.5337]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 26
+elevation_mean_m = 103
+elevation_max_m = 306
+elevation_min_m = -53
+ruggedness_m = 56
+highland_share = 0.000
+offshore_depth_m = -62
+shelf_km2 = 21233
 
 [[province]]
 id = "rumelia_thrace"
@@ -1876,6 +3397,13 @@ pixels = 5010
 centroid = [41.8101, 27.2983]
 bounds = [40.0122, 24.8950, 43.9673, 31.7944]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 279
+elevation_mean_m = 252
+elevation_max_m = 2256
+elevation_min_m = -369
+ruggedness_m = 228
+highland_share = 0.017
+offshore_depth_m = -808
+shelf_km2 = 30312
 
 [[province]]
 id = "ruthenia"
@@ -1884,6 +3412,11 @@ pixels = 19058
 centroid = [50.2972, 29.1940]
 bounds = [48.0542, 23.8843, 53.4155, 34.6509]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 184
+elevation_max_m = 700
+elevation_min_m = 40
+ruggedness_m = 69
+highland_share = 0.000
 
 [[province]]
 id = "saint_domingue"
@@ -1892,6 +3425,13 @@ pixels = 1668
 centroid = [18.8951, -72.2710]
 bounds = [17.5562, -74.4653, 21.9507, -71.1255]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 181
+elevation_mean_m = 440
+elevation_max_m = 2470
+elevation_min_m = -307
+ruggedness_m = 431
+highland_share = 0.104
+offshore_depth_m = -2606
+shelf_km2 = 11471
 
 [[province]]
 id = "samarkand"
@@ -1900,6 +3440,11 @@ pixels = 15134
 centroid = [39.8334, 67.4927]
 bounds = [35.7056, 65.1489, 44.7583, 70.4224]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 745
+elevation_max_m = 4564
+elevation_min_m = 122
+ruggedness_m = 798
+highland_share = 0.228
 
 [[province]]
 id = "samoa"
@@ -1908,6 +3453,13 @@ pixels = 132
 centroid = [-13.8000, -172.0073]
 bounds = [-14.3481, -172.7271, -13.4692, -169.4751]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 58
+elevation_mean_m = 328
+elevation_max_m = 1790
+elevation_min_m = -381
+ruggedness_m = 410
+highland_share = 0.084
+offshore_depth_m = -3937
+shelf_km2 = 1275
 
 [[province]]
 id = "san_marino"
@@ -1916,6 +3468,13 @@ pixels = 1066
 centroid = [43.4386, 12.9500]
 bounds = [42.1216, 11.5796, 44.6704, 14.2163]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 53
+elevation_mean_m = 377
+elevation_max_m = 2156
+elevation_min_m = -5
+ruggedness_m = 369
+highland_share = 0.071
+offshore_depth_m = -54
+shelf_km2 = 17672
 
 [[province]]
 id = "santo_domingo"
@@ -1924,6 +3483,13 @@ pixels = 1602
 centroid = [18.9032, -70.1475]
 bounds = [17.9077, -71.3892, 19.9292, -68.3569]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 153
+elevation_mean_m = 360
+elevation_max_m = 2690
+elevation_min_m = -203
+ruggedness_m = 470
+highland_share = 0.109
+offshore_depth_m = -2571
+shelf_km2 = 8129
 
 [[province]]
 id = "sardinia"
@@ -1932,6 +3498,13 @@ pixels = 1318
 centroid = [40.0889, 9.0275]
 bounds = [38.9136, 8.1519, 41.2427, 9.7778]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 144
+elevation_mean_m = 338
+elevation_max_m = 1618
+elevation_min_m = -79
+ruggedness_m = 272
+highland_share = 0.022
+offshore_depth_m = -1492
+shelf_km2 = 13796
 
 [[province]]
 id = "saxony"
@@ -1940,6 +3513,11 @@ pixels = 2146
 centroid = [51.1389, 12.6329]
 bounds = [50.1636, 10.7886, 51.9653, 15.0073]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 261
+elevation_max_m = 1036
+elevation_min_m = -35
+ruggedness_m = 165
+highland_share = 0.000
 
 [[province]]
 id = "scania"
@@ -1948,6 +3526,13 @@ pixels = 4986
 centroid = [57.0996, 13.9429]
 bounds = [55.3491, 11.2280, 58.6890, 17.1167]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 308
+elevation_mean_m = 134
+elevation_max_m = 362
+elevation_min_m = -29
+ruggedness_m = 81
+highland_share = 0.000
+offshore_depth_m = -47
+shelf_km2 = 38579
 
 [[province]]
 id = "se_brazil_rio_sao_paulo"
@@ -1956,6 +3541,13 @@ pixels = 59078
 centroid = [-19.5444, -46.9738]
 bounds = [-26.2134, -53.2837, -14.2603, -39.7046]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 490
+elevation_mean_m = 649
+elevation_max_m = 2522
+elevation_min_m = -29
+ruggedness_m = 259
+highland_share = 0.058
+offshore_depth_m = -207
+shelf_km2 = 131890
 
 [[province]]
 id = "senegambia"
@@ -1964,6 +3556,13 @@ pixels = 41198
 centroid = [19.0610, -13.5562]
 bounds = [10.9644, -17.5122, 28.1909, -10.1733]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 378
+elevation_mean_m = 174
+elevation_max_m = 852
+elevation_min_m = -99
+ruggedness_m = 138
+highland_share = 0.000
+offshore_depth_m = -546
+shelf_km2 = 166611
 
 [[province]]
 id = "serbia"
@@ -1972,6 +3571,11 @@ pixels = 4122
 centroid = [44.1758, 21.2610]
 bounds = [42.8247, 19.0063, 45.6372, 23.6646]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 399
+elevation_max_m = 2108
+elevation_min_m = 8
+ruggedness_m = 325
+highland_share = 0.064
 
 [[province]]
 id = "shandong"
@@ -1980,6 +3584,13 @@ pixels = 15293
 centroid = [35.8578, 115.7979]
 bounds = [33.3765, 110.2808, 38.3862, 122.5854]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 233
+elevation_mean_m = 287
+elevation_max_m = 2422
+elevation_min_m = -17
+ruggedness_m = 399
+highland_share = 0.100
+offshore_depth_m = -27
+shelf_km2 = 86721
 
 [[province]]
 id = "sichuan"
@@ -1988,6 +3599,11 @@ pixels = 66263
 centroid = [33.6255, 103.3667]
 bounds = [26.0376, 96.2183, 39.3530, 110.5884]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 46
+elevation_mean_m = 2457
+elevation_max_m = 6532
+elevation_min_m = 106
+ruggedness_m = 1416
+highland_share = 0.822
 
 [[province]]
 id = "silesia"
@@ -1996,6 +3612,11 @@ pixels = 2309
 centroid = [50.9868, 16.8757]
 bounds = [49.9878, 14.7876, 51.9214, 18.9624]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 235
+elevation_max_m = 1406
+elevation_min_m = 64
+ruggedness_m = 164
+highland_share = 0.005
 
 [[province]]
 id = "sindh"
@@ -2004,6 +3625,13 @@ pixels = 10369
 centroid = [26.0688, 68.6326]
 bounds = [23.7085, 62.9956, 28.4985, 71.8286]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 174
+elevation_mean_m = 118
+elevation_max_m = 1932
+elevation_min_m = -17
+ruggedness_m = 166
+highland_share = 0.006
+offshore_depth_m = -754
+shelf_km2 = 41551
 
 [[province]]
 id = "smolensk"
@@ -2012,6 +3640,11 @@ pixels = 15828
 centroid = [54.0349, 32.0267]
 bounds = [51.2622, 28.1030, 56.8433, 35.3979]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 181
+elevation_max_m = 330
+elevation_min_m = 94
+ruggedness_m = 36
+highland_share = 0.000
 
 [[province]]
 id = "southern_anatolia_cilicia"
@@ -2020,6 +3653,13 @@ pixels = 3419
 centroid = [37.0866, 34.8747]
 bounds = [34.6069, 32.1899, 38.7378, 36.8481]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 213
+elevation_mean_m = 984
+elevation_max_m = 3438
+elevation_min_m = -97
+ruggedness_m = 728
+highland_share = 0.515
+offshore_depth_m = -1301
+shelf_km2 = 10916
 
 [[province]]
 id = "southern_brazil_colonia"
@@ -2028,6 +3668,13 @@ pixels = 56031
 centroid = [-25.8869, -54.5463]
 bounds = [-34.9146, -59.6558, -15.4028, -48.4058]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 592
+elevation_mean_m = 307
+elevation_max_m = 1720
+elevation_min_m = -17
+ruggedness_m = 266
+highland_share = 0.022
+offshore_depth_m = -56
+shelf_km2 = 139125
 
 [[province]]
 id = "southwest_england"
@@ -2036,6 +3683,13 @@ pixels = 1382
 centroid = [50.9000, -3.3972]
 bounds = [49.9878, -5.6909, 51.8774, -1.3403]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 165
+elevation_mean_m = 114
+elevation_max_m = 606
+elevation_min_m = -43
+ruggedness_m = 83
+highland_share = 0.000
+offshore_depth_m = -66
+shelf_km2 = 45210
 
 [[province]]
 id = "spanish_netherlands"
@@ -2044,6 +3698,13 @@ pixels = 1227
 centroid = [50.9423, 4.4057]
 bounds = [49.8999, 3.3618, 51.8774, 5.2515]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 49
+elevation_mean_m = 72
+elevation_max_m = 494
+elevation_min_m = -3
+ruggedness_m = 90
+highland_share = 0.000
+offshore_depth_m = -16
+shelf_km2 = 4323
 
 [[province]]
 id = "spanish_new_mexico"
@@ -2052,6 +3713,13 @@ pixels = 106665
 centroid = [36.2759, -112.7675]
 bounds = [22.8735, -124.3872, 44.4507, -103.0298]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1155
+elevation_mean_m = 1402
+elevation_max_m = 4124
+elevation_min_m = -545
+ruggedness_m = 774
+highland_share = 0.711
+offshore_depth_m = -1302
+shelf_km2 = 130376
 
 [[province]]
 id = "styria"
@@ -2060,6 +3728,11 @@ pixels = 2059
 centroid = [47.0628, 16.0883]
 bounds = [46.2085, 13.8647, 47.7026, 18.2153]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 532
+elevation_max_m = 2322
+elevation_min_m = 76
+ruggedness_m = 454
+highland_share = 0.177
 
 [[province]]
 id = "sulu_mindanao"
@@ -2068,6 +3741,13 @@ pixels = 3366
 centroid = [7.3335, 124.4498]
 bounds = [4.6802, 119.4653, 8.7231, 126.5845]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 436
+elevation_mean_m = 427
+elevation_max_m = 2612
+elevation_min_m = -389
+ruggedness_m = 418
+highland_share = 0.106
+offshore_depth_m = -2750
+shelf_km2 = 34946
 
 [[province]]
 id = "swahili_coast"
@@ -2076,6 +3756,13 @@ pixels = 25739
 centroid = [-0.7230, 38.6203]
 bounds = [-6.3501, 34.3872, 6.3501, 43.1763]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 325
+elevation_mean_m = 674
+elevation_max_m = 5364
+elevation_min_m = -29
+ruggedness_m = 569
+highland_share = 0.278
+offshore_depth_m = -1142
+shelf_km2 = 17035
 
 [[province]]
 id = "sweden"
@@ -2084,6 +3771,13 @@ pixels = 31511
 centroid = [62.3449, 15.0661]
 bounds = [56.9312, 9.7778, 67.7856, 21.5991]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 1552
+elevation_mean_m = 350
+elevation_max_m = 1542
+elevation_min_m = -73
+ruggedness_m = 257
+highland_share = 0.016
+offshore_depth_m = -92
+shelf_km2 = 123738
 
 [[province]]
 id = "swedish_baltic_provinces"
@@ -2092,6 +3786,13 @@ pixels = 7439
 centroid = [57.7237, 26.2461]
 bounds = [55.7886, 21.8628, 59.6558, 29.0259]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 206
+elevation_mean_m = 84
+elevation_max_m = 272
+elevation_min_m = -25
+ruggedness_m = 50
+highland_share = 0.000
+offshore_depth_m = -44
+shelf_km2 = 35077
 
 [[province]]
 id = "swiss_confederation"
@@ -2100,6 +3801,11 @@ pixels = 1372
 centroid = [46.9758, 8.2556]
 bounds = [46.2085, 6.9214, 47.6587, 9.8657]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1144
+elevation_max_m = 3596
+elevation_min_m = 270
+ruggedness_m = 722
+highland_share = 0.442
 
 [[province]]
 id = "syria"
@@ -2108,6 +3814,13 @@ pixels = 4902
 centroid = [33.2893, 37.5039]
 bounds = [31.7065, 35.1343, 34.9146, 40.1440]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 768
+elevation_max_m = 2768
+elevation_min_m = -221
+ruggedness_m = 293
+highland_share = 0.111
+offshore_depth_m = -1408
+shelf_km2 = 519
 
 [[province]]
 id = "taiwan"
@@ -2116,6 +3829,13 @@ pixels = 1817
 centroid = [23.9712, 121.4857]
 bounds = [20.3247, 119.4653, 28.4546, 131.2427]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 276
+elevation_mean_m = 701
+elevation_max_m = 3634
+elevation_min_m = -1219
+ruggedness_m = 820
+highland_share = 0.284
+offshore_depth_m = -1729
+shelf_km2 = 71642
 
 [[province]]
 id = "the_pale_leinster"
@@ -2124,6 +3844,13 @@ pixels = 3012
 centroid = [53.7115, -6.9760]
 bounds = [51.9653, -8.1079, 55.3491, -5.4712]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 217
+elevation_mean_m = 120
+elevation_max_m = 716
+elevation_min_m = -99
+ruggedness_m = 86
+highland_share = 0.000
+offshore_depth_m = -67
+shelf_km2 = 37181
 
 [[province]]
 id = "tibet"
@@ -2132,6 +3859,11 @@ pixels = 85466
 centroid = [32.8800, 89.6025]
 bounds = [27.3560, 78.4204, 38.9575, 99.0747]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 4629
+elevation_max_m = 8440
+elevation_min_m = 116
+ruggedness_m = 808
+highland_share = 0.995
 
 [[province]]
 id = "timucua_la_florida"
@@ -2140,6 +3872,13 @@ pixels = 8777
 centroid = [29.1527, -82.3484]
 bounds = [24.5874, -87.6050, 32.4536, -76.9702]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 682
+elevation_mean_m = 24
+elevation_max_m = 92
+elevation_min_m = -77
+ruggedness_m = 20
+highland_share = 0.000
+offshore_depth_m = -496
+shelf_km2 = 185532
 
 [[province]]
 id = "tonga"
@@ -2148,6 +3887,13 @@ pixels = 21
 centroid = [-20.4705, -174.8514]
 bounds = [-21.4233, -175.3638, -18.6108, -173.9575]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 33
+elevation_mean_m = -17
+elevation_max_m = 190
+elevation_min_m = -511
+ruggedness_m = 96
+highland_share = 0.000
+offshore_depth_m = -1992
+shelf_km2 = 3632
 
 [[province]]
 id = "tortuga"
@@ -2156,6 +3902,13 @@ pixels = 184
 centroid = [20.5752, -73.1305]
 bounds = [19.6216, -73.6743, 22.4341, -72.1362]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 76
+elevation_mean_m = 119
+elevation_max_m = 1008
+elevation_min_m = -419
+ruggedness_m = 199
+highland_share = 0.003
+offshore_depth_m = -2500
+shelf_km2 = 4546
 
 [[province]]
 id = "toungoo_burma"
@@ -2164,6 +3917,13 @@ pixels = 20513
 centroid = [21.4949, 95.7810]
 bounds = [15.7544, 92.2192, 27.7954, 98.6792]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 356
+elevation_mean_m = 474
+elevation_max_m = 3836
+elevation_min_m = -23
+ruggedness_m = 484
+highland_share = 0.155
+offshore_depth_m = -555
+shelf_km2 = 73780
 
 [[province]]
 id = "transbaikal_dauria"
@@ -2172,6 +3932,11 @@ pixels = 76312
 centroid = [53.1828, 116.4690]
 bounds = [47.1753, 106.4136, 59.2603, 134.8901]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 82
+elevation_mean_m = 902
+elevation_max_m = 2732
+elevation_min_m = 138
+ruggedness_m = 351
+highland_share = 0.329
 
 [[province]]
 id = "transylvania"
@@ -2180,6 +3945,11 @@ pixels = 2677
 centroid = [46.6156, 24.0455]
 bounds = [45.4614, 22.5220, 47.9224, 25.8179]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 618
+elevation_max_m = 2134
+elevation_min_m = 140
+ruggedness_m = 337
+highland_share = 0.145
 
 [[province]]
 id = "tripoli"
@@ -2188,6 +3958,13 @@ pixels = 95356
 centroid = [27.1165, 14.7605]
 bounds = [20.2808, 4.1968, 32.9370, 25.1147]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 105
+elevation_mean_m = 500
+elevation_max_m = 2830
+elevation_min_m = -235
+ruggedness_m = 324
+highland_share = 0.077
+offshore_depth_m = -905
+shelf_km2 = 53527
 
 [[province]]
 id = "tunis"
@@ -2196,6 +3973,13 @@ pixels = 16790
 centroid = [33.9038, 8.2037]
 bounds = [30.2563, 5.0317, 37.3315, 12.0630]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 210
+elevation_mean_m = 305
+elevation_max_m = 2202
+elevation_min_m = -101
+ruggedness_m = 314
+highland_share = 0.048
+offshore_depth_m = -818
+shelf_km2 = 61844
 
 [[province]]
 id = "turkmen_lands"
@@ -2204,6 +3988,13 @@ pixels = 11816
 centroid = [39.2714, 56.5528]
 bounds = [37.1997, 52.4927, 42.3413, 61.7651]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 188
+elevation_mean_m = 192
+elevation_max_m = 2692
+elevation_min_m = -57
+ruggedness_m = 289
+highland_share = 0.039
+offshore_depth_m = -55
+shelf_km2 = 70297
 
 [[province]]
 id = "tyrol"
@@ -2212,6 +4003,11 @@ pixels = 1617
 centroid = [47.0627, 11.4292]
 bounds = [46.2524, 9.7339, 47.7026, 13.2935]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1712
+elevation_max_m = 3422
+elevation_min_m = 200
+ruggedness_m = 629
+highland_share = 0.846
 
 [[province]]
 id = "united_provinces_east"
@@ -2220,6 +4016,13 @@ pixels = 1542
 centroid = [52.4822, 6.5810]
 bounds = [51.4819, 4.9438, 53.6353, 7.8442]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 61
+elevation_mean_m = 23
+elevation_max_m = 168
+elevation_min_m = -5
+ruggedness_m = 27
+highland_share = 0.000
+offshore_depth_m = -27
+shelf_km2 = 16849
 
 [[province]]
 id = "upper_peru_potosi"
@@ -2228,6 +4031,13 @@ pixels = 65627
 centroid = [-19.1150, -63.8077]
 bounds = [-24.8511, -71.4331, -13.4692, -55.8765]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 120
+elevation_mean_m = 1514
+elevation_max_m = 6238
+elevation_min_m = -309
+ruggedness_m = 1624
+highland_share = 0.418
+offshore_depth_m = -2536
+shelf_km2 = 6579
 
 [[province]]
 id = "valencia"
@@ -2236,6 +4046,13 @@ pixels = 1939
 centroid = [39.6345, -0.9225]
 bounds = [38.4302, -2.3071, 40.7593, 0.5493]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 85
+elevation_mean_m = 751
+elevation_max_m = 1904
+elevation_min_m = -5
+ruggedness_m = 407
+highland_share = 0.247
+offshore_depth_m = -453
+shelf_km2 = 10148
 
 [[province]]
 id = "virginia_maryland"
@@ -2244,6 +4061,13 @@ pixels = 11940
 centroid = [37.9115, -78.9108]
 bounds = [35.2222, -83.6060, 40.6274, -75.0806]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 548
+elevation_mean_m = 310
+elevation_max_m = 1618
+elevation_min_m = -19
+ruggedness_m = 293
+highland_share = 0.022
+offshore_depth_m = -356
+shelf_km2 = 50871
 
 [[province]]
 id = "wales"
@@ -2252,6 +4076,13 @@ pixels = 1681
 centroid = [52.3628, -3.5154]
 bounds = [51.4380, -5.3394, 53.4155, -1.8237]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 102
+elevation_mean_m = 189
+elevation_max_m = 816
+elevation_min_m = -25
+ruggedness_m = 130
+highland_share = 0.000
+offshore_depth_m = -53
+shelf_km2 = 24561
 
 [[province]]
 id = "wallachia"
@@ -2260,6 +4091,13 @@ pixels = 7229
 centroid = [44.4762, 25.5420]
 bounds = [42.7808, 22.0386, 46.2085, 29.5972]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 76
+elevation_mean_m = 303
+elevation_max_m = 2436
+elevation_min_m = -7
+ruggedness_m = 364
+highland_share = 0.066
+offshore_depth_m = -50
+shelf_km2 = 14635
 
 [[province]]
 id = "western_anatolia"
@@ -2268,6 +4106,13 @@ pixels = 8492
 centroid = [38.5399, 28.8880]
 bounds = [35.9253, 24.9829, 40.6714, 31.0034]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 509
+elevation_mean_m = 721
+elevation_max_m = 2900
+elevation_min_m = -327
+ruggedness_m = 492
+highland_share = 0.313
+offshore_depth_m = -1027
+shelf_km2 = 28091
 
 [[province]]
 id = "western_bengal"
@@ -2276,6 +4121,13 @@ pixels = 9678
 centroid = [23.6533, 87.4922]
 bounds = [19.7095, 85.4077, 28.0591, 89.8462]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 254
+elevation_mean_m = 351
+elevation_max_m = 7482
+elevation_min_m = -5
+ruggedness_m = 903
+highland_share = 0.081
+offshore_depth_m = -425
+shelf_km2 = 40778
 
 [[province]]
 id = "western_ireland"
@@ -2284,6 +4136,13 @@ pixels = 2850
 centroid = [53.0934, -8.8709]
 bounds = [51.4380, -10.4370, 55.2173, -7.6245]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 284
+elevation_mean_m = 113
+elevation_max_m = 628
+elevation_min_m = -57
+ruggedness_m = 89
+highland_share = 0.000
+offshore_depth_m = -121
+shelf_km2 = 70349
 
 [[province]]
 id = "western_japan_kansai"
@@ -2292,6 +4151,13 @@ pixels = 5232
 centroid = [34.7783, 134.7722]
 bounds = [32.7173, 131.5063, 37.5073, 138.0103]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 564
+elevation_mean_m = 331
+elevation_max_m = 2326
+elevation_min_m = -75
+ruggedness_m = 291
+highland_share = 0.031
+offshore_depth_m = -865
+shelf_km2 = 58759
 
 [[province]]
 id = "western_siberia"
@@ -2300,6 +4166,13 @@ pixels = 177401
 centroid = [60.2365, 69.1475]
 bounds = [52.5366, 52.2729, 73.4985, 85.9351]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 727
+elevation_mean_m = 115
+elevation_max_m = 1536
+elevation_min_m = -11
+ruggedness_m = 101
+highland_share = 0.000
+offshore_depth_m = -17
+shelf_km2 = 83228
 
 [[province]]
 id = "wurttemberg"
@@ -2308,6 +4181,11 @@ pixels = 2462
 centroid = [48.4797, 9.0938]
 bounds = [47.0435, 7.5366, 49.7681, 10.7446]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 501
+elevation_max_m = 2300
+elevation_min_m = 90
+ruggedness_m = 238
+highland_share = 0.025
 
 [[province]]
 id = "yemen"
@@ -2316,6 +4194,13 @@ pixels = 28378
 centroid = [16.4479, 46.6015]
 bounds = [11.7993, 41.4624, 20.1929, 54.5142]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 541
+elevation_mean_m = 916
+elevation_max_m = 3410
+elevation_min_m = -351
+ruggedness_m = 561
+highland_share = 0.355
+offshore_depth_m = -1160
+shelf_km2 = 97566
 
 [[province]]
 id = "yolngu_western_nations"
@@ -2324,6 +4209,13 @@ pixels = 227246
 centroid = [-23.1650, 128.9678]
 bounds = [-35.1343, 112.9614, -10.5249, 147.1509]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 2158
+elevation_mean_m = 324
+elevation_max_m = 1324
+elevation_min_m = -85
+ruggedness_m = 185
+highland_share = 0.001
+offshore_depth_m = -344
+shelf_km2 = 936802
 
 [[province]]
 id = "yunnan"
@@ -2332,6 +4224,11 @@ pixels = 25582
 centroid = [25.3275, 101.8711]
 bounds = [21.1597, 96.8335, 29.2017, 108.5229]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 0
+elevation_mean_m = 1721
+elevation_max_m = 5884
+elevation_min_m = 106
+ruggedness_m = 793
+highland_share = 0.834
 
 [[province]]
 id = "zhili_northern_china"
@@ -2340,4 +4237,11 @@ pixels = 43776
 centroid = [41.4357, 114.3505]
 bounds = [36.1011, 108.0835, 47.4829, 120.1685]  # min_lat, min_lon, max_lat, max_lon
 edge_pixels = 112
+elevation_mean_m = 1009
+elevation_max_m = 2762
+elevation_min_m = -11
+ruggedness_m = 473
+highland_share = 0.624
+offshore_depth_m = -16
+shelf_km2 = 15809
 

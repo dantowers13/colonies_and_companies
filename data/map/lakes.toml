@@ -1,0 +1,505 @@
+# Lakes — DERIVED, do not hand-edit.
+#
+# Reservoirs are excluded upstream: they are twentieth-century dams.
+# `shore` lists every province with land against the water. Two of
+# them are connected by the lake whether or not they share a land
+# border, which is the whole point of recording it.
+
+[[lakes]]
+name = "Lake Superior"
+area_km2 = 80399
+surface_m = 31
+shore = ["canada_new_france", "great_plains_nations", "hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Victoria"
+area_km2 = 67484
+surface_m = 1134
+shore = ["great_lakes"]
+
+[[lakes]]
+name = "Lake Michigan"
+area_km2 = 57304
+surface_m = 91
+shore = ["canada_new_france", "great_plains_nations", "haudenosaunee_confederacy", "louisiana_illinois_country"]
+
+[[lakes]]
+name = "Lake Huron"
+area_km2 = 53341
+surface_m = 113
+shore = ["canada_new_france", "haudenosaunee_confederacy"]
+
+[[lakes]]
+name = "Lake Tanganyika"
+area_km2 = 33010
+surface_m = 766
+shore = ["great_lakes", "luba_lunda"]
+
+[[lakes]]
+name = "Lake Baikal"
+area_km2 = 31497
+surface_m = 453
+shore = ["mongolia", "transbaikal_dauria"]
+
+[[lakes]]
+name = "Great Bear Lake"
+area_km2 = 30494
+surface_m = 158
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Malawi"
+area_km2 = 28959
+surface_m = 472
+shore = ["kilwa_southern_swahili", "makua_coast"]
+
+[[lakes]]
+name = "Great Slave Lake"
+area_km2 = 25842
+surface_m = 161
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Erie"
+area_km2 = 25719
+surface_m = 155
+shore = ["haudenosaunee_confederacy", "pennsylvania_delaware"]
+
+[[lakes]]
+name = "Lake Winnipeg"
+area_km2 = 24738
+surface_m = 217
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Ontario"
+area_km2 = 19483
+surface_m = -9
+shore = ["haudenosaunee_confederacy"]
+
+[[lakes]]
+name = "Lake Ladoga"
+area_km2 = 17538
+surface_m = 2
+shore = ["finland", "novgorod"]
+
+[[lakes]]
+name = "Lake Balkhash"
+area_km2 = 17492
+surface_m = 330
+shore = ["kazakh_great_horde", "kazakh_middle_horde"]
+
+[[lakes]]
+name = "Lake Onega"
+area_km2 = 9832
+surface_m = 25
+shore = ["archangelsk", "finland", "novgorod"]
+
+[[lakes]]
+name = "Lake Saimaa"
+area_km2 = 9351
+surface_m = 80
+shore = ["finland"]
+
+[[lakes]]
+name = "Lago Titicaca"
+area_km2 = 8130
+surface_m = 3825
+shore = ["amazon_basin_peoples", "upper_peru_potosi"]
+
+[[lakes]]
+name = "Lake Eyre North"
+area_km2 = 8122
+surface_m = 72
+shore = ["eora_eastern_nations"]
+
+[[lakes]]
+name = "Lake Athabasca"
+area_km2 = 8087
+surface_m = 210
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lago de Nicaragua"
+area_km2 = 7861
+surface_m = 33
+shore = ["central_america", "panama"]
+
+[[lakes]]
+name = "Lake Turkana"
+area_km2 = 7816
+surface_m = 362
+shore = ["great_lakes", "swahili_coast"]
+
+[[lakes]]
+name = "Reindeer Lake"
+area_km2 = 6668
+surface_m = 338
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Issyk-Kul"
+area_km2 = 6255
+surface_m = 1603
+shore = ["kazakh_great_horde"]
+
+[[lakes]]
+name = "Vänern"
+area_km2 = 5819
+surface_m = 42
+shore = ["scania", "sweden"]
+
+[[lakes]]
+name = "Nettilling Lake"
+area_km2 = 5348
+surface_m = 30
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Albert"
+area_km2 = 5299
+surface_m = 619
+shore = ["great_lakes"]
+
+[[lakes]]
+name = "Lake Winnipegosis"
+area_km2 = 5284
+surface_m = 252
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Torrens"
+area_km2 = 5075
+surface_m = 291
+shore = ["eora_eastern_nations"]
+
+[[lakes]]
+name = "Lac Moeru"
+area_km2 = 4929
+surface_m = 923
+shore = ["luba_lunda"]
+
+[[lakes]]
+name = "Lake Manitoba"
+area_km2 = 4742
+surface_m = 245
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Nipigon"
+area_km2 = 4559
+surface_m = 262
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Qinghai Hu"
+area_km2 = 4431
+surface_m = 3176
+shore = ["sichuan"]
+
+[[lakes]]
+name = "Lake of the Woods"
+area_km2 = 4314
+surface_m = 327
+shore = ["great_plains_nations", "hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Gairdner"
+area_km2 = 4188
+surface_m = 167
+shore = ["eora_eastern_nations"]
+
+[[lakes]]
+name = "Päijänne"
+area_km2 = 4111
+surface_m = 96
+shore = ["finland"]
+
+[[lakes]]
+name = "Great Salt Lake"
+area_km2 = 4062
+surface_m = 1263
+shore = ["spanish_new_mexico"]
+
+[[lakes]]
+name = "Lake Khanka"
+area_km2 = 4053
+surface_m = 64
+shore = ["manchuria"]
+
+[[lakes]]
+name = "Lagoa Mirim"
+area_km2 = 3752
+surface_m = 2
+shore = ["southern_brazil_colonia"]
+
+[[lakes]]
+name = "Dubawnt Lake"
+area_km2 = 3735
+surface_m = 236
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "North Channel"
+area_km2 = 3711
+surface_m = 152
+shore = ["canada_new_france", "haudenosaunee_confederacy"]
+
+[[lakes]]
+name = "Lake Mackay"
+area_km2 = 3554
+surface_m = 382
+shore = ["yolngu_western_nations"]
+
+[[lakes]]
+name = "South Aral Sea"
+area_km2 = 3384
+surface_m = 39
+shore = ["kazakh_lesser_horde", "khiva_khorezm"]
+
+[[lakes]]
+name = "North Aral Sea"
+area_km2 = 3373
+surface_m = 40
+shore = ["kazakh_lesser_horde", "khiva_khorezm"]
+
+[[lakes]]
+name = "Uvs Nuur"
+area_km2 = 3309
+surface_m = 752
+shore = ["mongolia"]
+
+[[lakes]]
+name = "Lake Tana"
+area_km2 = 3106
+surface_m = 1786
+shore = ["ethiopia"]
+
+[[lakes]]
+name = "Saginaw Bay"
+area_km2 = 2853
+surface_m = 167
+shore = ["haudenosaunee_confederacy"]
+
+[[lakes]]
+name = "Khövsgöl Nuur"
+area_km2 = 2760
+surface_m = 1642
+shore = ["mongolia"]
+
+[[lakes]]
+name = "Lake Mistassini"
+area_km2 = 2724
+surface_m = 377
+shore = ["canada_new_france"]
+
+[[lakes]]
+name = "Iliamna Lake"
+area_km2 = 2698
+surface_m = 17
+shore = ["pacific_northwest_nations"]
+
+[[lakes]]
+name = "Churchill Lake"
+area_km2 = 2604
+surface_m = 421
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lake Frome"
+area_km2 = 2586
+surface_m = 6
+shore = ["eora_eastern_nations"]
+
+[[lakes]]
+name = "Tonlé Sap"
+area_km2 = 2467
+surface_m = 2
+shore = ["cambodia"]
+
+[[lakes]]
+name = "Hongze Hu"
+area_km2 = 2336
+surface_m = 6
+shore = ["jiangnan_lower_yangtze"]
+
+[[lakes]]
+name = "Wollaston Lake"
+area_km2 = 2316
+surface_m = 396
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Syvash"
+area_km2 = 2309
+surface_m = 3
+shore = ["crimea"]
+
+[[lakes]]
+name = "IJsselmeer"
+area_km2 = 2056
+surface_m = 0
+shore = ["holland", "united_provinces_east"]
+
+[[lakes]]
+name = "Whitefish Bay"
+area_km2 = 1932
+surface_m = 139
+shore = ["canada_new_france"]
+
+[[lakes]]
+name = "Lago Buenos Aires"
+area_km2 = 1889
+surface_m = 241
+shore = ["mapuche_araucania"]
+
+[[lakes]]
+name = "McLeod Bay"
+area_km2 = 1834
+surface_m = 168
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Mälaren"
+area_km2 = 1796
+surface_m = 11
+shore = ["sweden"]
+
+[[lakes]]
+name = "Baker Lake"
+area_km2 = 1790
+surface_m = 2
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Lac la Martre"
+area_km2 = 1704
+surface_m = 266
+shore = ["hudson_bay_territory"]
+
+[[lakes]]
+name = "Laguna Madre"
+area_km2 = 1624
+surface_m = -1
+shore = ["central_mexico"]
+
+[[lakes]]
+name = "Lake Okeechobee"
+area_km2 = 1533
+surface_m = -3
+shore = ["timucua_la_florida"]
+
+[[lakes]]
+name = "Lake Razazah"
+area_km2 = 1446
+surface_m = 28
+shore = ["iraq_baghdad"]
+
+[[lakes]]
+name = "Lake Champlain"
+area_km2 = 1360
+surface_m = 35
+shore = ["canada_new_france", "haudenosaunee_confederacy", "new_england"]
+
+[[lakes]]
+name = "Lake Chad"
+area_km2 = 1326
+surface_m = 265
+shore = ["bornu"]
+
+[[lakes]]
+name = "Lake Disappointment"
+area_km2 = 1270
+surface_m = 388
+shore = ["yolngu_western_nations"]
+
+[[lakes]]
+name = "unnamed 1"
+area_km2 = 1128
+surface_m = 6
+shore = ["pacific_northwest_nations"]
+
+[[lakes]]
+name = "Lake Saint Clair"
+area_km2 = 1110
+surface_m = 171
+shore = ["haudenosaunee_confederacy"]
+
+[[lakes]]
+name = "Lago Llanquihue"
+area_km2 = 845
+surface_m = 57
+shore = ["mapuche_araucania"]
+
+[[lakes]]
+name = "Lake Pskov"
+area_km2 = 809
+surface_m = 19
+shore = ["novgorod", "swedish_baltic_provinces"]
+
+[[lakes]]
+name = "Salton Sea"
+area_km2 = 798
+surface_m = -69
+shore = ["spanish_new_mexico"]
+
+[[lakes]]
+name = "Dead Sea"
+area_km2 = 631
+surface_m = -361
+shore = ["palestine"]
+
+[[lakes]]
+name = "Lake Srednye Kuyto"
+area_km2 = 544
+surface_m = 104
+shore = ["finland"]
+
+[[lakes]]
+name = "Lake Tahoe"
+area_km2 = 500
+surface_m = 1900
+shore = ["spanish_new_mexico"]
+
+[[lakes]]
+name = "Lake Winnebago"
+area_km2 = 498
+surface_m = 214
+shore = ["great_plains_nations"]
+
+[[lakes]]
+name = "Kaliningradskiy Zaliv"
+area_km2 = 401
+surface_m = 0
+shore = ["east_prussia"]
+
+[[lakes]]
+name = "Zalew Wislany"
+area_km2 = 348
+surface_m = 0
+shore = ["east_prussia", "royal_prussia"]
+
+[[lakes]]
+name = "unnamed 2"
+area_km2 = 277
+surface_m = 470
+shore = ["makua_coast"]
+
+[[lakes]]
+name = "St. Marys River"
+area_km2 = 247
+surface_m = 181
+shore = ["canada_new_france"]
+
+[[lakes]]
+name = "Ozero Yarroto Vtoroye"
+area_km2 = 196
+surface_m = 26
+shore = ["western_siberia"]
+
+[[lakes]]
+name = "Oneida Lake"
+area_km2 = 157
+surface_m = 115
+shore = ["haudenosaunee_confederacy"]
+

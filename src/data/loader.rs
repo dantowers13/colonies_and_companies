@@ -1,5 +1,8 @@
 use crate::data::adjacency::SubregionAdjacency;
-use crate::data::province_adjacency::{BorderCrossing, ProvinceAdjacency};
+use crate::data::province_adjacency::{Border, BorderCrossing, Pass, ProvinceAdjacency};
+use crate::model::geography::{
+    CoastalWaters, Hydrology, Lake, ProvinceGeography, Relief, River,
+};
 use crate::model::economy::{TradeGood, TradeGoodDef};
 use crate::model::faction::{DomesticFactions, Faction, FactionId, GovernmentType};
 use crate::model::province::{
@@ -425,6 +428,18 @@ struct ProvinceBorder {
     /// Absent in maps generated before the physical feature layers existed.
     #[serde(default)]
     crossing: BorderCrossing,
+    #[serde(default)]
+    saddle_m: i32,
+    #[serde(default)]
+    mean_m: i32,
+    #[serde(default = "default_passability")]
+    passability: f32,
+    #[serde(default)]
+    passes: Vec<Pass>,
+}
+
+fn default_passability() -> f32 {
+    1.0
 }
 
 /// Load the province-level land border graph derived from the map raster.
@@ -446,11 +461,19 @@ pub fn load_province_adjacency(data_dir: &Path) -> Result<ProvinceAdjacency> {
         .with_context(|| format!("Reading {}", path.display()))?;
     let file: ProvinceBorderFile =
         toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
-    Ok(ProvinceAdjacency::from_borders(
-        file.borders
-            .into_iter()
-            .map(|b| (ProvinceId(b.a), ProvinceId(b.b), b.km, b.crossing)),
-    ))
+    Ok(ProvinceAdjacency::from_borders(file.borders.into_iter().map(|b| {
+        let border = Border {
+            // Overwritten per direction by `from_borders`.
+            to: ProvinceId(b.b.clone()),
+            km: b.km,
+            crossing: b.crossing,
+            saddle_m: b.saddle_m,
+            mean_m: b.mean_m,
+            passability: b.passability,
+            passes: b.passes,
+        };
+        (ProvinceId(b.a), ProvinceId(b.b), border)
+    })))
 }
 
 // ── Events ────────────────────────────────────────────────────────────────────
@@ -476,4 +499,161 @@ pub fn load_events(data_dir: &Path) -> Result<Vec<EventDef>> {
     }
 
     Ok(all)
+}
+
+// ── Derived geography ─────────────────────────────────────────────────────────
+
+#[derive(Deserialize)]
+struct GeographyFile {
+    #[serde(default)]
+    province: Vec<GeographyEntry>,
+}
+
+#[derive(Deserialize)]
+struct GeographyEntry {
+    id: String,
+    #[serde(default)]
+    area_km2: f64,
+    #[serde(default)]
+    centroid: [f64; 2],
+    #[serde(default)]
+    elevation_mean_m: i32,
+    #[serde(default)]
+    elevation_max_m: i32,
+    #[serde(default)]
+    elevation_min_m: i32,
+    #[serde(default)]
+    ruggedness_m: i32,
+    #[serde(default)]
+    highland_share: f32,
+    #[serde(default)]
+    offshore_depth_m: i32,
+    #[serde(default)]
+    shelf_km2: f64,
+}
+
+/// Load the per-province geography measured off the map raster.
+///
+/// Missing is not an error, for the same reason the adjacency file's absence is
+/// not: the engine has to build on a checkout where mapgen has never run.
+/// Everything then reads as flat and shelfless, which is wrong but harmless.
+pub fn load_province_geography(
+    data_dir: &Path,
+) -> Result<BTreeMap<ProvinceId, ProvinceGeography>> {
+    let path = data_dir.join("map").join("province_geometry.toml");
+    if !path.exists() {
+        log::warn!("{} not found — no relief or coastal data.", path.display());
+        return Ok(BTreeMap::new());
+    }
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: GeographyFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+
+    Ok(file
+        .province
+        .into_iter()
+        .map(|p| {
+            (
+                ProvinceId(p.id),
+                ProvinceGeography {
+                    area_km2: p.area_km2,
+                    centroid_lat: p.centroid[0],
+                    centroid_lon: p.centroid[1],
+                    relief: Relief {
+                        mean_m: p.elevation_mean_m,
+                        max_m: p.elevation_max_m,
+                        min_m: p.elevation_min_m,
+                        ruggedness_m: p.ruggedness_m,
+                        highland_share: p.highland_share,
+                    },
+                    waters: CoastalWaters {
+                        mean_depth_m: p.offshore_depth_m,
+                        shelf_km2: p.shelf_km2,
+                    },
+                },
+            )
+        })
+        .collect())
+}
+
+#[derive(Deserialize)]
+struct RiverFile {
+    #[serde(default)]
+    rivers: Vec<RiverEntry>,
+}
+
+#[derive(Deserialize)]
+struct RiverEntry {
+    name: String,
+    #[serde(default)]
+    length_km: f64,
+    #[serde(default)]
+    source_m: i32,
+    #[serde(default)]
+    provinces: Vec<String>,
+    #[serde(default)]
+    navigable_provinces: usize,
+    #[serde(default)]
+    mouth: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct LakeFile {
+    #[serde(default)]
+    lakes: Vec<LakeEntry>,
+}
+
+#[derive(Deserialize)]
+struct LakeEntry {
+    name: String,
+    #[serde(default)]
+    area_km2: f64,
+    #[serde(default)]
+    surface_m: i32,
+    #[serde(default)]
+    shore: Vec<String>,
+}
+
+/// Load the rivers and lakes as routes.
+pub fn load_hydrology(data_dir: &Path) -> Result<Hydrology> {
+    let map_dir = data_dir.join("map");
+
+    let rivers = match std::fs::read_to_string(map_dir.join("rivers.toml")) {
+        Ok(raw) => {
+            let file: RiverFile =
+                toml::from_str(&raw).with_context(|| "Parsing data/map/rivers.toml")?;
+            file.rivers
+                .into_iter()
+                .map(|r| River {
+                    name: r.name,
+                    length_km: r.length_km,
+                    provinces: r.provinces.into_iter().map(ProvinceId).collect(),
+                    navigable_provinces: r.navigable_provinces,
+                    mouth: r.mouth.map(ProvinceId),
+                    source_m: r.source_m,
+                })
+                .collect()
+        }
+        Err(_) => Vec::new(),
+    };
+
+    let lakes = match std::fs::read_to_string(map_dir.join("lakes.toml")) {
+        Ok(raw) => {
+            let file: LakeFile =
+                toml::from_str(&raw).with_context(|| "Parsing data/map/lakes.toml")?;
+            file.lakes
+                .into_iter()
+                .map(|l| Lake {
+                    name: l.name,
+                    area_km2: l.area_km2,
+                    surface_m: l.surface_m,
+                    shore: l.shore.into_iter().map(ProvinceId).collect(),
+                })
+                .collect()
+        }
+        Err(_) => Vec::new(),
+    };
+
+    Ok(Hydrology::new(rivers, lakes))
 }

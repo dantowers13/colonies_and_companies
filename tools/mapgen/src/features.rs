@@ -47,15 +47,40 @@ pub struct FeatureStats {
     pub mountain_pixels: u64,
 }
 
+/// A lake big enough to have a name and a shore.
+pub struct NamedLake {
+    pub name: String,
+}
+
+/// A river's course, kept after rasterising so its route through the provinces
+/// can be traced.
+pub struct NamedRiver {
+    pub name: String,
+    pub line: LineString<f64>,
+}
+
 pub struct Features {
     pub grid: Grid,
     /// Bit flags per pixel.
     pub cells: Vec<u8>,
+    /// Which lake covers each pixel: 0 for none, otherwise an index into
+    /// `lakes` plus one. Kept separate from the flags because a lake needs an
+    /// identity — Lake Superior has a name, a shore and an area, and "water"
+    /// does not.
+    pub lake_of: Vec<u16>,
+    pub lakes: Vec<NamedLake>,
+    pub rivers: Vec<NamedRiver>,
 }
 
 impl Features {
     pub fn empty(grid: Grid) -> Self {
-        Features { grid, cells: vec![0; grid.len()] }
+        Features {
+            grid,
+            cells: vec![0; grid.len()],
+            lake_of: vec![0; grid.len()],
+            lakes: Vec::new(),
+            rivers: Vec::new(),
+        }
     }
 
     #[inline]
@@ -71,27 +96,32 @@ impl Features {
 
         let lakes = cache_dir.join("lakes.geojson");
         if lakes.exists() {
-            let polygons = load_polygons(&lakes, |props| {
+            let named = load_named_polygons(&lakes, |props| {
                 // "Reservoir" is a dam, and dams are not 18th-century geography.
                 let class = str_prop(props, "featurecla").unwrap_or_default();
                 let natural = class == "Lake" || class == "Alkaline Lake";
                 natural && int_prop(props, "scalerank").unwrap_or(99) <= LAKE_MAX_SCALERANK
-            })?;
-            stats.lakes = polygons.len();
-            for polygon in &polygons {
-                features.burn_polygon(polygon, LAKE);
+            }, "name")?;
+            for (name, polygons) in named {
+                features.lakes.push(NamedLake { name });
+                let id = features.lakes.len() as u16; // 0 means "no lake"
+                for polygon in &polygons {
+                    features.burn_lake(polygon, id);
+                }
             }
+            stats.lakes = features.lakes.len();
         }
 
         let rivers = cache_dir.join("rivers.geojson");
         if rivers.exists() {
-            let lines = load_lines(&rivers, |props| {
+            let named = load_named_lines(&rivers, |props| {
                 int_prop(props, "scalerank").unwrap_or(99) <= RIVER_MAX_SCALERANK
             })?;
-            stats.rivers = lines.len();
-            for line in &lines {
-                features.burn_line(line, RIVER);
+            for (name, line) in named {
+                features.burn_line(&line, RIVER);
+                features.rivers.push(NamedRiver { name, line });
             }
+            stats.rivers = features.rivers.len();
         }
 
         let regions = cache_dir.join("regions.geojson");
@@ -126,6 +156,21 @@ impl Features {
         }
 
         Ok((features, stats))
+    }
+
+    /// Burn a lake, recording both that the pixel is water and which lake it is.
+    fn burn_lake(&mut self, polygon: &Polygon<f64>, id: u16) {
+        if crate::assign::wraps_antimeridian(polygon) {
+            return;
+        }
+        let grid = self.grid;
+        let cells = &mut self.cells;
+        let lake_of = &mut self.lake_of;
+        fill_polygon(grid, polygon, |x, y| {
+            let index = grid.index(x, y);
+            cells[index] |= LAKE;
+            lake_of[index] = id;
+        });
     }
 
     fn burn_polygon(&mut self, polygon: &Polygon<f64>, flag: u8) {
@@ -242,18 +287,58 @@ fn load_polygons(path: &Path, keep: impl Fn(&Props) -> bool) -> Result<Vec<Polyg
     Ok(out)
 }
 
-fn load_lines(path: &Path, keep: impl Fn(&Props) -> bool) -> Result<Vec<LineString<f64>>> {
+/// Load polygons grouped by name. Natural Earth splits a large lake across
+/// several features, and they are one lake.
+fn load_named_polygons(
+    path: &Path,
+    keep: impl Fn(&Props) -> bool,
+    name_key: &str,
+) -> Result<Vec<(String, Vec<Polygon<f64>>)>> {
+    let mut grouped: std::collections::BTreeMap<String, Vec<Polygon<f64>>> =
+        std::collections::BTreeMap::new();
+    let mut unnamed = 0usize;
+    for feature in collection(path)?.features {
+        let Some(props) = feature.properties.as_ref() else { continue };
+        if !keep(props) {
+            continue;
+        }
+        let name = str_prop(props, name_key).unwrap_or_else(|| {
+            unnamed += 1;
+            format!("unnamed {unnamed}")
+        });
+        let Some(raw) = feature.geometry else { continue };
+        let Ok(geometry) = geo::Geometry::<f64>::try_from(raw) else { continue };
+        let entry = grouped.entry(name).or_default();
+        match geometry {
+            geo::Geometry::Polygon(p) => entry.push(p),
+            geo::Geometry::MultiPolygon(mp) => entry.extend(mp),
+            _ => {}
+        }
+    }
+    Ok(grouped.into_iter().collect())
+}
+
+/// Load line strings, each tagged with its river's name.
+fn load_named_lines(
+    path: &Path,
+    keep: impl Fn(&Props) -> bool,
+) -> Result<Vec<(String, LineString<f64>)>> {
     let mut out = Vec::new();
     for feature in collection(path)?.features {
         let Some(props) = feature.properties.as_ref() else { continue };
         if !keep(props) {
             continue;
         }
+        let name = str_prop(props, "name")
+            .or_else(|| str_prop(props, "name_en"))
+            .unwrap_or_default();
         let Some(raw) = feature.geometry else { continue };
         let Ok(geometry) = geo::Geometry::<f64>::try_from(raw) else { continue };
         match geometry {
-            geo::Geometry::LineString(l) => out.push(l),
-            geo::Geometry::MultiLineString(ml) => out.extend(ml),
+            geo::Geometry::LineString(l) => out.push((name, l)),
+            geo::Geometry::MultiLineString(ml) => {
+                out.extend(ml.into_iter().map(|l| (name.clone(), l)))
+            }
             _ => {}
         }
     }

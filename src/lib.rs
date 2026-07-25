@@ -11,7 +11,10 @@ pub use simulation::events::EventDef;
 pub use simulation::turn::{GameDate, Season, TickResult};
 
 pub use data::adjacency::SubregionAdjacency;
-pub use data::province_adjacency::{Border, BorderCrossing, ProvinceAdjacency};
+pub use data::province_adjacency::{Border, BorderCrossing, Pass, ProvinceAdjacency};
+pub use model::geography::{
+    CoastalWaters, Hydrology, Lake, ProvinceGeography, Relief, River,
+};
 
 use anyhow::Result;
 use rand::{rngs::SmallRng, SeedableRng};
@@ -44,6 +47,14 @@ pub struct GameState {
     /// movement falls back to the coarse subregion graph.
     #[serde(default)]
     pub province_adjacency: ProvinceAdjacency,
+    /// Relief, coastal waters, area and centroid per province — measured off
+    /// the map raster, not authored.
+    #[serde(default)]
+    pub geography: BTreeMap<ProvinceId, model::geography::ProvinceGeography>,
+    /// Rivers and lakes as routes: which provinces they link, and how far up a
+    /// boat gets.
+    #[serde(default)]
+    pub hydrology: model::geography::Hydrology,
     /// Historical unit roster, culture- and era-gated (data/units.toml).
     #[serde(default)]
     pub unit_templates: Vec<model::military::UnitTemplate>,
@@ -62,6 +73,8 @@ impl GameState {
         let event_defs = data::loader::load_events(data_dir)?;
         let adjacency = data::loader::load_adjacency(data_dir)?;
         let province_adjacency = data::loader::load_province_adjacency(data_dir)?;
+        let geography = data::loader::load_province_geography(data_dir)?;
+        let hydrology = data::loader::load_hydrology(data_dir)?;
         let unit_templates = data::loader::load_units(data_dir)?;
         let ship_templates = data::loader::load_ships(data_dir)?;
 
@@ -79,10 +92,14 @@ impl GameState {
         }
 
         log::info!(
-            "Loaded {} event definitions, {} subregion borders, {} provinces with land borders.",
+            "Loaded {} event definitions, {} subregion borders, {} provinces with \
+             land borders, {} with relief, {} rivers and {} lakes.",
             event_defs.len(),
             adjacency.len(),
-            province_adjacency.len()
+            province_adjacency.len(),
+            geography.len(),
+            hydrology.rivers.len(),
+            hydrology.lakes.len()
         );
 
         Ok(GameState {
@@ -98,6 +115,8 @@ impl GameState {
             fired_event_ids: BTreeSet::new(),
             adjacency,
             province_adjacency,
+            geography,
+            hydrology,
             unit_templates,
             ship_templates,
             rng_seed,

@@ -18,9 +18,12 @@
 mod adjacency;
 mod assign;
 mod atoms;
+mod elevation;
 mod features;
+mod hydrology;
 mod geo_util;
 mod raster;
+mod relief;
 mod seeds;
 
 use anyhow::{bail, Context, Result};
@@ -97,7 +100,8 @@ fn main() -> Result<()> {
     let map_dir = cli.data_dir.join("map");
 
     let seeds = Seeds::load(&map_dir.join("seeds.toml"))?;
-    let province_ids = seeds::load_province_ids(&cli.data_dir.join("provinces"))?;
+    let province_facts = seeds::load_province_facts(&cli.data_dir.join("provinces"))?;
+    let province_ids: Vec<String> = province_facts.iter().map(|f| f.id.clone()).collect();
     seeds.cross_check(&province_ids)?;
     println!("{} provinces, {} seeds — matched.", province_ids.len(), seeds.len());
 
@@ -148,12 +152,43 @@ fn main() -> Result<()> {
         }
     };
 
-    let (mut borders, geometry) = adjacency::derive(&raster, &features);
+    // Elevation is optional: without it the map still works, it simply has
+    // nothing to say about how hard a frontier is to cross.
+    let dem_path = cli.cache_dir.join("ETOPO2v2c_i2_LSB.bin");
+    let elevation = if dem_path.exists() {
+        println!("Loading elevation grid …");
+        Some(elevation::ElevationGrid::load(&dem_path)?)
+    } else {
+        println!(
+            "  !! {} not found — no relief, depths or passability.              Run: python scripts/fetch_map_data.py",
+            dem_path.display()
+        );
+        None
+    };
+
+    let (mut borders, geometry) = adjacency::derive(&raster, &features, elevation.as_ref());
+
+    let (relief, waters) = match elevation.as_ref() {
+        Some(dem) => {
+            println!("Measuring relief and coastal waters …");
+            (
+                relief::province_relief(&raster, dem),
+                relief::coastal_waters(&raster, dem),
+            )
+        }
+        None => Default::default(),
+    };
 
     let overrides = adjacency::Overrides::load(&map_dir.join("border_overrides.toml"))?;
     let applied = overrides.apply(&mut borders, &seeds)?;
     for line in &applied {
         println!("  override: {line}");
+    }
+
+    let passes = adjacency::Passes::load(&map_dir.join("passes.toml"))?;
+    let named_passes = passes.apply(&mut borders, &seeds)?;
+    if named_passes > 0 {
+        println!("  {named_passes} named passes attached");
     }
 
     let written = adjacency::write_adjacency(
@@ -162,7 +197,23 @@ fn main() -> Result<()> {
         &seeds,
         MIN_BORDER_KM,
     )?;
-    adjacency::write_geometry(&map_dir.join("province_geometry.toml"), &geometry, &seeds)?;
+    adjacency::write_geometry(
+        &map_dir.join("province_geometry.toml"),
+        &geometry,
+        &relief,
+        &waters,
+        &seeds,
+    )?;
+
+    // Rivers and lakes as routes, not just as marks on the land.
+    let rivers = hydrology::rivers(&raster, &features, elevation.as_ref());
+    let lakes = hydrology::lakes(&raster, &features, elevation.as_ref());
+    write_hydrology(&map_dir, &rivers, &lakes, &seeds)?;
+    println!(
+        "Traced {} rivers and {} lakes.",
+        rivers.len(),
+        lakes.len()
+    );
 
     println!(
         "Derived {written} borders (of {} raw pairs) and geometry for {} provinces.",
@@ -170,7 +221,15 @@ fn main() -> Result<()> {
         geometry.len()
     );
 
-    let report = report(&seeds, &borders, &geometry, MIN_BORDER_KM, &applied);
+    let report = report(
+        &seeds,
+        &borders,
+        &geometry,
+        &waters,
+        &province_facts,
+        MIN_BORDER_KM,
+        &applied,
+    );
     let report_path = map_dir.join("map_report.txt");
     std::fs::write(&report_path, &report)
         .with_context(|| format!("writing {}", report_path.display()))?;
@@ -284,10 +343,13 @@ fn load_exclusions(path: &Path) -> Result<Vec<String>> {
 ///
 /// Lines beginning `!!` are problems the operator has to look at; the rest is
 /// context for judging whether a border landed where it should.
+#[allow(clippy::too_many_arguments)]
 fn report(
     seeds: &Seeds,
     borders: &adjacency::Borders,
     geometry: &std::collections::BTreeMap<u16, adjacency::ProvinceGeometry>,
+    waters: &std::collections::BTreeMap<u16, elevation::CoastalWaters>,
+    facts: &[seeds::ProvinceFact],
     min_km: f64,
     applied_overrides: &[String],
 ) -> String {
@@ -462,4 +524,73 @@ fn id_of(seeds: &Seeds, raster_value: u16) -> Option<&str> {
         .list
         .get(raster_value as usize - 1)
         .map(|s| s.id.as_str())
+}
+
+/// Write the rivers and lakes the engine loads as routes.
+fn write_hydrology(
+    map_dir: &Path,
+    rivers: &[hydrology::River],
+    lakes: &[hydrology::Lake],
+    seeds: &Seeds,
+) -> Result<()> {
+    let name = |v: u16| id_of(seeds, v).unwrap_or("?");
+
+    let mut out = String::from(
+        "# Rivers — DERIVED, do not hand-edit.\n\
+         #\n\
+         # `provinces` runs source to mouth, ordered by the elevation at which\n\
+         # the river passes through each — water runs downhill, which is a more\n\
+         # dependable guide than the order the source data lists its segments\n\
+         # in.\n\
+         #\n\
+         # `navigable_provinces` counts back from the mouth: how far up a boat\n\
+         # gets. It is derived from a 200 m ceiling standing in for the fall\n\
+         # line, there being no discharge or gradient data behind it. The shape\n\
+         # is right — the Rhine reaches Basel, no river climbs a mountain — but\n\
+         # the exact head of navigation is an estimate.\n\n",
+    );
+    for river in rivers {
+        writeln!(out, "[[rivers]]").unwrap();
+        writeln!(out, "name = \"{}\"", river.name.replace('"', "'")).unwrap();
+        writeln!(out, "length_km = {:.0}", river.length_km).unwrap();
+        writeln!(out, "source_m = {}", river.source_m).unwrap();
+        let chain: Vec<String> = river
+            .provinces
+            .iter()
+            .map(|&p| format!("\"{}\"", name(p)))
+            .collect();
+        writeln!(out, "provinces = [{}]", chain.join(", ")).unwrap();
+        writeln!(out, "navigable_provinces = {}", river.navigable_provinces).unwrap();
+        if let Some(m) = river.mouth {
+            writeln!(out, "mouth = \"{}\"", name(m)).unwrap();
+        }
+        out.push('\n');
+    }
+    std::fs::write(map_dir.join("rivers.toml"), out)
+        .with_context(|| "writing rivers.toml")?;
+
+    let mut out = String::from(
+        "# Lakes — DERIVED, do not hand-edit.\n\
+         #\n\
+         # Reservoirs are excluded upstream: they are twentieth-century dams.\n\
+         # `shore` lists every province with land against the water. Two of\n\
+         # them are connected by the lake whether or not they share a land\n\
+         # border, which is the whole point of recording it.\n\n",
+    );
+    for lake in lakes {
+        writeln!(out, "[[lakes]]").unwrap();
+        writeln!(out, "name = \"{}\"", lake.name.replace('"', "'")).unwrap();
+        writeln!(out, "area_km2 = {:.0}", lake.area_km2).unwrap();
+        writeln!(out, "surface_m = {}", lake.surface_m).unwrap();
+        let shore: Vec<String> = lake
+            .shore
+            .iter()
+            .map(|&p| format!("\"{}\"", name(p)))
+            .collect();
+        writeln!(out, "shore = [{}]\n", shore.join(", ")).unwrap();
+    }
+    std::fs::write(map_dir.join("lakes.toml"), out)
+        .with_context(|| "writing lakes.toml")?;
+
+    Ok(())
 }
