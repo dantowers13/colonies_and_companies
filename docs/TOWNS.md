@@ -1,7 +1,7 @@
 # Town Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**1331 towns** (672 developed, 659 undeveloped).
+**1341 towns** (674 developed, 667 undeveloped).
 
 ETW-style pre-seeded towns: the first town in each province is its
 capital; developed towns carry a working trade, undeveloped towns wait
@@ -329,6 +329,16 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Basse-Terre | town | *undeveloped* | — |
 |  |  | Tortuga Fisheries | town | *undeveloped* | — |
 |  |  | Tortuga Farmland | town | *undeveloped* | — |
+| Greenland (`greenland`) | 9k | Sermermiut | capital · port | furs | 2 |
+|  |  | Kangeq | town · port | furs | 2 |
+|  |  | Uummannaq | town | *undeveloped* | — |
+|  |  | Qaqortoq | town | *undeveloped* | — |
+|  |  | Sisimiut | town | *undeveloped* | — |
+|  |  | Tasiilaq | town | *undeveloped* | — |
+|  |  | Upernavik | town | *undeveloped* | — |
+|  |  | Maniitsoq | town | *undeveloped* | — |
+|  |  | Nuuk | town | *undeveloped* | — |
+|  |  | Igaliku | town | *undeveloped* | — |
 
 ## Asia
 

@@ -1981,3 +1981,20 @@ aggression = 0.4
 primary_faith = "shia"
 military_culture = "islamic_gunpowder"
 rivals = []
+
+
+[[factions]]
+id = "kalaallit"
+name = "Kalaallit"
+adjective = "Kalaallit"
+government_type = "indigenous_chiefdom"
+capital = "greenland"
+treasury = 180.0
+stability = 0.72
+prestige = 0.30
+manpower = 120
+naval_manpower = 90
+aggression = 0.15
+primary_faith = "animist"
+military_culture = "indigenous_american"
+rivals = []

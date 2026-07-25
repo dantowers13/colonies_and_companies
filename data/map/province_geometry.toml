@@ -854,6 +854,14 @@ bounds = [36.1450, 20.1489, 40.1440, 25.9058]  # min_lat, min_lon, max_lat, max_
 edge_pixels = 506
 
 [[province]]
+id = "greenland"
+area_km2 = 2138183
+pixels = 341743
+centroid = [73.1275, -41.7758]
+bounds = [59.8315, -72.9712, 83.6060, -11.4478]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 10599
+
+[[province]]
 id = "guangdong_canton"
 area_km2 = 352073
 pixels = 16065
@@ -967,11 +975,11 @@ edge_pixels = 506
 
 [[province]]
 id = "hudson_bay_territory"
-area_km2 = 4164533
-pixels = 428421
-centroid = [62.9282, -94.9384]
-bounds = [46.9995, -120.6519, 83.0786, -61.1060]  # min_lat, min_lon, max_lat, max_lon
-edge_pixels = 18665
+area_km2 = 4211174
+pixels = 436540
+centroid = [63.0830, -95.0582]
+bounds = [46.9995, -123.0249, 83.0786, -61.1060]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 19681
 
 [[province]]
 id = "huguang_central_china"

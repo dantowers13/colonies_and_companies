@@ -16,7 +16,7 @@ fraction of a degree. None of these can be expressed in a raster. Two provinces
 are neighbours exactly when their pixels touch, and there is no third answer.
 
 **It is directly editable.** Correcting a border is a brush stroke. That matters
-because the automated assignment will never be right about all 291 provinces,
+because the automated assignment will never be right about all 292 provinces,
 and the alternative — hand-editing coordinate lists — is not a thing anyone
 will actually do.
 
@@ -78,9 +78,12 @@ forbidden because many provinces are genuinely not one landmass — the
 Philippines, the Moluccas, Denmark — but it costs enough that a province will
 never reach across a sea for land something on the same shore could claim.
 
-The cost ceiling also does the work of an exclusion list. Greenland, Svalbard,
-the Antarctic and most of the Pacific are simply beyond every seed's reach, and
-drop off the map without having to be named.
+The cost ceiling also does most of the work of an exclusion list. Svalbard, the
+Antarctic and most of the Pacific are simply beyond every seed's reach and drop
+off the map without having to be named. `exclusions.toml` handles only what is
+close enough to be reached but has no province wanting it — and a landmass
+belongs there only while that is true. Greenland sat on that list until it
+became a province.
 
 **2. Snap borders back onto administrative units.** The flood gives a per-pixel
 answer whose borders are geodesic bisectors. So each admin-1 unit is then
@@ -125,13 +128,18 @@ becomes a phantom province.
 Hand edits survive `derive` forever and are destroyed by `build`. If you have
 painted corrections you care about, commit them before running `build` again.
 
-### Provinces spread over several islands
+### Provinces needing more than one anchor
 
-The flood spreads from anchors, so an island with no anchor on it goes to
-whichever neighbour reaches it across the water most cheaply. Provinces that
-are not one landmass need an anchor per island, listed under `[archipelago]`.
-Denmark is the instructive case: without an anchor on Zealand, Copenhagen goes
-to Scania, because Malmö is much closer to it than Jutland is.
+The flood spreads from anchors and stops at a fixed reach, so two kinds of
+province need extra ones, listed under `[anchors]`.
+
+A province spread over separate islands needs one per island. Denmark is the
+instructive case: without an anchor on Zealand, Copenhagen goes to Scania,
+because Malmö is much nearer it than Jutland is.
+
+A province too large to cross needs anchors spread through it, or its far end
+runs out of reach and drops off the map. Greenland is 2,600 km end to end and
+takes five.
 
 ### Borders the raster gets wrong
 

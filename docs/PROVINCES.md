@@ -1,7 +1,7 @@
 # Province Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**291 provinces** across 5 continents.
+**292 provinces** across 5 continents.
 
 Governance: core = Core territory, crown/charter = colony, trading_post,
 company = Company territory, vassal = Vassal/tributary, frontier = ungoverned.
@@ -40,7 +40,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | oyo | Oyo | West Africa | oyo | core territory | 2.0M | 4 |
 | senegambia | Senegambia | West Africa | cayor | core territory | 800k | 2 |
 
-## Americas (45 provinces)
+## Americas (46 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
@@ -76,6 +76,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | pacific_northwest_nations | Pacific Northwest Nations | North America — Indigenous | tlingit | core territory | 150k | 3 |
 | spanish_new_mexico | Spanish New Mexico | North America — Spanish | pueblo | core territory | 15k | 1 |
 | timucua_la_florida | Timucua / La Florida | North America — Spanish | spain | crown colony | 10k | 1 |
+| greenland | Greenland | Scandinavia | kalaallit | core territory | 9k | 1 |
 | guiana_coast | Guiana Coast | South America — European | wic | crown colony | 60k | 1 |
 | amazon_basin_peoples | Amazon Basin Peoples | South America — Indigenous | tupi | core territory | 1.0M | 1 |
 | mapuche_araucania | Mapuche Araucanía | South America — Indigenous | mapuche | core territory | 200k | 3 |

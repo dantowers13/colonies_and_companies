@@ -1,13 +1,13 @@
 Province map report
 ===================
 
-Total mapped land: 131512086 km²
-Provinces mapped:  291 of 291
+Total mapped land: 133696910 km²
+Provinces mapped:  292 of 292
 Border pairs:      559
 
 
-No land neighbours (27 — expected for islands, suspect otherwise):
-  aotearoa_new_zealand, balearic_islands, barbados, bermuda, borneo, caroline_marshall_islands, ceylon, corsica, crete, cuba, danish_west_indies, faroe_islands, fiji, hawai_i, iceland, jamaica, leeward_islands_english, madagascar, makassar_sulawesi, malta, maluku_spice_islands, mariana_islands, martinique_guadeloupe, samoa, sardinia, taiwan, tonga
+No land neighbours (28 — expected for islands, suspect otherwise):
+  aotearoa_new_zealand, balearic_islands, barbados, bermuda, borneo, caroline_marshall_islands, ceylon, corsica, crete, cuba, danish_west_indies, faroe_islands, fiji, greenland, hawai_i, iceland, jamaica, leeward_islands_english, madagascar, makassar_sulawesi, malta, maluku_spice_islands, mariana_islands, martinique_guadeloupe, samoa, sardinia, taiwan, tonga
 
 Smallest 25 provinces by area:
            101 km²        5 px  bermuda
@@ -39,7 +39,7 @@ Smallest 25 provinces by area:
 Largest 15 provinces by area:
        5263231 km²   437869 px  pacific_northwest_nations
        4791141 km²   219362 px  yolngu_western_nations
-       4164533 km²   428421 px  hudson_bay_territory
+       4211174 km²   436540 px  hudson_bay_territory
        4078731 km²   403655 px  eastern_siberia_yakutia
        3434639 km²   348951 px  central_siberia
        2915379 km²   141013 px  eora_eastern_nations
@@ -51,13 +51,14 @@ Largest 15 provinces by area:
        2164569 km²   150060 px  canada_new_france
        2145042 km²    95906 px  mutapa_zimbabwe
        2138447 km²    89794 px  great_lakes
-       2134317 km²   126822 px  great_plains_nations
+       2138183 km²   341743 px  greenland
 
 Largest 25 seed-to-centroid drifts:
       1074 km  pacific_northwest_nations
+      1070 km  greenland
       1007 km  kamchatka_pacific_coast
        908 km  maluku_spice_islands
-       714 km  hudson_bay_territory
+       732 km  hudson_bay_territory
        692 km  niger_delta
        686 km  mapuche_araucania
        641 km  algiers
@@ -78,7 +79,6 @@ Largest 25 seed-to-centroid drifts:
        440 km  morocco
        438 km  finland
        433 km  central_siberia
-       411 km  grao_para_amazon
 
 Borders under 60 km (24 — verify each is a frontier and not a strait):
      10.9 km  greater_poland | saxony

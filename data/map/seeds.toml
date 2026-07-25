@@ -389,6 +389,7 @@ smolensk                       = [ 54.80,  32.00]
 # Scandinavia
 denmark                        = [ 56.00,   9.80]  # Jutland / Copenhagen
 norway                         = [ 61.00,   8.50]
+greenland                      = [ 64.18, -51.72]  # Nuuk / Godthåbsfjord
 iceland                        = [ 64.90, -18.50]
 faroe_islands                  = [ 62.00,  -6.80]
 sweden                         = [ 60.00,  16.00]  # Stockholm
@@ -424,12 +425,22 @@ fiji                           = [-17.80, 178.00]
 # ── Additional anchors ────────────────────────────────────────────────────────
 #
 # Assignment spreads outward from anchors, over land cheaply and over water
-# dearly. A province spread across separate islands therefore needs an anchor
-# on each of them: without one, an island is left to whichever neighbouring
-# province can reach it across the water most cheaply, and Zealand ends up
-# Swedish because Malmö is closer to Copenhagen than Jutland is.
+# dearly, and stops at a fixed reach. Two kinds of province need more than one.
+#
+# A province spread across separate islands needs an anchor on each: without
+# one, an island falls to whichever neighbour reaches it across the water most
+# cheaply, and Zealand ends up Swedish because Malmö is nearer Copenhagen than
+# Jutland is.
+#
+# A province simply too large to cross needs anchors spread through it, or its
+# far end runs out of reach and drops off the map. Greenland is 2,600 km from
+# end to end.
 
-[archipelago]
+[anchors]
+
+# North Atlantic and Arctic
+greenland                 = [[69.22, -51.10], [77.47, -69.23], [65.61, -37.64], [60.72, -46.03], [76.53, -18.77]]  # Disko Bay, Thule, Tasiilaq, Qaqortoq, Scoresbysund
+hudson_bay_territory      = [[75.50, -85.00]]                   # the Arctic archipelago, which Greenland would otherwise take across Nares Strait
 
 # Baltic and North Sea
 denmark                   = [[55.68,  12.57], [55.40,  10.40]]  # Zealand, Funen

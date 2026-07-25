@@ -11,9 +11,10 @@ use std::path::Path;
 #[derive(Debug, Deserialize)]
 struct SeedFile {
     seeds: BTreeMap<String, [f64; 2]>,
-    /// Extra anchors for provinces that are not a single landmass.
+    /// Extra anchors for provinces that are not a single landmass, or are too
+    /// large to cross from one seed.
     #[serde(default)]
-    archipelago: BTreeMap<String, Vec<[f64; 2]>>,
+    anchors: BTreeMap<String, Vec<[f64; 2]>>,
 }
 
 /// One province's anchor points, with the index it occupies in the raster.
@@ -46,11 +47,11 @@ impl Seeds {
         let parsed: SeedFile = toml::from_str(&text)
             .with_context(|| format!("parsing seed file {}", path.display()))?;
 
-        let mut archipelago = parsed.archipelago;
+        let mut extra = parsed.anchors;
         let mut list = Vec::with_capacity(parsed.seeds.len());
         for (index, (id, [lat, lon])) in parsed.seeds.into_iter().enumerate() {
             let mut anchors = vec![[lat, lon]];
-            anchors.extend(archipelago.remove(&id).unwrap_or_default());
+            anchors.extend(extra.remove(&id).unwrap_or_default());
             for a in &anchors {
                 if !(-90.0..=90.0).contains(&a[0]) || !(-180.0..=180.0).contains(&a[1]) {
                     bail!("seed '{id}' has an out-of-range coordinate [{}, {}]", a[0], a[1]);
@@ -59,12 +60,12 @@ impl Seeds {
             list.push(Seed { index, id, lat, lon, anchors });
         }
 
-        // A stray key in [archipelago] is almost always a typo, and a silent
+        // A stray key in [anchors] is almost always a typo, and a silent
         // one would leave an island quietly annexed by its neighbour.
-        if !archipelago.is_empty() {
-            let keys: Vec<&str> = archipelago.keys().map(String::as_str).collect();
+        if !extra.is_empty() {
+            let keys: Vec<&str> = extra.keys().map(String::as_str).collect();
             bail!(
-                "[archipelago] names province(s) with no entry in [seeds]: {}",
+                "[anchors] names province(s) with no entry in [seeds]: {}",
                 keys.join(", ")
             );
         }

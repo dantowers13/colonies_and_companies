@@ -2077,3 +2077,68 @@ key_triggers = ["Golden Age peaks ~1690-1730; Republic of Pirates at Nassau ~170
 name = "Pirate Madagascar"
 transformation_type = "conquest"
 key_triggers = ["Golden Age peaks ~1690-1730; Republic of Pirates at Nassau ~1706-1718; Madagascar pirate haven; Woodes Rogers suppresses Nassau (1718); pirate victory = survive and thrive beyond historical suppressio"]
+
+
+[[provinces]]
+id = "greenland"
+name = "Greenland"
+subregion = "Scandinavia"
+terrain = "tundra"
+climate = "arctic"
+has_coastline = true
+has_port = false
+sea_zone_access = ["north_atlantic", "arctic_ocean"]
+controller = "kalaallit"
+governance = "core_territory"
+population = 9
+development = 1
+loyalty = 0.80
+grievance = 0.05
+enlightenment = 0.0
+dominant_faith = "animist"
+
+[[provinces.towns]]
+name = "Sermermiut"
+good = "furs"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Kangeq"
+good = "furs"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Uummannaq"
+
+[[provinces.towns]]
+name = "Qaqortoq"
+
+[[provinces.towns]]
+name = "Sisimiut"
+
+[[provinces.towns]]
+name = "Tasiilaq"
+
+[[provinces.towns]]
+name = "Upernavik"
+
+[[provinces.towns]]
+name = "Maniitsoq"
+
+[[provinces.towns]]
+name = "Nuuk"
+
+[[provinces.towns]]
+name = "Igaliku"
+
+[[provinces.emerging_nations]]
+name = "Danish Greenland"
+transformation_type = "conquest"
+key_triggers = ["Hans Egede's mission lands 1721 and the Bergen Greenland Company follows; Denmark-Norway asserts a claim resting on the lost Norse settlements. Requires a Scandinavian power with north Atlantic reach and treasury to spare"]
+
+[[provinces.emerging_nations]]
+name = "Kalaallit Nunaat"
+transformation_type = "national_liberation"
+key_triggers = ["Inuit settlement is continuous and the interior ice makes conquest nominal; a colonial power that never invests beyond its trading stations holds the coast and nothing else"]

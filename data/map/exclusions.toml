@@ -3,14 +3,17 @@
 # Every entry is either a Natural Earth `adm0_a3` country code (drops all of
 # that country's admin-1 units) or a single `adm1_code`.
 #
-# Without this list, uninhabited or out-of-scope landmasses annex themselves to
-# whichever seed happens to be nearest — Greenland becomes Iceland, Antarctica
-# becomes Patagonia — because nearest-seed assignment always returns *some*
-# answer. The map has to be told where the world ends.
+# Assignment reaches outward from seed points and stops at a fixed cost, which
+# already drops most land no province could plausibly govern. This list is for
+# the rest: landmasses close enough to be reached, but which the campaign has
+# no province for. Left in, they annex themselves to whatever is nearest.
+#
+# A landmass belongs here only if no province wants it. Give it a province and
+# a seed instead wherever that is the honest answer — Greenland was on this
+# list until it became one.
 
 excluded = [
   "ATA",  # Antarctica
-  "GRL",  # Greenland
   "ATF",  # French Southern & Antarctic Lands
   "HMD",  # Heard & McDonald Islands
   "BVT",  # Bouvet Island

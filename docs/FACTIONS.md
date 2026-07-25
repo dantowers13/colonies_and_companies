@@ -2,7 +2,7 @@
 
 Generated from `data/factions.toml` by `scripts/generate_docs.py` — do not edit by hand.
 
-**124 factions.** Provinces = starting count in 1680.
+**125 factions.** Provinces = starting count in 1680.
 Haven micro-states (single province, under 150k people) sit outside
 great-power war and diplomacy and earn a neutral-flag trade premium.
 
@@ -52,6 +52,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | hudsons_bay_company | Hudson's Bay Company | Hudson's Bay | charter company | hudson_bay_territory | 1 |
 | johor | Sultanate of Johor | Johor | absolute monarchy | johor_malay_peninsula | 1 |
 | joseon | Joseon Dynasty | Korean | absolute monarchy | korea | 1 |
+| kalaallit | Kalaallit | Kalaallit | indigenous chiefdom | greenland | 1 |
 | kalmyk | Kalmyk Khanate | Kalmyk | absolute monarchy | kalmyk_steppe | 1 |
 | kandy | Kingdom of Kandy | Kandyan | absolute monarchy | ceylon | 1 |
 | kano | Emirate of Kano | Kano | absolute monarchy | hausaland | 1 |

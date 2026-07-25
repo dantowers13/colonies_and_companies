@@ -20,21 +20,21 @@ their historical schedule. 91 tests pass, including historical-plausibility
 and emergence tests.
 
 Reference docs (regenerate with `python3 scripts/generate_docs.py`):
-- [docs/PROVINCES.md](docs/PROVINCES.md) — all 291 provinces with 1680 owners, governance, real populations
-- [docs/FACTIONS.md](docs/FACTIONS.md) — all 124 factions with governments and capitals
-- [docs/TOWNS.md](docs/TOWNS.md) — all 1,330 named towns with roles (capital/port/shipyard), trades, and outputs
+- [docs/PROVINCES.md](docs/PROVINCES.md) — all 292 provinces with 1680 owners, governance, real populations
+- [docs/FACTIONS.md](docs/FACTIONS.md) — all 125 factions with governments and capitals
+- [docs/TOWNS.md](docs/TOWNS.md) — all 1,341 named towns with roles (capital/port/shipyard), trades, and outputs
 - [docs/MAP.md](docs/MAP.md) — the province raster, how land is assigned, and how to correct it
 
 ### Implemented (MVP items 1–8, 10)
 
-- **Data loading** — 291 provinces, 124 factions, 30 sea zones, TOML events;
+- **Data loading** — 292 provinces, 125 factions, 30 sea zones, TOML events;
   per-province sea zones corrected from geography (`scripts/fix_sea_zones.py`),
   real demonyms for all factions
 - **The map (ETW-style province raster)** — `data/map/provinces.png` is an
   8192×4096 equirectangular raster where every pixel is coloured by the
   province owning it, and it is the authoritative statement of where provinces
   are. Built by `tools/mapgen` from Natural Earth's 4,596 admin-1 units:
-  a Dijkstra flood from 291 hand-authored seed points, cheap over land and 12×
+  a Dijkstra flood from 292 hand-authored seed points, cheap over land and 12×
   dearer over sea, then snapped back onto administrative units wherever 75% of
   one fell to a single province — so borders sit on real rivers and watersheds
   rather than geometric bisectors. Adjacency is *measured* off the raster:
@@ -45,7 +45,7 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   image. Full details and the authoring workflow in [docs/MAP.md](docs/MAP.md)
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
-  (capital first; 1,330 total seeded by `scripts/seed_towns.py`), some
+  (capital first; 1,341 total seeded by `scripts/seed_towns.py`), some
   developed with a working trade, the rest awaiting growth. Coastal provinces
   have one or several port towns (Northern England: Newcastle, Liverpool,
   Hull); a developed port specialises as trading harbour, fishery (feeds its
@@ -78,9 +78,9 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   1745, Nizam-i Cedid 1792); armies muster culturally authentic compositions
   with named regiments; AI raises/demobilises armies (treasury + regenerating
   manpower); armies march along the real province borders derived from the map
-  raster — Provence to Dauphiné, not Provence to anywhere in France — defend at
-  double speed on home ground,
-  are pinned by enemies, fight via `resolve_battle` (terrain/fort modifiers);
+  raster — Provence to Dauphiné, not Provence to anywhere in France — defend
+  at double speed on home ground, are pinned by enemies, fight via
+  `resolve_battle` (terrain/fort modifiers);
   unopposed armies storm or besiege into occupation; war resolution weighs
   fielded quality ~8x over raw manpower pools (the Plassey principle)
 - **Navy** — 20 ship templates (data/ships.toml): the full rating spectrum
