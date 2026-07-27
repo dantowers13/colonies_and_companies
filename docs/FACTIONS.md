@@ -36,7 +36,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | denkyira | Kingdom of Denkyira | Denkyira | absolute monarchy | akan_coast | 1 |
 | denmark | Kingdom of Denmark-Norway | Danish | absolute monarchy | denmark | 5 |
 | dzungar | Dzungar Khanate | Dzungar | tribal confederacy | dzungaria | 1 |
-| england | Kingdom of England | English | absolute monarchy | london_southeast_england | 15 |
+| england | Kingdom of England | English | absolute monarchy | london_southeast_england | 17 |
 | ethiopia | Ethiopian Empire | Ethiopian | theocratic state | ethiopia | 1 |
 | fiji | Various Fijian chiefdoms | Fijian | indigenous chiefdom | fiji | 1 |
 | france | Kingdom of France | French | absolute monarchy | ile_de_france | 22 |
@@ -83,11 +83,11 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | mongolia | Khalkha Mongols | Mongol | tribal confederacy | mongolia | 1 |
 | morocco | Sultanate of Morocco | Moroccan | absolute monarchy | morocco | 1 |
 | mount_lebanon | Emirate of Mount Lebanon | Lebanese | absolute monarchy | lebanon | 1 |
-| mughal | Mughal Empire | Mughal | absolute monarchy | delhi_upper_doab | 10 |
+| mughal | Mughal Empire | Mughal | absolute monarchy | delhi_upper_doab | 11 |
 | mysore | Kingdom of Mysore | Mysorean | absolute monarchy | mysore | 1 |
 | netherlands | Dutch Republic | Dutch | merchant republic | holland | 2 |
 | oman | Imamate of Oman | Omani | absolute monarchy | swahili_coast | 2 |
-| ottoman | Ottoman Empire | Ottoman | theocratic state | rumelia_thrace | 20 |
+| ottoman | Ottoman Empire | Ottoman | theocratic state | rumelia_thrace | 21 |
 | oyo | Oyo Empire | Oyo | absolute monarchy | oyo | 1 |
 | palatinate | Electorate of the Palatinate | Palatine | absolute monarchy | palatinate | 1 |
 | papal_states | Papal States | Papal | theocratic state | papal_states | 1 |
@@ -97,11 +97,11 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | portugal | Kingdom of Portugal | Portuguese | absolute monarchy | portugal | 8 |
 | prussia | Brandenburg-Prussia | Prussian | absolute monarchy | brandenburg | 2 |
 | pueblo | Pueblo Nations | Pueblo | indigenous chiefdom | spanish_new_mexico | 1 |
-| qing | Qing Empire | Qing | absolute monarchy | zhili_northern_china | 10 |
+| qing | Qing Empire | Qing | absolute monarchy | zhili_northern_china | 14 |
 | ragusa | Republic of Ragusa | Ragusan | merchant republic | ragusa | 1 |
 | rajputs | Rajput kingdoms | Rajput | absolute monarchy | rajputana | 1 |
 | rozvi | Rozvi Empire | Rozvi | absolute monarchy | mutapa_zimbabwe | 1 |
-| russia | Tsardom of Russia | Russian | absolute monarchy | muscovy | 11 |
+| russia | Tsardom of Russia | Russian | absolute monarchy | muscovy | 12 |
 | safavid | Safavid Empire | Persian | theocratic state | isfahan_central_persia | 8 |
 | sakalava | Sakalava Kingdom | Sakalava | absolute monarchy | madagascar | 1 |
 | samoa | Samoan paramount chiefs | Samoan | absolute monarchy | samoa | 1 |

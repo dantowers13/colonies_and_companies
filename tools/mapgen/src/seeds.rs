@@ -113,6 +113,14 @@ impl Seeds {
 pub struct ProvinceFact {
     pub id: String,
     pub has_coastline: bool,
+    pub towns: Vec<TownFact>,
+}
+
+/// A settlement as the province data names it.
+pub struct TownFact {
+    pub name: String,
+    /// Ports have to be placed on a coastline, which constrains where they go.
+    pub is_port: bool,
 }
 
 /// Read the province ids and their claimed coastlines out of
@@ -128,6 +136,14 @@ pub fn load_province_facts(provinces_dir: &Path) -> Result<Vec<ProvinceFact>> {
         id: String,
         #[serde(default)]
         has_coastline: bool,
+        #[serde(default)]
+        towns: Vec<TownRaw>,
+    }
+    #[derive(Deserialize)]
+    struct TownRaw {
+        name: String,
+        #[serde(default)]
+        port: bool,
     }
 
     let mut ids = Vec::new();
@@ -148,6 +164,11 @@ pub fn load_province_facts(provinces_dir: &Path) -> Result<Vec<ProvinceFact>> {
         ids.extend(parsed.provinces.into_iter().map(|p| ProvinceFact {
             id: p.id,
             has_coastline: p.has_coastline,
+            towns: p
+                .towns
+                .into_iter()
+                .map(|t| TownFact { name: t.name, is_port: t.port })
+                .collect(),
         }));
     }
 

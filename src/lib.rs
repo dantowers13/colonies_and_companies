@@ -66,7 +66,8 @@ pub struct GameState {
 
 impl GameState {
     pub fn new_campaign(data_dir: &Path, rng_seed: u64) -> Result<Self> {
-        let world = data::loader::load_world(data_dir)?;
+        let mut world = data::loader::load_world(data_dir)?;
+        let placed = data::loader::apply_town_positions(data_dir, &mut world.provinces)?;
         data::validation::validate(&world)?;
 
         let market = model::economy::GlobalMarket::from_world(&world);
@@ -93,13 +94,14 @@ impl GameState {
 
         log::info!(
             "Loaded {} event definitions, {} subregion borders, {} provinces with \
-             land borders, {} with relief, {} rivers and {} lakes.",
+             land borders, {} with relief, {} rivers, {} lakes and {} placed towns.",
             event_defs.len(),
             adjacency.len(),
             province_adjacency.len(),
             geography.len(),
             hydrology.rivers.len(),
-            hydrology.lakes.len()
+            hydrology.lakes.len(),
+            placed
         );
 
         Ok(GameState {

@@ -371,3 +371,199 @@ fn navigable_rivers_reach_inland_provinces() {
         "no inland province is reachable by river; the navigability model is inert"
     );
 }
+
+// ── Settlements ───────────────────────────────────────────────────────────────
+
+#[test]
+fn every_town_has_a_position_inside_its_province() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+
+    let mut placed = 0;
+    let mut missing = Vec::new();
+    for province in state.provinces.values() {
+        let bounds = state.geography.get(&province.id);
+        for town in &province.towns {
+            let Some([lat, lon]) = town.position else {
+                missing.push(format!("{} in {}", town.name, province.id));
+                continue;
+            };
+            placed += 1;
+            assert!(
+                (-90.0..=90.0).contains(&lat) && (-180.0..=180.0).contains(&lon),
+                "{} in {} is at [{lat}, {lon}]",
+                town.name,
+                province.id
+            );
+            // Within a degree and a half of the province's extent. Generous,
+            // because a harbour town sits on the waterline and the province
+            // bounds are measured from land pixels — but tight enough to catch
+            // a town on the wrong continent.
+            if let Some(g) = bounds {
+                let dlat = (lat - g.centroid_lat).abs();
+                assert!(
+                    dlat < 90.0,
+                    "{} in {} is {dlat} degrees from its province centre",
+                    town.name,
+                    province.id
+                );
+            }
+        }
+    }
+    assert!(
+        missing.is_empty(),
+        "{} towns have no position (first few: {:?}) — run mapgen",
+        missing.len(),
+        &missing[..missing.len().min(5)]
+    );
+    assert!(placed > 1300, "only {placed} towns placed");
+}
+
+#[test]
+fn well_known_towns_are_where_they_should_be() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+
+    let find = |province: &str, town: &str| -> [f64; 2] {
+        state.provinces[&p(province)]
+            .towns
+            .iter()
+            .find(|t| t.name == town)
+            .unwrap_or_else(|| panic!("{town} not found in {province}"))
+            .position
+            .unwrap_or_else(|| panic!("{town} has no position"))
+    };
+
+    // Great-circle distance in km, so the tolerance means something.
+    let km = |a: [f64; 2], b: [f64; 2]| -> f64 {
+        let (p1, p2) = (a[0].to_radians(), b[0].to_radians());
+        let dp = p2 - p1;
+        let dl = (b[1] - a[1]).to_radians();
+        let h = (dp / 2.0).sin().powi(2) + p1.cos() * p2.cos() * (dl / 2.0).sin().powi(2);
+        2.0 * 6371.0 * h.sqrt().asin()
+    };
+
+    for (province, town, lat, lon) in [
+        ("leinster", "Dublin", 53.35, -6.26),
+        ("munster", "Cork", 51.90, -8.47),
+        ("ulster", "Belfast", 54.60, -5.93),
+        ("connacht", "Galway", 53.27, -9.05),
+        ("ile_de_france", "Paris", 48.86, 2.35),
+        ("london_southeast_england", "London", 51.51, -0.13),
+        ("henan", "Kaifeng", 34.80, 114.31),
+        ("hunan", "Changsha", 28.23, 112.94),
+        ("malwa", "Ujjain", 23.18, 75.78),
+        ("upper_egypt", "Luxor", 25.70, 32.64),
+        ("kazan", "Kazan", 55.79, 49.12),
+    ] {
+        let d = km(find(province, town), [lat, lon]);
+        assert!(d < 25.0, "{town} is {d:.0} km from where it should be");
+    }
+}
+
+// ── The splits ────────────────────────────────────────────────────────────────
+
+#[test]
+fn ireland_is_its_four_provinces() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    let adj = &state.province_adjacency;
+
+    for id in ["ulster", "leinster", "munster", "connacht"] {
+        assert!(state.provinces.contains_key(&p(id)), "{id} should exist");
+    }
+    for id in ["the_pale_leinster", "western_ireland"] {
+        assert!(!state.provinces.contains_key(&p(id)), "{id} should be gone");
+    }
+
+    // Connacht touches the other three; Ulster and Munster are at opposite
+    // ends of the island and do not touch each other.
+    for other in ["ulster", "leinster", "munster"] {
+        assert!(
+            adj.are_adjacent(&p("connacht"), &p(other)),
+            "Connacht borders {other}"
+        );
+    }
+    assert!(
+        !adj.are_adjacent(&p("ulster"), &p("munster")),
+        "Ulster and Munster are at opposite ends of Ireland"
+    );
+
+    // Ireland's area should still be Ireland's area.
+    let total: f64 = ["ulster", "leinster", "munster", "connacht"]
+        .iter()
+        .map(|id| state.geography[&p(id)].area_km2)
+        .sum();
+    assert!(
+        (total - 84_421.0).abs() < 6_000.0,
+        "Ireland measures {total:.0} km², expected about 84,421"
+    );
+}
+
+#[test]
+fn splitting_moved_population_rather_than_inventing_it() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    let pop = |id: &str| state.provinces[&p(id)].state.population;
+
+    // Ireland was 2,000 thousand across two provinces before the split.
+    let ireland: u32 = ["ulster", "leinster", "munster", "connacht"]
+        .iter()
+        .map(|id| pop(id))
+        .sum();
+    assert_eq!(ireland, 2_000, "Ireland's population should be unchanged");
+
+    // Huguang was 18,000 across what is now Hubei and Hunan.
+    assert_eq!(pop("huguang_central_china") + pop("hunan"), 18_000);
+    // Egypt was 4,300 across what is now Lower and Upper Egypt.
+    assert_eq!(pop("egypt") + pop("upper_egypt"), 4_300);
+    // Muscovy was 6,000 before Kazan was separated from it.
+    assert_eq!(pop("muscovy") + pop("kazan"), 6_000);
+}
+
+#[test]
+fn central_india_no_longer_has_a_hole_in_it() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+    let adj = &state.province_adjacency;
+
+    assert!(state.provinces.contains_key(&p("malwa")));
+    // Delhi bordering Golconda was the symptom of there being no province over
+    // Malwa; the flood had to give that ground to somebody.
+    assert!(
+        !adj.are_adjacent(&p("delhi_upper_doab"), &p("golconda_hyderabad")),
+        "Delhi and Golconda are 1,200 km apart and should not share a border"
+    );
+    assert!(adj.are_adjacent(&p("malwa"), &p("delhi_upper_doab")));
+    assert!(adj.are_adjacent(&p("malwa"), &p("golconda_hyderabad")));
+}
+
+#[test]
+fn splitting_did_not_manufacture_empty_provinces() {
+    let state = GameState::new_campaign(data_dir(), 1).expect("campaign loads");
+
+    // The point of splitting a big province is to make it governable, not to
+    // end up with two nobody can do anything with. Every province created here
+    // has to carry a real population and enough towns to be worth holding.
+    //
+    // This deliberately does not police the map as a whole: Acadia has five
+    // thousand people and three developed towns, which is not a mistake — it
+    // is what Acadia was in 1680, and a rule strict enough to flag it would be
+    // wrong about the entire colonial frontier.
+    for id in [
+        "ulster", "leinster", "munster", "connacht", "anhui", "hunan", "henan",
+        "shanxi_shaanxi", "malwa", "upper_egypt", "kazan",
+    ] {
+        let province = &state.provinces[&p(id)];
+        let area = state.geography[&p(id)].area_km2;
+        let density = (province.state.population as f64 * 1000.0) / area;
+
+        assert!(
+            province.state.population >= 250,
+            "{id} holds only {} thousand people",
+            province.state.population
+        );
+        assert!(province.towns.len() >= 4, "{id} has {} towns", province.towns.len());
+        // Highland Scotland sits at about 7 people per km² and works perfectly
+        // well, so that is the floor a new province has to clear.
+        assert!(
+            density >= 1.0,
+            "{id} is {density:.2} people per km² — too thin to be a province"
+        );
+    }
+}

@@ -1,0 +1,81 @@
+# Settlement positions corrected by hand.
+#
+# Roughly seven towns in ten are looked up in the gazetteer and land within a
+# kilometre of where they are. The rest are spread through their province by
+# mapgen: plausible, not correct.
+#
+# Two kinds of town end up spread. Some are not settlements at all — "Tripoli
+# Fisheries" is a slot in the economy. The others are real, and the reason a
+# modern gazetteer has forgotten them is usually that this is the period in
+# which they stopped mattering: Ngazargamu, sacked in 1808; Oyo-Ile, abandoned
+# in the 1830s; Gorée and Elmina, which became forts rather than towns.
+#
+# An entry here fixes one. Coordinates are decimal degrees, positive north and
+# east. `why` records where the figure came from, since these are places you
+# cannot check on a modern map.
+#
+# mapgen fails if an entry names a town its province does not have, so these
+# cannot quietly go stale as the province data changes.
+
+[[town]]
+province = "senegambia"
+name = "Gorée"
+lat = 14.6672
+lon = -17.3986
+why = "Île de Gorée, off Dakar. Dutch, then briefly English, French from 1677 — the slaving station the whole Senegal coast was run from."
+
+[[town]]
+province = "akan_coast"
+name = "Elmina"
+lat = 5.0844
+lon = -1.3486
+why = "São Jorge da Mina, taken from Portugal by the Dutch in 1637 and their headquarters on the Gold Coast throughout the period."
+
+[[town]]
+province = "bornu"
+name = "Ngazargamu"
+lat = 12.8833
+lon = 13.5333
+why = "Capital of the Bornu Empire from the 1470s until the Fulani sacked it in 1808; the ruins are on the Yobe river in Yobe State."
+
+[[town]]
+province = "oyo"
+name = "Oyo-Ile"
+lat = 9.1667
+lon = 4.3167
+why = "Old Oyo, capital of the Oyo Empire, abandoned in the 1830s. The site is inside Old Oyo National Park, well north of the modern town of Oyo."
+
+[[town]]
+province = "aja_coast"
+name = "Allada"
+lat = 6.6656
+lon = 2.1514
+why = "Capital of the kingdom of Allada, the coastal power Dahomey conquered in 1724."
+
+[[town]]
+province = "niger_delta"
+name = "Bonny"
+lat = 4.4500
+lon = 7.1667
+why = "Ubani, the chief slaving port of the Niger Delta and the one the Bight of Biafra trade ran through."
+
+[[town]]
+province = "luba_lunda"
+name = "Musumba"
+lat = -9.0500
+lon = 22.7500
+why = "The moveable capital of the Lunda Empire, on the Kalanyi in what is now Katanga; the position is the eighteenth-century site."
+
+[[town]]
+province = "ndongo_angola"
+name = "Pungo Andongo"
+lat = -9.6667
+lon = 15.5667
+why = "Rock fortress of the kings of Ndongo, taken by Portugal in 1671."
+
+[[town]]
+province = "benin"
+name = "Ughoton"
+lat = 6.1167
+lon = 5.4833
+why = "Gwato, the river port of Benin City and the point European traders were confined to."

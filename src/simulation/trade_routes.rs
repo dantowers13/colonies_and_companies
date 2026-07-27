@@ -208,6 +208,7 @@ mod tests {
                 }),
                 is_port: true,
                 port_kind: Some(crate::model::province::PortKind::Trading),
+                position: None,
             }]
         } else {
             vec![]

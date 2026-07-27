@@ -39,7 +39,39 @@ FILES = {
     "rivers.geojson": f"{BASE}/ne_10m_rivers_lake_centerlines.geojson",
     # Named physical regions: mountain ranges, deserts, plains, plateaux, basins.
     "regions.geojson": f"{BASE}/ne_10m_geography_regions_polys.geojson",
+    # 7,342 populated places. Good alternative names, but only the large
+    # cities — GeoNames below supplies the rest.
+    "places.geojson": f"{BASE}/ne_10m_populated_places.geojson",
 }
+
+# GeoNames: every settlement over 500 people, with alternative names. Natural
+# Earth alone knows about six in ten of the game's towns; it carries Dublin and
+# Cork but not Kinsale or Dingle, and a town it does not know has to be guessed
+# at. This closes most of that gap, and its alternatenames column is how a
+# period name reaches a modern record — Madras is listed against Chennai.
+#
+# Licensed CC BY 4.0 (https://www.geonames.org/).
+GEONAMES_URL = "https://download.geonames.org/export/dump/cities500.zip"
+GEONAMES_MEMBER = "cities500.txt"
+
+
+def fetch_geonames() -> bool:
+    target = CACHE / GEONAMES_MEMBER
+    if target.exists():
+        print(f"  have {GEONAMES_MEMBER} ({target.stat().st_size / 1e6:.0f} MB)")
+        return True
+    print(f"  fetching {GEONAMES_MEMBER} …", flush=True)
+    try:
+        with urllib.request.urlopen(GEONAMES_URL, timeout=300) as response:
+            payload = response.read()
+        with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+            archive.extract(GEONAMES_MEMBER, CACHE)
+    except Exception as exc:  # noqa: BLE001 - report and carry on with NE alone
+        print(f"  failed: {exc}", file=sys.stderr)
+        print("  towns will fall back to Natural Earth and spread placement.")
+        return False
+    print(f"    {target.stat().st_size / 1e6:.0f} MB")
+    return True
 
 # ETOPO2v2c: elevation and bathymetry in one grid, two arc-minutes, metres,
 # as a headerless little-endian int16 array. Depths are negative elevations, so
@@ -90,6 +122,7 @@ def main() -> int:
             return 1
         print(f"    {target.stat().st_size / 1e6:.1f} MB")
     fetch_etopo()
+    fetch_geonames()
     print(f"Cache ready: {CACHE}")
     return 0
 

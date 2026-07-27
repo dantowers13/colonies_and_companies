@@ -1928,95 +1928,6 @@ transformation_type = "separatist_fragmentation"
 key_triggers = ["Jacobite heartland; clan chiefs support Stuart restoration; 1689, 1715, 1745 risings are the pattern; mountain terrain enables resistance"]
 
 [[provinces]]
-id = "the_pale_leinster"
-name = "The Pale & Leinster"
-subregion = "British Isles"
-terrain = "plains"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["irish_sea"]
-controller = "england"
-governance = "crown_colony"
-population = 900
-development = 3
-loyalty = 0.62
-grievance = 0.22
-enlightenment = 0.17
-dominant_faith = "protestant"
-
-
-
-[[provinces.towns]]
-name = "Dublin"
-good = "grain"
-output = 3
-port = true
-
-[[provinces.towns]]
-name = "Drogheda"
-good = "textiles"
-output = 2
-
-[[provinces.towns]]
-name = "Kilkenny"
-
-[[provinces.towns]]
-name = "Wexford"
-[[provinces.emerging_nations]]
-name = "Kingdom of Ireland"
-transformation_type = "national_liberation"
-key_triggers = ["Catholic majority + Protestant Ascendancy grievance + Enlightenment ideas; Williamite War (1689-91) as immediate test; Penal Laws fuel resentment; United Irishmen (1798) pattern; French support possib"]
-
-[[provinces.emerging_nations]]
-name = "Irish Catholic State"
-transformation_type = "national_liberation"
-key_triggers = ["Catholic majority + Protestant Ascendancy grievance + Enlightenment ideas; Williamite War (1689-91) as immediate test; Penal Laws fuel resentment; United Irishmen (1798) pattern; French support possib"]
-
-[[provinces]]
-id = "western_ireland"
-name = "Western Ireland"
-subregion = "British Isles"
-terrain = "hills"
-climate = "temperate"
-has_coastline = true
-has_port = true
-sea_zone_access = ["north_atlantic", "irish_sea"]
-controller = "england"
-governance = "crown_colony"
-population = 1100
-development = 1
-loyalty = 0.62
-grievance = 0.28
-enlightenment = 0.16
-dominant_faith = "catholic"
-
-
-[[provinces.towns]]
-name = "Galway"
-good = "grain"
-output = 3
-port = true
-
-[[provinces.towns]]
-name = "Limerick"
-
-[[provinces.towns]]
-name = "Sligo"
-
-[[provinces.towns]]
-name = "Western Ireland Fisheries"
-[[provinces.emerging_nations]]
-name = "Kingdom of Ireland (joins)"
-transformation_type = "national_liberation"
-key_triggers = ["Follows eastern revolt or independent Gaelic rising; rapparee resistance; stronger Catholic/Gaelic identity; harder for English to control"]
-
-[[provinces.emerging_nations]]
-name = "Gaelic Ireland"
-transformation_type = "national_liberation"
-key_triggers = ["Follows eastern revolt or independent Gaelic rising; rapparee resistance; stronger Catholic/Gaelic identity; harder for English to control"]
-
-[[provinces]]
 id = "holland"
 name = "Holland"
 subregion = "Low Countries"
@@ -3948,7 +3859,7 @@ has_port = false
 sea_zone_access = []
 controller = "russia"
 governance = "core_territory"
-population = 6000
+population = 4000
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -5310,3 +5221,314 @@ key_triggers = ["Russia annexes 1783; Tatar population expelled/reduced; could r
 name = "Crimean independence"
 transformation_type = "national_liberation"
 key_triggers = ["Russia annexes 1783; Tatar population expelled/reduced; could resist Russian conquest longer or permanently"]
+
+[[provinces]]
+id = "ulster"
+name = "Ulster"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["irish_sea", "north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 500
+development = 2
+loyalty = 0.66
+grievance = 0.30
+enlightenment = 0.18
+dominant_faith = "protestant"
+
+[[provinces.towns]]
+name = "Belfast"
+good = "textiles"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Londonderry"
+good = "grain"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Carrickfergus"
+port = true
+
+[[provinces.towns]]
+name = "Armagh"
+
+[[provinces.towns]]
+name = "Newry"
+
+[[provinces.towns]]
+name = "Enniskillen"
+
+[[provinces.towns]]
+name = "Coleraine"
+
+[[provinces.towns]]
+name = "Dungannon"
+
+[[provinces.towns]]
+name = "Lisburn"
+
+[[provinces.towns]]
+name = "Donegal"
+
+[[provinces.emerging_nations]]
+name = "Protestant Ulster"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["The Plantation puts a Scots Presbyterian and English settler population over a dispossessed Gaelic Catholic one; Ulster separates from any Catholic Irish state that emerges, and holds out"]
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Ireland"
+transformation_type = "national_liberation"
+key_triggers = ["Catholic majority + Protestant Ascendancy grievance + Enlightenment ideas; the Williamite War (1689-91) is the immediate test; Penal Laws fuel resentment; French support possible"]
+
+[[provinces]]
+id = "leinster"
+name = "Leinster"
+subregion = "British Isles"
+terrain = "plains"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["irish_sea"]
+controller = "england"
+governance = "crown_colony"
+population = 650
+development = 3
+loyalty = 0.64
+grievance = 0.22
+enlightenment = 0.19
+dominant_faith = "protestant"
+
+[[provinces.towns]]
+name = "Dublin"
+good = "grain"
+output = 3
+port = true
+
+[[provinces.towns]]
+name = "Drogheda"
+good = "textiles"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Wexford"
+port = true
+
+[[provinces.towns]]
+name = "New Ross"
+port = true
+
+[[provinces.towns]]
+name = "Kilkenny"
+
+[[provinces.towns]]
+name = "Dundalk"
+
+[[provinces.towns]]
+name = "Carlow"
+
+[[provinces.towns]]
+name = "Naas"
+
+[[provinces.towns]]
+name = "Trim"
+
+[[provinces.towns]]
+name = "Wicklow"
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Ireland"
+transformation_type = "national_liberation"
+key_triggers = ["Dublin is the seat of any Irish state; Catholic majority + Protestant Ascendancy grievance + Enlightenment ideas; United Irishmen (1798) pattern"]
+
+[[provinces.emerging_nations]]
+name = "Irish Republic"
+transformation_type = "republican_revolution"
+key_triggers = ["High Enlightenment in Dublin + French revolutionary example + Presbyterian and Catholic grievance aligning against the Ascendancy"]
+
+[[provinces]]
+id = "munster"
+name = "Munster"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic", "irish_sea"]
+controller = "england"
+governance = "crown_colony"
+population = 600
+development = 2
+loyalty = 0.60
+grievance = 0.28
+enlightenment = 0.15
+dominant_faith = "catholic"
+
+[[provinces.towns]]
+name = "Cork"
+good = "grain"
+output = 3
+port = true
+
+[[provinces.towns]]
+name = "Limerick"
+good = "grain"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Waterford"
+port = true
+
+[[provinces.towns]]
+name = "Kinsale"
+port = true
+
+[[provinces.towns]]
+name = "Youghal"
+port = true
+
+[[provinces.towns]]
+name = "Clonmel"
+
+[[provinces.towns]]
+name = "Cashel"
+
+[[provinces.towns]]
+name = "Tralee"
+
+[[provinces.towns]]
+name = "Bandon"
+
+[[provinces.towns]]
+name = "Dingle"
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Ireland (joins)"
+transformation_type = "national_liberation"
+key_triggers = ["Cromwellian plantation over a Catholic majority; Munster provisions the Atlantic trade and its ports matter more than its acres; rises with any Irish revolt"]
+
+[[provinces.emerging_nations]]
+name = "Gaelic Ireland"
+transformation_type = "national_liberation"
+key_triggers = ["Rapparee resistance in the Kerry and Tipperary hills; stronger Catholic identity than Leinster; harder for England to hold"]
+
+[[provinces]]
+id = "connacht"
+name = "Connacht"
+subregion = "British Isles"
+terrain = "hills"
+climate = "temperate"
+has_coastline = true
+has_port = true
+sea_zone_access = ["north_atlantic"]
+controller = "england"
+governance = "crown_colony"
+population = 250
+development = 1
+loyalty = 0.58
+grievance = 0.34
+enlightenment = 0.12
+dominant_faith = "catholic"
+
+[[provinces.towns]]
+name = "Galway"
+good = "grain"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Sligo"
+port = true
+
+[[provinces.towns]]
+name = "Westport"
+port = true
+
+[[provinces.towns]]
+name = "Athlone"
+
+[[provinces.towns]]
+name = "Roscommon"
+
+[[provinces.towns]]
+name = "Castlebar"
+
+[[provinces.towns]]
+name = "Ballina"
+
+[[provinces.towns]]
+name = "Boyle"
+
+[[provinces.towns]]
+name = "Tuam"
+
+[[provinces.towns]]
+name = "Connacht Fisheries"
+
+[[provinces.emerging_nations]]
+name = "Gaelic Ireland"
+transformation_type = "national_liberation"
+key_triggers = ["The land the transplanted were sent to; poorest, most Gaelic, least governed; a rising here is the hardest to put down and the least likely to start"]
+
+[[provinces.emerging_nations]]
+name = "Kingdom of Ireland (joins)"
+transformation_type = "national_liberation"
+key_triggers = ["Follows a rising in Leinster or Munster rather than leading one"]
+
+[[provinces]]
+id = "kazan"
+name = "Kazan & the Middle Volga"
+subregion = "Russia"
+terrain = "forest"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "russia"
+governance = "core_territory"
+population = 2000
+development = 2
+loyalty = 0.62
+grievance = 0.24
+enlightenment = 0.04
+dominant_faith = "orthodox"
+
+[[provinces.towns]]
+name = "Kazan"
+good = "grain"
+output = 3
+
+[[provinces.towns]]
+name = "Nizhny Novgorod"
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.towns]]
+name = "Simbirsk"
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.towns]]
+name = "Samara"
+
+[[provinces.towns]]
+name = "Ufa"
+
+[[provinces.towns]]
+name = "Sviyazhsk"
+
+[[provinces.towns]]
+name = "Cheboksary"
+
+[[provinces.emerging_nations]]
+name = "Tatar restoration"
+transformation_type = "national_liberation"
+key_triggers = ["The khanate fell in 1552 but the Tatar and Bashkir population did not convert; Bashkir revolts recur through the period and a Russian collapse would let Kazan go"]

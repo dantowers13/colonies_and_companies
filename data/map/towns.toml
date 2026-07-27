@@ -1,0 +1,10204 @@
+# Settlement positions — DERIVED, do not hand-edit.
+#
+# Regenerate with:  cargo run --release -p mapgen -- derive
+#
+# `source` says how much to trust the coordinate:
+#   gazetteer  looked up in Natural Earth and confirmed to fall inside
+#              this province — a real position
+#   override   corrected by hand in town_overrides.toml
+#   derived    spread through the province, low ground preferred and
+#              ports on the coast. Plausible, not correct.
+#
+# To fix one, add it to town_overrides.toml and re-derive.
+
+[[towns]]
+province = "morocco"
+name = "Fez"
+lat = 34.0331
+lon = -5.0003
+source = "gazetteer"
+
+[[towns]]
+province = "morocco"
+name = "Salé"
+lat = 34.0531
+lon = -6.7985
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "morocco"
+name = "Marrakesh"
+lat = 31.6342
+lon = -7.9999
+source = "gazetteer"
+
+[[towns]]
+province = "morocco"
+name = "Meknes"
+lat = 33.9004
+lon = -5.5600
+source = "gazetteer"
+
+[[towns]]
+province = "morocco"
+name = "Morocco Fisheries"
+lat = 25.9937
+lon = -0.5493
+source = "derived"
+
+[[towns]]
+province = "algiers"
+name = "Algiers"
+lat = 36.7650
+lon = 3.0486
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "algiers"
+name = "Oran"
+lat = 35.6991
+lon = -0.6359
+source = "gazetteer"
+
+[[towns]]
+province = "algiers"
+name = "Constantine"
+lat = 26.0815
+lon = 1.5601
+source = "derived"
+
+[[towns]]
+province = "algiers"
+name = "Algiers Fisheries"
+lat = 31.2671
+lon = 5.2954
+source = "derived"
+
+[[towns]]
+province = "tunis"
+name = "Tunis"
+lat = 36.8028
+lon = 10.1797
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "tunis"
+name = "Kairouan"
+lat = 35.6804
+lon = 10.1000
+source = "gazetteer"
+
+[[towns]]
+province = "tunis"
+name = "Sousse"
+lat = 35.8300
+lon = 10.6250
+source = "gazetteer"
+
+[[towns]]
+province = "tunis"
+name = "Tunis Fisheries"
+lat = 31.4429
+lon = 5.3833
+source = "derived"
+
+[[towns]]
+province = "tripoli"
+name = "Tripoli"
+lat = 32.8925
+lon = 13.1800
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "tripoli"
+name = "Benghazi"
+lat = 32.1187
+lon = 20.0648
+source = "gazetteer"
+
+[[towns]]
+province = "tripoli"
+name = "Tripoli Fisheries"
+lat = 24.7192
+lon = 18.6987
+source = "derived"
+
+[[towns]]
+province = "tripoli"
+name = "Tripoli Farmland"
+lat = 30.3442
+lon = 4.8120
+source = "derived"
+
+[[towns]]
+province = "egypt"
+name = "Cairo"
+lat = 30.0519
+lon = 31.2480
+source = "gazetteer"
+
+[[towns]]
+province = "egypt"
+name = "Alexandria"
+lat = 31.2018
+lon = 29.9158
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "egypt"
+name = "Rosetta"
+lat = 31.3995
+lon = 30.4172
+source = "gazetteer"
+
+[[towns]]
+province = "egypt"
+name = "Damietta"
+lat = 31.4165
+lon = 31.8133
+source = "gazetteer"
+
+[[towns]]
+province = "egypt"
+name = "Suez"
+lat = 29.9737
+lon = 32.5263
+source = "gazetteer"
+
+[[towns]]
+province = "egypt"
+name = "Minya"
+lat = 32.1460
+lon = 23.8403
+source = "derived"
+
+[[towns]]
+province = "egypt"
+name = "Mansura"
+lat = 31.0364
+lon = 31.3807
+source = "gazetteer"
+
+[[towns]]
+province = "senegambia"
+name = "Saint-Louis"
+lat = 16.0179
+lon = -16.4896
+source = "gazetteer"
+
+[[towns]]
+province = "senegambia"
+name = "Gorée"
+lat = 14.6672
+lon = -17.3986
+port = true
+source = "override"
+
+[[towns]]
+province = "senegambia"
+name = "Cacheu"
+lat = 12.2690
+lon = -16.1650
+source = "gazetteer"
+
+[[towns]]
+province = "senegambia"
+name = "Albreda"
+lat = 13.3344
+lon = -16.3867
+source = "gazetteer"
+
+[[towns]]
+province = "futa_jallon_upper_guinea"
+name = "Timbo"
+lat = 10.6333
+lon = -11.8333
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "futa_jallon_upper_guinea"
+name = "Labé"
+lat = 11.3200
+lon = -12.3000
+source = "gazetteer"
+
+[[towns]]
+province = "futa_jallon_upper_guinea"
+name = "Kankan"
+lat = 10.3854
+lon = -9.3057
+source = "gazetteer"
+
+[[towns]]
+province = "futa_jallon_upper_guinea"
+name = "Falaba"
+lat = 5.0317
+lon = -9.0747
+source = "derived"
+
+[[towns]]
+province = "akan_coast"
+name = "Kumasi"
+lat = 6.6885
+lon = -1.6244
+source = "gazetteer"
+
+[[towns]]
+province = "akan_coast"
+name = "Elmina"
+lat = 5.0844
+lon = -1.3486
+port = true
+source = "override"
+
+[[towns]]
+province = "akan_coast"
+name = "Cape Coast"
+lat = 5.1053
+lon = -1.2466
+source = "gazetteer"
+
+[[towns]]
+province = "akan_coast"
+name = "Accra"
+lat = 5.5520
+lon = -0.2187
+source = "gazetteer"
+
+[[towns]]
+province = "akan_coast"
+name = "Akan Coast Fisheries"
+lat = 4.8560
+lon = -8.7671
+source = "derived"
+
+[[towns]]
+province = "aja_coast"
+name = "Allada"
+lat = 6.6656
+lon = 2.1514
+source = "override"
+
+[[towns]]
+province = "aja_coast"
+name = "Ouidah"
+lat = 6.3604
+lon = 2.0900
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "aja_coast"
+name = "Abomey"
+lat = 7.1829
+lon = 1.9912
+source = "gazetteer"
+
+[[towns]]
+province = "aja_coast"
+name = "Aja Coast Fisheries"
+lat = 14.8315
+lon = 2.3071
+source = "derived"
+
+[[towns]]
+province = "benin"
+name = "Benin City"
+lat = 6.3381
+lon = 5.6258
+source = "gazetteer"
+
+[[towns]]
+province = "benin"
+name = "Ughoton"
+lat = 6.1167
+lon = 5.4833
+port = true
+source = "override"
+
+[[towns]]
+province = "benin"
+name = "Owo"
+lat = 7.2004
+lon = 5.5900
+source = "gazetteer"
+
+[[towns]]
+province = "benin"
+name = "Agbor"
+lat = 6.2538
+lon = 6.1942
+source = "gazetteer"
+
+[[towns]]
+province = "benin"
+name = "Benin Fisheries"
+lat = 7.5366
+lon = 11.4038
+source = "derived"
+
+[[towns]]
+province = "niger_delta"
+name = "Bonny"
+lat = 4.4500
+lon = 7.1667
+port = true
+source = "override"
+
+[[towns]]
+province = "niger_delta"
+name = "Calabar"
+lat = 4.9589
+lon = 8.3270
+source = "gazetteer"
+
+[[towns]]
+province = "niger_delta"
+name = "Brass"
+lat = 4.3123
+lon = 6.2409
+source = "gazetteer"
+
+[[towns]]
+province = "niger_delta"
+name = "Niger Delta Fisheries"
+lat = 3.6255
+lon = 19.8853
+source = "derived"
+
+[[towns]]
+province = "oyo"
+name = "Oyo-Ile"
+lat = 9.1667
+lon = 4.3167
+source = "override"
+
+[[towns]]
+province = "oyo"
+name = "Ilorin"
+lat = 8.4966
+lon = 4.5421
+source = "gazetteer"
+
+[[towns]]
+province = "oyo"
+name = "Ijebu-Ode"
+lat = 6.8194
+lon = 3.9173
+source = "gazetteer"
+
+[[towns]]
+province = "oyo"
+name = "Ife"
+lat = 7.4824
+lon = 4.5603
+source = "gazetteer"
+
+[[towns]]
+province = "oyo"
+name = "Oyo Farmland"
+lat = 23.8403
+lon = 3.4937
+source = "derived"
+
+[[towns]]
+province = "bornu"
+name = "Ngazargamu"
+lat = 12.8833
+lon = 13.5333
+source = "override"
+
+[[towns]]
+province = "bornu"
+name = "Dikwa"
+lat = 12.0361
+lon = 13.9182
+source = "gazetteer"
+
+[[towns]]
+province = "bornu"
+name = "Mongonu"
+lat = 12.6706
+lon = 13.6122
+source = "gazetteer"
+
+[[towns]]
+province = "bornu"
+name = "Bornu Farmland"
+lat = 9.8218
+lon = 27.5317
+source = "derived"
+
+[[towns]]
+province = "hausaland"
+name = "Kano"
+lat = 12.0001
+lon = 8.5167
+source = "gazetteer"
+
+[[towns]]
+province = "hausaland"
+name = "Katsina"
+lat = 12.9908
+lon = 7.6018
+source = "gazetteer"
+
+[[towns]]
+province = "hausaland"
+name = "Zaria"
+lat = 11.1113
+lon = 7.7227
+source = "gazetteer"
+
+[[towns]]
+province = "hausaland"
+name = "Gobir"
+lat = 23.9722
+lon = 4.3286
+source = "derived"
+
+[[towns]]
+province = "hausaland"
+name = "Daura"
+lat = 13.0330
+lon = 8.3235
+source = "gazetteer"
+
+[[towns]]
+province = "hausaland"
+name = "Rano"
+lat = 11.5568
+lon = 8.5807
+source = "gazetteer"
+
+[[towns]]
+province = "hausaland"
+name = "Zamfara"
+lat = 7.7124
+lon = 10.4370
+source = "derived"
+
+[[towns]]
+province = "middle_niger_bambara"
+name = "Ségou"
+lat = 13.4403
+lon = -6.2595
+source = "gazetteer"
+
+[[towns]]
+province = "middle_niger_bambara"
+name = "Djenné"
+lat = 13.9061
+lon = -4.5533
+source = "gazetteer"
+
+[[towns]]
+province = "middle_niger_bambara"
+name = "Timbuktu"
+lat = 16.7735
+lon = -3.0074
+source = "gazetteer"
+
+[[towns]]
+province = "middle_niger_bambara"
+name = "Mopti"
+lat = 14.4843
+lon = -4.1830
+source = "gazetteer"
+
+[[towns]]
+province = "kongo"
+name = "Mbanza-Kongo"
+lat = -6.2667
+lon = 14.2383
+source = "gazetteer"
+
+[[towns]]
+province = "kongo"
+name = "Soyo"
+lat = -6.1349
+lon = 12.3689
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kongo"
+name = "Mbamba"
+lat = 2.3511
+lon = 19.1821
+source = "derived"
+
+[[towns]]
+province = "kongo"
+name = "Nkondo"
+lat = -0.1099
+lon = 11.4038
+source = "derived"
+
+[[towns]]
+province = "ndongo_angola"
+name = "Luanda"
+lat = -8.8363
+lon = 13.2325
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ndongo_angola"
+name = "Massangano"
+lat = -9.6284
+lon = 14.2575
+source = "gazetteer"
+
+[[towns]]
+province = "ndongo_angola"
+name = "Benguela"
+lat = -12.5767
+lon = 13.4027
+source = "gazetteer"
+
+[[towns]]
+province = "ndongo_angola"
+name = "Pungo Andongo"
+lat = -9.6667
+lon = 15.5667
+source = "override"
+
+[[towns]]
+province = "loango_coast"
+name = "Loango"
+lat = -4.6560
+lon = 11.8103
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "loango_coast"
+name = "Cabinda"
+lat = -5.5620
+lon = 12.1948
+source = "gazetteer"
+
+[[towns]]
+province = "loango_coast"
+name = "Malemba"
+lat = -5.3373
+lon = 12.1876
+source = "gazetteer"
+
+[[towns]]
+province = "loango_coast"
+name = "Mayumba"
+lat = -3.4320
+lon = 10.6554
+source = "gazetteer"
+
+[[towns]]
+province = "luba_lunda"
+name = "Musumba"
+lat = -9.0500
+lon = 22.7500
+source = "override"
+
+[[towns]]
+province = "luba_lunda"
+name = "Kabongo"
+lat = 2.4829
+lon = 19.7534
+source = "derived"
+
+[[towns]]
+province = "luba_lunda"
+name = "Mulundu"
+lat = -2.1313
+lon = 25.6860
+source = "derived"
+
+[[towns]]
+province = "luba_lunda"
+name = "Katanga Camps"
+lat = -4.1528
+lon = 20.8081
+source = "derived"
+
+[[towns]]
+province = "ethiopia"
+name = "Gondar"
+lat = 12.6000
+lon = 37.4667
+source = "gazetteer"
+
+[[towns]]
+province = "ethiopia"
+name = "Axum"
+lat = 14.1211
+lon = 38.7234
+source = "gazetteer"
+
+[[towns]]
+province = "ethiopia"
+name = "Debre Berhan"
+lat = 9.6795
+lon = 39.5326
+source = "gazetteer"
+
+[[towns]]
+province = "ethiopia"
+name = "Lalibela"
+lat = 12.0322
+lon = 39.0476
+source = "gazetteer"
+
+[[towns]]
+province = "ethiopia"
+name = "Adwa"
+lat = 14.1635
+lon = 38.8992
+source = "gazetteer"
+
+[[towns]]
+province = "ethiopia"
+name = "Debre Tabor"
+lat = 11.8500
+lon = 38.0167
+source = "gazetteer"
+
+[[towns]]
+province = "ethiopia"
+name = "Ankober"
+lat = 19.8413
+lon = 37.2437
+source = "derived"
+
+[[towns]]
+province = "horn_of_africa"
+name = "Zeila"
+lat = 11.3539
+lon = 43.4731
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "horn_of_africa"
+name = "Berbera"
+lat = 10.4355
+lon = 45.0164
+source = "gazetteer"
+
+[[towns]]
+province = "horn_of_africa"
+name = "Mogadishu"
+lat = 2.0371
+lon = 45.3438
+source = "gazetteer"
+
+[[towns]]
+province = "horn_of_africa"
+name = "Barawa"
+lat = 11.8433
+lon = 51.2183
+source = "derived"
+
+[[towns]]
+province = "swahili_coast"
+name = "Mombasa"
+lat = -4.0547
+lon = 39.6636
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "swahili_coast"
+name = "Malindi"
+lat = -3.2180
+lon = 40.1169
+source = "gazetteer"
+
+[[towns]]
+province = "swahili_coast"
+name = "Lamu"
+lat = -2.2717
+lon = 40.9020
+source = "gazetteer"
+
+[[towns]]
+province = "swahili_coast"
+name = "Swahili Coast Fisheries"
+lat = 4.4165
+lon = 36.2329
+source = "derived"
+
+[[towns]]
+province = "great_lakes"
+name = "Mengo"
+lat = 1.8237
+lon = 36.4087
+source = "derived"
+
+[[towns]]
+province = "great_lakes"
+name = "Mparo"
+lat = 9.2065
+lon = 28.1909
+source = "derived"
+
+[[towns]]
+province = "great_lakes"
+name = "Karagwe"
+lat = -1.8677
+lon = 25.7300
+source = "derived"
+
+[[towns]]
+province = "great_lakes"
+name = "Rubaga"
+lat = 1.2085
+lon = 30.4761
+source = "derived"
+
+[[towns]]
+province = "great_lakes"
+name = "Great Lakes Hill Country"
+lat = -8.1519
+lon = 32.4536
+source = "derived"
+
+[[towns]]
+province = "kilwa_southern_swahili"
+name = "Kilwa Kisiwani"
+lat = -6.3062
+lon = 39.3530
+port = true
+source = "derived"
+
+[[towns]]
+province = "kilwa_southern_swahili"
+name = "Songo Mnara"
+lat = -12.7222
+lon = 40.5835
+source = "derived"
+
+[[towns]]
+province = "kilwa_southern_swahili"
+name = "Mikindani"
+lat = -10.2667
+lon = 40.1833
+source = "gazetteer"
+
+[[towns]]
+province = "kilwa_southern_swahili"
+name = "Lindi"
+lat = -9.9971
+lon = 39.7165
+source = "gazetteer"
+
+[[towns]]
+province = "mutapa_zimbabwe"
+name = "Zvongombe"
+lat = -19.0063
+lon = 35.8374
+source = "derived"
+
+[[towns]]
+province = "mutapa_zimbabwe"
+name = "Great Zimbabwe"
+lat = -29.4653
+lon = 31.2231
+source = "derived"
+
+[[towns]]
+province = "mutapa_zimbabwe"
+name = "Khami"
+lat = -24.6753
+lon = 34.9146
+source = "derived"
+
+[[towns]]
+province = "mutapa_zimbabwe"
+name = "Dande"
+lat = -17.6880
+lon = 18.6987
+source = "derived"
+
+[[towns]]
+province = "makua_coast"
+name = "Mozambique Island"
+lat = -12.9419
+lon = 40.4077
+port = true
+source = "derived"
+
+[[towns]]
+province = "makua_coast"
+name = "Quelimane"
+lat = -17.8786
+lon = 36.8883
+source = "gazetteer"
+
+[[towns]]
+province = "makua_coast"
+name = "Sofala"
+lat = -16.2378
+lon = 39.9243
+source = "derived"
+
+[[towns]]
+province = "makua_coast"
+name = "Angoche"
+lat = -16.2325
+lon = 39.9086
+source = "gazetteer"
+
+[[towns]]
+province = "khoikhoi_lands_cape"
+name = "Cape Town"
+lat = -33.9258
+lon = 18.4232
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "khoikhoi_lands_cape"
+name = "Stellenbosch"
+lat = -33.9346
+lon = 18.8668
+source = "gazetteer"
+
+[[towns]]
+province = "khoikhoi_lands_cape"
+name = "Saldanha"
+lat = -33.0100
+lon = 17.9300
+source = "gazetteer"
+
+[[towns]]
+province = "khoikhoi_lands_cape"
+name = "Khoikhoi Lands Fisheries"
+lat = -46.9116
+lon = 37.5952
+source = "derived"
+
+[[towns]]
+province = "madagascar"
+name = "Antananarivo"
+lat = -18.9147
+lon = 47.5147
+source = "gazetteer"
+
+[[towns]]
+province = "madagascar"
+name = "Toamasina"
+lat = -18.1492
+lon = 49.4023
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "madagascar"
+name = "Fort-Dauphin"
+lat = -25.0325
+lon = 46.9833
+source = "gazetteer"
+
+[[towns]]
+province = "madagascar"
+name = "Mahajanga"
+lat = -15.7167
+lon = 46.3167
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Asyut"
+lat = 27.1810
+lon = 31.1837
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Girga"
+lat = 26.3372
+lon = 31.8929
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Qena"
+lat = 26.1505
+lon = 32.7200
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Aswan"
+lat = 24.0908
+lon = 32.8994
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Luxor"
+lat = 25.7000
+lon = 32.6500
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Esna"
+lat = 25.2934
+lon = 32.5540
+source = "gazetteer"
+
+[[towns]]
+province = "upper_egypt"
+name = "Qusayr"
+lat = 20.0610
+lon = 37.1997
+port = true
+source = "derived"
+
+[[towns]]
+province = "new_england"
+name = "Boston"
+lat = 42.3319
+lon = -71.0720
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "new_england"
+name = "Salem"
+lat = 42.5225
+lon = -70.8831
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "new_england"
+name = "Newport"
+lat = 41.4904
+lon = -71.3134
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "new_england"
+name = "Hartford"
+lat = 41.7720
+lon = -72.6819
+source = "gazetteer"
+
+[[towns]]
+province = "new_york_new_jersey"
+name = "New York"
+lat = 40.7216
+lon = -73.9957
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "new_york_new_jersey"
+name = "Albany"
+lat = 42.6537
+lon = -73.7576
+source = "gazetteer"
+
+[[towns]]
+province = "new_york_new_jersey"
+name = "Newark"
+lat = 40.7357
+lon = -74.1724
+source = "gazetteer"
+
+[[towns]]
+province = "new_york_new_jersey"
+name = "Kingston-upon-Hudson"
+lat = 38.9575
+lon = -74.9487
+source = "derived"
+
+[[towns]]
+province = "pennsylvania_delaware"
+name = "Philadelphia"
+lat = 39.9459
+lon = -75.1798
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "pennsylvania_delaware"
+name = "Chester"
+lat = 39.8475
+lon = -75.3578
+source = "gazetteer"
+
+[[towns]]
+province = "pennsylvania_delaware"
+name = "New Castle"
+lat = 41.0037
+lon = -80.3470
+source = "gazetteer"
+
+[[towns]]
+province = "pennsylvania_delaware"
+name = "Germantown"
+lat = 40.0434
+lon = -75.1802
+source = "gazetteer"
+
+[[towns]]
+province = "virginia_maryland"
+name = "Jamestown"
+lat = 39.7046
+lon = -75.5200
+port = true
+source = "derived"
+
+[[towns]]
+province = "virginia_maryland"
+name = "St. Mary's City"
+lat = 35.2222
+lon = -75.6519
+source = "derived"
+
+[[towns]]
+province = "virginia_maryland"
+name = "Norfolk"
+lat = 36.8500
+lon = -76.2800
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "virginia_maryland"
+name = "Annapolis"
+lat = 38.9783
+lon = -76.4925
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "carolinas"
+name = "Charles Town"
+lat = 32.7763
+lon = -79.9327
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "carolinas"
+name = "Albemarle"
+lat = 35.3501
+lon = -80.2001
+source = "gazetteer"
+
+[[towns]]
+province = "carolinas"
+name = "Port Royal Sound"
+lat = 35.1343
+lon = -75.9155
+source = "derived"
+
+[[towns]]
+province = "carolinas"
+name = "Carolinas Fisheries"
+lat = 33.9917
+lon = -77.9810
+source = "derived"
+
+[[towns]]
+province = "hudson_bay_territory"
+name = "York Factory"
+lat = 83.0786
+lon = -72.8394
+port = true
+source = "derived"
+
+[[towns]]
+province = "hudson_bay_territory"
+name = "Fort Albany"
+lat = 52.2100
+lon = -81.6780
+source = "gazetteer"
+
+[[towns]]
+province = "hudson_bay_territory"
+name = "Moose Factory"
+lat = 62.6880
+lon = -123.1567
+source = "derived"
+
+[[towns]]
+province = "hudson_bay_territory"
+name = "Hudson Bay Territory Fisheries"
+lat = 66.0718
+lon = -62.0728
+source = "derived"
+
+[[towns]]
+province = "canada_new_france"
+name = "Quebec"
+lat = 46.8400
+lon = -71.2456
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "canada_new_france"
+name = "Montreal"
+lat = 45.5019
+lon = -73.5852
+source = "gazetteer"
+
+[[towns]]
+province = "canada_new_france"
+name = "Trois-Rivières"
+lat = 46.3451
+lon = -72.5477
+source = "gazetteer"
+
+[[towns]]
+province = "canada_new_france"
+name = "Tadoussac"
+lat = 48.1500
+lon = -69.7167
+source = "gazetteer"
+
+[[towns]]
+province = "acadia"
+name = "Port Royal"
+lat = 48.0103
+lon = -66.3354
+port = true
+source = "derived"
+
+[[towns]]
+province = "acadia"
+name = "Canso"
+lat = 43.9673
+lon = -59.7876
+source = "derived"
+
+[[towns]]
+province = "acadia"
+name = "Beaubassin"
+lat = 43.6597
+lon = -65.8081
+source = "derived"
+
+[[towns]]
+province = "acadia"
+name = "Grand-Pré"
+lat = 47.7905
+lon = -61.5015
+source = "derived"
+
+[[towns]]
+province = "louisiana_illinois_country"
+name = "Fort Saint-Louis"
+lat = 30.4321
+lon = -88.9673
+source = "derived"
+
+[[towns]]
+province = "louisiana_illinois_country"
+name = "Kaskaskia"
+lat = 42.2974
+lon = -87.8247
+source = "derived"
+
+[[towns]]
+province = "louisiana_illinois_country"
+name = "New Orleans"
+lat = 29.9689
+lon = -90.0884
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "louisiana_illinois_country"
+name = "Biloxi"
+lat = 30.3958
+lon = -88.8853
+source = "gazetteer"
+
+[[towns]]
+province = "haudenosaunee_confederacy"
+name = "Onondaga"
+lat = 42.7808
+lon = -73.6743
+source = "derived"
+
+[[towns]]
+province = "haudenosaunee_confederacy"
+name = "Ganondagan"
+lat = 44.9341
+lon = -85.5396
+source = "derived"
+
+[[towns]]
+province = "haudenosaunee_confederacy"
+name = "Oneida"
+lat = 43.0926
+lon = -75.6513
+source = "gazetteer"
+
+[[towns]]
+province = "haudenosaunee_confederacy"
+name = "Tiononderoge"
+lat = 46.2085
+lon = -79.5630
+source = "derived"
+
+[[towns]]
+province = "cherokee_s_appalachia"
+name = "Chota"
+lat = 37.1997
+lon = -86.5063
+source = "derived"
+
+[[towns]]
+province = "cherokee_s_appalachia"
+name = "Tanasi"
+lat = 38.6060
+lon = -82.9468
+source = "derived"
+
+[[towns]]
+province = "cherokee_s_appalachia"
+name = "Keowee"
+lat = 34.3433
+lon = -83.7817
+source = "derived"
+
+[[towns]]
+province = "cherokee_s_appalachia"
+name = "Cherokee Hill Country"
+lat = 35.0903
+lon = -86.7700
+source = "derived"
+
+[[towns]]
+province = "creek_confederacy"
+name = "Coweta"
+lat = 30.7397
+lon = -88.0005
+source = "derived"
+
+[[towns]]
+province = "creek_confederacy"
+name = "Tuckabatchee"
+lat = 32.4976
+lon = -81.3647
+source = "derived"
+
+[[towns]]
+province = "creek_confederacy"
+name = "Okmulgee"
+lat = 34.9146
+lon = -88.0444
+source = "derived"
+
+[[towns]]
+province = "creek_confederacy"
+name = "Creek Confederacy Forests"
+lat = 30.9595
+lon = -84.4849
+source = "derived"
+
+[[towns]]
+province = "great_plains_nations"
+name = "Pawnee Villages"
+lat = 47.4829
+lon = -88.0444
+source = "derived"
+
+[[towns]]
+province = "great_plains_nations"
+name = "Mandan Villages"
+lat = 37.8589
+lon = -95.9106
+source = "derived"
+
+[[towns]]
+province = "great_plains_nations"
+name = "Osage Towns"
+lat = 52.8442
+lon = -108.7866
+source = "derived"
+
+[[towns]]
+province = "great_plains_nations"
+name = "Great Plains Nations Farmland"
+lat = 48.9331
+lon = -97.3608
+source = "derived"
+
+[[towns]]
+province = "pacific_northwest_nations"
+name = "Yuquot"
+lat = 71.3892
+lon = -156.5112
+source = "derived"
+
+[[towns]]
+province = "pacific_northwest_nations"
+name = "Sitka"
+lat = 57.0604
+lon = -135.3275
+source = "gazetteer"
+
+[[towns]]
+province = "pacific_northwest_nations"
+name = "Skidegate"
+lat = 53.2661
+lon = -131.9907
+source = "gazetteer"
+
+[[towns]]
+province = "pacific_northwest_nations"
+name = "Kitwanga"
+lat = 52.3608
+lon = 173.6938
+source = "derived"
+
+[[towns]]
+province = "jamaica"
+name = "Port Royal"
+lat = 17.9374
+lon = -76.8406
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "jamaica"
+name = "Spanish Town"
+lat = 17.9833
+lon = -76.9500
+source = "gazetteer"
+
+[[towns]]
+province = "jamaica"
+name = "Kingston"
+lat = 17.9771
+lon = -76.7674
+source = "gazetteer"
+
+[[towns]]
+province = "jamaica"
+name = "Jamaica Fisheries"
+lat = 18.3472
+lon = -78.3325
+source = "derived"
+
+[[towns]]
+province = "barbados"
+name = "Bridgetown"
+lat = 13.1020
+lon = -59.6165
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "barbados"
+name = "Speightstown"
+lat = 13.2507
+lon = -59.6440
+source = "gazetteer"
+
+[[towns]]
+province = "barbados"
+name = "Holetown"
+lat = 13.1867
+lon = -59.6381
+source = "gazetteer"
+
+[[towns]]
+province = "barbados"
+name = "Barbados Fisheries"
+lat = 13.1616
+lon = -59.4360
+source = "derived"
+
+[[towns]]
+province = "leeward_islands_english"
+name = "St. John's"
+lat = 17.1210
+lon = -61.8433
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "leeward_islands_english"
+name = "Basseterre"
+lat = 17.3020
+lon = -62.7170
+source = "gazetteer"
+
+[[towns]]
+province = "leeward_islands_english"
+name = "Charlestown"
+lat = 17.1333
+lon = -62.6167
+source = "gazetteer"
+
+[[towns]]
+province = "leeward_islands_english"
+name = "Plymouth"
+lat = 16.7055
+lon = -62.2129
+source = "gazetteer"
+
+[[towns]]
+province = "saint_domingue"
+name = "Cap-Français"
+lat = 19.7594
+lon = -72.1981
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "saint_domingue"
+name = "Léogâne"
+lat = 18.5111
+lon = -72.6334
+source = "gazetteer"
+
+[[towns]]
+province = "saint_domingue"
+name = "Port-au-Prince"
+lat = 18.5430
+lon = -72.3380
+source = "gazetteer"
+
+[[towns]]
+province = "saint_domingue"
+name = "Les Cayes"
+lat = 18.2004
+lon = -73.7500
+source = "gazetteer"
+
+[[towns]]
+province = "martinique_guadeloupe"
+name = "Fort-Royal"
+lat = 14.6037
+lon = -61.0742
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "martinique_guadeloupe"
+name = "Saint-Pierre"
+lat = 14.7431
+lon = -61.1754
+source = "gazetteer"
+
+[[towns]]
+province = "martinique_guadeloupe"
+name = "Basse-Terre"
+lat = 15.9971
+lon = -61.7321
+source = "gazetteer"
+
+[[towns]]
+province = "martinique_guadeloupe"
+name = "Martinique Fisheries"
+lat = 12.0630
+lon = -61.6333
+source = "derived"
+
+[[towns]]
+province = "santo_domingo"
+name = "Santo Domingo"
+lat = 18.4719
+lon = -69.8923
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "santo_domingo"
+name = "Santiago de los Caballeros"
+lat = 19.5000
+lon = -70.6700
+source = "gazetteer"
+
+[[towns]]
+province = "santo_domingo"
+name = "Azua"
+lat = 18.4540
+lon = -70.7290
+source = "gazetteer"
+
+[[towns]]
+province = "santo_domingo"
+name = "La Vega"
+lat = 19.2166
+lon = -70.5166
+source = "gazetteer"
+
+[[towns]]
+province = "cuba"
+name = "Havana"
+lat = 23.1339
+lon = -82.3661
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "cuba"
+name = "Santiago de Cuba"
+lat = 20.0250
+lon = -75.8213
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "cuba"
+name = "Trinidad"
+lat = 21.7996
+lon = -79.9835
+source = "gazetteer"
+
+[[towns]]
+province = "cuba"
+name = "Camagüey"
+lat = 21.3808
+lon = -77.9169
+source = "gazetteer"
+
+[[towns]]
+province = "dutch_antilles"
+name = "Willemstad"
+lat = 12.1123
+lon = -68.8724
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "dutch_antilles"
+name = "Oranjestad"
+lat = 12.5215
+lon = -70.0255
+source = "gazetteer"
+
+[[towns]]
+province = "dutch_antilles"
+name = "Kralendijk"
+lat = 12.1500
+lon = -68.2667
+source = "gazetteer"
+
+[[towns]]
+province = "dutch_antilles"
+name = "Dutch Antilles Fisheries"
+lat = 9.2505
+lon = -72.1802
+source = "derived"
+
+[[towns]]
+province = "danish_west_indies"
+name = "Charlotte Amalie"
+lat = 18.3419
+lon = -64.9307
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "danish_west_indies"
+name = "Christiansted"
+lat = 17.7504
+lon = -64.7500
+source = "gazetteer"
+
+[[towns]]
+province = "danish_west_indies"
+name = "Frederiksted"
+lat = 17.7123
+lon = -64.8818
+source = "gazetteer"
+
+[[towns]]
+province = "danish_west_indies"
+name = "Coral Bay"
+lat = 18.3480
+lon = -64.7132
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Mexico City"
+lat = 19.4444
+lon = -99.1329
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Puebla"
+lat = 19.0326
+lon = -98.2037
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Veracruz"
+lat = 19.1773
+lon = -96.1600
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Guadalajara"
+lat = 20.6720
+lon = -103.3320
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Oaxaca"
+lat = 17.0827
+lon = -96.6700
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Querétaro"
+lat = 20.5881
+lon = -100.3881
+source = "gazetteer"
+
+[[towns]]
+province = "central_mexico"
+name = "Valladolid de Michoacán"
+lat = 18.3472
+lon = -114.7632
+source = "derived"
+
+[[towns]]
+province = "central_mexico"
+name = "Central Mexico Fisheries"
+lat = 25.9497
+lon = -97.1851
+source = "derived"
+
+[[towns]]
+province = "northern_mexico_mining_frontier"
+name = "Zacatecas"
+lat = 22.7704
+lon = -102.5800
+source = "gazetteer"
+
+[[towns]]
+province = "northern_mexico_mining_frontier"
+name = "Durango"
+lat = 24.0203
+lon = -104.6576
+source = "gazetteer"
+
+[[towns]]
+province = "northern_mexico_mining_frontier"
+name = "Chihuahua"
+lat = 28.6353
+lon = -106.0889
+source = "gazetteer"
+
+[[towns]]
+province = "northern_mexico_mining_frontier"
+name = "San Luis Potosí"
+lat = 27.9272
+lon = -110.8081
+source = "derived"
+
+[[towns]]
+province = "central_america"
+name = "Santiago de Guatemala"
+lat = 22.5659
+lon = -89.7144
+port = true
+source = "derived"
+
+[[towns]]
+province = "central_america"
+name = "León"
+lat = 12.4356
+lon = -86.8794
+source = "gazetteer"
+
+[[towns]]
+province = "central_america"
+name = "Granada"
+lat = 11.9337
+lon = -85.9500
+source = "gazetteer"
+
+[[towns]]
+province = "central_america"
+name = "Comayagua"
+lat = 14.4604
+lon = -87.6500
+source = "gazetteer"
+
+[[towns]]
+province = "panama"
+name = "Panama City"
+lat = 8.9700
+lon = -79.5350
+source = "gazetteer"
+
+[[towns]]
+province = "panama"
+name = "Portobelo"
+lat = 9.5530
+lon = -79.6569
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "panama"
+name = "Panama Fisheries"
+lat = 9.1626
+lon = -72.3999
+source = "derived"
+
+[[towns]]
+province = "panama"
+name = "Panama Hill Country"
+lat = 10.2612
+lon = -85.8472
+source = "derived"
+
+[[towns]]
+province = "coastal_peru_lima"
+name = "Lima"
+lat = -12.0461
+lon = -77.0520
+source = "gazetteer"
+
+[[towns]]
+province = "coastal_peru_lima"
+name = "Callao"
+lat = -12.0516
+lon = -77.1345
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "coastal_peru_lima"
+name = "Trujillo"
+lat = -8.1160
+lon = -79.0300
+source = "gazetteer"
+
+[[towns]]
+province = "coastal_peru_lima"
+name = "Arequipa"
+lat = -16.3990
+lon = -71.5375
+source = "gazetteer"
+
+[[towns]]
+province = "coastal_peru_lima"
+name = "Coastal Peru Fisheries"
+lat = -15.3589
+lon = -75.1685
+source = "derived"
+
+[[towns]]
+province = "upper_peru_potosi"
+name = "Potosí"
+lat = -19.5696
+lon = -65.7500
+source = "gazetteer"
+
+[[towns]]
+province = "upper_peru_potosi"
+name = "La Paz"
+lat = -16.5000
+lon = -68.1500
+source = "gazetteer"
+
+[[towns]]
+province = "upper_peru_potosi"
+name = "La Plata"
+lat = -16.1060
+lon = -56.0083
+source = "derived"
+
+[[towns]]
+province = "upper_peru_potosi"
+name = "Oruro"
+lat = -17.9799
+lon = -67.1300
+source = "gazetteer"
+
+[[towns]]
+province = "upper_peru_potosi"
+name = "Upper Peru Hill Country"
+lat = -23.0933
+lon = -70.4224
+source = "derived"
+
+[[towns]]
+province = "rio_de_la_plata"
+name = "Buenos Aires"
+lat = -34.6107
+lon = -58.4325
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "rio_de_la_plata"
+name = "Córdoba"
+lat = -31.4065
+lon = -64.1885
+source = "gazetteer"
+
+[[towns]]
+province = "rio_de_la_plata"
+name = "Santa Fe"
+lat = -31.6239
+lon = -60.6900
+source = "gazetteer"
+
+[[towns]]
+province = "rio_de_la_plata"
+name = "Corrientes"
+lat = -27.4678
+lon = -58.8344
+source = "gazetteer"
+
+[[towns]]
+province = "chile"
+name = "Santiago"
+lat = -33.4402
+lon = -70.6505
+source = "gazetteer"
+
+[[towns]]
+province = "chile"
+name = "Valparaíso"
+lat = -33.0477
+lon = -71.6170
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "chile"
+name = "Concepción"
+lat = -27.0923
+lon = -109.4019
+source = "derived"
+
+[[towns]]
+province = "chile"
+name = "La Serena"
+lat = -29.9000
+lon = -71.2500
+source = "gazetteer"
+
+[[towns]]
+province = "new_granada"
+name = "Bogotá"
+lat = 4.5984
+lon = -74.0853
+source = "gazetteer"
+
+[[towns]]
+province = "new_granada"
+name = "Cartagena"
+lat = 9.3384
+lon = -71.0376
+port = true
+source = "derived"
+
+[[towns]]
+province = "new_granada"
+name = "Popayán"
+lat = 1.3403
+lon = -66.9507
+source = "derived"
+
+[[towns]]
+province = "new_granada"
+name = "New Granada Fisheries"
+lat = 7.7563
+lon = -66.0278
+source = "derived"
+
+[[towns]]
+province = "quito"
+name = "Quito"
+lat = -0.2298
+lon = -78.5250
+source = "gazetteer"
+
+[[towns]]
+province = "quito"
+name = "Guayaquil"
+lat = -2.1962
+lon = -79.8862
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "quito"
+name = "Cuenca"
+lat = -2.8953
+lon = -78.9963
+source = "gazetteer"
+
+[[towns]]
+province = "quito"
+name = "Quito Hill Country"
+lat = -0.5933
+lon = -70.7300
+source = "derived"
+
+[[towns]]
+province = "ne_brazil_bahia_pernambuco"
+name = "Salvador"
+lat = -12.9680
+lon = -38.4819
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ne_brazil_bahia_pernambuco"
+name = "Recife"
+lat = -8.0605
+lon = -34.9088
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ne_brazil_bahia_pernambuco"
+name = "Olinda"
+lat = -8.0000
+lon = -34.8500
+source = "gazetteer"
+
+[[towns]]
+province = "ne_brazil_bahia_pernambuco"
+name = "São Luís"
+lat = -6.8264
+lon = -41.3233
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ne_brazil_bahia_pernambuco"
+name = "NE Brazil Fisheries"
+lat = 0.8569
+lon = -29.3774
+source = "derived"
+
+[[towns]]
+province = "se_brazil_rio_sao_paulo"
+name = "Rio de Janeiro"
+lat = -22.9073
+lon = -43.2121
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "se_brazil_rio_sao_paulo"
+name = "São Paulo"
+lat = -23.5567
+lon = -46.6270
+source = "gazetteer"
+
+[[towns]]
+province = "se_brazil_rio_sao_paulo"
+name = "Santos"
+lat = -23.9618
+lon = -46.3285
+source = "gazetteer"
+
+[[towns]]
+province = "se_brazil_rio_sao_paulo"
+name = "Paraty"
+lat = -23.2178
+lon = -44.7131
+source = "gazetteer"
+
+[[towns]]
+province = "grao_para_amazon"
+name = "Belém"
+lat = -1.4481
+lon = -48.4820
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "grao_para_amazon"
+name = "Manaus"
+lat = -14.8315
+lon = -56.1841
+source = "derived"
+
+[[towns]]
+province = "grao_para_amazon"
+name = "Grão-Pará Fisheries"
+lat = -4.1089
+lon = -57.1069
+source = "derived"
+
+[[towns]]
+province = "grao_para_amazon"
+name = "Grão-Pará Farmland"
+lat = 4.4165
+lon = -51.4819
+source = "derived"
+
+[[towns]]
+province = "southern_brazil_colonia"
+name = "Colônia do Sacramento"
+lat = -26.1694
+lon = -48.6255
+port = true
+source = "derived"
+
+[[towns]]
+province = "southern_brazil_colonia"
+name = "Laguna"
+lat = -28.4825
+lon = -48.7808
+source = "gazetteer"
+
+[[towns]]
+province = "southern_brazil_colonia"
+name = "Rio Grande"
+lat = -32.0350
+lon = -52.0986
+source = "gazetteer"
+
+[[towns]]
+province = "southern_brazil_colonia"
+name = "Curitiba"
+lat = -15.7104
+lon = -55.7007
+source = "derived"
+
+[[towns]]
+province = "mapuche_araucania"
+name = "Arauco"
+lat = -37.2463
+lon = -73.3175
+source = "gazetteer"
+
+[[towns]]
+province = "mapuche_araucania"
+name = "Tucapel"
+lat = -37.2908
+lon = -71.9493
+source = "gazetteer"
+
+[[towns]]
+province = "mapuche_araucania"
+name = "Villarrica"
+lat = -39.2857
+lon = -72.2279
+source = "gazetteer"
+
+[[towns]]
+province = "mapuche_araucania"
+name = "Purén"
+lat = -38.0334
+lon = -73.0714
+source = "gazetteer"
+
+[[towns]]
+province = "comancheria"
+name = "Comanche Rancherías"
+lat = 29.9927
+lon = -93.8452
+source = "derived"
+
+[[towns]]
+province = "comancheria"
+name = "Llano Estacado Camps"
+lat = 26.0815
+lon = -98.1958
+source = "derived"
+
+[[towns]]
+province = "comancheria"
+name = "Wichita Villages"
+lat = 36.6284
+lon = -95.5591
+source = "derived"
+
+[[towns]]
+province = "comancheria"
+name = "Comanchería Farmland"
+lat = 32.8491
+lon = -96.9214
+source = "derived"
+
+[[towns]]
+province = "amazon_basin_peoples"
+name = "Omagua Villages"
+lat = -2.4390
+lon = -56.8433
+source = "derived"
+
+[[towns]]
+province = "amazon_basin_peoples"
+name = "Tapajós Villages"
+lat = -6.2622
+lon = -75.2563
+source = "derived"
+
+[[towns]]
+province = "amazon_basin_peoples"
+name = "Marajó Villages"
+lat = -13.8208
+lon = -64.0503
+source = "derived"
+
+[[towns]]
+province = "amazon_basin_peoples"
+name = "Amazon Basin Peoples Farmland"
+lat = 1.8677
+lon = -66.7749
+source = "derived"
+
+[[towns]]
+province = "timucua_la_florida"
+name = "St. Augustine"
+lat = 29.8949
+lon = -81.3147
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "timucua_la_florida"
+name = "San Luis de Apalachee"
+lat = 25.9497
+lon = -77.1899
+source = "derived"
+
+[[towns]]
+province = "timucua_la_florida"
+name = "Timucua Fisheries"
+lat = 30.4321
+lon = -87.3413
+source = "derived"
+
+[[towns]]
+province = "timucua_la_florida"
+name = "Timucua Farmland"
+lat = 24.5874
+lon = -82.1118
+source = "derived"
+
+[[towns]]
+province = "spanish_new_mexico"
+name = "Santa Fe"
+lat = 35.6869
+lon = -105.9372
+source = "gazetteer"
+
+[[towns]]
+province = "spanish_new_mexico"
+name = "Taos"
+lat = 36.4072
+lon = -105.5731
+source = "gazetteer"
+
+[[towns]]
+province = "spanish_new_mexico"
+name = "Spanish New Mexico Hill Country"
+lat = 41.8579
+lon = -124.2114
+source = "derived"
+
+[[towns]]
+province = "spanish_new_mexico"
+name = "Spanish New Mexico Farmland"
+lat = 22.9614
+lon = -109.7974
+source = "derived"
+
+[[towns]]
+province = "bermuda"
+name = "St. George's"
+lat = 32.3657
+lon = -64.6655
+port = true
+source = "derived"
+
+[[towns]]
+province = "bermuda"
+name = "Hamilton"
+lat = 32.2942
+lon = -64.7839
+source = "gazetteer"
+
+[[towns]]
+province = "bermuda"
+name = "Somerset"
+lat = 32.2983
+lon = -64.8683
+source = "gazetteer"
+
+[[towns]]
+province = "bermuda"
+name = "Bermuda Fisheries"
+lat = 32.3218
+lon = -64.7095
+source = "derived"
+
+[[towns]]
+province = "guiana_coast"
+name = "Paramaribo"
+lat = 5.8350
+lon = -55.1670
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "guiana_coast"
+name = "Cayenne"
+lat = 4.9330
+lon = -52.3300
+source = "gazetteer"
+
+[[towns]]
+province = "guiana_coast"
+name = "Berbice"
+lat = 11.7993
+lon = -66.1597
+source = "derived"
+
+[[towns]]
+province = "guiana_coast"
+name = "Georgetown"
+lat = 6.8020
+lon = -58.1670
+source = "gazetteer"
+
+[[towns]]
+province = "tortuga"
+name = "Cayona"
+lat = 22.4341
+lon = -73.0591
+port = true
+source = "derived"
+
+[[towns]]
+province = "tortuga"
+name = "Basse-Terre"
+lat = 19.6216
+lon = -73.1470
+source = "derived"
+
+[[towns]]
+province = "tortuga"
+name = "Tortuga Fisheries"
+lat = 21.0278
+lon = -73.6743
+source = "derived"
+
+[[towns]]
+province = "tortuga"
+name = "Tortuga Farmland"
+lat = 21.8188
+lon = -72.1362
+source = "derived"
+
+[[towns]]
+province = "greenland"
+name = "Sermermiut"
+lat = 83.5181
+lon = -28.7622
+port = true
+source = "derived"
+
+[[towns]]
+province = "greenland"
+name = "Kangeq"
+lat = 59.8755
+lon = -43.6597
+port = true
+source = "derived"
+
+[[towns]]
+province = "greenland"
+name = "Uummannaq"
+lat = 70.6744
+lon = -52.1255
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Qaqortoq"
+lat = 60.7289
+lon = -46.0364
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Sisimiut"
+lat = 66.9500
+lon = -53.6666
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Tasiilaq"
+lat = 65.6145
+lon = -37.6368
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Upernavik"
+lat = 72.7094
+lon = -56.1417
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Maniitsoq"
+lat = 65.4151
+lon = -52.8982
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Nuuk"
+lat = 64.1983
+lon = -51.7327
+source = "gazetteer"
+
+[[towns]]
+province = "greenland"
+name = "Igaliku"
+lat = 73.5425
+lon = -20.4126
+source = "derived"
+
+[[towns]]
+province = "western_anatolia"
+name = "Smyrna"
+lat = 38.4127
+lon = 27.1384
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "western_anatolia"
+name = "Bursa"
+lat = 40.1956
+lon = 29.0601
+source = "gazetteer"
+
+[[towns]]
+province = "western_anatolia"
+name = "Manisa"
+lat = 38.6304
+lon = 27.4400
+source = "gazetteer"
+
+[[towns]]
+province = "western_anatolia"
+name = "Aydın"
+lat = 37.8500
+lon = 27.8500
+source = "gazetteer"
+
+[[towns]]
+province = "western_anatolia"
+name = "Western Anatolia Fisheries"
+lat = 36.8921
+lon = 31.0034
+source = "derived"
+
+[[towns]]
+province = "central_anatolia"
+name = "Ankara"
+lat = 39.9292
+lon = 32.8624
+source = "gazetteer"
+
+[[towns]]
+province = "central_anatolia"
+name = "Konya"
+lat = 37.8713
+lon = 32.4846
+source = "gazetteer"
+
+[[towns]]
+province = "central_anatolia"
+name = "Kayseri"
+lat = 38.7322
+lon = 35.4853
+source = "gazetteer"
+
+[[towns]]
+province = "central_anatolia"
+name = "Central Anatolia Farmland"
+lat = 41.6821
+lon = 36.0571
+source = "derived"
+
+[[towns]]
+province = "eastern_anatolia"
+name = "Erzurum"
+lat = 39.9086
+lon = 41.2769
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_anatolia"
+name = "Van"
+lat = 38.4946
+lon = 43.3832
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_anatolia"
+name = "Kars"
+lat = 41.1108
+lon = 37.3755
+source = "derived"
+
+[[towns]]
+province = "eastern_anatolia"
+name = "Eastern Anatolia Hill Country"
+lat = 35.5298
+lon = 41.4185
+source = "derived"
+
+[[towns]]
+province = "southern_anatolia_cilicia"
+name = "Adana"
+lat = 36.9862
+lon = 35.3253
+source = "gazetteer"
+
+[[towns]]
+province = "southern_anatolia_cilicia"
+name = "Tarsus"
+lat = 36.9204
+lon = 34.8800
+source = "gazetteer"
+
+[[towns]]
+province = "southern_anatolia_cilicia"
+name = "Antalya"
+lat = 34.6948
+lon = 32.5854
+port = true
+source = "derived"
+
+[[towns]]
+province = "southern_anatolia_cilicia"
+name = "Alanya"
+lat = 36.3647
+lon = 32.1899
+source = "derived"
+
+[[towns]]
+province = "syria"
+name = "Damascus"
+lat = 33.5020
+lon = 36.2981
+source = "gazetteer"
+
+[[towns]]
+province = "syria"
+name = "Homs"
+lat = 34.7319
+lon = 36.7181
+source = "gazetteer"
+
+[[towns]]
+province = "syria"
+name = "Hama"
+lat = 34.0796
+lon = 40.1440
+source = "derived"
+
+[[towns]]
+province = "syria"
+name = "Palmyra"
+lat = 34.5624
+lon = 38.2840
+source = "gazetteer"
+
+[[towns]]
+province = "syria"
+name = "Syria Hill Country"
+lat = 32.6733
+lon = 35.6616
+source = "derived"
+
+[[towns]]
+province = "aleppo"
+name = "Aleppo"
+lat = 36.2319
+lon = 37.1681
+source = "gazetteer"
+
+[[towns]]
+province = "aleppo"
+name = "Antioch"
+lat = 36.2066
+lon = 36.1572
+source = "gazetteer"
+
+[[towns]]
+province = "aleppo"
+name = "Alexandretta"
+lat = 36.5872
+lon = 36.1735
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "aleppo"
+name = "Urfa"
+lat = 37.1671
+lon = 38.7939
+source = "gazetteer"
+
+[[towns]]
+province = "aleppo"
+name = "Aleppo Hill Country"
+lat = 41.1108
+lon = 37.3315
+source = "derived"
+
+[[towns]]
+province = "palestine"
+name = "Jerusalem"
+lat = 31.7784
+lon = 35.2066
+source = "gazetteer"
+
+[[towns]]
+province = "palestine"
+name = "Jaffa"
+lat = 32.0504
+lon = 34.7522
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "palestine"
+name = "Gaza"
+lat = 31.5300
+lon = 34.4450
+source = "gazetteer"
+
+[[towns]]
+province = "palestine"
+name = "Acre"
+lat = 32.9281
+lon = 35.0765
+source = "gazetteer"
+
+[[towns]]
+province = "lebanon"
+name = "Beirut"
+lat = 33.8933
+lon = 35.5016
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "lebanon"
+name = "Sidon"
+lat = 33.5630
+lon = 35.3688
+source = "gazetteer"
+
+[[towns]]
+province = "lebanon"
+name = "Tyre"
+lat = 35.1343
+lon = 35.9253
+source = "derived"
+
+[[towns]]
+province = "lebanon"
+name = "Lebanon Fisheries"
+lat = 34.4751
+lon = 35.9253
+source = "derived"
+
+[[towns]]
+province = "iraq_baghdad"
+name = "Baghdad"
+lat = 33.3406
+lon = 44.4009
+source = "gazetteer"
+
+[[towns]]
+province = "iraq_baghdad"
+name = "Mosul"
+lat = 36.3350
+lon = 43.1189
+source = "gazetteer"
+
+[[towns]]
+province = "iraq_baghdad"
+name = "Kirkuk"
+lat = 35.4681
+lon = 44.3922
+source = "gazetteer"
+
+[[towns]]
+province = "iraq_baghdad"
+name = "Iraq Farmland"
+lat = 31.3989
+lon = 45.8130
+source = "derived"
+
+[[towns]]
+province = "basra"
+name = "Basra"
+lat = 30.5085
+lon = 47.7804
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "basra"
+name = "Qurna"
+lat = 26.6968
+lon = 50.0757
+source = "derived"
+
+[[towns]]
+province = "basra"
+name = "Zubair"
+lat = 30.3921
+lon = 47.7017
+source = "gazetteer"
+
+[[towns]]
+province = "basra"
+name = "Basra Fisheries"
+lat = 31.6626
+lon = 45.1538
+source = "derived"
+
+[[towns]]
+province = "hejaz"
+name = "Mecca"
+lat = 21.4266
+lon = 39.8256
+source = "gazetteer"
+
+[[towns]]
+province = "hejaz"
+name = "Medina"
+lat = 24.4686
+lon = 39.6142
+source = "gazetteer"
+
+[[towns]]
+province = "hejaz"
+name = "Jeddah"
+lat = 21.4901
+lon = 39.1862
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "hejaz"
+name = "Hejaz Fisheries"
+lat = 18.1274
+lon = 41.5942
+source = "derived"
+
+[[towns]]
+province = "yemen"
+name = "Sana'a"
+lat = 15.3567
+lon = 44.2046
+source = "gazetteer"
+
+[[towns]]
+province = "yemen"
+name = "Mocha"
+lat = 13.3181
+lon = 43.2499
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "yemen"
+name = "Aden"
+lat = 12.7796
+lon = 45.0385
+source = "gazetteer"
+
+[[towns]]
+province = "yemen"
+name = "Taiz"
+lat = 13.5795
+lon = 44.0209
+source = "gazetteer"
+
+[[towns]]
+province = "oman"
+name = "Muscat"
+lat = 23.5841
+lon = 58.4078
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "oman"
+name = "Nizwa"
+lat = 22.9264
+lon = 57.5314
+source = "gazetteer"
+
+[[towns]]
+province = "oman"
+name = "Sohar"
+lat = 24.3620
+lon = 56.7344
+source = "gazetteer"
+
+[[towns]]
+province = "oman"
+name = "Oman Fisheries"
+lat = 16.6333
+lon = 53.0640
+source = "derived"
+
+[[towns]]
+province = "inner_arabia_najd"
+name = "Diriyah"
+lat = 26.2134
+lon = 50.6030
+source = "derived"
+
+[[towns]]
+province = "inner_arabia_najd"
+name = "Riyadh"
+lat = 24.6345
+lon = 46.7205
+source = "gazetteer"
+
+[[towns]]
+province = "inner_arabia_najd"
+name = "Ha'il"
+lat = 27.5219
+lon = 41.6907
+source = "gazetteer"
+
+[[towns]]
+province = "inner_arabia_najd"
+name = "Inner Arabia Farmland"
+lat = 19.4897
+lon = 50.0317
+source = "derived"
+
+[[towns]]
+province = "azerbaijan_nw_persia"
+name = "Tabriz"
+lat = 38.0800
+lon = 46.2919
+source = "gazetteer"
+
+[[towns]]
+province = "azerbaijan_nw_persia"
+name = "Ardabil"
+lat = 38.2500
+lon = 48.3000
+source = "gazetteer"
+
+[[towns]]
+province = "azerbaijan_nw_persia"
+name = "Urmia"
+lat = 37.5300
+lon = 45.0000
+source = "gazetteer"
+
+[[towns]]
+province = "azerbaijan_nw_persia"
+name = "Ganja"
+lat = 36.6724
+lon = 51.4380
+source = "derived"
+
+[[towns]]
+province = "azerbaijan_nw_persia"
+name = "Azerbaijan Hill Country"
+lat = 40.3198
+lon = 50.6030
+source = "derived"
+
+[[towns]]
+province = "isfahan_central_persia"
+name = "Isfahan"
+lat = 32.7020
+lon = 51.6981
+source = "gazetteer"
+
+[[towns]]
+province = "isfahan_central_persia"
+name = "Kashan"
+lat = 33.9824
+lon = 51.4277
+source = "gazetteer"
+
+[[towns]]
+province = "isfahan_central_persia"
+name = "Qom"
+lat = 34.6520
+lon = 50.9481
+source = "gazetteer"
+
+[[towns]]
+province = "isfahan_central_persia"
+name = "Yazd"
+lat = 31.9201
+lon = 54.3700
+source = "gazetteer"
+
+[[towns]]
+province = "isfahan_central_persia"
+name = "Isfahan Farmland"
+lat = 36.5845
+lon = 52.9761
+source = "derived"
+
+[[towns]]
+province = "fars"
+name = "Shiraz"
+lat = 29.6103
+lon = 52.5311
+source = "gazetteer"
+
+[[towns]]
+province = "fars"
+name = "Lar"
+lat = 27.9712
+lon = 51.8335
+source = "derived"
+
+[[towns]]
+province = "fars"
+name = "Fasa"
+lat = 28.9718
+lon = 53.6715
+source = "gazetteer"
+
+[[towns]]
+province = "fars"
+name = "Fars Hill Country"
+lat = 29.3774
+lon = 51.1304
+source = "derived"
+
+[[towns]]
+province = "khorasan"
+name = "Mashhad"
+lat = 36.2720
+lon = 59.5681
+source = "gazetteer"
+
+[[towns]]
+province = "khorasan"
+name = "Nishapur"
+lat = 36.2200
+lon = 58.8200
+source = "gazetteer"
+
+[[towns]]
+province = "khorasan"
+name = "Sabzevar"
+lat = 36.2126
+lon = 57.6819
+source = "gazetteer"
+
+[[towns]]
+province = "khorasan"
+name = "Khorasan Hill Country"
+lat = 36.7163
+lon = 52.7563
+source = "derived"
+
+[[towns]]
+province = "persian_gulf_coast"
+name = "Bandar Abbas"
+lat = 27.2041
+lon = 56.2721
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "persian_gulf_coast"
+name = "Hormuz"
+lat = 27.0950
+lon = 56.4529
+source = "gazetteer"
+
+[[towns]]
+province = "persian_gulf_coast"
+name = "Persian Gulf Coast Fisheries"
+lat = 25.0708
+lon = 61.4136
+source = "derived"
+
+[[towns]]
+province = "persian_gulf_coast"
+name = "Persian Gulf Coast Farmland"
+lat = 27.8833
+lon = 51.5698
+source = "derived"
+
+[[towns]]
+province = "khuzestan"
+name = "Shushtar"
+lat = 32.0497
+lon = 48.8484
+source = "gazetteer"
+
+[[towns]]
+province = "khuzestan"
+name = "Dezful"
+lat = 32.3804
+lon = 48.4700
+source = "gazetteer"
+
+[[towns]]
+province = "khuzestan"
+name = "Ahvaz"
+lat = 31.2819
+lon = 48.7181
+source = "gazetteer"
+
+[[towns]]
+province = "khuzestan"
+name = "Hawiza"
+lat = 31.4619
+lon = 48.0740
+source = "gazetteer"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Delhi"
+lat = 28.6719
+lon = 77.2281
+source = "gazetteer"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Agra"
+lat = 28.5864
+lon = 72.3120
+source = "derived"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Mathura"
+lat = 27.5000
+lon = 77.6700
+source = "gazetteer"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Meerut"
+lat = 29.0024
+lon = 77.6981
+source = "gazetteer"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Aligarh"
+lat = 27.8942
+lon = 78.0598
+source = "gazetteer"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Rohtak"
+lat = 28.8945
+lon = 76.5892
+source = "gazetteer"
+
+[[towns]]
+province = "delhi_upper_doab"
+name = "Saharanpur"
+lat = 29.9700
+lon = 77.5500
+source = "gazetteer"
+
+[[towns]]
+province = "bihar"
+name = "Patna"
+lat = 25.6269
+lon = 85.1281
+source = "gazetteer"
+
+[[towns]]
+province = "bihar"
+name = "Gaya"
+lat = 24.7969
+lon = 85.0038
+source = "gazetteer"
+
+[[towns]]
+province = "bihar"
+name = "Munger"
+lat = 25.3746
+lon = 86.4745
+source = "gazetteer"
+
+[[towns]]
+province = "bihar"
+name = "Bhagalpur"
+lat = 25.2445
+lon = 86.9718
+source = "gazetteer"
+
+[[towns]]
+province = "bihar"
+name = "Bihar Farmland"
+lat = 18.2593
+lon = 84.0454
+source = "derived"
+
+[[towns]]
+province = "western_bengal"
+name = "Hooghly"
+lat = 22.9088
+lon = 88.3967
+source = "gazetteer"
+
+[[towns]]
+province = "western_bengal"
+name = "Murshidabad"
+lat = 24.1839
+lon = 88.2717
+source = "gazetteer"
+
+[[towns]]
+province = "western_bengal"
+name = "Burdwan"
+lat = 23.2557
+lon = 87.8569
+source = "gazetteer"
+
+[[towns]]
+province = "western_bengal"
+name = "Calcutta"
+lat = 22.5626
+lon = 88.3630
+source = "gazetteer"
+
+[[towns]]
+province = "western_bengal"
+name = "Nadia"
+lat = 23.4067
+lon = 88.3686
+source = "gazetteer"
+
+[[towns]]
+province = "western_bengal"
+name = "Midnapore"
+lat = 22.4211
+lon = 87.3226
+source = "gazetteer"
+
+[[towns]]
+province = "western_bengal"
+name = "Cossimbazar"
+lat = 19.7095
+lon = 85.4517
+source = "derived"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Dhaka"
+lat = 23.7250
+lon = 90.4066
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Chittagong"
+lat = 22.3384
+lon = 91.8317
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Sylhet"
+lat = 24.9036
+lon = 91.8736
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Barisal"
+lat = 22.7004
+lon = 90.3750
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Rajshahi"
+lat = 27.8394
+lon = 95.8228
+source = "derived"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Comilla"
+lat = 23.4619
+lon = 91.1850
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_bengal_dhaka"
+name = "Mymensingh"
+lat = 24.7504
+lon = 90.3800
+source = "gazetteer"
+
+[[towns]]
+province = "awadh"
+name = "Lucknow"
+lat = 26.8570
+lon = 80.9131
+source = "gazetteer"
+
+[[towns]]
+province = "awadh"
+name = "Faizabad"
+lat = 26.7504
+lon = 82.1700
+source = "gazetteer"
+
+[[towns]]
+province = "awadh"
+name = "Ayodhya"
+lat = 26.7991
+lon = 82.2047
+source = "gazetteer"
+
+[[towns]]
+province = "awadh"
+name = "Banaras"
+lat = 28.8940
+lon = 80.0464
+source = "derived"
+
+[[towns]]
+province = "awadh"
+name = "Bareilly"
+lat = 28.3473
+lon = 79.4181
+source = "gazetteer"
+
+[[towns]]
+province = "awadh"
+name = "Gorakhpur"
+lat = 26.7504
+lon = 83.3800
+source = "gazetteer"
+
+[[towns]]
+province = "awadh"
+name = "Jaunpur"
+lat = 25.7536
+lon = 82.6869
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Lahore"
+lat = 31.5580
+lon = 74.3507
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Multan"
+lat = 30.1968
+lon = 71.4782
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Amritsar"
+lat = 31.6419
+lon = 74.8680
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Sialkot"
+lat = 32.4927
+lon = 74.5313
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Peshawar"
+lat = 27.9712
+lon = 70.1147
+source = "derived"
+
+[[towns]]
+province = "punjab"
+name = "Gujranwala"
+lat = 32.1557
+lon = 74.1870
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Jalandhar"
+lat = 31.3256
+lon = 75.5792
+source = "gazetteer"
+
+[[towns]]
+province = "punjab"
+name = "Punjab Farmland"
+lat = 28.6304
+lon = 74.2456
+source = "derived"
+
+[[towns]]
+province = "rajputana"
+name = "Amber"
+lat = 25.9937
+lon = 72.1802
+source = "derived"
+
+[[towns]]
+province = "rajputana"
+name = "Jodhpur"
+lat = 26.2684
+lon = 73.0059
+source = "gazetteer"
+
+[[towns]]
+province = "rajputana"
+name = "Udaipur"
+lat = 24.6000
+lon = 73.7300
+source = "gazetteer"
+
+[[towns]]
+province = "rajputana"
+name = "Bikaner"
+lat = 28.0176
+lon = 73.3149
+source = "gazetteer"
+
+[[towns]]
+province = "rajputana"
+name = "Rajputana Farmland"
+lat = 27.8394
+lon = 71.2134
+source = "derived"
+
+[[towns]]
+province = "gujarat"
+name = "Surat"
+lat = 21.1959
+lon = 72.8302
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "gujarat"
+name = "Ahmedabad"
+lat = 23.0258
+lon = 72.5873
+source = "gazetteer"
+
+[[towns]]
+province = "gujarat"
+name = "Cambay"
+lat = 22.3174
+lon = 72.6192
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "gujarat"
+name = "Baroda"
+lat = 22.2994
+lon = 73.2081
+source = "gazetteer"
+
+[[towns]]
+province = "gujarat"
+name = "Bharuch"
+lat = 21.6948
+lon = 72.9805
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "gujarat"
+name = "Navsari"
+lat = 20.9424
+lon = 72.9247
+source = "gazetteer"
+
+[[towns]]
+province = "gujarat"
+name = "Patan"
+lat = 23.8507
+lon = 72.1296
+source = "gazetteer"
+
+[[towns]]
+province = "sindh"
+name = "Thatta"
+lat = 24.7475
+lon = 67.9235
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "sindh"
+name = "Sehwan"
+lat = 26.4249
+lon = 67.8613
+source = "gazetteer"
+
+[[towns]]
+province = "sindh"
+name = "Sukkur"
+lat = 27.7032
+lon = 68.8589
+source = "gazetteer"
+
+[[towns]]
+province = "sindh"
+name = "Shikarpur"
+lat = 27.9556
+lon = 68.6382
+source = "gazetteer"
+
+[[towns]]
+province = "kashmir"
+name = "Srinagar"
+lat = 34.0857
+lon = 74.8055
+source = "gazetteer"
+
+[[towns]]
+province = "kashmir"
+name = "Jammu"
+lat = 32.7137
+lon = 74.8448
+source = "gazetteer"
+
+[[towns]]
+province = "kashmir"
+name = "Baramulla"
+lat = 34.2004
+lon = 74.3500
+source = "gazetteer"
+
+[[towns]]
+province = "kashmir"
+name = "Kashmir Hill Country"
+lat = 33.9917
+lon = 72.6196
+source = "derived"
+
+[[towns]]
+province = "bijapur"
+name = "Bijapur"
+lat = 16.8244
+lon = 75.7154
+source = "gazetteer"
+
+[[towns]]
+province = "bijapur"
+name = "Belgaum"
+lat = 15.8650
+lon = 74.5050
+source = "gazetteer"
+
+[[towns]]
+province = "bijapur"
+name = "Raichur"
+lat = 16.2104
+lon = 77.3550
+source = "gazetteer"
+
+[[towns]]
+province = "bijapur"
+name = "Gulbarga"
+lat = 17.3358
+lon = 76.8376
+source = "gazetteer"
+
+[[towns]]
+province = "bijapur"
+name = "Bijapur Hill Country"
+lat = 21.1157
+lon = 75.6519
+source = "derived"
+
+[[towns]]
+province = "golconda_hyderabad"
+name = "Hyderabad"
+lat = 17.3840
+lon = 78.4564
+source = "gazetteer"
+
+[[towns]]
+province = "golconda_hyderabad"
+name = "Golconda"
+lat = 18.1274
+lon = 83.7378
+source = "derived"
+
+[[towns]]
+province = "golconda_hyderabad"
+name = "Machilipatnam"
+lat = 16.5015
+lon = 82.1118
+port = true
+source = "derived"
+
+[[towns]]
+province = "golconda_hyderabad"
+name = "Warangal"
+lat = 18.0100
+lon = 79.5800
+source = "gazetteer"
+
+[[towns]]
+province = "golconda_hyderabad"
+name = "Golconda Hill Country"
+lat = 14.5679
+lon = 79.0356
+source = "derived"
+
+[[towns]]
+province = "maratha_homeland"
+name = "Raigad"
+lat = 19.0942
+lon = 72.9712
+source = "derived"
+
+[[towns]]
+province = "maratha_homeland"
+name = "Pune"
+lat = 18.5164
+lon = 73.8519
+source = "gazetteer"
+
+[[towns]]
+province = "maratha_homeland"
+name = "Chaul"
+lat = 17.0288
+lon = 73.2788
+port = true
+source = "derived"
+
+[[towns]]
+province = "maratha_homeland"
+name = "Satara"
+lat = 17.6859
+lon = 73.9933
+source = "gazetteer"
+
+[[towns]]
+province = "maratha_homeland"
+name = "Nashik"
+lat = 19.9973
+lon = 73.7910
+source = "gazetteer"
+
+[[towns]]
+province = "mysore"
+name = "Seringapatam"
+lat = 14.2163
+lon = 74.4653
+source = "derived"
+
+[[towns]]
+province = "mysore"
+name = "Mysore"
+lat = 12.2979
+lon = 76.6393
+source = "gazetteer"
+
+[[towns]]
+province = "mysore"
+name = "Bangalore"
+lat = 12.9719
+lon = 77.5937
+source = "gazetteer"
+
+[[towns]]
+province = "mysore"
+name = "Chitradurga"
+lat = 14.2226
+lon = 76.4004
+source = "gazetteer"
+
+[[towns]]
+province = "malabar_coast"
+name = "Calicut"
+lat = 11.2480
+lon = 75.7804
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "malabar_coast"
+name = "Cochin"
+lat = 9.9399
+lon = 76.2602
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "malabar_coast"
+name = "Cannanore"
+lat = 11.8675
+lon = 75.3576
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "malabar_coast"
+name = "Quilon"
+lat = 8.8811
+lon = 76.5847
+source = "gazetteer"
+
+[[towns]]
+province = "malabar_coast"
+name = "Malabar Coast Fisheries"
+lat = 12.7661
+lon = 74.8608
+source = "derived"
+
+[[towns]]
+province = "coromandel_coast"
+name = "Madras"
+lat = 13.0878
+lon = 80.2785
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "coromandel_coast"
+name = "Pondicherry"
+lat = 11.9338
+lon = 79.8298
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "coromandel_coast"
+name = "San Thome"
+lat = 16.4575
+lon = 82.0679
+source = "derived"
+
+[[towns]]
+province = "coromandel_coast"
+name = "Pulicat"
+lat = 15.3149
+lon = 80.0903
+port = true
+source = "derived"
+
+[[towns]]
+province = "coromandel_coast"
+name = "Coromandel Coast Fisheries"
+lat = 10.3052
+lon = 79.5630
+source = "derived"
+
+[[towns]]
+province = "ceylon"
+name = "Kandy"
+lat = 7.2800
+lon = 80.6700
+source = "gazetteer"
+
+[[towns]]
+province = "ceylon"
+name = "Colombo"
+lat = 6.9355
+lon = 79.8487
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ceylon"
+name = "Galle"
+lat = 6.0300
+lon = 80.2400
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ceylon"
+name = "Jaffna"
+lat = 9.6750
+lon = 80.0050
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "madurai_deep_south"
+name = "Madurai"
+lat = 9.9190
+lon = 78.1195
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "madurai_deep_south"
+name = "Tanjore"
+lat = 10.7852
+lon = 79.1391
+source = "gazetteer"
+
+[[towns]]
+province = "madurai_deep_south"
+name = "Tirunelveli"
+lat = 8.7274
+lon = 77.6838
+source = "gazetteer"
+
+[[towns]]
+province = "madurai_deep_south"
+name = "Madurai Fisheries"
+lat = 9.1626
+lon = 79.4312
+source = "derived"
+
+[[towns]]
+province = "bukhara"
+name = "Bukhara"
+lat = 39.7800
+lon = 64.4300
+source = "gazetteer"
+
+[[towns]]
+province = "bukhara"
+name = "Qarshi"
+lat = 45.5493
+lon = 63.3472
+source = "derived"
+
+[[towns]]
+province = "bukhara"
+name = "Termez"
+lat = 41.9458
+lon = 63.5229
+source = "derived"
+
+[[towns]]
+province = "bukhara"
+name = "Kerki"
+lat = 37.8248
+lon = 65.1997
+source = "gazetteer"
+
+[[towns]]
+province = "samarkand"
+name = "Samarkand"
+lat = 39.6700
+lon = 66.9450
+source = "gazetteer"
+
+[[towns]]
+province = "samarkand"
+name = "Shahrisabz"
+lat = 39.0618
+lon = 66.8315
+source = "gazetteer"
+
+[[towns]]
+province = "samarkand"
+name = "Jizzakh"
+lat = 40.1004
+lon = 67.8300
+source = "gazetteer"
+
+[[towns]]
+province = "samarkand"
+name = "Panjakent"
+lat = 39.4952
+lon = 67.6093
+source = "gazetteer"
+
+[[towns]]
+province = "ferghana_valley"
+name = "Kokand"
+lat = 40.5404
+lon = 70.9400
+source = "gazetteer"
+
+[[towns]]
+province = "ferghana_valley"
+name = "Andijan"
+lat = 40.7834
+lon = 72.3507
+source = "gazetteer"
+
+[[towns]]
+province = "ferghana_valley"
+name = "Margilan"
+lat = 40.4724
+lon = 71.7246
+source = "gazetteer"
+
+[[towns]]
+province = "ferghana_valley"
+name = "Namangan"
+lat = 41.0000
+lon = 71.6700
+source = "gazetteer"
+
+[[towns]]
+province = "khiva_khorezm"
+name = "Khiva"
+lat = 41.3911
+lon = 60.3557
+source = "gazetteer"
+
+[[towns]]
+province = "khiva_khorezm"
+name = "Urgench"
+lat = 41.5600
+lon = 60.6400
+source = "gazetteer"
+
+[[towns]]
+province = "khiva_khorezm"
+name = "Hazarasp"
+lat = 46.3403
+lon = 60.7104
+source = "derived"
+
+[[towns]]
+province = "khiva_khorezm"
+name = "Kungrat"
+lat = 42.3413
+lon = 56.0522
+source = "derived"
+
+[[towns]]
+province = "kazakh_lesser_horde"
+name = "Saraychik"
+lat = 49.7681
+lon = 51.4380
+source = "derived"
+
+[[towns]]
+province = "kazakh_lesser_horde"
+name = "Lesser Horde Ordas"
+lat = 41.7700
+lon = 52.4487
+source = "derived"
+
+[[towns]]
+province = "kazakh_lesser_horde"
+name = "Aral Camps"
+lat = 46.0767
+lon = 62.2485
+source = "derived"
+
+[[towns]]
+province = "kazakh_lesser_horde"
+name = "Kazakh Lesser Horde Farmland"
+lat = 46.0767
+lon = 55.5249
+source = "derived"
+
+[[towns]]
+province = "kazakh_middle_horde"
+name = "Turkestan"
+lat = 53.4155
+lon = 73.8501
+source = "derived"
+
+[[towns]]
+province = "kazakh_middle_horde"
+name = "Middle Horde Ordas"
+lat = 45.9009
+lon = 62.8638
+source = "derived"
+
+[[towns]]
+province = "kazakh_middle_horde"
+name = "Sygnak"
+lat = 51.7017
+lon = 64.4019
+source = "derived"
+
+[[towns]]
+province = "kazakh_middle_horde"
+name = "Kazakh Middle Horde Farmland"
+lat = 45.9888
+lon = 73.6304
+source = "derived"
+
+[[towns]]
+province = "kazakh_great_horde"
+name = "Sayram"
+lat = 52.3608
+lon = 77.7173
+source = "derived"
+
+[[towns]]
+province = "kazakh_great_horde"
+name = "Great Horde Ordas"
+lat = 44.7583
+lon = 70.9058
+source = "derived"
+
+[[towns]]
+province = "kazakh_great_horde"
+name = "Taraz"
+lat = 45.2417
+lon = 82.5073
+source = "derived"
+
+[[towns]]
+province = "kazakh_great_horde"
+name = "Kazakh Great Horde Hill Country"
+lat = 46.5161
+lon = 76.5747
+source = "derived"
+
+[[towns]]
+province = "turkmen_lands"
+name = "Merv"
+lat = 42.2974
+lon = 53.7231
+source = "derived"
+
+[[towns]]
+province = "turkmen_lands"
+name = "Konye-Urgench"
+lat = 38.6938
+lon = 61.7651
+source = "derived"
+
+[[towns]]
+province = "turkmen_lands"
+name = "Akhal Oases"
+lat = 37.2437
+lon = 54.2505
+source = "derived"
+
+[[towns]]
+province = "turkmen_lands"
+name = "Turkmen Lands Fisheries"
+lat = 40.0122
+lon = 57.3267
+source = "derived"
+
+[[towns]]
+province = "kabul"
+name = "Kabul"
+lat = 34.5281
+lon = 69.1723
+source = "gazetteer"
+
+[[towns]]
+province = "kabul"
+name = "Jalalabad"
+lat = 34.4415
+lon = 70.4361
+source = "gazetteer"
+
+[[towns]]
+province = "kabul"
+name = "Ghazni"
+lat = 33.5633
+lon = 68.4178
+source = "gazetteer"
+
+[[towns]]
+province = "kabul"
+name = "Kabul Hill Country"
+lat = 31.9263
+lon = 70.5981
+source = "derived"
+
+[[towns]]
+province = "kandahar"
+name = "Kandahar"
+lat = 31.6100
+lon = 65.6949
+source = "gazetteer"
+
+[[towns]]
+province = "kandahar"
+name = "Qalat"
+lat = 32.1123
+lon = 66.8868
+source = "gazetteer"
+
+[[towns]]
+province = "kandahar"
+name = "Girishk"
+lat = 31.8209
+lon = 64.5700
+source = "gazetteer"
+
+[[towns]]
+province = "kandahar"
+name = "Kandahar Hill Country"
+lat = 29.6411
+lon = 67.9175
+source = "derived"
+
+[[towns]]
+province = "herat"
+name = "Herat"
+lat = 34.3482
+lon = 62.1997
+source = "gazetteer"
+
+[[towns]]
+province = "herat"
+name = "Farah"
+lat = 32.3917
+lon = 62.0968
+source = "gazetteer"
+
+[[towns]]
+province = "herat"
+name = "Sabzawar"
+lat = 33.3029
+lon = 62.1474
+source = "gazetteer"
+
+[[towns]]
+province = "herat"
+name = "Herat Hill Country"
+lat = 29.6851
+lon = 61.6333
+source = "derived"
+
+[[towns]]
+province = "baluchistan"
+name = "Kalat"
+lat = 29.0266
+lon = 66.5936
+source = "gazetteer"
+
+[[towns]]
+province = "baluchistan"
+name = "Quetta"
+lat = 25.1587
+lon = 61.5015
+source = "derived"
+
+[[towns]]
+province = "baluchistan"
+name = "Gwadar"
+lat = 25.1216
+lon = 62.3254
+source = "gazetteer"
+
+[[towns]]
+province = "baluchistan"
+name = "Baluchistan Fisheries"
+lat = 26.2134
+lon = 66.3354
+source = "derived"
+
+[[towns]]
+province = "western_siberia"
+name = "Tobolsk"
+lat = 58.1998
+lon = 68.2648
+source = "gazetteer"
+
+[[towns]]
+province = "western_siberia"
+name = "Tyumen"
+lat = 57.1522
+lon = 65.5272
+source = "gazetteer"
+
+[[towns]]
+province = "western_siberia"
+name = "Tomsk"
+lat = 73.4985
+lon = 71.0376
+source = "derived"
+
+[[towns]]
+province = "western_siberia"
+name = "Surgut"
+lat = 61.2599
+lon = 73.4250
+source = "gazetteer"
+
+[[towns]]
+province = "central_siberia"
+name = "Krasnoyarsk"
+lat = 56.0374
+lon = 92.9314
+source = "gazetteer"
+
+[[towns]]
+province = "central_siberia"
+name = "Yeniseysk"
+lat = 58.4515
+lon = 92.1565
+source = "gazetteer"
+
+[[towns]]
+province = "central_siberia"
+name = "Irkutsk"
+lat = 81.2769
+lon = 95.8228
+source = "derived"
+
+[[towns]]
+province = "central_siberia"
+name = "Bratsk"
+lat = 56.1325
+lon = 101.6142
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_siberia_yakutia"
+name = "Yakutsk"
+lat = 62.0350
+lon = 129.7350
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_siberia_yakutia"
+name = "Vilyuysk"
+lat = 63.7553
+lon = 121.6248
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_siberia_yakutia"
+name = "Olyokminsk"
+lat = 60.5032
+lon = 120.3926
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_siberia_yakutia"
+name = "Zhigansk"
+lat = 66.7697
+lon = 123.3711
+source = "gazetteer"
+
+[[towns]]
+province = "transbaikal_dauria"
+name = "Nerchinsk"
+lat = 52.0090
+lon = 116.5486
+source = "gazetteer"
+
+[[towns]]
+province = "transbaikal_dauria"
+name = "Chita"
+lat = 52.0431
+lon = 113.4917
+source = "gazetteer"
+
+[[towns]]
+province = "transbaikal_dauria"
+name = "Selenginsk"
+lat = 53.9868
+lon = 132.9126
+source = "derived"
+
+[[towns]]
+province = "transbaikal_dauria"
+name = "Barguzin"
+lat = 53.6170
+lon = 109.6319
+source = "gazetteer"
+
+[[towns]]
+province = "kamchatka_pacific_coast"
+name = "Okhotsk"
+lat = 71.5210
+lon = 179.8901
+source = "derived"
+
+[[towns]]
+province = "kamchatka_pacific_coast"
+name = "Anadyrsk"
+lat = 64.7342
+lon = 177.5103
+source = "gazetteer"
+
+[[towns]]
+province = "kamchatka_pacific_coast"
+name = "Petropavlovsk"
+lat = 53.0639
+lon = 158.6275
+source = "gazetteer"
+
+[[towns]]
+province = "kamchatka_pacific_coast"
+name = "Bolsheretsk"
+lat = 52.4390
+lon = 156.3594
+source = "gazetteer"
+
+[[towns]]
+province = "kalmyk_steppe"
+name = "Torghut Ordas"
+lat = 48.5815
+lon = 45.5493
+source = "derived"
+
+[[towns]]
+province = "kalmyk_steppe"
+name = "Dörbet Camps"
+lat = 44.8022
+lon = 46.9556
+source = "derived"
+
+[[towns]]
+province = "kalmyk_steppe"
+name = "Kalmyk Steppe Farmland"
+lat = 46.5161
+lon = 40.3198
+source = "derived"
+
+[[towns]]
+province = "kalmyk_steppe"
+name = "Kalmyk Steppe Pastures"
+lat = 45.9009
+lon = 43.8354
+source = "derived"
+
+[[towns]]
+province = "georgia"
+name = "Tbilisi"
+lat = 41.7270
+lon = 44.7888
+source = "gazetteer"
+
+[[towns]]
+province = "georgia"
+name = "Kutaisi"
+lat = 42.2500
+lon = 42.7300
+source = "gazetteer"
+
+[[towns]]
+province = "georgia"
+name = "Gori"
+lat = 41.9853
+lon = 44.1129
+source = "gazetteer"
+
+[[towns]]
+province = "georgia"
+name = "Telavi"
+lat = 41.9196
+lon = 45.4700
+source = "gazetteer"
+
+[[towns]]
+province = "armenia"
+name = "Yerevan"
+lat = 40.1776
+lon = 44.5126
+source = "gazetteer"
+
+[[towns]]
+province = "armenia"
+name = "Etchmiadzin"
+lat = 40.1656
+lon = 44.2946
+source = "gazetteer"
+
+[[towns]]
+province = "armenia"
+name = "Gyumri"
+lat = 40.7894
+lon = 43.8475
+source = "gazetteer"
+
+[[towns]]
+province = "armenia"
+name = "Nakhichevan"
+lat = 39.2089
+lon = 45.4122
+source = "gazetteer"
+
+[[towns]]
+province = "dagestan_north_caucasus"
+name = "Derbent"
+lat = 42.0578
+lon = 48.2774
+source = "gazetteer"
+
+[[towns]]
+province = "dagestan_north_caucasus"
+name = "Tarki"
+lat = 42.9442
+lon = 47.4953
+source = "gazetteer"
+
+[[towns]]
+province = "dagestan_north_caucasus"
+name = "Endirey"
+lat = 43.1632
+lon = 46.6540
+source = "gazetteer"
+
+[[towns]]
+province = "dagestan_north_caucasus"
+name = "Dagestan Fisheries"
+lat = 44.9780
+lon = 45.7251
+source = "derived"
+
+[[towns]]
+province = "circassia"
+name = "Taman"
+lat = 45.2117
+lon = 36.7161
+source = "gazetteer"
+
+[[towns]]
+province = "circassia"
+name = "Circassian Aouls"
+lat = 43.0444
+lon = 40.8911
+source = "derived"
+
+[[towns]]
+province = "circassia"
+name = "Sunzha Forts"
+lat = 46.0767
+lon = 40.9351
+source = "derived"
+
+[[towns]]
+province = "circassia"
+name = "Circassia Fisheries"
+lat = 46.7358
+lon = 38.3862
+source = "derived"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Beijing"
+lat = 39.9075
+lon = 116.3972
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Tianjin"
+lat = 39.1422
+lon = 117.1767
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Baoding"
+lat = 38.8729
+lon = 115.4625
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Zhengding"
+lat = 38.1450
+lon = 114.5656
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Xuanhua"
+lat = 40.5944
+lon = 115.0243
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Shanhaiguan"
+lat = 40.0012
+lon = 119.7540
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Kalgan"
+lat = 40.7834
+lon = 114.8714
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Tongzhou"
+lat = 39.9040
+lon = 116.6618
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Cangzhou"
+lat = 38.3204
+lon = 116.8700
+source = "gazetteer"
+
+[[towns]]
+province = "zhili_northern_china"
+name = "Daming"
+lat = 36.2851
+lon = 115.1445
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Nanjing"
+lat = 32.0617
+lon = 118.7778
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Shanghai"
+lat = 31.2222
+lon = 121.4581
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Suzhou"
+lat = 31.3041
+lon = 120.5954
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Hangzhou"
+lat = 30.2936
+lon = 120.1614
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Yangzhou"
+lat = 32.3972
+lon = 119.4358
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Songjiang"
+lat = 31.0344
+lon = 121.2233
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Wuxi"
+lat = 31.5689
+lon = 120.2886
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Changzhou"
+lat = 31.7736
+lon = 119.9540
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Zhenjiang"
+lat = 32.2109
+lon = 119.4551
+source = "gazetteer"
+
+[[towns]]
+province = "jiangnan_lower_yangtze"
+name = "Nantong"
+lat = 32.0303
+lon = 120.8747
+source = "gazetteer"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Fuzhou"
+lat = 26.0614
+lon = 119.3061
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Amoy"
+lat = 24.4798
+lon = 118.0819
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Quanzhou"
+lat = 24.9139
+lon = 118.5858
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Zhangzhou"
+lat = 24.5204
+lon = 117.6700
+source = "gazetteer"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Ningbo"
+lat = 28.4106
+lon = 121.5747
+source = "derived"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Putian"
+lat = 25.4394
+lon = 119.0103
+source = "gazetteer"
+
+[[towns]]
+province = "fujian_south_coast"
+name = "Longyan"
+lat = 25.0749
+lon = 117.0178
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Canton"
+lat = 23.1167
+lon = 113.2500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Foshan"
+lat = 23.0268
+lon = 113.1315
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Macau"
+lat = 22.2006
+lon = 113.5461
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Chaozhou"
+lat = 23.6540
+lon = 116.6226
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Zhaoqing"
+lat = 23.0489
+lon = 112.4609
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Huizhou"
+lat = 23.1115
+lon = 114.4152
+source = "gazetteer"
+
+[[towns]]
+province = "guangdong_canton"
+name = "Leizhou"
+lat = 20.9193
+lon = 110.0789
+source = "gazetteer"
+
+[[towns]]
+province = "sichuan"
+name = "Chengdu"
+lat = 30.6667
+lon = 104.0667
+source = "gazetteer"
+
+[[towns]]
+province = "sichuan"
+name = "Chongqing"
+lat = 29.5603
+lon = 106.5577
+source = "gazetteer"
+
+[[towns]]
+province = "sichuan"
+name = "Luzhou"
+lat = 28.8819
+lon = 105.3781
+source = "gazetteer"
+
+[[towns]]
+province = "sichuan"
+name = "Mianyang"
+lat = 31.4678
+lon = 104.6817
+source = "gazetteer"
+
+[[towns]]
+province = "sichuan"
+name = "Sichuan Hill Country"
+lat = 38.9575
+lon = 102.0190
+source = "derived"
+
+[[towns]]
+province = "yunnan"
+name = "Kunming"
+lat = 25.0389
+lon = 102.7183
+source = "gazetteer"
+
+[[towns]]
+province = "yunnan"
+name = "Dali"
+lat = 25.5847
+lon = 100.2123
+source = "gazetteer"
+
+[[towns]]
+province = "yunnan"
+name = "Lijiang"
+lat = 26.8688
+lon = 100.2207
+source = "gazetteer"
+
+[[towns]]
+province = "yunnan"
+name = "Tengchong"
+lat = 24.9949
+lon = 98.5128
+source = "gazetteer"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Wuchang"
+lat = 30.3961
+lon = 114.8865
+source = "gazetteer"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Hankou"
+lat = 32.8052
+lon = 110.8960
+source = "derived"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Jingzhou"
+lat = 30.3503
+lon = 112.1903
+source = "gazetteer"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Xiangyang"
+lat = 32.0422
+lon = 112.1448
+source = "gazetteer"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Huguang Hill Country"
+lat = 28.8062
+lon = 116.4771
+source = "derived"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Yichang"
+lat = 30.7144
+lon = 111.2847
+source = "gazetteer"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Huangzhou"
+lat = 30.4500
+lon = 114.8000
+source = "gazetteer"
+
+[[towns]]
+province = "huguang_central_china"
+name = "Shashi"
+lat = 30.3200
+lon = 112.2300
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Jinan"
+lat = 36.6683
+lon = 116.9972
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Dengzhou"
+lat = 37.8082
+lon = 120.7591
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Linqing"
+lat = 36.8504
+lon = 115.6800
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Yanzhou"
+lat = 35.5528
+lon = 116.8286
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Qingdao"
+lat = 36.0649
+lon = 120.3804
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Jining"
+lat = 35.4050
+lon = 116.5814
+source = "gazetteer"
+
+[[towns]]
+province = "shandong"
+name = "Tai'an"
+lat = 36.1853
+lon = 117.1200
+source = "gazetteer"
+
+[[towns]]
+province = "manchuria"
+name = "Mukden"
+lat = 41.7922
+lon = 123.4328
+source = "gazetteer"
+
+[[towns]]
+province = "manchuria"
+name = "Ningguta"
+lat = 54.3823
+lon = 142.7563
+source = "derived"
+
+[[towns]]
+province = "manchuria"
+name = "Jilin"
+lat = 43.8519
+lon = 126.5481
+source = "gazetteer"
+
+[[towns]]
+province = "manchuria"
+name = "Aigun"
+lat = 50.2441
+lon = 127.4902
+source = "gazetteer"
+
+[[towns]]
+province = "taiwan"
+name = "Tainan"
+lat = 23.0000
+lon = 120.2000
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "taiwan"
+name = "Tamsui"
+lat = 25.1720
+lon = 121.4429
+source = "gazetteer"
+
+[[towns]]
+province = "taiwan"
+name = "Keelung"
+lat = 25.1333
+lon = 121.7333
+source = "gazetteer"
+
+[[towns]]
+province = "taiwan"
+name = "Changhua"
+lat = 24.0734
+lon = 120.5134
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Edo"
+lat = 35.6895
+lon = 139.6917
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Odawara"
+lat = 35.2556
+lon = 139.1597
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Mito"
+lat = 36.3704
+lon = 140.4800
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Utsunomiya"
+lat = 36.5500
+lon = 139.8700
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Kamakura"
+lat = 35.3109
+lon = 139.5470
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Kawagoe"
+lat = 35.9086
+lon = 139.4853
+source = "gazetteer"
+
+[[towns]]
+province = "eastern_japan_kanto"
+name = "Chōshi"
+lat = 35.7333
+lon = 140.8333
+source = "gazetteer"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Kyoto"
+lat = 35.0319
+lon = 135.7481
+source = "gazetteer"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Osaka"
+lat = 34.6911
+lon = 135.5038
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Sakai"
+lat = 34.5822
+lon = 135.4665
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Nara"
+lat = 34.6850
+lon = 135.8048
+source = "gazetteer"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Hyogo"
+lat = 33.1567
+lon = 132.2974
+port = true
+source = "derived"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Wakayama"
+lat = 34.2231
+lon = 135.1677
+source = "gazetteer"
+
+[[towns]]
+province = "western_japan_kansai"
+name = "Ōtsu"
+lat = 35.0064
+lon = 135.8674
+source = "gazetteer"
+
+[[towns]]
+province = "kyushu"
+name = "Nagasaki"
+lat = 32.7650
+lon = 129.8850
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kyushu"
+name = "Hakata"
+lat = 29.6411
+lon = 129.7485
+port = true
+source = "derived"
+
+[[towns]]
+province = "kyushu"
+name = "Kagoshima"
+lat = 31.5667
+lon = 130.5500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kyushu"
+name = "Kumamoto"
+lat = 32.8059
+lon = 130.6918
+source = "gazetteer"
+
+[[towns]]
+province = "kyushu"
+name = "Kyushu Fisheries"
+lat = 34.6509
+lon = 129.3970
+source = "derived"
+
+[[towns]]
+province = "korea"
+name = "Hanyang"
+lat = 37.5660
+lon = 126.9784
+source = "gazetteer"
+
+[[towns]]
+province = "korea"
+name = "Busan"
+lat = 35.0970
+lon = 129.0081
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "korea"
+name = "Pyongyang"
+lat = 39.0214
+lon = 125.7527
+source = "gazetteer"
+
+[[towns]]
+province = "korea"
+name = "Kaesong"
+lat = 37.9640
+lon = 126.5644
+source = "gazetteer"
+
+[[towns]]
+province = "korea"
+name = "Korea Fisheries"
+lat = 34.0796
+lon = 125.0903
+source = "derived"
+
+[[towns]]
+province = "mongolia"
+name = "Urga"
+lat = 47.9077
+lon = 106.8832
+source = "gazetteer"
+
+[[towns]]
+province = "mongolia"
+name = "Uliastai"
+lat = 47.7417
+lon = 96.8444
+source = "gazetteer"
+
+[[towns]]
+province = "mongolia"
+name = "Khovd"
+lat = 48.0166
+lon = 91.6333
+source = "gazetteer"
+
+[[towns]]
+province = "mongolia"
+name = "Mongolia Hill Country"
+lat = 55.4370
+lon = 102.2827
+source = "derived"
+
+[[towns]]
+province = "dzungaria"
+name = "Ghulja"
+lat = 42.9126
+lon = 89.4507
+source = "derived"
+
+[[towns]]
+province = "dzungaria"
+name = "Chuguchak"
+lat = 46.7454
+lon = 82.9585
+source = "gazetteer"
+
+[[towns]]
+province = "dzungaria"
+name = "Turfan"
+lat = 42.9477
+lon = 89.1789
+source = "gazetteer"
+
+[[towns]]
+province = "dzungaria"
+name = "Dzungaria Hill Country"
+lat = 52.9761
+lon = 81.4087
+source = "derived"
+
+[[towns]]
+province = "tibet"
+name = "Lhasa"
+lat = 29.6450
+lon = 91.1000
+source = "gazetteer"
+
+[[towns]]
+province = "tibet"
+name = "Shigatse"
+lat = 29.2500
+lon = 88.8833
+source = "gazetteer"
+
+[[towns]]
+province = "tibet"
+name = "Gyantse"
+lat = 28.9500
+lon = 89.6333
+source = "gazetteer"
+
+[[towns]]
+province = "tibet"
+name = "Tibet Hill Country"
+lat = 27.6636
+lon = 95.8667
+source = "derived"
+
+[[towns]]
+province = "ayutthaya_siam"
+name = "Ayutthaya"
+lat = 14.3588
+lon = 100.5684
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ayutthaya_siam"
+name = "Thonburi"
+lat = 7.8442
+lon = 98.3716
+source = "derived"
+
+[[towns]]
+province = "ayutthaya_siam"
+name = "Phitsanulok"
+lat = 16.8283
+lon = 100.2729
+source = "gazetteer"
+
+[[towns]]
+province = "ayutthaya_siam"
+name = "Lopburi"
+lat = 14.8040
+lon = 100.6186
+source = "gazetteer"
+
+[[towns]]
+province = "ayutthaya_siam"
+name = "Ayutthaya Fisheries"
+lat = 11.8433
+lon = 97.6685
+source = "derived"
+
+[[towns]]
+province = "lan_na"
+name = "Chiang Mai"
+lat = 18.8000
+lon = 98.9800
+source = "gazetteer"
+
+[[towns]]
+province = "lan_na"
+name = "Chiang Rai"
+lat = 19.9119
+lon = 99.8265
+source = "gazetteer"
+
+[[towns]]
+province = "lan_na"
+name = "Lampang"
+lat = 18.2916
+lon = 99.4813
+source = "gazetteer"
+
+[[towns]]
+province = "lan_na"
+name = "Nan"
+lat = 18.7868
+lon = 100.7715
+source = "gazetteer"
+
+[[towns]]
+province = "lan_xang_laos"
+name = "Vientiane"
+lat = 17.9667
+lon = 102.6000
+source = "gazetteer"
+
+[[towns]]
+province = "lan_xang_laos"
+name = "Luang Prabang"
+lat = 19.8845
+lon = 102.1416
+source = "gazetteer"
+
+[[towns]]
+province = "lan_xang_laos"
+name = "Champasak"
+lat = 16.6333
+lon = 106.1938
+source = "derived"
+
+[[towns]]
+province = "lan_xang_laos"
+name = "Lan Xang Hill Country"
+lat = 15.6665
+lon = 102.7661
+source = "derived"
+
+[[towns]]
+province = "toungoo_burma"
+name = "Ava"
+lat = 20.6323
+lon = 92.4829
+source = "derived"
+
+[[towns]]
+province = "toungoo_burma"
+name = "Pegu"
+lat = 17.3200
+lon = 96.5150
+source = "gazetteer"
+
+[[towns]]
+province = "toungoo_burma"
+name = "Syriam"
+lat = 16.7819
+lon = 96.2468
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "toungoo_burma"
+name = "Toungoo"
+lat = 18.9429
+lon = 96.4341
+source = "gazetteer"
+
+[[towns]]
+province = "toungoo_burma"
+name = "Toungoo Burma Fisheries"
+lat = 27.7515
+lon = 96.0425
+source = "derived"
+
+[[towns]]
+province = "ang_ngoai_tonkin"
+name = "Thăng Long"
+lat = 21.0245
+lon = 105.8412
+source = "gazetteer"
+
+[[towns]]
+province = "ang_ngoai_tonkin"
+name = "Phố Hiến"
+lat = 16.7651
+lon = 107.3804
+port = true
+source = "derived"
+
+[[towns]]
+province = "ang_ngoai_tonkin"
+name = "Nam Định"
+lat = 20.4339
+lon = 106.1773
+source = "gazetteer"
+
+[[towns]]
+province = "ang_ngoai_tonkin"
+name = "Thanh Hóa"
+lat = 19.8000
+lon = 105.7667
+source = "gazetteer"
+
+[[towns]]
+province = "ang_ngoai_tonkin"
+name = "Đàng Ngoài Fisheries"
+lat = 21.7310
+lon = 109.7534
+source = "derived"
+
+[[towns]]
+province = "ang_trong_cochinchina"
+name = "Phú Xuân"
+lat = 16.6772
+lon = 107.3804
+source = "derived"
+
+[[towns]]
+province = "ang_trong_cochinchina"
+name = "Hội An"
+lat = 15.8794
+lon = 108.3350
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ang_trong_cochinchina"
+name = "Quy Nhơn"
+lat = 13.7765
+lon = 109.2237
+source = "gazetteer"
+
+[[towns]]
+province = "ang_trong_cochinchina"
+name = "Saigon"
+lat = 10.8325
+lon = 108.0396
+source = "derived"
+
+[[towns]]
+province = "cambodia"
+name = "Oudong"
+lat = 11.8225
+lon = 104.7436
+source = "gazetteer"
+
+[[towns]]
+province = "cambodia"
+name = "Phnom Penh"
+lat = 11.5625
+lon = 104.9160
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "cambodia"
+name = "Battambang"
+lat = 13.1000
+lon = 103.2000
+source = "gazetteer"
+
+[[towns]]
+province = "cambodia"
+name = "Cambodia Fisheries"
+lat = 8.7231
+lon = 106.5894
+source = "derived"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Batavia"
+lat = -6.2146
+lon = 106.8451
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Semarang"
+lat = -7.6685
+lon = 108.7866
+port = true
+source = "derived"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Surabaya"
+lat = -7.0259
+lon = 108.0209
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Cirebon"
+lat = -6.7063
+lon = 108.5570
+source = "gazetteer"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Tegal"
+lat = -7.4048
+lon = 106.5454
+source = "derived"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Pekalongan"
+lat = -6.2183
+lon = 107.7759
+source = "derived"
+
+[[towns]]
+province = "java_dutch_voc"
+name = "Rembang"
+lat = -7.4927
+lon = 107.2925
+source = "derived"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Kartasura"
+lat = -7.5519
+lon = 110.7378
+source = "gazetteer"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Kediri"
+lat = -7.8167
+lon = 112.0167
+source = "gazetteer"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Yogyakarta"
+lat = -7.7800
+lon = 110.3750
+source = "gazetteer"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Surakarta"
+lat = -7.5650
+lon = 110.8250
+source = "gazetteer"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Malang"
+lat = -7.9797
+lon = 112.6304
+source = "gazetteer"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Ponorogo"
+lat = -7.8685
+lon = 111.4620
+source = "gazetteer"
+
+[[towns]]
+province = "mataram_java_interior"
+name = "Madiun"
+lat = -7.6298
+lon = 111.5239
+source = "gazetteer"
+
+[[towns]]
+province = "maluku_spice_islands"
+name = "Ambon"
+lat = -3.7167
+lon = 128.2000
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "maluku_spice_islands"
+name = "Ternate"
+lat = 0.7906
+lon = 127.3842
+source = "gazetteer"
+
+[[towns]]
+province = "maluku_spice_islands"
+name = "Banda Neira"
+lat = -9.0747
+lon = 140.9546
+source = "derived"
+
+[[towns]]
+province = "maluku_spice_islands"
+name = "Maluku Fisheries"
+lat = -1.1206
+lon = 136.3403
+source = "derived"
+
+[[towns]]
+province = "makassar_sulawesi"
+name = "Makassar"
+lat = -5.1486
+lon = 119.4319
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "makassar_sulawesi"
+name = "Manado"
+lat = 1.4822
+lon = 124.8489
+source = "gazetteer"
+
+[[towns]]
+province = "makassar_sulawesi"
+name = "Palopo"
+lat = -2.9925
+lon = 120.1969
+source = "gazetteer"
+
+[[towns]]
+province = "makassar_sulawesi"
+name = "Makassar Fisheries"
+lat = -5.3394
+lon = 124.3433
+source = "derived"
+
+[[towns]]
+province = "aceh"
+name = "Banda Aceh"
+lat = 5.5500
+lon = 95.3200
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "aceh"
+name = "Pidie"
+lat = 5.3633
+lon = 95.9400
+source = "gazetteer"
+
+[[towns]]
+province = "aceh"
+name = "Meulaboh"
+lat = 4.1440
+lon = 96.1266
+source = "gazetteer"
+
+[[towns]]
+province = "aceh"
+name = "Langsa"
+lat = 4.4683
+lon = 97.9683
+source = "gazetteer"
+
+[[towns]]
+province = "johor_malay_peninsula"
+name = "Johor Lama"
+lat = 8.5034
+lon = 100.0415
+source = "derived"
+
+[[towns]]
+province = "johor_malay_peninsula"
+name = "Malacca"
+lat = 2.2064
+lon = 102.2465
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "johor_malay_peninsula"
+name = "Terengganu"
+lat = 2.5269
+lon = 109.0942
+source = "derived"
+
+[[towns]]
+province = "johor_malay_peninsula"
+name = "Patani"
+lat = 6.8681
+lon = 101.2501
+source = "gazetteer"
+
+[[towns]]
+province = "banten"
+name = "Banten"
+lat = -0.9888
+lon = 103.9526
+port = true
+source = "derived"
+
+[[towns]]
+province = "banten"
+name = "Serang"
+lat = -6.1153
+lon = 106.1542
+source = "gazetteer"
+
+[[towns]]
+province = "banten"
+name = "Lampung"
+lat = -5.2954
+lon = 102.1509
+source = "derived"
+
+[[towns]]
+province = "banten"
+name = "Banten Fisheries"
+lat = -2.7026
+lon = 108.2153
+source = "derived"
+
+[[towns]]
+province = "borneo"
+name = "Brunei"
+lat = 4.8903
+lon = 114.9401
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "borneo"
+name = "Banjarmasin"
+lat = -3.3199
+lon = 114.5907
+source = "gazetteer"
+
+[[towns]]
+province = "borneo"
+name = "Pontianak"
+lat = -0.0319
+lon = 109.3250
+source = "gazetteer"
+
+[[towns]]
+province = "borneo"
+name = "Kutai"
+lat = 10.4810
+lon = 119.1138
+source = "derived"
+
+[[towns]]
+province = "philippines"
+name = "Manila"
+lat = 14.6061
+lon = 120.9803
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "philippines"
+name = "Cebu"
+lat = 10.3167
+lon = 123.8907
+source = "gazetteer"
+
+[[towns]]
+province = "philippines"
+name = "Vigan"
+lat = 17.5747
+lon = 120.3869
+source = "gazetteer"
+
+[[towns]]
+province = "philippines"
+name = "Iloilo"
+lat = 10.6969
+lon = 122.5644
+source = "gazetteer"
+
+[[towns]]
+province = "sulu_mindanao"
+name = "Jolo"
+lat = 6.0522
+lon = 121.0022
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "sulu_mindanao"
+name = "Cotabato"
+lat = 7.2236
+lon = 124.2464
+source = "gazetteer"
+
+[[towns]]
+province = "sulu_mindanao"
+name = "Sulu Fisheries"
+lat = 7.5366
+lon = 126.5845
+source = "derived"
+
+[[towns]]
+province = "sulu_mindanao"
+name = "Sulu Farmland"
+lat = 5.3833
+lon = 125.3540
+source = "derived"
+
+[[towns]]
+province = "anhui"
+name = "Anqing"
+lat = 30.5136
+lon = 117.0472
+source = "gazetteer"
+
+[[towns]]
+province = "anhui"
+name = "Shexian"
+lat = 34.6069
+lon = 116.3892
+source = "derived"
+
+[[towns]]
+province = "anhui"
+name = "Wuhu"
+lat = 31.3526
+lon = 118.4295
+source = "gazetteer"
+
+[[towns]]
+province = "anhui"
+name = "Hefei"
+lat = 31.8639
+lon = 117.2808
+source = "gazetteer"
+
+[[towns]]
+province = "anhui"
+name = "Fengyang"
+lat = 32.8797
+lon = 117.5447
+source = "gazetteer"
+
+[[towns]]
+province = "anhui"
+name = "Ningguo"
+lat = 30.6284
+lon = 118.9812
+source = "gazetteer"
+
+[[towns]]
+province = "anhui"
+name = "Chizhou"
+lat = 30.6613
+lon = 117.4778
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Changsha"
+lat = 28.1987
+lon = 112.9709
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Hengyang"
+lat = 26.8895
+lon = 112.6189
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Yuezhou"
+lat = 28.2349
+lon = 117.0483
+source = "derived"
+
+[[towns]]
+province = "hunan"
+name = "Changde"
+lat = 29.0319
+lon = 111.6781
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Baoqing"
+lat = 27.2382
+lon = 111.4621
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Chenzhou"
+lat = 25.8000
+lon = 113.0333
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Yongzhou"
+lat = 26.4239
+lon = 111.6131
+source = "gazetteer"
+
+[[towns]]
+province = "hunan"
+name = "Xiangtan"
+lat = 27.8504
+lon = 112.9000
+source = "gazetteer"
+
+[[towns]]
+province = "henan"
+name = "Kaifeng"
+lat = 34.7986
+lon = 114.3074
+source = "gazetteer"
+
+[[towns]]
+province = "henan"
+name = "Luoyang"
+lat = 34.6438
+lon = 112.4445
+source = "gazetteer"
+
+[[towns]]
+province = "henan"
+name = "Zhengzhou"
+lat = 34.7578
+lon = 113.6486
+source = "gazetteer"
+
+[[towns]]
+province = "henan"
+name = "Nanyang"
+lat = 33.0023
+lon = 112.5281
+source = "gazetteer"
+
+[[towns]]
+province = "henan"
+name = "Guide"
+lat = 32.1899
+lon = 115.9058
+source = "derived"
+
+[[towns]]
+province = "henan"
+name = "Zhangde"
+lat = 36.0960
+lon = 114.3828
+source = "gazetteer"
+
+[[towns]]
+province = "henan"
+name = "Ruzhou"
+lat = 34.1617
+lon = 112.8297
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Xi'an"
+lat = 34.2583
+lon = 108.9286
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Taiyuan"
+lat = 37.8694
+lon = 112.5603
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Datong"
+lat = 40.0820
+lon = 113.2981
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Pingyang"
+lat = 36.0889
+lon = 111.5189
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Yan'an"
+lat = 36.5989
+lon = 109.4917
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Hanzhong"
+lat = 33.0751
+lon = 107.0221
+source = "gazetteer"
+
+[[towns]]
+province = "shanxi_shaanxi"
+name = "Fenzhou"
+lat = 40.8911
+lon = 107.3364
+source = "derived"
+
+[[towns]]
+province = "malwa"
+name = "Ujjain"
+lat = 23.1824
+lon = 75.7764
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Burhanpur"
+lat = 21.3087
+lon = 76.2303
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Mandu"
+lat = 22.3412
+lon = 75.4013
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Gwalior"
+lat = 26.2298
+lon = 78.1734
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Sagar"
+lat = 23.8504
+lon = 78.7500
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Indore"
+lat = 22.7170
+lon = 75.8631
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Bhopal"
+lat = 23.2547
+lon = 77.4029
+source = "gazetteer"
+
+[[towns]]
+province = "malwa"
+name = "Chanderi"
+lat = 24.7131
+lon = 78.1381
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Paris"
+lat = 48.8581
+lon = 2.3530
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Versailles"
+lat = 48.8005
+lon = 2.1333
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Saint-Denis"
+lat = 48.9356
+lon = 2.3539
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Orléans"
+lat = 47.9004
+lon = 1.9000
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Chartres"
+lat = 48.4468
+lon = 1.4892
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Fontainebleau"
+lat = 48.4091
+lon = 2.7018
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Meaux"
+lat = 48.9601
+lon = 2.8788
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Melun"
+lat = 48.5333
+lon = 2.6666
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Pontoise"
+lat = 49.0500
+lon = 2.1000
+source = "gazetteer"
+
+[[towns]]
+province = "ile_de_france"
+name = "Étampes"
+lat = 48.4351
+lon = 2.1623
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Rouen"
+lat = 49.4304
+lon = 1.0800
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Le Havre"
+lat = 49.5050
+lon = 0.1050
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Caen"
+lat = 49.1838
+lon = -0.3500
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Cherbourg"
+lat = 49.6504
+lon = -1.6500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Dieppe"
+lat = 49.9216
+lon = 1.0777
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Bayeux"
+lat = 49.2773
+lon = -0.7039
+source = "gazetteer"
+
+[[towns]]
+province = "normandy"
+name = "Honfleur"
+lat = 49.4198
+lon = 0.2329
+source = "gazetteer"
+
+[[towns]]
+province = "brittany"
+name = "Rennes"
+lat = 48.1111
+lon = -1.6743
+source = "gazetteer"
+
+[[towns]]
+province = "brittany"
+name = "Nantes"
+lat = 47.2104
+lon = -1.5900
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "brittany"
+name = "Brest"
+lat = 48.3904
+lon = -4.4950
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "brittany"
+name = "Saint-Malo"
+lat = 48.6474
+lon = -2.0088
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "brittany"
+name = "Brittany Fisheries"
+lat = 47.5269
+lon = -3.1421
+source = "derived"
+
+[[towns]]
+province = "picardy"
+name = "Amiens"
+lat = 49.9004
+lon = 2.3000
+source = "gazetteer"
+
+[[towns]]
+province = "picardy"
+name = "Calais"
+lat = 49.8999
+lon = 0.9448
+port = true
+source = "derived"
+
+[[towns]]
+province = "picardy"
+name = "Abbeville"
+lat = 50.1052
+lon = 1.8355
+source = "gazetteer"
+
+[[towns]]
+province = "picardy"
+name = "Saint-Quentin"
+lat = 49.8489
+lon = 3.2876
+source = "gazetteer"
+
+[[towns]]
+province = "picardy"
+name = "Picardy Fisheries"
+lat = 48.9771
+lon = 3.2739
+source = "derived"
+
+[[towns]]
+province = "champagne"
+name = "Reims"
+lat = 49.2504
+lon = 4.0300
+source = "gazetteer"
+
+[[towns]]
+province = "champagne"
+name = "Troyes"
+lat = 48.3404
+lon = 4.0834
+source = "gazetteer"
+
+[[towns]]
+province = "champagne"
+name = "Châlons"
+lat = 48.9539
+lon = 4.3672
+source = "gazetteer"
+
+[[towns]]
+province = "champagne"
+name = "Épernay"
+lat = 49.0400
+lon = 3.9592
+source = "gazetteer"
+
+[[towns]]
+province = "champagne"
+name = "Champagne Farmland"
+lat = 49.8560
+lon = 4.9438
+source = "derived"
+
+[[towns]]
+province = "burgundy"
+name = "Dijon"
+lat = 47.3304
+lon = 5.0300
+source = "gazetteer"
+
+[[towns]]
+province = "burgundy"
+name = "Auxerre"
+lat = 47.8004
+lon = 3.5666
+source = "gazetteer"
+
+[[towns]]
+province = "burgundy"
+name = "Beaune"
+lat = 47.0241
+lon = 4.8389
+source = "gazetteer"
+
+[[towns]]
+province = "burgundy"
+name = "Mâcon"
+lat = 46.3141
+lon = 4.8282
+source = "gazetteer"
+
+[[towns]]
+province = "burgundy"
+name = "Burgundy Hill Country"
+lat = 45.2856
+lon = 4.8120
+source = "derived"
+
+[[towns]]
+province = "languedoc"
+name = "Toulouse"
+lat = 43.6219
+lon = 1.4480
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "languedoc"
+name = "Montpellier"
+lat = 43.6104
+lon = 3.8700
+source = "gazetteer"
+
+[[towns]]
+province = "languedoc"
+name = "Nîmes"
+lat = 43.8304
+lon = 4.3500
+source = "gazetteer"
+
+[[towns]]
+province = "languedoc"
+name = "Narbonne"
+lat = 43.1840
+lon = 3.0014
+source = "gazetteer"
+
+[[towns]]
+province = "languedoc"
+name = "Béziers"
+lat = 43.3505
+lon = 3.2100
+source = "gazetteer"
+
+[[towns]]
+province = "languedoc"
+name = "Carcassonne"
+lat = 43.2165
+lon = 2.3486
+source = "gazetteer"
+
+[[towns]]
+province = "languedoc"
+name = "Albi"
+lat = 43.9298
+lon = 2.1480
+source = "gazetteer"
+
+[[towns]]
+province = "provence"
+name = "Aix-en-Provence"
+lat = 43.5200
+lon = 5.4500
+source = "gazetteer"
+
+[[towns]]
+province = "provence"
+name = "Marseille"
+lat = 43.2919
+lon = 5.3731
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "provence"
+name = "Toulon"
+lat = 43.1342
+lon = 5.9188
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "provence"
+name = "Arles"
+lat = 43.6768
+lon = 4.6303
+source = "gazetteer"
+
+[[towns]]
+province = "provence"
+name = "Provence Fisheries"
+lat = 44.7583
+lon = 4.7681
+source = "derived"
+
+[[towns]]
+province = "guyenne"
+name = "Bordeaux"
+lat = 44.8520
+lon = -0.5970
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "guyenne"
+name = "Bayonne"
+lat = 43.4932
+lon = -1.4730
+source = "gazetteer"
+
+[[towns]]
+province = "guyenne"
+name = "Périgueux"
+lat = 45.1869
+lon = 0.7144
+source = "gazetteer"
+
+[[towns]]
+province = "guyenne"
+name = "Agen"
+lat = 44.2004
+lon = 0.6333
+source = "gazetteer"
+
+[[towns]]
+province = "guyenne"
+name = "Libourne"
+lat = 44.9145
+lon = -0.2419
+source = "gazetteer"
+
+[[towns]]
+province = "guyenne"
+name = "Bergerac"
+lat = 44.8516
+lon = 0.4817
+source = "gazetteer"
+
+[[towns]]
+province = "guyenne"
+name = "Dax"
+lat = 43.7103
+lon = -1.0537
+source = "gazetteer"
+
+[[towns]]
+province = "dauphine"
+name = "Grenoble"
+lat = 45.1804
+lon = 5.7200
+source = "gazetteer"
+
+[[towns]]
+province = "dauphine"
+name = "Valence"
+lat = 44.9256
+lon = 4.9096
+source = "gazetteer"
+
+[[towns]]
+province = "dauphine"
+name = "Vienne"
+lat = 45.6372
+lon = 6.3501
+source = "derived"
+
+[[towns]]
+province = "dauphine"
+name = "Dauphiné Hill Country"
+lat = 44.3628
+lon = 5.9106
+source = "derived"
+
+[[towns]]
+province = "alsace"
+name = "Strasbourg"
+lat = 48.5800
+lon = 7.7500
+source = "gazetteer"
+
+[[towns]]
+province = "alsace"
+name = "Colmar"
+lat = 48.0808
+lon = 7.3558
+source = "gazetteer"
+
+[[towns]]
+province = "alsace"
+name = "Mulhouse"
+lat = 47.7504
+lon = 7.3500
+source = "gazetteer"
+
+[[towns]]
+province = "alsace"
+name = "Haguenau"
+lat = 48.8156
+lon = 7.7905
+source = "gazetteer"
+
+[[towns]]
+province = "alsace"
+name = "Alsace Hill Country"
+lat = 48.9331
+lon = 7.0093
+source = "derived"
+
+[[towns]]
+province = "franche_comte"
+name = "Besançon"
+lat = 47.2300
+lon = 6.0300
+source = "gazetteer"
+
+[[towns]]
+province = "franche_comte"
+name = "Dole"
+lat = 47.0922
+lon = 5.4897
+source = "gazetteer"
+
+[[towns]]
+province = "franche_comte"
+name = "Vesoul"
+lat = 47.6260
+lon = 6.1425
+source = "gazetteer"
+
+[[towns]]
+province = "franche_comte"
+name = "Salins"
+lat = 46.9466
+lon = 5.8776
+source = "gazetteer"
+
+[[towns]]
+province = "artois"
+name = "Arras"
+lat = 50.2833
+lon = 2.7833
+source = "gazetteer"
+
+[[towns]]
+province = "artois"
+name = "Béthune"
+lat = 50.5296
+lon = 2.6400
+source = "gazetteer"
+
+[[towns]]
+province = "artois"
+name = "Saint-Omer"
+lat = 50.7483
+lon = 2.2609
+source = "gazetteer"
+
+[[towns]]
+province = "artois"
+name = "Lens"
+lat = 50.4330
+lon = 2.8279
+source = "gazetteer"
+
+[[towns]]
+province = "artois"
+name = "Artois Farmland"
+lat = 50.1636
+lon = 1.5161
+source = "derived"
+
+[[towns]]
+province = "french_flanders"
+name = "Lille"
+lat = 50.6519
+lon = 3.0781
+source = "gazetteer"
+
+[[towns]]
+province = "french_flanders"
+name = "Dunkirk"
+lat = 51.0344
+lon = 2.3768
+source = "gazetteer"
+
+[[towns]]
+province = "french_flanders"
+name = "Douai"
+lat = 50.3707
+lon = 3.0792
+source = "gazetteer"
+
+[[towns]]
+province = "french_flanders"
+name = "Valenciennes"
+lat = 50.3591
+lon = 3.5251
+source = "gazetteer"
+
+[[towns]]
+province = "french_flanders"
+name = "French Flanders Farmland"
+lat = 51.2622
+lon = 3.7134
+source = "derived"
+
+[[towns]]
+province = "roussillon"
+name = "Perpignan"
+lat = 42.7000
+lon = 2.9000
+source = "gazetteer"
+
+[[towns]]
+province = "roussillon"
+name = "Collioure"
+lat = 42.5246
+lon = 3.0823
+source = "gazetteer"
+
+[[towns]]
+province = "roussillon"
+name = "Prades"
+lat = 42.6176
+lon = 2.4218
+source = "gazetteer"
+
+[[towns]]
+province = "roussillon"
+name = "Roussillon Fisheries"
+lat = 43.1323
+lon = 2.6587
+source = "derived"
+
+[[towns]]
+province = "auvergne"
+name = "Clermont-Ferrand"
+lat = 45.7800
+lon = 3.0800
+source = "gazetteer"
+
+[[towns]]
+province = "auvergne"
+name = "Aurillac"
+lat = 44.9254
+lon = 2.4398
+source = "gazetteer"
+
+[[towns]]
+province = "auvergne"
+name = "Le Puy"
+lat = 45.0437
+lon = 3.8852
+source = "gazetteer"
+
+[[towns]]
+province = "auvergne"
+name = "Auvergne Hill Country"
+lat = 47.5708
+lon = 2.1313
+source = "derived"
+
+[[towns]]
+province = "poitou"
+name = "Poitiers"
+lat = 46.5833
+lon = 0.3333
+source = "gazetteer"
+
+[[towns]]
+province = "poitou"
+name = "La Rochelle"
+lat = 46.1667
+lon = -1.1500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "poitou"
+name = "Niort"
+lat = 46.3231
+lon = -0.4588
+source = "gazetteer"
+
+[[towns]]
+province = "poitou"
+name = "Fontenay"
+lat = 47.6587
+lon = -0.6812
+source = "derived"
+
+[[towns]]
+province = "poitou"
+name = "Poitou Fisheries"
+lat = 45.1538
+lon = -0.0220
+source = "derived"
+
+[[towns]]
+province = "old_castile"
+name = "Valladolid"
+lat = 41.6500
+lon = -4.7500
+source = "gazetteer"
+
+[[towns]]
+province = "old_castile"
+name = "Burgos"
+lat = 42.3411
+lon = -3.7018
+source = "gazetteer"
+
+[[towns]]
+province = "old_castile"
+name = "Salamanca"
+lat = 40.9704
+lon = -5.6700
+source = "gazetteer"
+
+[[towns]]
+province = "old_castile"
+name = "Segovia"
+lat = 40.9481
+lon = -4.1184
+source = "gazetteer"
+
+[[towns]]
+province = "old_castile"
+name = "Old Castile Hill Country"
+lat = 43.4839
+lon = -3.6694
+source = "derived"
+
+[[towns]]
+province = "new_castile_la_mancha"
+name = "Madrid"
+lat = 40.4020
+lon = -3.6853
+source = "gazetteer"
+
+[[towns]]
+province = "new_castile_la_mancha"
+name = "Toledo"
+lat = 39.8581
+lon = -4.0226
+source = "gazetteer"
+
+[[towns]]
+province = "new_castile_la_mancha"
+name = "Cuenca"
+lat = 40.0667
+lon = -2.1333
+source = "gazetteer"
+
+[[towns]]
+province = "new_castile_la_mancha"
+name = "Ciudad Real"
+lat = 38.9863
+lon = -3.9291
+source = "gazetteer"
+
+[[towns]]
+province = "new_castile_la_mancha"
+name = "New Castile Hill Country"
+lat = 38.8696
+lon = -6.3062
+source = "derived"
+
+[[towns]]
+province = "andalusia"
+name = "Seville"
+lat = 37.4050
+lon = -5.9800
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "andalusia"
+name = "Cádiz"
+lat = 36.5248
+lon = -6.2861
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "andalusia"
+name = "Granada"
+lat = 37.1650
+lon = -3.5850
+source = "gazetteer"
+
+[[towns]]
+province = "andalusia"
+name = "Córdoba"
+lat = 37.8916
+lon = -4.7728
+source = "gazetteer"
+
+[[towns]]
+province = "andalusia"
+name = "Málaga"
+lat = 36.7202
+lon = -4.4203
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "andalusia"
+name = "Jerez"
+lat = 36.6865
+lon = -6.1361
+source = "gazetteer"
+
+[[towns]]
+province = "andalusia"
+name = "Almería"
+lat = 34.2114
+lon = -6.7017
+source = "derived"
+
+[[towns]]
+province = "andalusia"
+name = "Gibraltar"
+lat = 36.1283
+lon = -5.3460
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "aragon"
+name = "Zaragoza"
+lat = 41.6561
+lon = -0.8773
+source = "gazetteer"
+
+[[towns]]
+province = "aragon"
+name = "Huesca"
+lat = 42.1362
+lon = -0.4087
+source = "gazetteer"
+
+[[towns]]
+province = "aragon"
+name = "Teruel"
+lat = 40.3456
+lon = -1.1065
+source = "gazetteer"
+
+[[towns]]
+province = "aragon"
+name = "Aragon Hill Country"
+lat = 40.6714
+lon = 0.8130
+source = "derived"
+
+[[towns]]
+province = "catalonia"
+name = "Barcelona"
+lat = 41.3852
+lon = 2.1814
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "catalonia"
+name = "Tarragona"
+lat = 41.1191
+lon = 1.2454
+source = "gazetteer"
+
+[[towns]]
+province = "catalonia"
+name = "Girona"
+lat = 41.9831
+lon = 2.8249
+source = "gazetteer"
+
+[[towns]]
+province = "catalonia"
+name = "Lleida"
+lat = 41.6167
+lon = 0.6222
+source = "gazetteer"
+
+[[towns]]
+province = "catalonia"
+name = "Catalonia Fisheries"
+lat = 40.7153
+lon = 0.6372
+source = "derived"
+
+[[towns]]
+province = "valencia"
+name = "Valencia"
+lat = 39.4739
+lon = -0.3797
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "valencia"
+name = "Alicante"
+lat = 38.3452
+lon = -0.4815
+source = "gazetteer"
+
+[[towns]]
+province = "valencia"
+name = "Castellón"
+lat = 39.9857
+lon = -0.0493
+source = "gazetteer"
+
+[[towns]]
+province = "valencia"
+name = "Orihuela"
+lat = 40.4956
+lon = 0.5054
+source = "derived"
+
+[[towns]]
+province = "valencia"
+name = "Valencia Fisheries"
+lat = 38.8696
+lon = -0.0220
+source = "derived"
+
+[[towns]]
+province = "galicia"
+name = "Santiago de Compostela"
+lat = 42.8805
+lon = -8.5457
+source = "gazetteer"
+
+[[towns]]
+province = "galicia"
+name = "A Coruña"
+lat = 43.3300
+lon = -8.4200
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "galicia"
+name = "Vigo"
+lat = 42.2200
+lon = -8.7300
+source = "gazetteer"
+
+[[towns]]
+province = "galicia"
+name = "Ourense"
+lat = 42.3300
+lon = -7.8700
+source = "gazetteer"
+
+[[towns]]
+province = "galicia"
+name = "Galicia Fisheries"
+lat = 43.4399
+lon = -4.8120
+source = "derived"
+
+[[towns]]
+province = "navarre"
+name = "Pamplona"
+lat = 42.8200
+lon = -1.6500
+source = "gazetteer"
+
+[[towns]]
+province = "navarre"
+name = "Tudela"
+lat = 42.0617
+lon = -1.6045
+source = "gazetteer"
+
+[[towns]]
+province = "navarre"
+name = "Estella"
+lat = 42.6718
+lon = -2.0323
+source = "gazetteer"
+
+[[towns]]
+province = "navarre"
+name = "Navarre Hill Country"
+lat = 43.3521
+lon = -3.1421
+source = "derived"
+
+[[towns]]
+province = "balearic_islands"
+name = "Palma"
+lat = 39.5694
+lon = 2.6502
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "balearic_islands"
+name = "Mahón"
+lat = 39.8804
+lon = 4.3286
+source = "derived"
+
+[[towns]]
+province = "balearic_islands"
+name = "Ibiza"
+lat = 38.9088
+lon = 1.4330
+source = "gazetteer"
+
+[[towns]]
+province = "balearic_islands"
+name = "Balearic Islands Fisheries"
+lat = 39.7485
+lon = 3.4497
+source = "derived"
+
+[[towns]]
+province = "murcia"
+name = "Murcia"
+lat = 37.9870
+lon = -1.1300
+source = "gazetteer"
+
+[[towns]]
+province = "murcia"
+name = "Cartagena"
+lat = 37.6020
+lon = -0.9840
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "murcia"
+name = "Lorca"
+lat = 37.6712
+lon = -1.7017
+source = "gazetteer"
+
+[[towns]]
+province = "murcia"
+name = "Murcia Fisheries"
+lat = 36.7603
+lon = -2.9663
+source = "derived"
+
+[[towns]]
+province = "spanish_netherlands"
+name = "Brussels"
+lat = 50.8353
+lon = 4.3314
+source = "gazetteer"
+
+[[towns]]
+province = "spanish_netherlands"
+name = "Antwerp"
+lat = 51.2223
+lon = 4.4131
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "spanish_netherlands"
+name = "Ghent"
+lat = 51.0300
+lon = 3.7000
+source = "gazetteer"
+
+[[towns]]
+province = "spanish_netherlands"
+name = "Bruges"
+lat = 51.2204
+lon = 3.2300
+source = "gazetteer"
+
+[[towns]]
+province = "spanish_netherlands"
+name = "Spanish Netherlands Fisheries"
+lat = 51.7896
+lon = 5.1196
+source = "derived"
+
+[[towns]]
+province = "duchy_of_milan"
+name = "Milan"
+lat = 45.4719
+lon = 9.2031
+source = "gazetteer"
+
+[[towns]]
+province = "duchy_of_milan"
+name = "Pavia"
+lat = 45.1921
+lon = 9.1592
+source = "gazetteer"
+
+[[towns]]
+province = "duchy_of_milan"
+name = "Como"
+lat = 45.8100
+lon = 9.0800
+source = "gazetteer"
+
+[[towns]]
+province = "duchy_of_milan"
+name = "Cremona"
+lat = 45.1332
+lon = 10.0213
+source = "gazetteer"
+
+[[towns]]
+province = "duchy_of_milan"
+name = "Duchy of Milan Farmland"
+lat = 45.7251
+lon = 10.7446
+source = "derived"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Naples"
+lat = 40.8420
+lon = 14.2431
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Bari"
+lat = 41.1142
+lon = 16.8728
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Salerno"
+lat = 40.6804
+lon = 14.7699
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Foggia"
+lat = 41.4605
+lon = 15.5600
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Taranto"
+lat = 40.5084
+lon = 17.2300
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Lecce"
+lat = 40.3604
+lon = 18.1500
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Reggio Calabria"
+lat = 38.9136
+lon = 17.0288
+source = "derived"
+
+[[towns]]
+province = "kingdom_of_naples"
+name = "Kingdom of Naples Fisheries"
+lat = 42.3413
+lon = 14.1284
+source = "derived"
+
+[[towns]]
+province = "kingdom_of_sicily"
+name = "Palermo"
+lat = 38.1270
+lon = 13.3481
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_sicily"
+name = "Messina"
+lat = 38.2005
+lon = 15.5500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_sicily"
+name = "Catania"
+lat = 37.5000
+lon = 15.0800
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_sicily"
+name = "Syracuse"
+lat = 37.0704
+lon = 15.2900
+source = "gazetteer"
+
+[[towns]]
+province = "kingdom_of_sicily"
+name = "Kingdom of Sicily Fisheries"
+lat = 36.8042
+lon = 11.9312
+source = "derived"
+
+[[towns]]
+province = "sardinia"
+name = "Cagliari"
+lat = 39.2224
+lon = 9.1040
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "sardinia"
+name = "Sassari"
+lat = 40.7300
+lon = 8.5700
+source = "gazetteer"
+
+[[towns]]
+province = "sardinia"
+name = "Sardinia Fisheries"
+lat = 40.4517
+lon = 9.7778
+source = "derived"
+
+[[towns]]
+province = "sardinia"
+name = "Sardinia Hill Country"
+lat = 39.9243
+lon = 8.5034
+source = "derived"
+
+[[towns]]
+province = "portugal"
+name = "Lisbon"
+lat = 38.7247
+lon = -9.1468
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "portugal"
+name = "Porto"
+lat = 41.1520
+lon = -8.6219
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "portugal"
+name = "Coimbra"
+lat = 40.2069
+lon = -8.4200
+source = "gazetteer"
+
+[[towns]]
+province = "portugal"
+name = "Braga"
+lat = 38.9136
+lon = -6.3501
+source = "derived"
+
+[[towns]]
+province = "portugal"
+name = "Portugal Fisheries"
+lat = 41.0229
+lon = -6.8335
+source = "derived"
+
+[[towns]]
+province = "algarve"
+name = "Faro"
+lat = 37.0187
+lon = -7.9272
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "algarve"
+name = "Lagos"
+lat = 37.1020
+lon = -8.6742
+source = "gazetteer"
+
+[[towns]]
+province = "algarve"
+name = "Tavira"
+lat = 37.1273
+lon = -7.6486
+source = "gazetteer"
+
+[[towns]]
+province = "algarve"
+name = "Algarve Fisheries"
+lat = 38.9575
+lon = -8.1519
+source = "derived"
+
+[[towns]]
+province = "london_southeast_england"
+name = "London"
+lat = 51.5085
+lon = -0.1257
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Canterbury"
+lat = 51.2790
+lon = 1.0799
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Portsmouth"
+lat = 50.8003
+lon = -1.0800
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Oxford"
+lat = 51.7518
+lon = -1.2481
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Dover"
+lat = 51.1260
+lon = 1.3126
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Southampton"
+lat = 50.9000
+lon = -1.4000
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Windsor"
+lat = 51.4833
+lon = -0.6000
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Rochester"
+lat = 51.3876
+lon = 0.5055
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Reading"
+lat = 51.4700
+lon = -0.9800
+source = "gazetteer"
+
+[[towns]]
+province = "london_southeast_england"
+name = "Guildford"
+lat = 51.2354
+lon = -0.5743
+source = "gazetteer"
+
+[[towns]]
+province = "southwest_england"
+name = "Bristol"
+lat = 51.4500
+lon = -2.5833
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "southwest_england"
+name = "Exeter"
+lat = 50.7236
+lon = -3.5275
+source = "gazetteer"
+
+[[towns]]
+province = "southwest_england"
+name = "Plymouth"
+lat = 50.3715
+lon = -4.1430
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "southwest_england"
+name = "Bath"
+lat = 51.3751
+lon = -2.3617
+source = "gazetteer"
+
+[[towns]]
+province = "southwest_england"
+name = "Southwest England Fisheries"
+lat = 50.0757
+lon = -5.5591
+source = "derived"
+
+[[towns]]
+province = "northern_england"
+name = "York"
+lat = 53.9512
+lon = -1.0721
+source = "gazetteer"
+
+[[towns]]
+province = "northern_england"
+name = "Newcastle"
+lat = 54.9897
+lon = -1.6116
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "northern_england"
+name = "Liverpool"
+lat = 53.4051
+lon = -2.9619
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "northern_england"
+name = "Manchester"
+lat = 53.4753
+lon = -2.2487
+source = "gazetteer"
+
+[[towns]]
+province = "northern_england"
+name = "Hull"
+lat = 53.7446
+lon = -0.3352
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "wales"
+name = "Cardiff"
+lat = 53.2837
+lon = -4.6362
+port = true
+source = "derived"
+
+[[towns]]
+province = "wales"
+name = "Swansea"
+lat = 51.6208
+lon = -3.9432
+source = "gazetteer"
+
+[[towns]]
+province = "wales"
+name = "Caernarfon"
+lat = 53.1413
+lon = -4.2702
+source = "gazetteer"
+
+[[towns]]
+province = "wales"
+name = "Wales Fisheries"
+lat = 52.4487
+lon = -1.8237
+source = "derived"
+
+[[towns]]
+province = "lowland_scotland"
+name = "Edinburgh"
+lat = 55.9521
+lon = -3.1965
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "lowland_scotland"
+name = "Glasgow"
+lat = 55.8623
+lon = -4.2391
+source = "gazetteer"
+
+[[towns]]
+province = "lowland_scotland"
+name = "Dundee"
+lat = 56.4704
+lon = -3.0000
+source = "gazetteer"
+
+[[towns]]
+province = "lowland_scotland"
+name = "Stirling"
+lat = 56.1190
+lon = -3.9368
+source = "gazetteer"
+
+[[towns]]
+province = "highland_scotland"
+name = "Inverness"
+lat = 57.4791
+lon = -4.2240
+source = "gazetteer"
+
+[[towns]]
+province = "highland_scotland"
+name = "Elgin"
+lat = 57.6495
+lon = -3.3184
+source = "gazetteer"
+
+[[towns]]
+province = "highland_scotland"
+name = "Dunvegan"
+lat = 60.8423
+lon = -0.8130
+source = "derived"
+
+[[towns]]
+province = "highland_scotland"
+name = "Highland Scotland Fisheries"
+lat = 57.8101
+lon = -8.5913
+source = "derived"
+
+[[towns]]
+province = "holland"
+name = "Amsterdam"
+lat = 52.3519
+lon = 4.9147
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "holland"
+name = "Rotterdam"
+lat = 51.9219
+lon = 4.4780
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "holland"
+name = "The Hague"
+lat = 52.0800
+lon = 4.2700
+source = "gazetteer"
+
+[[towns]]
+province = "holland"
+name = "Leiden"
+lat = 52.1583
+lon = 4.4931
+source = "gazetteer"
+
+[[towns]]
+province = "holland"
+name = "Haarlem"
+lat = 52.3804
+lon = 4.6300
+source = "gazetteer"
+
+[[towns]]
+province = "holland"
+name = "Delft"
+lat = 52.0067
+lon = 4.3556
+source = "gazetteer"
+
+[[towns]]
+province = "holland"
+name = "Dordrecht"
+lat = 51.8100
+lon = 4.6736
+source = "gazetteer"
+
+[[towns]]
+province = "united_provinces_east"
+name = "Utrecht"
+lat = 53.5474
+lon = 6.4819
+source = "derived"
+
+[[towns]]
+province = "united_provinces_east"
+name = "Groningen"
+lat = 53.2192
+lon = 6.5667
+source = "gazetteer"
+
+[[towns]]
+province = "united_provinces_east"
+name = "Arnhem"
+lat = 51.9800
+lon = 5.9111
+source = "gazetteer"
+
+[[towns]]
+province = "united_provinces_east"
+name = "Zwolle"
+lat = 52.5125
+lon = 6.0944
+source = "gazetteer"
+
+[[towns]]
+province = "brandenburg"
+name = "Berlin"
+lat = 52.5244
+lon = 13.4105
+source = "gazetteer"
+
+[[towns]]
+province = "brandenburg"
+name = "Potsdam"
+lat = 52.4004
+lon = 13.0700
+source = "gazetteer"
+
+[[towns]]
+province = "brandenburg"
+name = "Frankfurt an der Oder"
+lat = 52.3471
+lon = 14.5506
+source = "gazetteer"
+
+[[towns]]
+province = "brandenburg"
+name = "Brandenburg Farmland"
+lat = 53.1079
+lon = 11.3159
+source = "derived"
+
+[[towns]]
+province = "east_prussia"
+name = "Königsberg"
+lat = 54.7064
+lon = 20.5110
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "east_prussia"
+name = "Memel"
+lat = 55.7068
+lon = 21.1391
+source = "gazetteer"
+
+[[towns]]
+province = "east_prussia"
+name = "Tilsit"
+lat = 55.0839
+lon = 21.8785
+source = "gazetteer"
+
+[[towns]]
+province = "east_prussia"
+name = "Insterburg"
+lat = 54.6335
+lon = 21.8156
+source = "gazetteer"
+
+[[towns]]
+province = "pomerania"
+name = "Stettin"
+lat = 53.4289
+lon = 14.5530
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "pomerania"
+name = "Stralsund"
+lat = 54.5581
+lon = 16.7651
+source = "derived"
+
+[[towns]]
+province = "pomerania"
+name = "Greifswald"
+lat = 53.1958
+lon = 16.6772
+source = "derived"
+
+[[towns]]
+province = "pomerania"
+name = "Pomerania Fisheries"
+lat = 52.4927
+lon = 14.8755
+source = "derived"
+
+[[towns]]
+province = "saxony"
+name = "Dresden"
+lat = 51.0500
+lon = 13.7500
+source = "gazetteer"
+
+[[towns]]
+province = "saxony"
+name = "Leipzig"
+lat = 51.3354
+lon = 12.4100
+source = "gazetteer"
+
+[[towns]]
+province = "saxony"
+name = "Chemnitz"
+lat = 50.8300
+lon = 12.9200
+source = "gazetteer"
+
+[[towns]]
+province = "saxony"
+name = "Freiberg"
+lat = 50.9109
+lon = 13.3388
+source = "gazetteer"
+
+[[towns]]
+province = "saxony"
+name = "Saxony Hill Country"
+lat = 51.1304
+lon = 10.7886
+source = "derived"
+
+[[towns]]
+province = "bavaria"
+name = "Munich"
+lat = 48.1374
+lon = 11.5755
+source = "gazetteer"
+
+[[towns]]
+province = "bavaria"
+name = "Regensburg"
+lat = 49.0204
+lon = 12.1200
+source = "gazetteer"
+
+[[towns]]
+province = "bavaria"
+name = "Landshut"
+lat = 48.5296
+lon = 12.1618
+source = "gazetteer"
+
+[[towns]]
+province = "bavaria"
+name = "Ingolstadt"
+lat = 48.7704
+lon = 11.4500
+source = "gazetteer"
+
+[[towns]]
+province = "bavaria"
+name = "Bavaria Hill Country"
+lat = 48.4497
+lon = 13.8208
+source = "derived"
+
+[[towns]]
+province = "hanover"
+name = "Hanover"
+lat = 52.3670
+lon = 9.7167
+source = "gazetteer"
+
+[[towns]]
+province = "hanover"
+name = "Brunswick"
+lat = 52.2500
+lon = 10.5000
+source = "gazetteer"
+
+[[towns]]
+province = "hanover"
+name = "Göttingen"
+lat = 51.5204
+lon = 9.9200
+source = "gazetteer"
+
+[[towns]]
+province = "hanover"
+name = "Celle"
+lat = 52.6226
+lon = 10.0805
+source = "gazetteer"
+
+[[towns]]
+province = "palatinate"
+name = "Heidelberg"
+lat = 49.9878
+lon = 8.0200
+source = "derived"
+
+[[towns]]
+province = "palatinate"
+name = "Mannheim"
+lat = 49.5004
+lon = 8.4700
+source = "gazetteer"
+
+[[towns]]
+province = "palatinate"
+name = "Speyer"
+lat = 49.3208
+lon = 8.4311
+source = "gazetteer"
+
+[[towns]]
+province = "palatinate"
+name = "Palatinate Hill Country"
+lat = 49.3726
+lon = 7.4487
+source = "derived"
+
+[[towns]]
+province = "wurttemberg"
+name = "Stuttgart"
+lat = 48.7800
+lon = 9.2000
+source = "gazetteer"
+
+[[towns]]
+province = "wurttemberg"
+name = "Tübingen"
+lat = 48.5227
+lon = 9.0522
+source = "gazetteer"
+
+[[towns]]
+province = "wurttemberg"
+name = "Ulm"
+lat = 48.4004
+lon = 10.0000
+source = "gazetteer"
+
+[[towns]]
+province = "wurttemberg"
+name = "Heilbronn"
+lat = 49.1399
+lon = 9.2205
+source = "gazetteer"
+
+[[towns]]
+province = "hesse"
+name = "Kassel"
+lat = 51.3000
+lon = 9.5000
+source = "gazetteer"
+
+[[towns]]
+province = "hesse"
+name = "Marburg"
+lat = 50.8090
+lon = 8.7707
+source = "gazetteer"
+
+[[towns]]
+province = "hesse"
+name = "Fulda"
+lat = 50.5516
+lon = 9.6752
+source = "gazetteer"
+
+[[towns]]
+province = "hesse"
+name = "Hesse Hill Country"
+lat = 49.5923
+lon = 8.4155
+source = "derived"
+
+[[towns]]
+province = "rhineland"
+name = "Cologne"
+lat = 50.9333
+lon = 6.9500
+source = "gazetteer"
+
+[[towns]]
+province = "rhineland"
+name = "Aachen"
+lat = 51.7017
+lon = 6.3062
+source = "derived"
+
+[[towns]]
+province = "rhineland"
+name = "Koblenz"
+lat = 50.3505
+lon = 7.6000
+source = "gazetteer"
+
+[[towns]]
+province = "rhineland"
+name = "Bonn"
+lat = 50.7205
+lon = 7.0800
+source = "gazetteer"
+
+[[towns]]
+province = "rhineland"
+name = "Rhineland Hill Country"
+lat = 51.5698
+lon = 7.6245
+source = "derived"
+
+[[towns]]
+province = "mecklenburg"
+name = "Schwerin"
+lat = 53.6333
+lon = 11.4167
+source = "gazetteer"
+
+[[towns]]
+province = "mecklenburg"
+name = "Rostock"
+lat = 54.0704
+lon = 12.1500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "mecklenburg"
+name = "Wismar"
+lat = 53.8922
+lon = 11.4556
+source = "gazetteer"
+
+[[towns]]
+province = "mecklenburg"
+name = "Mecklenburg Fisheries"
+lat = 53.3276
+lon = 14.3481
+source = "derived"
+
+[[towns]]
+province = "franconia"
+name = "Nuremberg"
+lat = 49.4500
+lon = 11.0800
+source = "gazetteer"
+
+[[towns]]
+province = "franconia"
+name = "Würzburg"
+lat = 49.8004
+lon = 9.9500
+source = "gazetteer"
+
+[[towns]]
+province = "franconia"
+name = "Bamberg"
+lat = 49.8987
+lon = 10.9007
+source = "gazetteer"
+
+[[towns]]
+province = "franconia"
+name = "Franconia Hill Country"
+lat = 51.4819
+lon = 10.7446
+source = "derived"
+
+[[towns]]
+province = "austria"
+name = "Vienna"
+lat = 48.2020
+lon = 16.3647
+source = "gazetteer"
+
+[[towns]]
+province = "austria"
+name = "Linz"
+lat = 48.3192
+lon = 14.2888
+source = "gazetteer"
+
+[[towns]]
+province = "austria"
+name = "Wiener Neustadt"
+lat = 47.8160
+lon = 16.2500
+source = "gazetteer"
+
+[[towns]]
+province = "austria"
+name = "Krems"
+lat = 48.4092
+lon = 15.6142
+source = "gazetteer"
+
+[[towns]]
+province = "austria"
+name = "Austria Hill Country"
+lat = 47.7026
+lon = 17.5562
+source = "derived"
+
+[[towns]]
+province = "bohemia"
+name = "Prague"
+lat = 50.0880
+lon = 14.4208
+source = "gazetteer"
+
+[[towns]]
+province = "bohemia"
+name = "Plzeň"
+lat = 49.7475
+lon = 13.3776
+source = "gazetteer"
+
+[[towns]]
+province = "bohemia"
+name = "České Budějovice"
+lat = 48.9800
+lon = 14.4600
+source = "gazetteer"
+
+[[towns]]
+province = "bohemia"
+name = "Kutná Hora"
+lat = 49.9484
+lon = 15.2682
+source = "gazetteer"
+
+[[towns]]
+province = "bohemia"
+name = "Bohemia Hill Country"
+lat = 50.9985
+lon = 15.0073
+source = "derived"
+
+[[towns]]
+province = "moravia"
+name = "Brno"
+lat = 49.2004
+lon = 16.6100
+source = "gazetteer"
+
+[[towns]]
+province = "moravia"
+name = "Olomouc"
+lat = 49.5867
+lon = 17.2568
+source = "gazetteer"
+
+[[towns]]
+province = "moravia"
+name = "Znojmo"
+lat = 48.8555
+lon = 16.0488
+source = "gazetteer"
+
+[[towns]]
+province = "moravia"
+name = "Jihlava"
+lat = 49.4004
+lon = 15.5833
+source = "gazetteer"
+
+[[towns]]
+province = "silesia"
+name = "Breslau"
+lat = 51.1029
+lon = 17.0301
+source = "gazetteer"
+
+[[towns]]
+province = "silesia"
+name = "Oppeln"
+lat = 50.6712
+lon = 17.9260
+source = "gazetteer"
+
+[[towns]]
+province = "silesia"
+name = "Glogau"
+lat = 51.6636
+lon = 16.0845
+source = "gazetteer"
+
+[[towns]]
+province = "silesia"
+name = "Silesia Hill Country"
+lat = 50.9106
+lon = 14.9194
+source = "derived"
+
+[[towns]]
+province = "tyrol"
+name = "Innsbruck"
+lat = 47.2804
+lon = 11.4100
+source = "gazetteer"
+
+[[towns]]
+province = "tyrol"
+name = "Bozen"
+lat = 46.4907
+lon = 11.3398
+source = "gazetteer"
+
+[[towns]]
+province = "tyrol"
+name = "Trent"
+lat = 47.1753
+lon = 9.7339
+source = "derived"
+
+[[towns]]
+province = "tyrol"
+name = "Brixen"
+lat = 46.7150
+lon = 11.6560
+source = "gazetteer"
+
+[[towns]]
+province = "styria"
+name = "Graz"
+lat = 47.0673
+lon = 15.4420
+source = "gazetteer"
+
+[[towns]]
+province = "styria"
+name = "Leoben"
+lat = 47.3765
+lon = 15.0914
+source = "gazetteer"
+
+[[towns]]
+province = "styria"
+name = "Maribor"
+lat = 46.5405
+lon = 15.6500
+source = "gazetteer"
+
+[[towns]]
+province = "styria"
+name = "Styria Hill Country"
+lat = 46.9995
+lon = 18.1274
+source = "derived"
+
+[[towns]]
+province = "carniola"
+name = "Ljubljana"
+lat = 46.0553
+lon = 14.5150
+source = "gazetteer"
+
+[[towns]]
+province = "carniola"
+name = "Novo Mesto"
+lat = 45.8040
+lon = 15.1689
+source = "gazetteer"
+
+[[towns]]
+province = "carniola"
+name = "Kranj"
+lat = 46.2389
+lon = 14.3556
+source = "gazetteer"
+
+[[towns]]
+province = "carniola"
+name = "Carniola Hill Country"
+lat = 44.3628
+lon = 14.6997
+source = "derived"
+
+[[towns]]
+province = "royal_hungary"
+name = "Pressburg"
+lat = 48.1482
+lon = 17.1067
+source = "gazetteer"
+
+[[towns]]
+province = "royal_hungary"
+name = "Kaschau"
+lat = 48.3618
+lon = 19.8413
+source = "derived"
+
+[[towns]]
+province = "royal_hungary"
+name = "Sopron"
+lat = 47.7466
+lon = 18.6548
+source = "derived"
+
+[[towns]]
+province = "royal_hungary"
+name = "Trencsén"
+lat = 48.8945
+lon = 18.0444
+source = "gazetteer"
+
+[[towns]]
+province = "croatia"
+name = "Zagreb"
+lat = 45.8000
+lon = 16.0000
+source = "gazetteer"
+
+[[towns]]
+province = "croatia"
+name = "Karlovac"
+lat = 45.4872
+lon = 15.5478
+source = "gazetteer"
+
+[[towns]]
+province = "croatia"
+name = "Varaždin"
+lat = 46.3044
+lon = 16.3378
+source = "gazetteer"
+
+[[towns]]
+province = "croatia"
+name = "Croatia Fisheries"
+lat = 44.9341
+lon = 19.0942
+source = "derived"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Constantinople"
+lat = 41.0138
+lon = 28.9497
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Adrianople"
+lat = 41.6772
+lon = 26.5560
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Gallipoli"
+lat = 40.4084
+lon = 26.6717
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Plovdiv"
+lat = 42.1540
+lon = 24.7540
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Burgas"
+lat = 42.5065
+lon = 27.4689
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Sofia"
+lat = 41.3745
+lon = 31.6187
+source = "derived"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Silistra"
+lat = 43.5718
+lon = 28.5864
+source = "derived"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Varna"
+lat = 43.2191
+lon = 27.9102
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Üsküdar"
+lat = 41.0227
+lon = 29.0137
+source = "gazetteer"
+
+[[towns]]
+province = "rumelia_thrace"
+name = "Tekirdağ"
+lat = 40.9909
+lon = 27.5100
+source = "gazetteer"
+
+[[towns]]
+province = "greece"
+name = "Athens"
+lat = 37.9853
+lon = 23.7314
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "greece"
+name = "Larissa"
+lat = 39.6285
+lon = 22.4211
+source = "gazetteer"
+
+[[towns]]
+province = "greece"
+name = "Thebes"
+lat = 38.3250
+lon = 23.3189
+source = "gazetteer"
+
+[[towns]]
+province = "greece"
+name = "Greece Fisheries"
+lat = 36.8481
+lon = 25.8618
+source = "derived"
+
+[[towns]]
+province = "serbia"
+name = "Belgrade"
+lat = 44.8040
+lon = 20.4651
+source = "gazetteer"
+
+[[towns]]
+province = "serbia"
+name = "Niš"
+lat = 43.3304
+lon = 21.9000
+source = "gazetteer"
+
+[[towns]]
+province = "serbia"
+name = "Smederevo"
+lat = 44.6644
+lon = 20.9276
+source = "gazetteer"
+
+[[towns]]
+province = "serbia"
+name = "Serbia Hill Country"
+lat = 43.8354
+lon = 23.5767
+source = "derived"
+
+[[towns]]
+province = "bosnia"
+name = "Sarajevo"
+lat = 43.8500
+lon = 18.3830
+source = "gazetteer"
+
+[[towns]]
+province = "bosnia"
+name = "Banja Luka"
+lat = 43.6157
+lon = 16.3257
+source = "derived"
+
+[[towns]]
+province = "bosnia"
+name = "Mostar"
+lat = 43.3505
+lon = 17.8200
+source = "gazetteer"
+
+[[towns]]
+province = "bosnia"
+name = "Bosnia Hill Country"
+lat = 44.8462
+lon = 18.7427
+source = "derived"
+
+[[towns]]
+province = "ottoman_hungary"
+name = "Buda"
+lat = 47.5000
+lon = 19.0333
+source = "gazetteer"
+
+[[towns]]
+province = "ottoman_hungary"
+name = "Pécs"
+lat = 46.0804
+lon = 18.2200
+source = "gazetteer"
+
+[[towns]]
+province = "ottoman_hungary"
+name = "Szeged"
+lat = 46.2504
+lon = 20.1500
+source = "gazetteer"
+
+[[towns]]
+province = "ottoman_hungary"
+name = "Ottoman Hungary Farmland"
+lat = 48.2739
+lon = 23.0933
+source = "derived"
+
+[[towns]]
+province = "wallachia"
+name = "Bucharest"
+lat = 44.4353
+lon = 26.0980
+source = "gazetteer"
+
+[[towns]]
+province = "wallachia"
+name = "Craiova"
+lat = 44.3263
+lon = 23.8259
+source = "gazetteer"
+
+[[towns]]
+province = "wallachia"
+name = "Târgoviște"
+lat = 44.9380
+lon = 25.4590
+source = "gazetteer"
+
+[[towns]]
+province = "wallachia"
+name = "Wallachia Hill Country"
+lat = 44.8901
+lon = 29.5972
+source = "derived"
+
+[[towns]]
+province = "moldavia"
+name = "Iași"
+lat = 47.1667
+lon = 27.6000
+source = "gazetteer"
+
+[[towns]]
+province = "moldavia"
+name = "Galați"
+lat = 45.4559
+lon = 28.0459
+source = "gazetteer"
+
+[[towns]]
+province = "moldavia"
+name = "Suceava"
+lat = 47.6377
+lon = 26.2593
+source = "gazetteer"
+
+[[towns]]
+province = "moldavia"
+name = "Moldavia Hill Country"
+lat = 47.4829
+lon = 32.3218
+source = "derived"
+
+[[towns]]
+province = "transylvania"
+name = "Hermannstadt"
+lat = 45.8000
+lon = 24.1500
+source = "gazetteer"
+
+[[towns]]
+province = "transylvania"
+name = "Klausenburg"
+lat = 46.7667
+lon = 23.6000
+source = "gazetteer"
+
+[[towns]]
+province = "transylvania"
+name = "Kronstadt"
+lat = 45.9448
+lon = 22.6538
+source = "derived"
+
+[[towns]]
+province = "transylvania"
+name = "Transylvania Hill Country"
+lat = 47.9224
+lon = 23.8843
+source = "derived"
+
+[[towns]]
+province = "albania"
+name = "Shkodër"
+lat = 42.0685
+lon = 19.5189
+source = "gazetteer"
+
+[[towns]]
+province = "albania"
+name = "Durrës"
+lat = 41.3235
+lon = 19.4547
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "albania"
+name = "Vlorë"
+lat = 40.4696
+lon = 19.4838
+source = "gazetteer"
+
+[[towns]]
+province = "albania"
+name = "Albania Fisheries"
+lat = 39.0894
+lon = 20.8521
+source = "derived"
+
+[[towns]]
+province = "macedonia"
+name = "Salonica"
+lat = 40.6407
+lon = 22.9349
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "macedonia"
+name = "Skopje"
+lat = 42.0000
+lon = 21.4335
+source = "gazetteer"
+
+[[towns]]
+province = "macedonia"
+name = "Bitola"
+lat = 41.0391
+lon = 21.3395
+source = "gazetteer"
+
+[[towns]]
+province = "macedonia"
+name = "Macedonia Fisheries"
+lat = 41.1108
+lon = 24.9829
+source = "derived"
+
+[[towns]]
+province = "crete"
+name = "Candia"
+lat = 35.3279
+lon = 25.1434
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "crete"
+name = "Chania"
+lat = 35.5122
+lon = 24.0156
+source = "gazetteer"
+
+[[towns]]
+province = "crete"
+name = "Rethymno"
+lat = 35.3655
+lon = 24.4823
+source = "gazetteer"
+
+[[towns]]
+province = "crete"
+name = "Crete Fisheries"
+lat = 35.4858
+lon = 27.2241
+source = "derived"
+
+[[towns]]
+province = "morea_peloponnese"
+name = "Nauplia"
+lat = 37.5686
+lon = 22.8069
+source = "gazetteer"
+
+[[towns]]
+province = "morea_peloponnese"
+name = "Patras"
+lat = 38.2462
+lon = 21.7351
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "morea_peloponnese"
+name = "Mistra"
+lat = 37.0685
+lon = 22.3722
+source = "gazetteer"
+
+[[towns]]
+province = "morea_peloponnese"
+name = "Corinth"
+lat = 37.9401
+lon = 22.9513
+source = "gazetteer"
+
+[[towns]]
+province = "greater_poland"
+name = "Poznań"
+lat = 52.4058
+lon = 16.8999
+source = "gazetteer"
+
+[[towns]]
+province = "greater_poland"
+name = "Kalisz"
+lat = 51.7611
+lon = 18.0910
+source = "gazetteer"
+
+[[towns]]
+province = "greater_poland"
+name = "Gniezno"
+lat = 52.5348
+lon = 17.5826
+source = "gazetteer"
+
+[[towns]]
+province = "greater_poland"
+name = "Greater Poland Farmland"
+lat = 52.3169
+lon = 14.6118
+source = "derived"
+
+[[towns]]
+province = "lesser_poland"
+name = "Kraków"
+lat = 50.0614
+lon = 19.9366
+source = "gazetteer"
+
+[[towns]]
+province = "lesser_poland"
+name = "Lublin"
+lat = 50.3833
+lon = 24.0601
+source = "derived"
+
+[[towns]]
+province = "lesser_poland"
+name = "Sandomierz"
+lat = 50.6827
+lon = 21.7490
+source = "gazetteer"
+
+[[towns]]
+province = "lesser_poland"
+name = "Częstochowa"
+lat = 50.7965
+lon = 19.1241
+source = "gazetteer"
+
+[[towns]]
+province = "lesser_poland"
+name = "Lesser Poland Hill Country"
+lat = 48.8013
+lon = 21.7310
+source = "derived"
+
+[[towns]]
+province = "masovia"
+name = "Warsaw"
+lat = 52.2309
+lon = 21.0053
+source = "gazetteer"
+
+[[towns]]
+province = "masovia"
+name = "Płock"
+lat = 52.5468
+lon = 19.7064
+source = "gazetteer"
+
+[[towns]]
+province = "masovia"
+name = "Łomża"
+lat = 53.1781
+lon = 22.0593
+source = "gazetteer"
+
+[[towns]]
+province = "masovia"
+name = "Radom"
+lat = 51.4025
+lon = 21.1471
+source = "gazetteer"
+
+[[towns]]
+province = "masovia"
+name = "Masovia Farmland"
+lat = 52.2290
+lon = 26.5649
+source = "derived"
+
+[[towns]]
+province = "royal_prussia"
+name = "Danzig"
+lat = 54.3600
+lon = 18.6400
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "royal_prussia"
+name = "Thorn"
+lat = 53.0138
+lon = 18.5981
+source = "gazetteer"
+
+[[towns]]
+province = "royal_prussia"
+name = "Elbing"
+lat = 54.1522
+lon = 19.4088
+source = "gazetteer"
+
+[[towns]]
+province = "royal_prussia"
+name = "Marienburg"
+lat = 54.0359
+lon = 19.0266
+source = "gazetteer"
+
+[[towns]]
+province = "lithuania"
+name = "Vilnius"
+lat = 54.6834
+lon = 25.3166
+source = "gazetteer"
+
+[[towns]]
+province = "lithuania"
+name = "Kaunas"
+lat = 54.9504
+lon = 23.8800
+source = "gazetteer"
+
+[[towns]]
+province = "lithuania"
+name = "Grodno"
+lat = 53.6758
+lon = 23.8289
+source = "gazetteer"
+
+[[towns]]
+province = "lithuania"
+name = "Minsk"
+lat = 53.9019
+lon = 27.5647
+source = "gazetteer"
+
+[[towns]]
+province = "ruthenia"
+name = "Lviv"
+lat = 49.8350
+lon = 24.0300
+source = "gazetteer"
+
+[[towns]]
+province = "ruthenia"
+name = "Kamianets"
+lat = 48.8013
+lon = 34.1675
+source = "derived"
+
+[[towns]]
+province = "ruthenia"
+name = "Lutsk"
+lat = 50.7578
+lon = 25.3502
+source = "gazetteer"
+
+[[towns]]
+province = "ruthenia"
+name = "Ruthenia Hill Country"
+lat = 51.9653
+lon = 30.8276
+source = "derived"
+
+[[towns]]
+province = "courland"
+name = "Mitau"
+lat = 56.6500
+lon = 23.7128
+source = "gazetteer"
+
+[[towns]]
+province = "courland"
+name = "Libau"
+lat = 56.5047
+lon = 21.0109
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "courland"
+name = "Windau"
+lat = 57.3948
+lon = 21.5612
+source = "gazetteer"
+
+[[towns]]
+province = "courland"
+name = "Goldingen"
+lat = 56.9740
+lon = 21.9572
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Moscow"
+lat = 55.7541
+lon = 37.6136
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Tula"
+lat = 54.2000
+lon = 37.6299
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Yaroslavl"
+lat = 57.6299
+lon = 39.8737
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Vladimir"
+lat = 56.1385
+lon = 40.3998
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Tver"
+lat = 56.8584
+lon = 35.9006
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Ryazan"
+lat = 54.6270
+lon = 39.7041
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Kaluga"
+lat = 54.5306
+lon = 36.2700
+source = "gazetteer"
+
+[[towns]]
+province = "muscovy"
+name = "Muscovy Forests"
+lat = 51.7017
+lon = 35.1782
+source = "derived"
+
+[[towns]]
+province = "novgorod"
+name = "Novgorod"
+lat = 58.5213
+lon = 31.2710
+source = "gazetteer"
+
+[[towns]]
+province = "novgorod"
+name = "Pskov"
+lat = 57.8192
+lon = 28.3318
+source = "gazetteer"
+
+[[towns]]
+province = "novgorod"
+name = "Tikhvin"
+lat = 59.6448
+lon = 33.5144
+source = "gazetteer"
+
+[[towns]]
+province = "novgorod"
+name = "Novgorod Farmland"
+lat = 60.6665
+lon = 28.3667
+source = "derived"
+
+[[towns]]
+province = "archangelsk"
+name = "Archangel"
+lat = 64.5750
+lon = 40.5450
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "archangelsk"
+name = "Kholmogory"
+lat = 64.2281
+lon = 41.6511
+source = "gazetteer"
+
+[[towns]]
+province = "archangelsk"
+name = "Mezen"
+lat = 65.8522
+lon = 44.2400
+source = "gazetteer"
+
+[[towns]]
+province = "archangelsk"
+name = "Archangelsk Fisheries"
+lat = 81.6724
+lon = 63.7427
+source = "derived"
+
+[[towns]]
+province = "don_region"
+name = "Cherkassk"
+lat = 49.1968
+lon = 46.6040
+source = "derived"
+
+[[towns]]
+province = "don_region"
+name = "Azov"
+lat = 47.1069
+lon = 39.4149
+source = "gazetteer"
+
+[[towns]]
+province = "don_region"
+name = "Don Region Farmland"
+lat = 52.6245
+lon = 39.7046
+source = "derived"
+
+[[towns]]
+province = "don_region"
+name = "Don Region Pastures"
+lat = 49.5483
+lon = 34.2993
+source = "derived"
+
+[[towns]]
+province = "astrakhan"
+name = "Astrakhan"
+lat = 46.3497
+lon = 48.0408
+source = "gazetteer"
+
+[[towns]]
+province = "astrakhan"
+name = "Tsaritsyn"
+lat = 49.9878
+lon = 48.0981
+source = "derived"
+
+[[towns]]
+province = "astrakhan"
+name = "Astrakhan Farmland"
+lat = 47.0874
+lon = 51.4819
+source = "derived"
+
+[[towns]]
+province = "astrakhan"
+name = "Astrakhan Pastures"
+lat = 48.1860
+lon = 46.8677
+source = "derived"
+
+[[towns]]
+province = "smolensk"
+name = "Smolensk"
+lat = 54.7783
+lon = 32.0509
+source = "gazetteer"
+
+[[towns]]
+province = "smolensk"
+name = "Vyazma"
+lat = 55.2122
+lon = 34.2918
+source = "gazetteer"
+
+[[towns]]
+province = "smolensk"
+name = "Bryansk"
+lat = 53.2600
+lon = 34.4300
+source = "gazetteer"
+
+[[towns]]
+province = "smolensk"
+name = "Smolensk Forests"
+lat = 52.7563
+lon = 28.3667
+source = "derived"
+
+[[towns]]
+province = "denmark"
+name = "Copenhagen"
+lat = 55.6759
+lon = 12.5655
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "denmark"
+name = "Odense"
+lat = 55.3959
+lon = 10.3883
+source = "gazetteer"
+
+[[towns]]
+province = "denmark"
+name = "Aarhus"
+lat = 56.1567
+lon = 10.2108
+source = "gazetteer"
+
+[[towns]]
+province = "denmark"
+name = "Aalborg"
+lat = 57.0480
+lon = 9.9187
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "denmark"
+name = "Denmark Fisheries"
+lat = 55.0854
+lon = 15.1392
+source = "derived"
+
+[[towns]]
+province = "norway"
+name = "Christiania"
+lat = 64.5337
+lon = 10.7886
+source = "derived"
+
+[[towns]]
+province = "norway"
+name = "Bergen"
+lat = 60.3930
+lon = 5.3242
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "norway"
+name = "Trondheim"
+lat = 63.4305
+lon = 10.3951
+source = "gazetteer"
+
+[[towns]]
+province = "norway"
+name = "Stavanger"
+lat = 58.9700
+lon = 5.6800
+source = "gazetteer"
+
+[[towns]]
+province = "iceland"
+name = "Reykjavík"
+lat = 64.1435
+lon = -21.9365
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "iceland"
+name = "Akureyri"
+lat = 65.6835
+lon = -18.0878
+source = "gazetteer"
+
+[[towns]]
+province = "iceland"
+name = "Iceland Fisheries"
+lat = 66.0718
+lon = -23.7524
+source = "derived"
+
+[[towns]]
+province = "iceland"
+name = "Iceland Farmland"
+lat = 64.7974
+lon = -13.8647
+source = "derived"
+
+[[towns]]
+province = "faroe_islands"
+name = "Tórshavn"
+lat = 62.0300
+lon = -6.8200
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "faroe_islands"
+name = "Kirkjubøur"
+lat = 61.4136
+lon = -6.6577
+source = "derived"
+
+[[towns]]
+province = "faroe_islands"
+name = "Faroe Islands Fisheries"
+lat = 62.3804
+lon = -6.5259
+source = "derived"
+
+[[towns]]
+province = "faroe_islands"
+name = "Faroe Islands Hill Country"
+lat = 62.2925
+lon = -7.0972
+source = "derived"
+
+[[towns]]
+province = "sweden"
+name = "Stockholm"
+lat = 59.3294
+lon = 18.0687
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "sweden"
+name = "Gothenburg"
+lat = 67.6538
+lon = 14.7437
+port = true
+source = "derived"
+
+[[towns]]
+province = "sweden"
+name = "Karlskrona"
+lat = 63.4351
+lon = 10.5249
+port = true
+source = "derived"
+
+[[towns]]
+province = "sweden"
+name = "Uppsala"
+lat = 59.8588
+lon = 17.6389
+source = "gazetteer"
+
+[[towns]]
+province = "scania"
+name = "Malmö"
+lat = 55.6059
+lon = 13.0007
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "scania"
+name = "Lund"
+lat = 55.7058
+lon = 13.1932
+source = "gazetteer"
+
+[[towns]]
+province = "scania"
+name = "Helsingborg"
+lat = 56.0467
+lon = 12.6944
+source = "gazetteer"
+
+[[towns]]
+province = "scania"
+name = "Scania Fisheries"
+lat = 57.3267
+lon = 17.1167
+source = "derived"
+
+[[towns]]
+province = "finland"
+name = "Åbo"
+lat = 60.4515
+lon = 22.2687
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "finland"
+name = "Helsingfors"
+lat = 60.1695
+lon = 24.9354
+source = "gazetteer"
+
+[[towns]]
+province = "finland"
+name = "Viborg"
+lat = 71.0376
+lon = 28.2349
+source = "derived"
+
+[[towns]]
+province = "finland"
+name = "Uleåborg"
+lat = 65.0124
+lon = 25.4682
+source = "gazetteer"
+
+[[towns]]
+province = "swedish_baltic_provinces"
+name = "Riga"
+lat = 56.9500
+lon = 24.1000
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "swedish_baltic_provinces"
+name = "Reval"
+lat = 59.4370
+lon = 24.7535
+source = "gazetteer"
+
+[[towns]]
+province = "swedish_baltic_provinces"
+name = "Dorpat"
+lat = 58.3806
+lon = 26.7251
+source = "gazetteer"
+
+[[towns]]
+province = "swedish_baltic_provinces"
+name = "Narva"
+lat = 55.7886
+lon = 28.3228
+source = "derived"
+
+[[towns]]
+province = "republic_of_venice"
+name = "Venice"
+lat = 45.4387
+lon = 12.3350
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_venice"
+name = "Verona"
+lat = 45.4404
+lon = 10.9900
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_venice"
+name = "Padua"
+lat = 45.4080
+lon = 11.8859
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_venice"
+name = "Brescia"
+lat = 44.8462
+lon = 13.9087
+source = "derived"
+
+[[towns]]
+province = "republic_of_venice"
+name = "Republic of Venice Fisheries"
+lat = 45.7690
+lon = 13.5132
+source = "derived"
+
+[[towns]]
+province = "papal_states"
+name = "Rome"
+lat = 41.8979
+lon = 12.4813
+source = "gazetteer"
+
+[[towns]]
+province = "papal_states"
+name = "Bologna"
+lat = 41.2866
+lon = 13.7769
+source = "derived"
+
+[[towns]]
+province = "papal_states"
+name = "Ancona"
+lat = 42.3853
+lon = 11.4917
+port = true
+source = "derived"
+
+[[towns]]
+province = "papal_states"
+name = "Ferrara"
+lat = 40.9351
+lon = 12.8540
+source = "derived"
+
+[[towns]]
+province = "papal_states"
+name = "Papal States Fisheries"
+lat = 43.0884
+lon = 12.5464
+source = "derived"
+
+[[towns]]
+province = "grand_duchy_of_tuscany"
+name = "Florence"
+lat = 43.7800
+lon = 11.2500
+source = "gazetteer"
+
+[[towns]]
+province = "grand_duchy_of_tuscany"
+name = "Livorno"
+lat = 43.5443
+lon = 10.3262
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "grand_duchy_of_tuscany"
+name = "Pisa"
+lat = 43.7205
+lon = 10.4000
+source = "gazetteer"
+
+[[towns]]
+province = "grand_duchy_of_tuscany"
+name = "Siena"
+lat = 43.3182
+lon = 11.3306
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_genoa"
+name = "Genoa"
+lat = 44.4100
+lon = 8.9300
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_genoa"
+name = "Savona"
+lat = 44.3090
+lon = 8.4771
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_genoa"
+name = "La Spezia"
+lat = 44.1030
+lon = 9.8238
+source = "gazetteer"
+
+[[towns]]
+province = "republic_of_genoa"
+name = "Republic of Genoa Fisheries"
+lat = 45.1978
+lon = 8.4155
+source = "derived"
+
+[[towns]]
+province = "duchy_of_savoy_piedmont"
+name = "Turin"
+lat = 45.0723
+lon = 7.6680
+source = "gazetteer"
+
+[[towns]]
+province = "duchy_of_savoy_piedmont"
+name = "Chambéry"
+lat = 46.2524
+lon = 7.4487
+source = "derived"
+
+[[towns]]
+province = "duchy_of_savoy_piedmont"
+name = "Nice"
+lat = 45.1978
+lon = 8.3716
+port = true
+source = "derived"
+
+[[towns]]
+province = "duchy_of_savoy_piedmont"
+name = "Asti"
+lat = 44.9016
+lon = 8.2075
+source = "gazetteer"
+
+[[towns]]
+province = "corsica"
+name = "Bastia"
+lat = 42.7032
+lon = 9.4500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "corsica"
+name = "Ajaccio"
+lat = 41.9271
+lon = 8.7283
+source = "gazetteer"
+
+[[towns]]
+province = "corsica"
+name = "Corsica Fisheries"
+lat = 41.3745
+lon = 9.2065
+source = "derived"
+
+[[towns]]
+province = "corsica"
+name = "Corsica Hill Country"
+lat = 42.1216
+lon = 9.5142
+source = "derived"
+
+[[towns]]
+province = "emilia"
+name = "Modena"
+lat = 44.6478
+lon = 10.9254
+source = "gazetteer"
+
+[[towns]]
+province = "emilia"
+name = "Parma"
+lat = 44.7993
+lon = 10.3262
+source = "gazetteer"
+
+[[towns]]
+province = "emilia"
+name = "Reggio"
+lat = 44.6983
+lon = 10.6312
+source = "gazetteer"
+
+[[towns]]
+province = "emilia"
+name = "Piacenza"
+lat = 44.7144
+lon = 12.2388
+source = "derived"
+
+[[towns]]
+province = "swiss_confederation"
+name = "Zurich"
+lat = 47.3819
+lon = 8.5481
+source = "gazetteer"
+
+[[towns]]
+province = "swiss_confederation"
+name = "Bern"
+lat = 46.9167
+lon = 7.4670
+source = "gazetteer"
+
+[[towns]]
+province = "swiss_confederation"
+name = "Basel"
+lat = 47.4390
+lon = 9.6460
+source = "derived"
+
+[[towns]]
+province = "swiss_confederation"
+name = "Geneva"
+lat = 47.5708
+lon = 7.8003
+source = "derived"
+
+[[towns]]
+province = "andorra"
+name = "Andorra la Vella"
+lat = 42.5108
+lon = 1.5266
+source = "gazetteer"
+
+[[towns]]
+province = "andorra"
+name = "Ordino"
+lat = 42.5562
+lon = 1.5332
+source = "gazetteer"
+
+[[towns]]
+province = "andorra"
+name = "Sant Julià"
+lat = 43.2642
+lon = 0.7690
+source = "derived"
+
+[[towns]]
+province = "andorra"
+name = "Andorra Hill Country"
+lat = 43.2642
+lon = 1.6919
+source = "derived"
+
+[[towns]]
+province = "monaco"
+name = "Monaco"
+lat = 43.7396
+lon = 7.4069
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "monaco"
+name = "Menton"
+lat = 43.7765
+lon = 7.5043
+source = "gazetteer"
+
+[[towns]]
+province = "monaco"
+name = "Monaco Fisheries"
+lat = 43.9673
+lon = 8.1079
+source = "derived"
+
+[[towns]]
+province = "monaco"
+name = "Monaco Hill Country"
+lat = 43.5718
+lon = 6.9214
+source = "derived"
+
+[[towns]]
+province = "san_marino"
+name = "City of San Marino"
+lat = 43.9367
+lon = 12.4464
+source = "gazetteer"
+
+[[towns]]
+province = "san_marino"
+name = "Borgo Maggiore"
+lat = 43.9419
+lon = 12.4474
+source = "gazetteer"
+
+[[towns]]
+province = "san_marino"
+name = "Serravalle"
+lat = 43.9690
+lon = 12.4817
+source = "gazetteer"
+
+[[towns]]
+province = "san_marino"
+name = "San Marino Hill Country"
+lat = 42.4731
+lon = 14.2163
+source = "derived"
+
+[[towns]]
+province = "malta"
+name = "Valletta"
+lat = 35.8997
+lon = 14.5147
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "malta"
+name = "Mdina"
+lat = 35.8864
+lon = 14.4031
+source = "gazetteer"
+
+[[towns]]
+province = "malta"
+name = "Birgu"
+lat = 35.8916
+lon = 14.5176
+source = "gazetteer"
+
+[[towns]]
+province = "malta"
+name = "Malta Fisheries"
+lat = 36.0571
+lon = 14.2603
+source = "derived"
+
+[[towns]]
+province = "ragusa"
+name = "Ragusa"
+lat = 42.6412
+lon = 18.1091
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ragusa"
+name = "Cavtat"
+lat = 42.5811
+lon = 18.2181
+source = "gazetteer"
+
+[[towns]]
+province = "ragusa"
+name = "Ston"
+lat = 42.8386
+lon = 17.6964
+source = "gazetteer"
+
+[[towns]]
+province = "ragusa"
+name = "Ragusa Fisheries"
+lat = 43.4839
+lon = 16.1060
+source = "derived"
+
+[[towns]]
+province = "luxembourg"
+name = "Luxembourg"
+lat = 49.6117
+lon = 6.1300
+source = "gazetteer"
+
+[[towns]]
+province = "luxembourg"
+name = "Echternach"
+lat = 49.8121
+lon = 6.4185
+source = "gazetteer"
+
+[[towns]]
+province = "luxembourg"
+name = "Diekirch"
+lat = 49.8669
+lon = 6.1545
+source = "gazetteer"
+
+[[towns]]
+province = "luxembourg"
+name = "Luxembourg Hill Country"
+lat = 49.7681
+lon = 7.6245
+source = "derived"
+
+[[towns]]
+province = "lorraine"
+name = "Nancy"
+lat = 48.6837
+lon = 6.2000
+source = "gazetteer"
+
+[[towns]]
+province = "lorraine"
+name = "Metz"
+lat = 49.1203
+lon = 6.1800
+source = "gazetteer"
+
+[[towns]]
+province = "lorraine"
+name = "Verdun"
+lat = 49.1596
+lon = 5.3829
+source = "gazetteer"
+
+[[towns]]
+province = "lorraine"
+name = "Lorraine Hill Country"
+lat = 49.0210
+lon = 7.6245
+source = "derived"
+
+[[towns]]
+province = "liege"
+name = "Liège"
+lat = 50.6300
+lon = 5.5800
+source = "gazetteer"
+
+[[towns]]
+province = "liege"
+name = "Verviers"
+lat = 50.5891
+lon = 5.8624
+source = "gazetteer"
+
+[[towns]]
+province = "liege"
+name = "Huy"
+lat = 50.5189
+lon = 5.2328
+source = "gazetteer"
+
+[[towns]]
+province = "liege"
+name = "Liège Hill Country"
+lat = 51.8774
+lon = 5.4712
+source = "derived"
+
+[[towns]]
+province = "crimea"
+name = "Bakhchisarai"
+lat = 47.5269
+lon = 35.3101
+source = "derived"
+
+[[towns]]
+province = "crimea"
+name = "Kaffa"
+lat = 45.0320
+lon = 35.3815
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "crimea"
+name = "Yevpatoria"
+lat = 45.2009
+lon = 33.3665
+source = "gazetteer"
+
+[[towns]]
+province = "crimea"
+name = "Crimea Fisheries"
+lat = 47.1313
+lon = 32.2778
+source = "derived"
+
+[[towns]]
+province = "ulster"
+name = "Belfast"
+lat = 54.5942
+lon = -5.9282
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Londonderry"
+lat = 55.0004
+lon = -7.3333
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Carrickfergus"
+lat = 54.7158
+lon = -5.8058
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Armagh"
+lat = 54.3500
+lon = -6.6667
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Newry"
+lat = 54.1784
+lon = -6.3374
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Enniskillen"
+lat = 54.3462
+lon = -7.6413
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Coleraine"
+lat = 55.1333
+lon = -6.6667
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Dungannon"
+lat = 54.5034
+lon = -6.7672
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Lisburn"
+lat = 54.5234
+lon = -6.0353
+source = "gazetteer"
+
+[[towns]]
+province = "ulster"
+name = "Donegal"
+lat = 54.6538
+lon = -8.1113
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Dublin"
+lat = 53.3467
+lon = -6.2570
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Drogheda"
+lat = 53.7189
+lon = -6.3478
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Wexford"
+lat = 52.3342
+lon = -6.4575
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "New Ross"
+lat = 52.3967
+lon = -6.9367
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Kilkenny"
+lat = 52.6546
+lon = -7.2523
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Dundalk"
+lat = 54.0000
+lon = -6.4167
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Carlow"
+lat = 52.8408
+lon = -6.9261
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Naas"
+lat = 53.2158
+lon = -6.6669
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Trim"
+lat = 53.5550
+lon = -6.7917
+source = "gazetteer"
+
+[[towns]]
+province = "leinster"
+name = "Wicklow"
+lat = 52.9750
+lon = -6.0494
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Cork"
+lat = 51.8980
+lon = -8.4706
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Limerick"
+lat = 52.6647
+lon = -8.6231
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Waterford"
+lat = 52.2583
+lon = -7.1119
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Kinsale"
+lat = 51.7075
+lon = -8.5306
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Youghal"
+lat = 51.9500
+lon = -7.8506
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Clonmel"
+lat = 52.3550
+lon = -7.7039
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Cashel"
+lat = 52.5158
+lon = -7.8856
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Tralee"
+lat = 52.2667
+lon = -9.7167
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Bandon"
+lat = 51.7469
+lon = -8.7425
+source = "gazetteer"
+
+[[towns]]
+province = "munster"
+name = "Dingle"
+lat = 52.1408
+lon = -10.2689
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Galway"
+lat = 53.2724
+lon = -9.0510
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Sligo"
+lat = 54.2697
+lon = -8.4694
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Westport"
+lat = 53.8000
+lon = -9.5167
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Athlone"
+lat = 53.4228
+lon = -7.9372
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Roscommon"
+lat = 53.6333
+lon = -8.1833
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Castlebar"
+lat = 53.8500
+lon = -9.3000
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Ballina"
+lat = 54.1167
+lon = -9.1667
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Boyle"
+lat = 53.9667
+lon = -8.3000
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Tuam"
+lat = 53.5167
+lon = -8.8500
+source = "gazetteer"
+
+[[towns]]
+province = "connacht"
+name = "Connacht Fisheries"
+lat = 53.4155
+lon = -10.1733
+source = "derived"
+
+[[towns]]
+province = "kazan"
+name = "Kazan"
+lat = 55.7887
+lon = 49.1221
+source = "gazetteer"
+
+[[towns]]
+province = "kazan"
+name = "Nizhny Novgorod"
+lat = 56.3350
+lon = 43.9981
+source = "gazetteer"
+
+[[towns]]
+province = "kazan"
+name = "Simbirsk"
+lat = 54.3282
+lon = 48.3866
+source = "gazetteer"
+
+[[towns]]
+province = "kazan"
+name = "Samara"
+lat = 53.2077
+lon = 50.1355
+source = "gazetteer"
+
+[[towns]]
+province = "kazan"
+name = "Ufa"
+lat = 54.7431
+lon = 55.9678
+source = "gazetteer"
+
+[[towns]]
+province = "kazan"
+name = "Sviyazhsk"
+lat = 55.7733
+lon = 48.6605
+source = "gazetteer"
+
+[[towns]]
+province = "kazan"
+name = "Cheboksary"
+lat = 56.1322
+lon = 47.2460
+source = "gazetteer"
+
+[[towns]]
+province = "tonga"
+name = "Mu'a"
+lat = -21.1820
+lon = -175.1183
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "tonga"
+name = "Neiafu"
+lat = -18.6496
+lon = -173.9833
+source = "gazetteer"
+
+[[towns]]
+province = "tonga"
+name = "Nuku'alofa"
+lat = -21.1385
+lon = -175.2206
+source = "gazetteer"
+
+[[towns]]
+province = "tonga"
+name = "Hihifo"
+lat = -19.7534
+lon = -175.0562
+source = "derived"
+
+[[towns]]
+province = "samoa"
+name = "Apia"
+lat = -13.8357
+lon = -171.7686
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "samoa"
+name = "Leone"
+lat = -14.3439
+lon = -170.7850
+source = "gazetteer"
+
+[[towns]]
+province = "samoa"
+name = "Mulifanua"
+lat = -13.8318
+lon = -172.0360
+source = "gazetteer"
+
+[[towns]]
+province = "samoa"
+name = "Safotu"
+lat = -13.4513
+lon = -172.4018
+source = "gazetteer"
+
+[[towns]]
+province = "fiji"
+name = "Bau"
+lat = -15.7544
+lon = -179.8901
+port = true
+source = "derived"
+
+[[towns]]
+province = "fiji"
+name = "Rewa"
+lat = -21.6870
+lon = 174.6167
+source = "derived"
+
+[[towns]]
+province = "fiji"
+name = "Levuka"
+lat = -18.0667
+lon = 179.3167
+source = "gazetteer"
+
+[[towns]]
+province = "fiji"
+name = "Verata"
+lat = -19.1382
+lon = -178.3960
+source = "derived"
+
+[[towns]]
+province = "hawai_i"
+name = "Waipi'o"
+lat = 21.4182
+lon = -157.9991
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "hawai_i"
+name = "Kailua"
+lat = 21.4024
+lon = -157.7405
+source = "gazetteer"
+
+[[towns]]
+province = "hawai_i"
+name = "Honolulu"
+lat = 21.3034
+lon = -157.8583
+source = "gazetteer"
+
+[[towns]]
+province = "hawai_i"
+name = "Lahaina"
+lat = 20.8753
+lon = -156.6798
+source = "gazetteer"
+
+[[towns]]
+province = "aotearoa_new_zealand"
+name = "Tāmaki Pā"
+lat = -34.4312
+lon = 172.7271
+port = true
+source = "derived"
+
+[[towns]]
+province = "aotearoa_new_zealand"
+name = "Kaiapoi Pā"
+lat = -47.2192
+lon = 167.4536
+source = "derived"
+
+[[towns]]
+province = "aotearoa_new_zealand"
+name = "Ōtākou"
+lat = -41.5942
+lon = 175.2319
+source = "derived"
+
+[[towns]]
+province = "aotearoa_new_zealand"
+name = "Aotearoa Fisheries"
+lat = -37.5952
+lon = 178.3081
+source = "derived"
+
+[[towns]]
+province = "eora_eastern_nations"
+name = "Warrane"
+lat = -42.8555
+lon = 147.3830
+source = "gazetteer"
+
+[[towns]]
+province = "eora_eastern_nations"
+name = "Kamay"
+lat = -19.3140
+lon = 147.4146
+source = "derived"
+
+[[towns]]
+province = "eora_eastern_nations"
+name = "Burramatta"
+lat = -32.1021
+lon = 133.0005
+source = "derived"
+
+[[towns]]
+province = "eora_eastern_nations"
+name = "Eora Fisheries"
+lat = -31.0034
+lon = 153.0396
+source = "derived"
+
+[[towns]]
+province = "yolngu_western_nations"
+name = "Yirrkala"
+lat = -12.2549
+lon = 136.8899
+source = "gazetteer"
+
+[[towns]]
+province = "yolngu_western_nations"
+name = "Galiwin'ku"
+lat = -12.0281
+lon = 135.5649
+source = "gazetteer"
+
+[[towns]]
+province = "yolngu_western_nations"
+name = "Yolngu Fisheries"
+lat = -34.2114
+lon = 115.0269
+source = "derived"
+
+[[towns]]
+province = "yolngu_western_nations"
+name = "Yolngu Farmland"
+lat = -19.4897
+lon = 121.1792
+source = "derived"
+
+[[towns]]
+province = "mariana_islands"
+name = "Hagåtña"
+lat = 13.4700
+lon = 144.7500
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "mariana_islands"
+name = "Umatac"
+lat = 20.5444
+lon = 144.9097
+source = "derived"
+
+[[towns]]
+province = "mariana_islands"
+name = "Rota"
+lat = 14.1397
+lon = 145.1411
+source = "gazetteer"
+
+[[towns]]
+province = "mariana_islands"
+name = "Tinian"
+lat = 17.6001
+lon = 145.8325
+source = "derived"
+
+[[towns]]
+province = "caroline_marshall_islands"
+name = "Nan Madol"
+lat = 9.8218
+lon = 169.2993
+port = true
+source = "derived"
+
+[[towns]]
+province = "caroline_marshall_islands"
+name = "Yap Villages"
+lat = 7.4487
+lon = 151.8970
+source = "derived"
+
+[[towns]]
+province = "caroline_marshall_islands"
+name = "Palau Villages"
+lat = 6.8335
+lon = 158.3130
+source = "derived"
+
+[[towns]]
+province = "caroline_marshall_islands"
+name = "Kosrae"
+lat = 3.7573
+lon = 154.8853
+source = "derived"
+

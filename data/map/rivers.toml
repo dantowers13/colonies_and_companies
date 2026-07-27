@@ -23,8 +23,8 @@ mouth = "rio_de_la_plata"
 name = "Huang"
 length_km = 4807
 source_m = 4538
-provinces = ["tibet", "sichuan", "mongolia", "zhili_northern_china", "shandong"]
-navigable_provinces = 1
+provinces = ["tibet", "sichuan", "shanxi_shaanxi", "henan", "shandong"]
+navigable_provinces = 2
 mouth = "shandong"
 
 [[rivers]]
@@ -47,15 +47,15 @@ mouth = "eastern_siberia_yakutia"
 name = "Ganges"
 length_km = 3642
 source_m = 4516
-provinces = ["delhi_upper_doab", "awadh", "bihar", "western_bengal", "eastern_bengal_dhaka"]
-navigable_provinces = 4
+provinces = ["delhi_upper_doab", "malwa", "awadh", "bihar", "western_bengal", "eastern_bengal_dhaka"]
+navigable_provinces = 5
 mouth = "eastern_bengal_dhaka"
 
 [[rivers]]
 name = "Volga"
 length_km = 3422
 source_m = 268
-provinces = ["smolensk", "novgorod", "muscovy", "kazakh_lesser_horde", "don_region", "astrakhan", "kalmyk_steppe"]
+provinces = ["smolensk", "novgorod", "muscovy", "kazan", "don_region", "astrakhan", "kalmyk_steppe"]
 navigable_provinces = 5
 mouth = "kalmyk_steppe"
 
@@ -127,8 +127,8 @@ mouth = "makua_coast"
 name = "Nile"
 length_km = 2764
 source_m = 488
-provinces = ["ethiopia", "egypt"]
-navigable_provinces = 1
+provinces = ["ethiopia", "upper_egypt", "egypt"]
+navigable_provinces = 2
 mouth = "egypt"
 
 [[rivers]]
@@ -295,8 +295,8 @@ mouth = "yunnan"
 name = "Ural"
 length_km = 1744
 source_m = 844
-provinces = ["kazakh_lesser_horde"]
-navigable_provinces = 1
+provinces = ["kazan", "kazakh_lesser_horde"]
+navigable_provinces = 2
 mouth = "kazakh_lesser_horde"
 
 [[rivers]]
@@ -415,9 +415,9 @@ mouth = "toungoo_burma"
 name = "Chang Jiang"
 length_km = 1464
 source_m = 1168
-provinces = ["yunnan", "sichuan", "huguang_central_china"]
-navigable_provinces = 1
-mouth = "huguang_central_china"
+provinces = ["yunnan", "sichuan", "huguang_central_china", "hunan"]
+navigable_provinces = 2
+mouth = "hunan"
 
 [[rivers]]
 name = "Marañón"
@@ -439,8 +439,8 @@ mouth = "western_siberia"
 name = "Godävari"
 length_km = 1411
 source_m = 606
-provinces = ["maratha_homeland", "bijapur", "golconda_hyderabad", "coromandel_coast"]
-navigable_provinces = 2
+provinces = ["maratha_homeland", "bijapur", "golconda_hyderabad", "malwa", "coromandel_coast"]
+navigable_provinces = 3
 mouth = "coromandel_coast"
 
 [[rivers]]
@@ -519,8 +519,8 @@ mouth = "eastern_bengal_dhaka"
 name = "Tobol"
 length_km = 1173
 source_m = 312
-provinces = ["kazakh_lesser_horde", "kazakh_middle_horde", "western_siberia"]
-navigable_provinces = 1
+provinces = ["kazan", "kazakh_middle_horde", "western_siberia"]
+navigable_provinces = 2
 mouth = "western_siberia"
 
 [[rivers]]
@@ -575,8 +575,8 @@ mouth = "basra"
 name = "Yangtze"
 length_km = 1006
 source_m = 182
-provinces = ["huguang_central_china", "jiangnan_lower_yangtze"]
-navigable_provinces = 2
+provinces = ["hunan", "huguang_central_china", "anhui", "jiangnan_lower_yangtze"]
+navigable_provinces = 4
 mouth = "jiangnan_lower_yangtze"
 
 [[rivers]]
@@ -687,9 +687,9 @@ mouth = "ethiopia"
 name = "Nanpan"
 length_km = 883
 source_m = 2254
-provinces = ["yunnan", "ang_ngoai_tonkin"]
+provinces = ["yunnan"]
 navigable_provinces = 0
-mouth = "ang_ngoai_tonkin"
+mouth = "yunnan"
 
 [[rivers]]
 name = "El Bahr el Azraq"
@@ -879,8 +879,8 @@ mouth = "great_lakes"
 name = "Severnaya Dvina"
 length_km = 636
 source_m = 132
-provinces = ["archangelsk"]
-navigable_provinces = 1
+provinces = ["kazan", "archangelsk"]
+navigable_provinces = 2
 mouth = "archangelsk"
 
 [[rivers]]
@@ -935,7 +935,7 @@ mouth = "grao_para_amazon"
 name = "Sukhona"
 length_km = 555
 source_m = 154
-provinces = ["archangelsk", "novgorod"]
+provinces = ["kazan", "novgorod"]
 navigable_provinces = 2
 mouth = "novgorod"
 
@@ -967,7 +967,7 @@ mouth = "kongo"
 name = "Hongshui"
 length_km = 496
 source_m = 926
-provinces = ["ang_ngoai_tonkin", "guangdong_canton"]
+provinces = ["yunnan", "guangdong_canton"]
 navigable_provinces = 1
 mouth = "guangdong_canton"
 
@@ -1263,9 +1263,9 @@ mouth = "great_lakes"
 name = "Damietta Branch"
 length_km = 226
 source_m = 30
-provinces = ["egypt", "palestine"]
-navigable_provinces = 2
-mouth = "palestine"
+provinces = ["egypt"]
+navigable_provinces = 1
+mouth = "egypt"
 
 [[rivers]]
 name = "Tuotuo"

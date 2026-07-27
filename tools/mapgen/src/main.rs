@@ -25,6 +25,7 @@ mod geo_util;
 mod raster;
 mod relief;
 mod seeds;
+mod towns;
 
 use anyhow::{bail, Context, Result};
 use assign::AssignParams;
@@ -204,6 +205,29 @@ fn main() -> Result<()> {
         &waters,
         &seeds,
     )?;
+
+    // Settlements. Real names get looked up; the rest are spread through
+    // their province.
+    println!("Placing settlements …");
+    let (placed, town_stats) = towns::place(
+        &raster,
+        elevation.as_ref(),
+        &province_facts,
+        &seeds,
+        &cli.cache_dir,
+        &map_dir.join("town_overrides.toml"),
+    )?;
+    towns::write(&map_dir.join("towns.toml"), &placed)?;
+    println!(
+        "  {} towns: {} looked up, {} hand-corrected, {} spread",
+        placed.len(),
+        town_stats.gazetteer,
+        town_stats.overridden,
+        town_stats.derived
+    );
+    for homeless in &town_stats.homeless {
+        println!("  !! nowhere to place {homeless}");
+    }
 
     // Rivers and lakes as routes, not just as marks on the land.
     let rivers = hydrology::rivers(&raster, &features, elevation.as_ref());

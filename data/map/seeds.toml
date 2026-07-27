@@ -4,15 +4,12 @@
 # The seed is a real place inside the province: usually its historical
 # capital or principal town, otherwise the centre of the territory it names.
 #
-# mapgen assigns every Natural Earth admin-1 unit on Earth to the province
-# whose seed is nearest by great-circle distance, then dissolves the unions
-# into the province raster. Because the assigned atoms are real administrative
-# units, the resulting province borders inherit real rivers, watersheds and
-# coastlines rather than falling on geometric bisectors.
-#
-# Atoms larger than LARGE_ATOM_KM2 or containing more than one seed are split
-# at pixel level instead, so a single vast unit (Sakha, Western Australia,
-# Amazonas) does not swallow several provinces whole.
+# mapgen floods outward from these across the whole globe, priced by what the
+# ground costs to cross — open land at its true distance, mountain at three
+# times that, sea at twelve, and a flat 60 km to ford a river. Each Natural
+# Earth admin-1 unit that falls 75% or more to one province is then snapped to
+# it whole, so borders inherit real rivers, watersheds and coastlines rather
+# than falling on geometric bisectors. See docs/MAP.md.
 #
 # Moving a seed moves a border. To correct a border precisely, paint the
 # generated raster instead — see docs/MAP.md.
@@ -39,7 +36,8 @@ morocco                        = [ 32.00,  -6.50]  # Fez / Marrakesh
 algiers                        = [ 35.50,   2.50]  # Regency of Algiers
 tunis                          = [ 36.00,   9.50]  # Regency of Tunis
 tripoli                        = [ 30.00,  16.00]  # Tripolitania
-egypt                          = [ 27.50,  31.00]  # Nile valley
+egypt                          = [ 30.30,  31.20]  # Cairo and the Delta — Lower Egypt
+upper_egypt                    = [ 25.70,  32.60]  # Luxor and the Said
 
 # Sahel
 bornu                          = [ 12.50,  13.50]  # Lake Chad
@@ -175,7 +173,11 @@ fujian_south_coast             = [ 26.00, 118.50]
 guangdong_canton               = [ 23.20, 113.30]
 sichuan                        = [ 30.50, 104.00]  # Chengdu
 yunnan                         = [ 25.00, 101.50]  # Kunming
-huguang_central_china          = [ 29.50, 112.50]  # Wuhan / Changsha
+huguang_central_china          = [ 30.58, 114.30]  # Wuchang — Hubei after the 1664 split
+anhui                          = [ 31.50, 117.20]  # Hefei — Anhui after the 1667 split
+henan                          = [ 34.50, 113.50]  # Kaifeng and Zhengzhou
+hunan                          = [ 28.20, 112.90]  # Changsha
+shanxi_shaanxi                 = [ 37.87, 112.55]  # Taiyuan
 shandong                       = [ 36.50, 118.00]
 manchuria                      = [ 43.50, 125.00]  # Mukden
 taiwan                         = [ 23.70, 121.00]
@@ -203,6 +205,7 @@ rajputana                      = [ 26.50,  74.00]  # Jaipur / Marwar
 gujarat                        = [ 22.50,  72.00]  # Ahmedabad / Surat
 sindh                          = [ 25.40,  68.50]  # Thatta
 kashmir                        = [ 34.10,  74.80]  # Srinagar
+malwa                          = [ 23.20,  77.40]  # Bhopal — the road between Hindustan and the Deccan
 
 # India — South
 malabar_coast                  = [ 10.80,  75.90]  # Calicut / Cochin
@@ -273,8 +276,13 @@ northern_england               = [ 54.30,  -2.00]
 wales                          = [ 52.40,  -3.70]
 lowland_scotland               = [ 55.90,  -3.80]
 highland_scotland              = [ 57.40,  -4.60]
-the_pale_leinster              = [ 53.20,  -6.80]  # Dublin
-western_ireland                = [ 53.30,  -9.00]  # Connacht
+# Ireland's Natural Earth admin-1 units are its counties, so a seed at the
+# centre of each historic province lets the snap step assemble it out of whole
+# counties — which is exactly what the four provinces are.
+ulster                         = [ 54.65,  -7.00]  # the Plantation counties
+leinster                       = [ 53.15,  -6.95]  # Dublin and the Pale
+munster                        = [ 52.25,  -8.70]  # Cork and Limerick
+connacht                       = [ 53.75,  -8.85]  # Galway and Mayo
 
 # Eastern Europe
 crimea                         = [ 45.20,  34.30]
@@ -380,6 +388,7 @@ courland                       = [ 56.60,  23.30]  # Mitau
 
 # Russia
 muscovy                        = [ 55.75,  37.60]  # Moscow
+kazan                          = [ 55.79,  49.12]  # Kazan
 novgorod                       = [ 58.50,  31.30]
 archangelsk                    = [ 64.50,  42.00]
 don_region                     = [ 49.50,  41.00]  # Don Cossacks
@@ -441,6 +450,14 @@ fiji                           = [-17.80, 178.00]
 # North Atlantic and Arctic
 greenland                 = [[69.22, -51.10], [77.47, -69.23], [65.61, -37.64], [60.72, -46.03], [76.53, -18.77]]  # Disko Bay, Thule, Tasiilaq, Qaqortoq, Scoresbysund
 hudson_bay_territory      = [[75.50, -85.00]]                   # the Arctic archipelago, which Greenland would otherwise take across Nares Strait
+
+# Provinces too large to reach across from one anchor
+guangdong_canton          = [[25.28, 110.29]]                   # Guilin — Guangxi, which has no province of its own
+yunnan                    = [[26.65, 106.63]]                   # Guiyang — Guizhou, likewise
+shanxi_shaanxi            = [[34.27, 108.95]]                   # Xi'an, across the Yellow River bend
+malwa                     = [[23.18,  75.78], [26.22,  78.18], [23.17,  79.93]]  # Ujjain, Gwalior, Jabalpur
+upper_egypt               = [[27.18,  31.18]]                   # Asyut
+kazan                     = [[56.33,  44.00], [53.20,  50.15], [54.74,  55.97]]  # Nizhny Novgorod, Samara, Ufa
 
 # Baltic and North Sea
 denmark                   = [[55.68,  12.57], [55.40,  10.40]]  # Zealand, Funen

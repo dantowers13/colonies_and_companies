@@ -275,6 +275,9 @@ fn load_provinces(data_dir: &Path) -> Result<BTreeMap<ProvinceId, Province>> {
                             production,
                             is_port: t.port,
                             port_kind,
+                            // Filled in from the map below, once every
+                            // province is loaded.
+                            position: None,
                         }
                     })
                     .collect(),
@@ -656,4 +659,57 @@ pub fn load_hydrology(data_dir: &Path) -> Result<Hydrology> {
     };
 
     Ok(Hydrology::new(rivers, lakes))
+}
+
+// ── Settlement positions ──────────────────────────────────────────────────────
+
+#[derive(Deserialize)]
+struct TownPositionFile {
+    #[serde(default)]
+    towns: Vec<TownPosition>,
+}
+
+#[derive(Deserialize)]
+struct TownPosition {
+    province: String,
+    name: String,
+    lat: f64,
+    lon: f64,
+}
+
+/// Give every town its position on the map.
+///
+/// Positions live apart from the province data because they are derived — a
+/// gazetteer lookup or a placement, regenerated whenever the map changes —
+/// while the towns themselves are authored. They are merged onto the loaded
+/// provinces here so that everything downstream sees one `Town`.
+///
+/// Returns how many towns were placed. A missing file is not an error: the
+/// engine has to build on a checkout where mapgen has never run, and a town
+/// with no position simply cannot be drawn.
+pub fn apply_town_positions(
+    data_dir: &Path,
+    provinces: &mut BTreeMap<ProvinceId, Province>,
+) -> Result<usize> {
+    let path = data_dir.join("map").join("towns.toml");
+    if !path.exists() {
+        log::warn!("{} not found — towns have no positions.", path.display());
+        return Ok(0);
+    }
+    let raw = std::fs::read_to_string(&path)
+        .with_context(|| format!("Reading {}", path.display()))?;
+    let file: TownPositionFile =
+        toml::from_str(&raw).with_context(|| format!("Parsing {}", path.display()))?;
+
+    let mut placed = 0;
+    for entry in file.towns {
+        let Some(province) = provinces.get_mut(&ProvinceId(entry.province)) else {
+            continue;
+        };
+        if let Some(town) = province.towns.iter_mut().find(|t| t.name == entry.name) {
+            town.position = Some([entry.lat, entry.lon]);
+            placed += 1;
+        }
+    }
+    Ok(placed)
 }

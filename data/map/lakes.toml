@@ -321,7 +321,7 @@ shore = ["cambodia"]
 name = "Hongze Hu"
 area_km2 = 2336
 surface_m = 6
-shore = ["jiangnan_lower_yangtze"]
+shore = ["anhui", "jiangnan_lower_yangtze"]
 
 [[lakes]]
 name = "Wollaston Lake"

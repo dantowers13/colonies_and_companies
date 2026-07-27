@@ -184,7 +184,7 @@ key_triggers = ["Karamanli dynasty effectively independent from 1711"]
 
 [[provinces]]
 id = "egypt"
-name = "Egypt"
+name = "Lower Egypt"
 subregion = "North Africa"
 terrain = "desert"
 climate = "arid"
@@ -193,7 +193,7 @@ has_port = true
 sea_zone_access = ["eastern_mediterranean", "red_sea"]
 controller = "ottoman"
 governance = "core_territory"
-population = 4300
+population = 2500
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -220,9 +220,6 @@ good = "cotton"
 output = 2
 
 [[provinces.towns]]
-name = "Asyut"
-
-[[provinces.towns]]
 name = "Damietta"
 
 [[provinces.towns]]
@@ -230,6 +227,11 @@ name = "Suez"
 
 [[provinces.towns]]
 name = "Minya"
+[[provinces.towns]]
+name = "Mansura"
+good = "grain"
+output = 2
+
 [[provinces.emerging_nations]]
 name = "Independent Egypt"
 transformation_type = "national_liberation"
@@ -1309,3 +1311,59 @@ key_triggers = ["Merina highland kingdom gradually dominates; unifies much of Ma
 name = "Kingdom consolidation"
 transformation_type = "national_liberation"
 key_triggers = ["Merina highland kingdom gradually dominates; unifies much of Madagascar by early 1800s"]
+
+[[provinces]]
+id = "upper_egypt"
+name = "Upper Egypt"
+subregion = "North Africa"
+terrain = "desert"
+climate = "arid"
+has_coastline = true
+has_port = false
+sea_zone_access = ["red_sea"]
+controller = "ottoman"
+governance = "vassal_tributary"
+population = 1800
+development = 2
+loyalty = 0.52
+grievance = 0.30
+enlightenment = 0.02
+dominant_faith = "sunni"
+
+[[provinces.towns]]
+name = "Asyut"
+good = "grain"
+output = 3
+
+[[provinces.towns]]
+name = "Girga"
+good = "grain"
+output = 2
+
+[[provinces.towns]]
+name = "Qena"
+good = "textiles"
+output = 2
+
+[[provinces.towns]]
+name = "Aswan"
+
+[[provinces.towns]]
+name = "Luxor"
+
+[[provinces.towns]]
+name = "Esna"
+
+[[provinces.towns]]
+name = "Qusayr"
+port = true
+
+[[provinces.emerging_nations]]
+name = "Mamluk Egypt"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["The beys govern the Said in the sultan's name and remit what they choose; Ottoman authority is thinnest the further up the river it travels"]
+
+[[provinces.emerging_nations]]
+name = "Hawwara emirate"
+transformation_type = "separatist_fragmentation"
+key_triggers = ["The Hawwara hold the Said around Girga as effectively independent lords through much of the eighteenth century"]

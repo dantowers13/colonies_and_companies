@@ -132,6 +132,12 @@ pub struct Town {
     /// Specialisation chosen when a port town develops.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub port_kind: Option<PortKind>,
+    /// Where the town is, as [latitude, longitude] in degrees.
+    ///
+    /// Filled in from data/map/towns.toml, which mapgen derives — see
+    /// docs/MAP.md. `None` only when the map has not been generated.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub position: Option<[f64; 2]>,
 }
 
 impl Town {

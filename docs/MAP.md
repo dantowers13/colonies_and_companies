@@ -36,14 +36,16 @@ costs one palette upload, not a mesh rebuild.
 | `province_adjacency.toml` | mapgen | Land borders with lengths. Loaded by the engine. |
 | `province_geometry.toml` | mapgen | Area, centroid, extent, coastline pixels per province. |
 | `passes.toml` | you | Named crossings with surveyed heights. |
+| `town_overrides.toml` | you | Settlement positions corrected by hand. |
 | `features.png` | mapgen | Lakes, rivers, ranges, deserts, wetlands as rasterised. For checking, not loaded by anything. |
 | `rivers.toml` | mapgen | Rivers as routes: their chain of provinces, and how far up a boat gets. |
 | `lakes.toml` | mapgen | Lakes with their shores. |
+| `towns.toml` | mapgen | Where every settlement is, and how the position was arrived at. |
 | `map_report.txt` | mapgen | Diagnostics. Read this after every run. |
 | `cache/` | fetch script | Natural Earth source vectors. Not committed. |
 
 The simulation reads `province_adjacency.toml`, `province_geometry.toml`,
-`rivers.toml` and `lakes.toml`. It never opens an image, and `mapgen` is not a
+`rivers.toml`, `lakes.toml` and `towns.toml`. It never opens an image, and `mapgen` is not a
 dependency of the engine — a headless campaign has the same light dependency
 tree it always had.
 
@@ -255,6 +257,47 @@ makes an inland province a port — Rouen, Bordeaux, Hamburg, Canton and Calcutt
 all worked that way — and `linked_by_water` answers whether two provinces share
 navigable water.
 
+## Settlements
+
+Every town has a fixed position, so that where a place is stops being a matter
+of opinion. About seven in ten are looked up; the rest are placed.
+
+**Looking them up.** Two gazetteers are consulted: Natural Earth's populated
+places, which has good alternative names but only 7,342 of them, and GeoNames'
+`cities500`, which has 235,046 — everything over 500 people. Natural Earth
+alone knows Dublin and Cork but not Kinsale or Dingle. The alternative-names
+column is the other half of the value, since it is how a period name reaches a
+modern record: Madras resolves through Chennai and Batavia through Jakarta,
+both to within a kilometre.
+
+A match is only accepted if the coordinate falls in the province the game puts
+the town in. There are a dozen Bostons and several Alexandrias, and the map
+carries Cartagena, Córdoba, Granada, Plymouth, Port Royal and Santa Fe twice
+over as genuine colonial namesakes — the province check is what tells them
+apart.
+
+The check allows about fifteen kilometres of slack, because an exact hit fails
+in two ordinary ways that do not mean the gazetteer is wrong. A harbour town
+sits on the waterline and at four kilometres to the pixel the raster calls that
+sea, which is what happens to Kinsale and Wexford. A town near a frontier lands
+a pixel the wrong side of it, which is what happens to Dundalk. In both cases
+the gazetteer coordinate is the accurate one and the raster is the
+approximation, so the coordinate is kept and only the check is loosened.
+
+**Placing the rest.** Around 400 towns are left. Roughly half are not
+settlements at all — "Tripoli Fisheries" is a slot in the economy. The others
+are real, and a modern gazetteer has forgotten them largely because this is the
+period in which they stopped mattering: Ngazargamu, sacked in 1808; Oyo-Ile,
+abandoned in the 1830s; Gorée and Elmina, which became forts rather than towns.
+
+These are spread through their province — each one placed as far as possible
+from the towns already there, biased toward low ground, with ports on the
+coast. That produces a plausible arrangement, not a correct one, and
+`towns.toml` records `source = "derived"` against every one so it is obvious
+which is which. `town_overrides.toml` is where a correct position gets recorded
+as it is worked out, and an override naming a town its province does not have
+is a hard error, so they cannot quietly go stale.
+
 ## Authoring
 
 ### Moving a border a long way: move the seed
@@ -321,11 +364,11 @@ the map changes underneath them.
 
 ## Known limitations
 
-- **Central India has no province.** The province set jumps from the Mughal
-  core to the Deccan with nothing over Malwa, so the flood divides it among
-  Delhi, Awadh, Golconda and Gujarat. Delhi consequently borders Golconda,
-  which is geographically continuous but historically odd. Fixing it means
-  adding a province, not adjusting the map.
+- **Three provinces reach further than they should**, because their neighbours
+  do not exist. Hunan, Shanxi & Shaanxi and Malwa each run about half again
+  past their real extent, filling ground that has no province of its own —
+  Gansu, and the country south of the Narmada. The alternative is not a better
+  border but a hole.
 - **Alaska belongs to the Pacific Northwest Nations**, being land-connected
   through British Columbia and within reach. It makes that province very large.
 - **Micro-state provinces are province-sized.** Monaco is 8,500 km² and San

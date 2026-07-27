@@ -20,25 +20,25 @@ their historical schedule. 91 tests pass, including historical-plausibility
 and emergence tests.
 
 Reference docs (regenerate with `python3 scripts/generate_docs.py`):
-- [docs/PROVINCES.md](docs/PROVINCES.md) — all 292 provinces with 1680 owners, governance, real populations
+- [docs/PROVINCES.md](docs/PROVINCES.md) — all 301 provinces with 1680 owners, governance, real populations
 - [docs/FACTIONS.md](docs/FACTIONS.md) — all 125 factions with governments and capitals
-- [docs/TOWNS.md](docs/TOWNS.md) — all 1,341 named towns with roles (capital/port/shipyard), trades, and outputs
+- [docs/TOWNS.md](docs/TOWNS.md) — all 1,424 named towns with roles (capital/port/shipyard), trades, and outputs
 - [docs/MAP.md](docs/MAP.md) — the province raster, how land is assigned, and how to correct it
 
 ### Implemented (MVP items 1–8, 10)
 
-- **Data loading** — 292 provinces, 125 factions, 30 sea zones, TOML events;
+- **Data loading** — 301 provinces, 125 factions, 30 sea zones, TOML events;
   per-province sea zones corrected from geography (`scripts/fix_sea_zones.py`),
   real demonyms for all factions
 - **The map (ETW-style province raster)** — `data/map/provinces.png` is an
   8192×4096 equirectangular raster where every pixel is coloured by the
   province owning it, and it is the authoritative statement of where provinces
   are. Built by `tools/mapgen` from Natural Earth's 4,596 admin-1 units:
-  a Dijkstra flood from 292 hand-authored seed points, cheap over land and 12×
+  a Dijkstra flood from 301 hand-authored seed points, cheap over land and 12×
   dearer over sea, then snapped back onto administrative units wherever 75% of
   one fell to a single province — so borders sit on real rivers and watersheds
   rather than geometric bisectors. Adjacency is *measured* off the raster:
-  565 land borders, each carrying its true ground length in km. Islands are
+  589 land borders, each carrying its true ground length in km. Islands are
   correctly landlocked (Iceland 101,769 km² with no land neighbours), and
   `mapgen derive` re-measures a hand-painted raster, so correcting a border is
   a brush stroke. The engine loads only the derived TOML and never opens an
@@ -71,6 +71,16 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   (Brenner, Khyber, Cumberland Gap…) — the grid cannot resolve them, reading
   the Brenner at 2,144 m against a true 1,370. A frontier may carry several,
   and they were rarely equivalent
+- **Settlements have fixed positions** — every one of the 1,424 towns carries a
+  [lat, lon] (`Town::position`), derived into `data/map/towns.toml`. 1,017 are
+  looked up in Natural Earth + GeoNames `cities500` (235k settlements) and land
+  within a kilometre; a match is only accepted if it falls in the right
+  province, with ~15 km slack for harbour towns whose true position reads as
+  sea at 4 km/pixel. The remaining ~400 are spread through their province (low
+  ground preferred, ports on the coast) and marked `source = "derived"` — about
+  half are economy slots like "Tripoli Fisheries", the rest real places a
+  modern gazetteer has forgotten (Ngazargamu, Oyo-Ile, Elmina).
+  `data/map/town_overrides.toml` corrects them by hand
 - **Rivers and lakes as routes** — 160 rivers as ordered province chains from
   source to mouth (ordered by elevation: water runs downhill), each with a head
   of navigation; 83 lakes with their shores. `Hydrology::has_river_access_to_sea`
@@ -80,7 +90,7 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   rule yet**: it is all loaded and all inert
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
-  (capital first; 1,341 total seeded by `scripts/seed_towns.py`), some
+  (capital first; 1,424 total seeded by `scripts/seed_towns.py`), some
   developed with a working trade, the rest awaiting growth. Coastal provinces
   have one or several port towns (Northern England: Newcastle, Liverpool,
   Hull); a developed port specialises as trading harbour, fishery (feeds its
@@ -187,8 +197,6 @@ Scoring was deliberately skipped — these games are played for the story.
   colours. See [docs/MAP.md](docs/MAP.md)
 - Sea zones as polygons, partitioned off `data/map/cache/ocean.geojson` by the
   same flood, which would replace the hand-maintained `sea_zone_access` lists
-- Central India has no province (see MAP.md limitations) — Delhi therefore
-  borders Golconda
 - Congress system for multi-party peace deals (model exists, unused)
 - Convoy/transport mechanic (Armed Fluyt exists; troop transports abstracted)
 - Coastal bombardment for Bomb Ketches (port-assault mechanic)

@@ -1,13 +1,13 @@
 # Province Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**292 provinces** across 5 continents.
+**301 provinces** across 5 continents.
 
 Governance: core = Core territory, crown/charter = colony, trading_post,
 company = Company territory, vassal = Vassal/tributary, frontier = ungoverned.
 Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 
-## Africa (28 provinces)
+## Africa (29 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
@@ -21,10 +21,11 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | kilwa_southern_swahili | Kilwa / Southern Swahili | East Africa | kilwa | core territory | 200k | 2 |
 | swahili_coast | Swahili Coast | East Africa | oman | core territory | 500k | 3 |
 | algiers | Algiers | North Africa | algiers | vassal tributary | 1.5M | 2 |
-| egypt | Egypt | North Africa | ottoman | core territory | 4.3M | 3 |
+| egypt | Lower Egypt | North Africa | ottoman | core territory | 2.5M | 3 |
 | morocco | Morocco | North Africa | morocco | core territory | 3.0M | 4 |
 | tripoli | Tripoli | North Africa | tripoli | vassal tributary | 300k | 1 |
 | tunis | Tunis | North Africa | tunis | vassal tributary | 1.0M | 2 |
+| upper_egypt | Upper Egypt | North Africa | ottoman | vassal tributary | 1.8M | 2 |
 | bornu | Bornu | Sahel | bornu | core territory | 1.5M | 2 |
 | hausaland | Hausaland | Sahel | kano | core territory | 4.2M | 4 |
 | middle_niger_bambara | Middle Niger / Bambara | Sahel | segou | core territory | 1.5M | 2 |
@@ -91,7 +92,7 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | rio_de_la_plata | Río de la Plata | South America — Spanish | spain | crown colony | 150k | 2 |
 | upper_peru_potosi | Upper Peru & Potosí | South America — Spanish | spain | crown colony | 1.5M | 3 |
 
-## Asia (94 provinces)
+## Asia (99 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
@@ -119,30 +120,35 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | kazakh_lesser_horde | Kazakh Lesser Horde | Central Asia — Steppe | kazakh_lesser | core territory | 300k | 1 |
 | kazakh_middle_horde | Kazakh Middle Horde | Central Asia — Steppe | kazakh_middle | core territory | 300k | 1 |
 | turkmen_lands | Turkmen Lands | Central Asia — Steppe | — | core territory | 250k | 1 |
+| anhui | Anhui | China | qing | core territory | 12.0M | 4 |
 | fujian_south_coast | Fujian / South Coast | China | qing | core territory | 9.0M | 4 |
-| guangdong_canton | Guangdong / Canton | China | qing | core territory | 9.0M | 4 |
-| huguang_central_china | Huguang / Central China | China | qing | core territory | 18.0M | 4 |
-| jiangnan_lower_yangtze | Jiangnan / Lower Yangtze | China | qing | core territory | 32.0M | 5 |
+| guangdong_canton | Guangdong & Guangxi | China | qing | core territory | 9.0M | 4 |
+| henan | Henan | China | qing | core territory | 8.0M | 3 |
+| huguang_central_china | Hubei | China | qing | core territory | 9.0M | 4 |
+| hunan | Hunan | China | qing | core territory | 9.0M | 3 |
+| jiangnan_lower_yangtze | Jiangnan / Lower Yangtze | China | qing | core territory | 20.0M | 5 |
 | manchuria | Manchuria | China | qing | core territory | 500k | 2 |
 | shandong | Shandong | China | qing | core territory | 13.0M | 3 |
+| shanxi_shaanxi | Shanxi & Shaanxi | China | qing | core territory | 6.0M | 3 |
 | sichuan | Sichuan | China | qing | core territory | 4.0M | 3 |
 | taiwan | Taiwan | China | qing | core territory | 250k | 2 |
-| yunnan | Yunnan | China | qing | core territory | 3.0M | 2 |
-| zhili_northern_china | Zhili / Northern China | China | qing | core territory | 22.0M | 5 |
+| yunnan | Yunnan & Guizhou | China | qing | core territory | 3.0M | 2 |
+| zhili_northern_china | Zhili / Northern China | China | qing | core territory | 8.0M | 5 |
 | eastern_japan_kanto | Eastern Japan (Kanto) | East Asia | tokugawa | core territory | 9.0M | 4 |
 | korea | Korea | East Asia | joseon | core territory | 11.0M | 3 |
 | kyushu | Kyushu | East Asia | tokugawa | core territory | 5.0M | 3 |
 | western_japan_kansai | Western Japan (Kansai) | East Asia | tokugawa | core territory | 11.0M | 4 |
-| bijapur | Bijapur | India — Deccan | bijapur | core territory | 4.0M | 3 |
+| bijapur | Bijapur | India — Deccan | bijapur | core territory | 3.0M | 3 |
 | golconda_hyderabad | Golconda / Hyderabad | India — Deccan | golconda | core territory | 5.0M | 4 |
 | maratha_homeland | Maratha Homeland | India — Deccan | maratha | core territory | 5.0M | 3 |
 | mysore | Mysore | India — Deccan | mysore | core territory | 3.0M | 3 |
 | awadh | Awadh | India — Mughal Core | mughal | core territory | 10.0M | 3 |
 | bihar | Bihar | India — Mughal Core | mughal | core territory | 8.0M | 3 |
-| delhi_upper_doab | Delhi & Upper Doab | India — Mughal Core | mughal | core territory | 12.0M | 4 |
+| delhi_upper_doab | Delhi & Upper Doab | India — Mughal Core | mughal | core territory | 9.0M | 4 |
 | eastern_bengal_dhaka | Eastern Bengal & Dhaka | India — Mughal Core | mughal | core territory | 10.0M | 4 |
-| gujarat | Gujarat | India — Mughal Core | mughal | core territory | 6.0M | 4 |
+| gujarat | Gujarat | India — Mughal Core | mughal | core territory | 5.0M | 4 |
 | kashmir | Kashmir | India — Mughal Core | mughal | core territory | 1.5M | 3 |
+| malwa | Malwa & Gondwana | India — Mughal Core | mughal | core territory | 5.0M | 3 |
 | punjab | Punjab | India — Mughal Core | mughal | core territory | 8.0M | 3 |
 | rajputana | Rajputana | India — Mughal Core | rajputs | vassal tributary | 5.0M | 3 |
 | sindh | Sindh | India — Mughal Core | mughal | core territory | 1.5M | 2 |
@@ -190,18 +196,20 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | western_siberia | Western Siberia | Siberia | russia | core territory | 110k | 1 |
 | kalmyk_steppe | Kalmyk Steppe | Steppe | kalmyk | vassal tributary | 200k | 1 |
 
-## Europe (115 provinces)
+## Europe (118 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
+| connacht | Connacht | British Isles | england | crown colony | 250k | 1 |
 | highland_scotland | Highland Scotland | British Isles | scotland | core territory | 300k | 1 |
+| leinster | Leinster | British Isles | england | crown colony | 650k | 3 |
 | london_southeast_england | London & Southeast England | British Isles | england | core territory | 2.5M | 5 |
 | lowland_scotland | Lowland Scotland | British Isles | scotland | core territory | 900k | 3 |
+| munster | Munster | British Isles | england | crown colony | 600k | 2 |
 | northern_england | Northern England | British Isles | england | core territory | 1.3M | 3 |
 | southwest_england | Southwest England | British Isles | england | core territory | 1.2M | 3 |
-| the_pale_leinster | The Pale & Leinster | British Isles | england | crown colony | 900k | 3 |
+| ulster | Ulster | British Isles | england | crown colony | 500k | 2 |
 | wales | Wales | British Isles | england | core territory | 400k | 2 |
-| western_ireland | Western Ireland | British Isles | england | crown colony | 1.1M | 1 |
 | crimea | Crimea | Eastern Europe | crimean_khanate | vassal tributary | 500k | 2 |
 | alsace | Alsace | France | france | core territory | 300k | 3 |
 | artois | Artois | France | france | core territory | 700k | 3 |
@@ -289,7 +297,8 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | archangelsk | Archangelsk | Russia | russia | core territory | 300k | 1 |
 | astrakhan | Astrakhan | Russia | russia | core territory | 200k | 1 |
 | don_region | Don Region | Russia | russia | core territory | 300k | 1 |
-| muscovy | Muscovy | Russia | russia | core territory | 6.0M | 3 |
+| kazan | Kazan & the Middle Volga | Russia | russia | core territory | 2.0M | 2 |
+| muscovy | Muscovy | Russia | russia | core territory | 4.0M | 3 |
 | novgorod | Novgorod | Russia | russia | core territory | 1.2M | 2 |
 | smolensk | Smolensk | Russia | russia | core territory | 900k | 2 |
 | denmark | Denmark | Scandinavia | denmark | core territory | 700k | 4 |

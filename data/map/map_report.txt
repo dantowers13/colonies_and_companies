@@ -2,8 +2,8 @@ Province map report
 ===================
 
 Total mapped land: 133061402 km²
-Provinces mapped:  292 of 292
-Border pairs:      565
+Provinces mapped:  301 of 301
+Border pairs:      589
 
 
 No land neighbours (28 — expected for islands, suspect otherwise):
@@ -43,7 +43,7 @@ Largest 15 provinces by area:
        3552604 km²   297673 px  pacific_northwest_nations
        3535841 km²   356209 px  central_siberia
        3069589 km²   129897 px  amazon_basin_peoples
-       2821174 km²   121875 px  bornu
+       2806730 km²   121243 px  bornu
        2716046 km²   131943 px  eora_eastern_nations
        2396002 km²   143996 px  great_plains_nations
        2204196 km²    93107 px  grao_para_amazon
@@ -51,7 +51,7 @@ Largest 15 provinces by area:
        2156484 km²    95418 px  middle_niger_bambara
        2138183 km²   341743 px  greenland
        2112458 km²    94504 px  mutapa_zimbabwe
-       2088551 km²   128837 px  mongolia
+       2046237 km²   106665 px  spanish_new_mexico
 
 Largest 25 seed-to-centroid drifts:
       1262 km  pacific_northwest_nations
@@ -70,11 +70,11 @@ Largest 25 seed-to-centroid drifts:
        542 km  khoikhoi_lands_cape
        540 km  manchuria
        528 km  eastern_japan_kanto
-       526 km  bornu
+       522 km  bornu
+       515 km  upper_egypt
        504 km  oyo
        498 km  algiers
        490 km  guiana_coast
-       485 km  egypt
        482 km  swahili_coast
        480 km  hausaland
        466 km  kongo
@@ -91,6 +91,7 @@ Borders under 60 km (31 — verify each is a frontier and not a strait):
      21.5 km  ottoman_hungary | wallachia
      22.5 km  bukhara | kabul
      25.0 km  franconia | hanover
+     25.0 km  anhui | shandong
      26.4 km  catalonia | guyenne
      27.2 km  palatinate | rhineland
      27.7 km  burgundy | lorraine
@@ -104,7 +105,6 @@ Borders under 60 km (31 — verify each is a frontier and not a strait):
      46.3 km  iraq_baghdad | isfahan_central_persia
      47.3 km  algarve | new_castile_la_mancha
      47.7 km  carniola | tyrol
-     48.0 km  astrakhan | muscovy
      49.0 km  holland | liege
      49.8 km  mecklenburg | pomerania
      50.8 km  tyrol | wurttemberg
@@ -114,13 +114,13 @@ Borders under 60 km (31 — verify each is a frontier and not a strait):
      59.8 km  don_region | smolensk
 
 What borders cross:
-    35 borders      30616 km total  desert
-   201 borders     113442 km total  mountain
-   266 borders     162408 km total  open
-    63 borders      35396 km total  river
+    37 borders      30915 km total  desert
+   202 borders     113834 km total  mountain
+   287 borders     169389 km total  open
+    63 borders      37172 km total  river
 
 Longest river frontiers:
-      2668 km  sichuan | yunnan
+      2819 km  sichuan | yunnan
       2583 km  rio_de_la_plata | southern_brazil_colonia
       1721 km  sichuan | tibet
       1636 km  great_plains_nations | louisiana_illinois_country
@@ -128,8 +128,8 @@ Longest river frontiers:
       1455 km  lan_na | toungoo_burma
       1386 km  comancheria | northern_mexico_mining_frontier
       1287 km  guiana_coast | new_granada
+      1283 km  kazakh_lesser_horde | kazan
       1220 km  southern_brazil_colonia | upper_peru_potosi
-      1124 km  benin | niger_delta
 
 Longest mountain frontiers:
       3618 km  hudson_bay_territory | pacific_northwest_nations
@@ -137,22 +137,22 @@ Longest mountain frontiers:
       2642 km  eastern_siberia_yakutia | transbaikal_dauria
       2551 km  chile | rio_de_la_plata
       2335 km  manchuria | transbaikal_dauria
-      2269 km  archangelsk | western_siberia
       2109 km  dzungaria | mongolia
       2043 km  mongolia | transbaikal_dauria
       1946 km  dzungaria | kazakh_great_horde
       1941 km  central_siberia | mongolia
+      1882 km  kazan | western_siberia
 
 Longest desert frontiers:
       2843 km  khoikhoi_lands_cape | mutapa_zimbabwe
-      1809 km  egypt | ethiopia
-      1619 km  egypt | tripoli
-      1592 km  mongolia | zhili_northern_china
+      1795 km  ethiopia | upper_egypt
+      1502 km  tripoli | upper_egypt
+      1484 km  mongolia | shanxi_shaanxi
       1436 km  middle_niger_bambara | senegambia
       1384 km  algiers | morocco
-      1360 km  mongolia | sichuan
       1357 km  delhi_upper_doab | punjab
       1178 km  middle_niger_bambara | morocco
+      1083 km  bornu | upper_egypt
       1068 km  tripoli | tunis
 
 Hand corrections applied (3):
@@ -162,17 +162,17 @@ Hand corrections applied (3):
 
 Neighbour counts:
    11  tibet
+    9  kazakh_middle_horde
+    9  yunnan
     8  bornu
     8  don_region
     8  dzungaria
     8  iraq_baghdad
     8  kabul
-    8  kazakh_middle_horde
+    8  kazan
     8  lesser_poland
     8  middle_niger_bambara
     8  ottoman_hungary
-    8  yunnan
     7  auvergne
     7  champagne
     7  ferghana_valley
-    7  great_lakes

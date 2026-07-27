@@ -1,7 +1,7 @@
 # Town Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**1341 towns** (674 developed, 667 undeveloped).
+**1424 towns** (699 developed, 725 undeveloped).
 
 ETW-style pre-seeded towns: the first town in each province is its
 capital; developed towns carry a working trade, undeveloped towns wait
@@ -28,13 +28,13 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Benghazi | town | *undeveloped* | — |
 |  |  | Tripoli Fisheries | town | *undeveloped* | — |
 |  |  | Tripoli Farmland | town | *undeveloped* | — |
-| Egypt (`egypt`) | 4.3M | Cairo | capital | grain | 2 |
+| Lower Egypt (`egypt`) | 2.5M | Cairo | capital | grain | 2 |
 |  |  | Alexandria | town · port | spices | 2 |
 |  |  | Rosetta | town | cotton | 2 |
-|  |  | Asyut | town | *undeveloped* | — |
 |  |  | Damietta | town | *undeveloped* | — |
 |  |  | Suez | town | *undeveloped* | — |
 |  |  | Minya | town | *undeveloped* | — |
+|  |  | Mansura | town | grain | 2 |
 | Senegambia (`senegambia`) | 800k | Saint-Louis | capital | grain | 3 |
 |  |  | Gorée | town · port | cotton | 2 |
 |  |  | Cacheu | town | textiles | 2 |
@@ -137,6 +137,13 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Toamasina | town · port | textiles | 2 |
 |  |  | Fort-Dauphin | town | timber and naval stores | 2 |
 |  |  | Mahajanga | town | *undeveloped* | — |
+| Upper Egypt (`upper_egypt`) | 1.8M | Asyut | capital | grain | 3 |
+|  |  | Girga | town | grain | 2 |
+|  |  | Qena | town | textiles | 2 |
+|  |  | Aswan | town | *undeveloped* | — |
+|  |  | Luxor | town | *undeveloped* | — |
+|  |  | Esna | town | *undeveloped* | — |
+|  |  | Qusayr | town · port | *undeveloped* | — |
 
 ## Americas
 
@@ -429,7 +436,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Dezful | town | sugar | 2 |
 |  |  | Ahvaz | town | porcelain and luxury goods | 2 |
 |  |  | Hawiza | town | *undeveloped* | — |
-| Delhi & Upper Doab (`delhi_upper_doab`) | 12.0M | Delhi | capital | grain | 2 |
+| Delhi & Upper Doab (`delhi_upper_doab`) | 9.0M | Delhi | capital | grain | 2 |
 |  |  | Agra | town | sugar | 2 |
 |  |  | Mathura | town | cotton | 2 |
 |  |  | Meerut | town | *undeveloped* | — |
@@ -475,7 +482,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Udaipur | town | precious metals | 2 |
 |  |  | Bikaner | town | *undeveloped* | — |
 |  |  | Rajputana Farmland | town | *undeveloped* | — |
-| Gujarat (`gujarat`) | 6.0M | Surat | capital · port | textiles | 3 |
+| Gujarat (`gujarat`) | 5.0M | Surat | capital · port | textiles | 3 |
 |  |  | Ahmedabad | town | spices | 2 |
 |  |  | Cambay | town · port | cotton | 2 |
 |  |  | Baroda | town | *undeveloped* | — |
@@ -490,7 +497,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Jammu | town | porcelain and luxury goods | 2 |
 |  |  | Baramulla | town | *undeveloped* | — |
 |  |  | Kashmir Hill Country | town | *undeveloped* | — |
-| Bijapur (`bijapur`) | 4.0M | Bijapur | capital | grain | 2 |
+| Bijapur (`bijapur`) | 3.0M | Bijapur | capital | grain | 2 |
 |  |  | Belgaum | town | cotton | 2 |
 |  |  | Raichur | town | precious metals | 2 |
 |  |  | Gulbarga | town | *undeveloped* | — |
@@ -615,17 +622,17 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Circassian Aouls | town | timber and naval stores | 2 |
 |  |  | Sunzha Forts | town | *undeveloped* | — |
 |  |  | Circassia Fisheries | town | *undeveloped* | — |
-| Zhili / Northern China (`zhili_northern_china`) | 22.0M | Beijing | capital | grain | 2 |
+| Zhili / Northern China (`zhili_northern_china`) | 8.0M | Beijing | capital | grain | 2 |
 |  |  | Tianjin | town · port | cotton | 2 |
 |  |  | Baoding | town | iron and armaments | 2 |
 |  |  | Zhengding | town | *undeveloped* | — |
 |  |  | Xuanhua | town | *undeveloped* | — |
 |  |  | Shanhaiguan | town | *undeveloped* | — |
-|  |  | Datong | town | *undeveloped* | — |
 |  |  | Kalgan | town | *undeveloped* | — |
 |  |  | Tongzhou | town | *undeveloped* | — |
 |  |  | Cangzhou | town | *undeveloped* | — |
-| Jiangnan / Lower Yangtze (`jiangnan_lower_yangtze`) | 32.0M | Nanjing | capital | grain | 2 |
+|  |  | Daming | town | *undeveloped* | — |
+| Jiangnan / Lower Yangtze (`jiangnan_lower_yangtze`) | 20.0M | Nanjing | capital | grain | 2 |
 |  |  | Shanghai | town · port | silk | 2 |
 |  |  | Suzhou | town | cotton | 2 |
 |  |  | Hangzhou | town | *undeveloped* | — |
@@ -642,7 +649,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Ningbo | town | *undeveloped* | — |
 |  |  | Putian | town | *undeveloped* | — |
 |  |  | Longyan | town | *undeveloped* | — |
-| Guangdong / Canton (`guangdong_canton`) | 9.0M | Canton | capital · port | silk | 2 |
+| Guangdong & Guangxi (`guangdong_canton`) | 9.0M | Canton | capital · port | silk | 2 |
 |  |  | Foshan | town | sugar | 2 |
 |  |  | Macau | town · port | tea | 2 |
 |  |  | Chaozhou | town | *undeveloped* | — |
@@ -654,18 +661,18 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Luzhou | town | timber and naval stores | 2 |
 |  |  | Mianyang | town | *undeveloped* | — |
 |  |  | Sichuan Hill Country | town | *undeveloped* | — |
-| Yunnan (`yunnan`) | 3.0M | Kunming | capital | iron and armaments | 3 |
+| Yunnan & Guizhou (`yunnan`) | 3.0M | Kunming | capital | iron and armaments | 3 |
 |  |  | Dali | town | tea | 2 |
 |  |  | Lijiang | town | precious metals | 2 |
 |  |  | Tengchong | town | *undeveloped* | — |
-| Huguang / Central China (`huguang_central_china`) | 18.0M | Wuchang | capital | grain | 2 |
+| Hubei (`huguang_central_china`) | 9.0M | Wuchang | capital | grain | 2 |
 |  |  | Hankou | town | tea | 2 |
-|  |  | Changsha | town | iron and armaments | 2 |
 |  |  | Jingzhou | town | *undeveloped* | — |
 |  |  | Xiangyang | town | *undeveloped* | — |
-|  |  | Yuezhou | town | *undeveloped* | — |
-|  |  | Hengyang | town | *undeveloped* | — |
 |  |  | Huguang Hill Country | town | *undeveloped* | — |
+|  |  | Yichang | town | *undeveloped* | — |
+|  |  | Huangzhou | town | *undeveloped* | — |
+|  |  | Shashi | town | grain | 2 |
 | Shandong (`shandong`) | 13.0M | Jinan | capital | grain | 3 |
 |  |  | Dengzhou | town · port | silk | 2 |
 |  |  | Linqing | town | cotton | 2 |
@@ -794,6 +801,43 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Cotabato | town | *undeveloped* | — |
 |  |  | Sulu Fisheries | town | *undeveloped* | — |
 |  |  | Sulu Farmland | town | *undeveloped* | — |
+| Anhui (`anhui`) | 12.0M | Anqing | capital | grain | 3 |
+|  |  | Shexian | town | tea | 3 |
+|  |  | Wuhu | town | textiles | 2 |
+|  |  | Hefei | town | *undeveloped* | — |
+|  |  | Fengyang | town | *undeveloped* | — |
+|  |  | Ningguo | town | *undeveloped* | — |
+|  |  | Chizhou | town | *undeveloped* | — |
+| Hunan (`hunan`) | 9.0M | Changsha | capital | grain | 3 |
+|  |  | Hengyang | town | iron and armaments | 2 |
+|  |  | Yuezhou | town | tea | 2 |
+|  |  | Changde | town | *undeveloped* | — |
+|  |  | Baoqing | town | *undeveloped* | — |
+|  |  | Chenzhou | town | *undeveloped* | — |
+|  |  | Yongzhou | town | *undeveloped* | — |
+|  |  | Xiangtan | town | *undeveloped* | — |
+| Henan (`henan`) | 8.0M | Kaifeng | capital | grain | 3 |
+|  |  | Luoyang | town | textiles | 2 |
+|  |  | Zhengzhou | town | *undeveloped* | — |
+|  |  | Nanyang | town | *undeveloped* | — |
+|  |  | Guide | town | *undeveloped* | — |
+|  |  | Zhangde | town | *undeveloped* | — |
+|  |  | Ruzhou | town | *undeveloped* | — |
+| Shanxi & Shaanxi (`shanxi_shaanxi`) | 6.0M | Xi'an | capital | grain | 2 |
+|  |  | Taiyuan | town | iron and armaments | 3 |
+|  |  | Datong | town | iron and armaments | 2 |
+|  |  | Pingyang | town | *undeveloped* | — |
+|  |  | Yan'an | town | *undeveloped* | — |
+|  |  | Hanzhong | town | *undeveloped* | — |
+|  |  | Fenzhou | town | *undeveloped* | — |
+| Malwa & Gondwana (`malwa`) | 5.0M | Ujjain | capital | cotton | 3 |
+|  |  | Burhanpur | town | textiles | 3 |
+|  |  | Mandu | town | grain | 2 |
+|  |  | Gwalior | town | *undeveloped* | — |
+|  |  | Sagar | town | *undeveloped* | — |
+|  |  | Indore | town | *undeveloped* | — |
+|  |  | Bhopal | town | *undeveloped* | — |
+|  |  | Chanderi | town | *undeveloped* | — |
 
 ## Europe
 
@@ -1008,14 +1052,6 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Elgin | town | timber and naval stores | 2 |
 |  |  | Dunvegan | town | *undeveloped* | — |
 |  |  | Highland Scotland Fisheries | town | *undeveloped* | — |
-| The Pale & Leinster (`the_pale_leinster`) | 900k | Dublin | capital · port | grain | 3 |
-|  |  | Drogheda | town | textiles | 2 |
-|  |  | Kilkenny | town | *undeveloped* | — |
-|  |  | Wexford | town | *undeveloped* | — |
-| Western Ireland (`western_ireland`) | 1.1M | Galway | capital · port | grain | 3 |
-|  |  | Limerick | town | *undeveloped* | — |
-|  |  | Sligo | town | *undeveloped* | — |
-|  |  | Western Ireland Fisheries | town | *undeveloped* | — |
 | Holland (`holland`) | 900k | Amsterdam | capital · port | grain | 2 |
 |  |  | Rotterdam | town · port | textiles | 2 |
 |  |  | The Hague | town | *undeveloped* | — |
@@ -1200,7 +1236,7 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Libau | town · port | timber and naval stores | 2 |
 |  |  | Windau | town | porcelain and luxury goods | 2 |
 |  |  | Goldingen | town | *undeveloped* | — |
-| Muscovy (`muscovy`) | 6.0M | Moscow | capital | grain | 2 |
+| Muscovy (`muscovy`) | 4.0M | Moscow | capital | grain | 2 |
 |  |  | Tula | town | timber and naval stores | 2 |
 |  |  | Yaroslavl | town | furs | 2 |
 |  |  | Vladimir | town | *undeveloped* | — |
@@ -1331,6 +1367,53 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Kaffa | town · port | enslaved people | 2 |
 |  |  | Yevpatoria | town | *undeveloped* | — |
 |  |  | Crimea Fisheries | town | *undeveloped* | — |
+| Ulster (`ulster`) | 500k | Belfast | capital · port | textiles | 2 |
+|  |  | Londonderry | town · port | grain | 2 |
+|  |  | Carrickfergus | town · port | *undeveloped* | — |
+|  |  | Armagh | town | *undeveloped* | — |
+|  |  | Newry | town | *undeveloped* | — |
+|  |  | Enniskillen | town | *undeveloped* | — |
+|  |  | Coleraine | town | *undeveloped* | — |
+|  |  | Dungannon | town | *undeveloped* | — |
+|  |  | Lisburn | town | *undeveloped* | — |
+|  |  | Donegal | town | *undeveloped* | — |
+| Leinster (`leinster`) | 650k | Dublin | capital · port | grain | 3 |
+|  |  | Drogheda | town · port | textiles | 2 |
+|  |  | Wexford | town · port | *undeveloped* | — |
+|  |  | New Ross | town · port | *undeveloped* | — |
+|  |  | Kilkenny | town | *undeveloped* | — |
+|  |  | Dundalk | town | *undeveloped* | — |
+|  |  | Carlow | town | *undeveloped* | — |
+|  |  | Naas | town | *undeveloped* | — |
+|  |  | Trim | town | *undeveloped* | — |
+|  |  | Wicklow | town | *undeveloped* | — |
+| Munster (`munster`) | 600k | Cork | capital · port | grain | 3 |
+|  |  | Limerick | town · port | grain | 2 |
+|  |  | Waterford | town · port | *undeveloped* | — |
+|  |  | Kinsale | town · port | *undeveloped* | — |
+|  |  | Youghal | town · port | *undeveloped* | — |
+|  |  | Clonmel | town | *undeveloped* | — |
+|  |  | Cashel | town | *undeveloped* | — |
+|  |  | Tralee | town | *undeveloped* | — |
+|  |  | Bandon | town | *undeveloped* | — |
+|  |  | Dingle | town | *undeveloped* | — |
+| Connacht (`connacht`) | 250k | Galway | capital · port | grain | 2 |
+|  |  | Sligo | town · port | *undeveloped* | — |
+|  |  | Westport | town · port | *undeveloped* | — |
+|  |  | Athlone | town | *undeveloped* | — |
+|  |  | Roscommon | town | *undeveloped* | — |
+|  |  | Castlebar | town | *undeveloped* | — |
+|  |  | Ballina | town | *undeveloped* | — |
+|  |  | Boyle | town | *undeveloped* | — |
+|  |  | Tuam | town | *undeveloped* | — |
+|  |  | Connacht Fisheries | town | *undeveloped* | — |
+| Kazan & the Middle Volga (`kazan`) | 2.0M | Kazan | capital | grain | 3 |
+|  |  | Nizhny Novgorod | town | iron and armaments | 2 |
+|  |  | Simbirsk | town | timber and naval stores | 2 |
+|  |  | Samara | town | *undeveloped* | — |
+|  |  | Ufa | town | *undeveloped* | — |
+|  |  | Sviyazhsk | town | *undeveloped* | — |
+|  |  | Cheboksary | town | *undeveloped* | — |
 
 ## Oceania
 

@@ -910,7 +910,7 @@ has_port = false
 sea_zone_access = []
 controller = "mughal"
 governance = "core_territory"
-population = 12000
+population = 9000
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -1290,7 +1290,7 @@ has_port = true
 sea_zone_access = ["arabian_sea"]
 controller = "mughal"
 governance = "core_territory"
-population = 6000
+population = 5000
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -1443,7 +1443,7 @@ has_port = false
 sea_zone_access = []
 controller = "bijapur"
 governance = "core_territory"
-population = 4000
+population = 3000
 development = 3
 loyalty = 0.78
 grievance = 0.08
@@ -2810,7 +2810,7 @@ has_port = true
 sea_zone_access = ["east_china_sea"]
 controller = "qing"
 governance = "core_territory"
-population = 22000
+population = 8000
 development = 5
 loyalty = 0.78
 grievance = 0.08
@@ -2846,9 +2846,6 @@ name = "Xuanhua"
 name = "Shanhaiguan"
 
 [[provinces.towns]]
-name = "Datong"
-
-[[provinces.towns]]
 name = "Kalgan"
 
 [[provinces.towns]]
@@ -2856,6 +2853,9 @@ name = "Tongzhou"
 
 [[provinces.towns]]
 name = "Cangzhou"
+[[provinces.towns]]
+name = "Daming"
+
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -2877,7 +2877,7 @@ has_port = true
 sea_zone_access = ["east_china_sea"]
 controller = "qing"
 governance = "core_territory"
-population = 32000
+population = 20000
 development = 5
 loyalty = 0.78
 grievance = 0.08
@@ -2995,7 +2995,7 @@ key_triggers = ["Post-Zheng dynasty loyalty; maritime commerce tradition; some r
 
 [[provinces]]
 id = "guangdong_canton"
-name = "Guangdong / Canton"
+name = "Guangdong & Guangxi"
 subregion = "China"
 terrain = "hills"
 climate = "tropical"
@@ -3100,7 +3100,7 @@ key_triggers = ["Isolated basin; firmly under Qing control after Wu Sangui rebel
 
 [[provinces]]
 id = "yunnan"
-name = "Yunnan"
+name = "Yunnan & Guizhou"
 subregion = "China"
 terrain = "mountains"
 climate = "tropical"
@@ -3148,7 +3148,7 @@ key_triggers = ["Multi-ethnic; periodic minority revolts but Qing maintain contr
 
 [[provinces]]
 id = "huguang_central_china"
-name = "Huguang / Central China"
+name = "Hubei"
 subregion = "China"
 terrain = "hills"
 climate = "temperate"
@@ -3157,7 +3157,7 @@ has_port = false
 sea_zone_access = []
 controller = "qing"
 governance = "core_territory"
-population = 18000
+population = 9000
 development = 4
 loyalty = 0.78
 grievance = 0.08
@@ -3178,24 +3178,24 @@ good = "tea"
 output = 2
 
 [[provinces.towns]]
-name = "Changsha"
-good = "iron_and_armaments"
-output = 2
-
-[[provinces.towns]]
 name = "Jingzhou"
 
 [[provinces.towns]]
 name = "Xiangyang"
 
 [[provinces.towns]]
-name = "Yuezhou"
-
-[[provinces.towns]]
-name = "Hengyang"
-
-[[provinces.towns]]
 name = "Huguang Hill Country"
+[[provinces.towns]]
+name = "Yichang"
+
+[[provinces.towns]]
+name = "Huangzhou"
+
+[[provinces.towns]]
+name = "Shashi"
+good = "grain"
+output = 2
+
 [[provinces.emerging_nations]]
 name = "Qing core (stable)"
 transformation_type = "national_liberation"
@@ -4520,3 +4520,263 @@ key_triggers = ["Sulu maintains independence into 19th century; ceded to Spain o
 name = "resists all colonisers"
 transformation_type = "national_liberation"
 key_triggers = ["Sulu maintains independence into 19th century; ceded to Spain on paper but never truly conquered"]
+
+[[provinces]]
+id = "anhui"
+name = "Anhui"
+subregion = "China"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 12000
+development = 4
+loyalty = 0.78
+grievance = 0.08
+enlightenment = 0.03
+dominant_faith = "buddhist"
+
+[[provinces.towns]]
+name = "Anqing"
+good = "grain"
+output = 3
+
+[[provinces.towns]]
+name = "Shexian"
+good = "tea"
+output = 3
+
+[[provinces.towns]]
+name = "Wuhu"
+good = "textiles"
+output = 2
+
+[[provinces.towns]]
+name = "Hefei"
+
+[[provinces.towns]]
+name = "Fengyang"
+
+[[provinces.towns]]
+name = "Ningguo"
+
+[[provinces.towns]]
+name = "Chizhou"
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Separated from Jiangnan in 1667; the Huizhou merchants finance half the empire's salt trade and are loyal to whoever guarantees it"]
+
+[[provinces]]
+id = "hunan"
+name = "Hunan"
+subregion = "China"
+terrain = "hills"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 9000
+development = 3
+loyalty = 0.74
+grievance = 0.12
+enlightenment = 0.02
+dominant_faith = "buddhist"
+
+[[provinces.towns]]
+name = "Changsha"
+good = "grain"
+output = 3
+
+[[provinces.towns]]
+name = "Hengyang"
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.towns]]
+name = "Yuezhou"
+good = "tea"
+output = 2
+
+[[provinces.towns]]
+name = "Changde"
+
+[[provinces.towns]]
+name = "Baoqing"
+
+[[provinces.towns]]
+name = "Chenzhou"
+
+[[provinces.towns]]
+name = "Yongzhou"
+
+[[provinces.towns]]
+name = "Xiangtan"
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["Separated from Huguang in 1664; rice surplus feeds the lower Yangtze — 'Huguang ripe, the empire fed'"]
+
+[[provinces]]
+id = "henan"
+name = "Henan"
+subregion = "China"
+terrain = "plains"
+climate = "temperate"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 8000
+development = 3
+loyalty = 0.76
+grievance = 0.10
+enlightenment = 0.02
+dominant_faith = "buddhist"
+
+[[provinces.towns]]
+name = "Kaifeng"
+good = "grain"
+output = 3
+
+[[provinces.towns]]
+name = "Luoyang"
+good = "textiles"
+output = 2
+
+[[provinces.towns]]
+name = "Zhengzhou"
+
+[[provinces.towns]]
+name = "Nanyang"
+
+[[provinces.towns]]
+name = "Guide"
+
+[[provinces.towns]]
+name = "Zhangde"
+
+[[provinces.towns]]
+name = "Ruzhou"
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["The central plain and the old heart of China; the Yellow River both feeds it and drowns it, and a bad flood here is a dynastic crisis"]
+
+[[provinces]]
+id = "shanxi_shaanxi"
+name = "Shanxi & Shaanxi"
+subregion = "China"
+terrain = "mountains"
+climate = "continental"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "qing"
+governance = "core_territory"
+population = 6000
+development = 3
+loyalty = 0.74
+grievance = 0.12
+enlightenment = 0.02
+dominant_faith = "buddhist"
+
+[[provinces.towns]]
+name = "Xi'an"
+good = "grain"
+output = 2
+
+[[provinces.towns]]
+name = "Taiyuan"
+good = "iron_and_armaments"
+output = 3
+
+[[provinces.towns]]
+name = "Datong"
+good = "iron_and_armaments"
+output = 2
+
+[[provinces.towns]]
+name = "Pingyang"
+
+[[provinces.towns]]
+name = "Yan'an"
+
+[[provinces.towns]]
+name = "Hanzhong"
+
+[[provinces.towns]]
+name = "Fenzhou"
+
+[[provinces.emerging_nations]]
+name = "Qing core (stable)"
+transformation_type = "national_liberation"
+key_triggers = ["The loess plateau; the Shanxi banks move silver across the empire, and the northern passes face the steppe"]
+
+[[provinces]]
+id = "malwa"
+name = "Malwa & Gondwana"
+subregion = "India — Mughal Core"
+terrain = "hills"
+climate = "monsoon"
+has_coastline = false
+has_port = false
+sea_zone_access = []
+controller = "mughal"
+governance = "core_territory"
+population = 5000
+development = 3
+loyalty = 0.62
+grievance = 0.22
+enlightenment = 0.02
+dominant_faith = "hindu"
+
+[[provinces.towns]]
+name = "Ujjain"
+good = "cotton"
+output = 3
+
+[[provinces.towns]]
+name = "Burhanpur"
+good = "textiles"
+output = 3
+
+[[provinces.towns]]
+name = "Mandu"
+good = "grain"
+output = 2
+
+[[provinces.towns]]
+name = "Gwalior"
+
+[[provinces.towns]]
+name = "Sagar"
+
+[[provinces.towns]]
+name = "Indore"
+
+[[provinces.towns]]
+name = "Bhopal"
+
+[[provinces.towns]]
+name = "Chanderi"
+
+[[provinces.emerging_nations]]
+name = "Maratha Malwa"
+transformation_type = "conquest"
+key_triggers = ["The road between Hindustan and the Deccan runs through here; Maratha raiding reaches Malwa in the 1690s and the chauth follows, and whoever holds it cuts the Mughal empire in half"]
+
+[[provinces.emerging_nations]]
+name = "Gond kingdoms"
+transformation_type = "national_liberation"
+key_triggers = ["Garha-Mandla and Deogarh hold the forested uplands; tributary rather than governed, and they reassert themselves whenever Delhi weakens"]
+
