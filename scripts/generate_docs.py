@@ -83,7 +83,7 @@ def generate_provinces() -> None:
         total += len(provinces)
 
     lines.insert(3, f"**{total} provinces** across {len(files)} continents.")
-    (ROOT / "docs" / "PROVINCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "docs" / "PROVINCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"docs/PROVINCES.md — {total} provinces")
 
 
@@ -164,7 +164,7 @@ def generate_towns() -> None:
         3,
         f"**{total} towns** ({developed} developed, {total - developed} undeveloped).",
     )
-    (ROOT / "docs" / "TOWNS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "docs" / "TOWNS.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"docs/TOWNS.md — {total} towns ({developed} developed)")
 
 
@@ -202,7 +202,7 @@ def generate_factions() -> None:
                 n=counts.get(fid, 0),
             )
         )
-    (ROOT / "docs" / "FACTIONS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "docs" / "FACTIONS.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"docs/FACTIONS.md — {len(factions)} factions")
 
 
@@ -277,7 +277,7 @@ def generate_units() -> None:
                 fac=", ".join(factions) if factions else "\u2014",
             )
         )
-    (ROOT / "docs" / "UNITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "docs" / "UNITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"docs/UNITS.md \u2014 {len(units)} unit + {len(ships)} ship templates")
 
 
