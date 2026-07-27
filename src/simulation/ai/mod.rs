@@ -141,7 +141,7 @@ pub fn decide(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng
     let faction_ids: Vec<FactionId> = state.factions.keys().cloned().collect();
 
     for fid in &faction_ids {
-        decide_for(&fid, state, result, rng);
+        decide_for(fid, state, result, rng);
     }
 
     // Advance all active wars (separate from per-faction decisions)

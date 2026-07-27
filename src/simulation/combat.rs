@@ -91,7 +91,7 @@ pub fn resolve_battle(
     };
 
     let narrative =
-        generate_battle_narrative(attacker, defender, attacker_won, power_ratio, location_name, rng);
+        generate_battle_narrative(attacker, defender, attacker_won, power_ratio, location_name);
 
     BattleResult {
         attacker: attacker.owner.clone(),
@@ -132,7 +132,6 @@ fn generate_battle_narrative(
     attacker_won: bool,
     power_ratio: f32,
     location_name: &str,
-    rng: &mut SmallRng,
 ) -> String {
     let outcome = if attacker_won { "routed" } else { "repulsed" };
     let intensity = if power_ratio > 1.5 {

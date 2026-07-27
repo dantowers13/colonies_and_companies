@@ -85,7 +85,7 @@ fn run(state: &mut GameState, ticks: u32, verbose_every: u32) -> Result<()> {
 }
 
 fn print_faction_summary(state: &GameState) {
-    println!("\n{:<32} {:>10}  {:>10}  {:>8}  {}", "Faction", "Treasury", "Provinces", "Stability", "Status");
+    println!("\n{:<32} {:>10}  {:>10}  {:>8}  Status", "Faction", "Treasury", "Provinces", "Stability");
     println!("{}", "─".repeat(75));
 
     let mut factions: Vec<_> = state.factions.values().collect();

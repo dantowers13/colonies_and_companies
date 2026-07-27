@@ -104,7 +104,6 @@ pub struct ProvinceRelief {
     pub ruggedness_m: f64,
     /// Share of the province above 1,000 m.
     pub highland_share: f64,
-    pub samples: u64,
 }
 
 /// Sea floor immediately off a province's coast.
@@ -114,7 +113,6 @@ pub struct CoastalWaters {
     /// Area of nearby sea shallower than 200 m — the continental shelf, and so
     /// where the fishing is. Feeds the fishery ports the economy already has.
     pub shelf_km2: f64,
-    pub samples: u64,
 }
 
 /// Running accumulator for relief statistics.
@@ -161,7 +159,6 @@ impl ReliefAccum {
             min_m: self.min,
             ruggedness_m: variance.sqrt(),
             highland_share: self.highland as f64 / n,
-            samples: self.n,
         }
     }
 }

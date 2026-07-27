@@ -419,7 +419,7 @@ fn update_blockades(state: &mut GameState, result: &mut TickResult) {
         }
         let enemy_ports_here = state.provinces.values().any(|pr| {
             pr.has_port
-                && pr.state.controller.as_ref().map_or(false, |c| enemies.contains(c))
+                && pr.state.controller.as_ref().is_some_and(|c| enemies.contains(c))
                 && pr.sea_zone_access.contains(zone)
         });
         if !enemy_ports_here {

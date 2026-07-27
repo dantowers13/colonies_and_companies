@@ -178,7 +178,7 @@ impl DiplomacyState {
     pub fn under_truce(&self, a: &FactionId, b: &FactionId, tick: u32) -> bool {
         self.truces
             .get(&Self::relation_key(a, b))
-            .map_or(false, |&expires| tick < expires)
+            .is_some_and(|&expires| tick < expires)
     }
 
     /// All factions formally allied to `f`.

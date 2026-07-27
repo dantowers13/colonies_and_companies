@@ -16,8 +16,19 @@ worlds: Qing/France/Mughals/Ottomans/Habsburgs as great powers, South
 American republics winning independence, coalition wars in the
 Spanish-Succession mould, the triangular trade and commodity cycles emerging
 from price-seeking flows, and towns like Calcutta developing on roughly
-their historical schedule. 91 tests pass, including historical-plausibility
-and emergence tests.
+their historical schedule. 138 tests pass, including historical-plausibility,
+map and emergence tests.
+
+See [README.md](README.md) for the project as a newcomer meets it.
+
+**The TOML under `data/` is the source of truth.** It was generated from the
+design spreadsheets once, but has been hand-edited ever since and the
+bootstrapping scripts (`generate_world.py`, `seed_towns.py`,
+`populations_1680.py`, `fix_sea_zones.py`, `assign_cultures.py`,
+`fix_adjectives.py`) have been deleted — re-running any of them would overwrite
+Greenland, the four Irish provinces and the Chinese splits. They are in the git
+history if ever wanted. Only `fetch_map_data.py` and `generate_docs.py` remain,
+and both are read-only with respect to the world data.
 
 Reference docs (regenerate with `python3 scripts/generate_docs.py`):
 - [docs/PROVINCES.md](docs/PROVINCES.md) — all 301 provinces with 1680 owners, governance, real populations
@@ -28,8 +39,8 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
 ### Implemented (MVP items 1–8, 10)
 
 - **Data loading** — 301 provinces, 125 factions, 30 sea zones, TOML events;
-  per-province sea zones corrected from geography (`scripts/fix_sea_zones.py`),
-  real demonyms for all factions
+  per-province sea zones corrected from geography, real demonyms for all
+  factions
 - **The map (ETW-style province raster)** — `data/map/provinces.png` is an
   8192×4096 equirectangular raster where every pixel is coloured by the
   province owning it, and it is the authoritative statement of where provinces
@@ -90,7 +101,7 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   rule yet**: it is all loaded and all inert
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
-  (capital first; 1,424 total seeded by `scripts/seed_towns.py`), some
+  (capital first; 1,424 total), some
   developed with a working trade, the rest awaiting growth. Coastal provinces
   have one or several port towns (Northern England: Newcastle, Liverpool,
   Hull); a developed port specialises as trading harbour, fishery (feeds its
@@ -213,7 +224,11 @@ Scoring was deliberately skipped — these games are played for the story.
 
 ## Design Data Files
 
-All design data lives in the `design/` directory as Excel spreadsheets:
+These spreadsheets were the original source and are **no longer loaded by
+anything** — `data/*.toml` superseded them and has diverged considerably. They
+remain useful as a record of intent, particularly the trade patterns the
+economy is meant to produce. `design/` is gitignored.
+
 
 ### master_provinces_1680.xlsx
 - **282 provinces** across all continents
@@ -249,7 +264,7 @@ All design data lives in the `design/` directory as Excel spreadsheets:
 - **Factions:** ~30-40 playable, from major European powers to indigenous nations to pirates
 - **Battles:** Abstract/auto-resolved with strategic choices (aggressive assault, cautious, flanking, defensive, siege, avoid battle). Narrative reports describe outcomes.
 
-## Key Systems to Implement
+## System Design Notes
 
 ### 1. Province & Map Model
 - Province struct with static geography (terrain, climate, resources, adjacency) and dynamic state (population, development, loyalty, grievance, Enlightenment penetration, religious composition)
@@ -316,80 +331,56 @@ Every province has:
 
 The same loyalty/autonomy mechanics drive colonial revolt, company breakaway, and national liberation — different flavours of subordinate entities outgrowing their masters.
 
-## Technical Priorities
-
-1. **Data model:** Rust structs for Province, Faction, Army, TradeGood, SeaZone, etc.
-2. **Data loading:** Parse the Excel design data into Rust structs (or convert to JSON/TOML first)
-3. **Turn loop:** Seasonal tick advancing the simulation
-4. **Economic engine:** Production → trade flow → prices → state revenue
-5. **Basic diplomacy:** Alliances, wars, peace
-6. **Military:** Army movement, supply, battle resolution
-7. **Colonial dynamics:** Loyalty/grievance, independence triggers
-8. **Enlightenment:** Idea spread model
-9. **Events:** Conditional trigger system
-10. **CLI interface:** Text-based interaction for testing
-
-## Data Format Recommendation
-
-Convert the Excel design data to **TOML or JSON** data files that the Rust engine loads at startup. This makes the game data-driven and moddable from day one. Suggested structure:
+## Repository Layout
 
 ```
-data/
-  provinces/
-    europe.toml
-    africa.toml
-    americas.toml
-    ...
-  goods.toml
-  sea_zones.toml
-  adjacency.toml
-  factions.toml
-  events/
-    hard_anchors.toml
-    conditional_triggers.toml
-    flavour.toml
+src/                  the engine: a library, with a CLI over it
+  lib.rs              GameState, the public API Godot will call
+  main.rs             the CLI — play, run, info, goods
+  model/              province, faction, economy, military, diplomacy,
+                      religion, geography, population, enlightenment
+  simulation/         turn loop and every system inside it: trade,
+                      trade_routes, combat, military, navy, war, colonial,
+                      uprisings, population, events, diplomacy_actions, ai/
+  data/               loader, validation, adjacency, province_adjacency
+tools/mapgen/         the offline map pipeline. A workspace member, and
+                      deliberately not a dependency of the engine
+data/                 the world. TOML, hand-edited, the source of truth
+  map/                the raster and everything derived from it
+docs/                 generated references, plus the hand-written MAP.md
+tests/                integration tests, including historical plausibility
+scripts/              fetch_map_data.py, generate_docs.py — both read-only
+                      with respect to the world data
 ```
 
-## Rust Crate Structure (suggested)
+Two rules hold the shape of this:
 
-```
-src/
-  lib.rs              — public API for Godot integration
-  main.rs             — CLI runner for headless simulation
-  model/
-    province.rs       — Province, Terrain, Climate, Resources
-    faction.rs        — Faction, Government, DomesticFactions
-    economy.rs        — TradeGood, Market, TradeRoute, Production
-    military.rs       — Army, Unit, Battle, Supply
-    diplomacy.rs      — Treaty, Alliance, War, Congress
-    religion.rs       — Faith, ReligiousDemographics
-    enlightenment.rs  — Idea, IdeaSpread, EnlightenmentLevel
-    population.rs     — Demographics, SocialClass, Migration
-  simulation/
-    turn.rs           — Turn loop, seasonal tick
-    trade.rs          — Market flow algorithm
-    combat.rs         — Battle resolution
-    events.rs         — Event trigger evaluation
-    colonial.rs       — Loyalty/grievance, independence
-    ai.rs             — AI decision-making
-  data/
-    loader.rs         — Parse TOML/JSON data files
-    validation.rs     — Validate loaded data integrity
-```
+**The engine never opens an image.** `mapgen` writes TOML; the engine reads it.
+That keeps a headless campaign's dependency tree light and means the map
+pipeline can grow without the simulation noticing.
 
-## What to Build First
+**Derived files say so in their header.** Anything under `data/map/` marked
+DERIVED is regenerated and hand edits to it are lost. Edit the inputs instead —
+`seeds.toml`, the raster itself, or one of the `*_overrides.toml` files. An
+override that no longer applies is a hard error rather than a silent no-op.
 
-**Minimum viable simulation (Phase 1 target):**
-1. Load province data, adjacency graph, and trade goods from data files
-2. Implement turn loop with seasonal ticks
-3. Economic engine: production → automatic trade flow → prices → state revenue/expenditure
-4. Basic military: army stacks, movement along adjacency graph, simple battle resolution
-5. Basic diplomacy: war/peace, alliances
-6. Colonial loyalty/grievance accumulation
-7. Simple Enlightenment spread (contagion along trade routes)
-8. Conditional event triggers (at least: colonial independence crisis, revolution)
-9. CLI interface to issue commands and view state
-10. Run a full 280-turn campaign headless and evaluate whether the output is historically plausible
+## Conventions Worth Knowing
+
+- **Determinism.** Same seed, same campaign. RNG is derived per tick from the
+  seed and the date, never carried across ticks.
+- **Save/load** is RON, because the state has tuple and enum keys JSON cannot
+  express. There is a test that a loaded campaign continues identically.
+- **Populations are real numbers in thousands**, not tiers, with a power curve
+  turning them into the index the formulas use. China and India weigh what they
+  weighed.
+- **New geography is loaded but inert.** Relief, passability, named passes,
+  shelf area, river navigability and border crossing types are all derived and
+  all available; no rule reads any of them yet. What a river frontier is worth
+  to a defender is a balance decision, and guessing at it in passing would be
+  worse than leaving it.
+- **Tests assert history, not implementation.** "Iceland has no land
+  neighbours", "Delhi does not border Golconda", "opposite ends of France are
+  not one march apart". They fail when the world stops making sense.
 
 ## Style Notes
 

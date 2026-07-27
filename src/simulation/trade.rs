@@ -346,10 +346,10 @@ fn resolve_trade_flows(
             // Smuggling: prohibitive tariffs push trade into unofficial channels.
             let is_smuggled = {
                 let owner = origin.state.controller.as_ref();
-                owner.and_then(|fid| state.factions.get(fid)).map_or(false, |f| {
+                owner.and_then(|fid| state.factions.get(fid)).is_some_and(|f| {
                     f.trade_policies
                         .get(&good)
-                        .map_or(false, |pol| pol.import_tariff > 0.25)
+                        .is_some_and(|pol| pol.import_tariff > 0.25)
                 })
             };
 

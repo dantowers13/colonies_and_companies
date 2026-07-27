@@ -425,7 +425,7 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
         .filter_map(|t| t.parties.get(1))
         .collect();
 
-    for (fid, _faction) in ctx.factions {
+    for fid in ctx.factions.keys() {
         if fid == ctx.actor_id {
             continue;
         }

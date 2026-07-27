@@ -1,7 +1,4 @@
 use crate::data::loader::WorldData;
-use crate::model::province::ProvinceId;
-use crate::model::faction::FactionId;
-use crate::model::sea_zone::SeaZoneId;
 use anyhow::{bail, Result};
 
 /// Validate referential integrity of all loaded world data.

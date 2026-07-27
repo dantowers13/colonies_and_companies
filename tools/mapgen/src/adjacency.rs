@@ -43,7 +43,6 @@ pub struct Traverse {
     /// The lowest point along the frontier: its easiest crossing.
     pub saddle_m: i16,
     pub mean_m: i16,
-    pub max_m: i16,
     /// Share of the frontier lying within `EASY_GROUND_M` of its easiest
     /// tenth.
     ///
@@ -80,7 +79,6 @@ impl Border {
         }
 
         let saddle = self.profile.iter().map(|&(m, _)| m).min().unwrap_or(0);
-        let max = self.profile.iter().map(|&(m, _)| m).max().unwrap_or(0);
         let weighted: f64 = self.profile.iter().map(|&(m, km)| m as f64 * km).sum();
 
         // Length-weighted low percentile: walk the profile from the bottom up
@@ -108,7 +106,6 @@ impl Border {
         Traverse {
             saddle_m: saddle,
             mean_m: (weighted / total) as i16,
-            max_m: max,
             passability: (easy / total) as f32,
         }
     }

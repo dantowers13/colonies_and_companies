@@ -4,7 +4,7 @@ The map is a raster. `data/map/provinces.png` is an 8192×4096 equirectangular
 image in which every pixel is coloured by the province that owns it, and that
 image is the authoritative statement of where provinces are. Everything else —
 which provinces border which, how long each border is, how large a province is,
-where its label goes — is measured off it.
+how high and how rugged, where its towns sit — is measured off it.
 
 This is the approach Empire: Total War used, and it is here for the same
 reasons.
@@ -16,7 +16,7 @@ fraction of a degree. None of these can be expressed in a raster. Two provinces
 are neighbours exactly when their pixels touch, and there is no third answer.
 
 **It is directly editable.** Correcting a border is a brush stroke. That matters
-because the automated assignment will never be right about all 292 provinces,
+because the automated assignment will never be right about all 301 provinces,
 and the alternative — hand-editing coordinate lists — is not a thing anyone
 will actually do.
 

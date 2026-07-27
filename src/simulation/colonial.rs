@@ -26,7 +26,7 @@ pub fn settle_frontier(
     // An ungovernable state cannot organise new settlements — this is what
     // stops a zero-stability empire from hoovering up every revolted
     // province the moment it goes frontier.
-    if state.factions.get(fid).map_or(true, |f| f.stability < 0.4) {
+    if state.factions.get(fid).is_none_or(|f| f.stability < 0.4) {
         return false;
     }
     // Imperial overhead: each additional holding makes the next settlement

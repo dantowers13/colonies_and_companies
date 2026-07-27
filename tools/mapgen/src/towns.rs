@@ -167,7 +167,7 @@ impl Gazetteer {
         for feature in collection.features {
             let Some(props) = feature.properties.as_ref() else { continue };
             let Some(geometry) = feature.geometry.as_ref() else { continue };
-            let geojson::Value::Point { ref coordinates } = geometry.value else { continue };
+            let geojson::GeometryValue::Point { ref coordinates } = geometry.value else { continue };
             let (lon, lat) = (coordinates[0], coordinates[1]);
             let population = props
                 .get("POP_MAX")
@@ -408,7 +408,7 @@ fn collect_candidates(
             // Coastal pixels are always kept: ports need them, and a province
             // whose stride happens to skip its whole shoreline would have
             // nowhere to put a harbour.
-            if !coastal && *n % strides[&value] != 0 {
+            if !coastal && !(*n).is_multiple_of(strides[&value]) {
                 continue;
             }
             let lon = grid.col_lon(x);
@@ -459,7 +459,7 @@ fn spread(pool: &[Candidate], taken: &[(f64, f64)], needs_coast: bool) -> Option
         // First town of a province: distance is meaningless, so go on ground.
         let room = if taken.is_empty() { 1.0 } else { nearest };
         let score = room * c.desirability;
-        if best.map_or(true, |(_, _, s)| score > s) {
+        if best.is_none_or(|(_, _, s)| score > s) {
             best = Some((c.lat, c.lon, score));
         }
     }
@@ -469,16 +469,6 @@ fn spread(pool: &[Candidate], taken: &[(f64, f64)], needs_coast: bool) -> Option
         return spread(pool, taken, false);
     }
     best.map(|(lat, lon, _)| (lat, lon))
-}
-
-#[allow(dead_code)]
-fn province_at(raster: &ProvinceRaster, grid: Grid, lat: f64, lon: f64) -> u16 {
-    let row = grid.row_of(lat).round();
-    if row < 0.0 || row >= grid.height as f64 {
-        return UNASSIGNED;
-    }
-    let col = grid.col_of(lon).round().rem_euclid(grid.width as f64) as u32;
-    raster.cells[grid.index(col, row as u32)]
 }
 
 /// How far from a coordinate to look for the province it is supposed to be in.

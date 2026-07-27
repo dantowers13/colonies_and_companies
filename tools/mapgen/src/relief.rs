@@ -148,7 +148,6 @@ pub fn coastal_waters(
                 CoastalWaters {
                     mean_depth_m: if n > 0 { sum / n as f64 } else { 0.0 },
                     shelf_km2: shelf,
-                    samples: n,
                 },
             )
         })

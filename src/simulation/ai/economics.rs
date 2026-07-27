@@ -95,7 +95,7 @@ impl Decision for InvestInProvince {
         // only once every 8 ticks (seasonal investment rhythm, not every tick).
         let threshold = 800.0 + ctx.actor_provinces.len() as f32 * 200.0;
         let flush = ctx.actor.treasury > threshold;
-        let right_season = ctx.tick % 8 == 0;
+        let right_season = ctx.tick.is_multiple_of(8);
         let has_underdeveloped = ctx
             .actor_provinces
             .iter()

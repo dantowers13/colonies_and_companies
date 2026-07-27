@@ -160,6 +160,37 @@ Hand corrections applied (3):
   removed andalusia | algiers — As above — the eastern presidios. Spain's border with the Regency of Algiers is a garrison wall, not a frontier.
   removed borneo | philippines — Palawan reaches to within a pixel of Borneo across the Balabac Strait. Sixty kilometres of open water.
 
+Coastline disagreements (48 the map finds, 1 the data claims):
+  The map finds sea against these but data/provinces/*.toml says
+  has_coastline = false. Changing that flag moves ports, sea zones and
+  trade, so it is not done here.
+        555706 km² shelf   eastern_siberia_yakutia
+        332850 km² shelf   central_siberia
+        164761 km² shelf   mataram_java_interior
+        130376 km² shelf   spanish_new_mexico
+         83228 km² shelf   western_siberia
+         74948 km² shelf   kazakh_lesser_horde
+         55666 km² shelf   comancheria
+         53273 km² shelf   ethiopia
+         49373 km² shelf   mutapa_zimbabwe
+         49025 km² shelf   quito
+         40778 km² shelf   western_bengal
+         38988 km² shelf   khuzestan
+         36325 km² shelf   northern_mexico_mining_frontier
+         35689 km² shelf   inner_arabia_najd
+         35619 km² shelf   astrakhan
+         31106 km² shelf   bijapur
+         30255 km² shelf   azerbaijan_nw_persia
+         19611 km² shelf   mysore
+         17672 km² shelf   san_marino
+         16849 km² shelf   united_provinces_east
+         14707 km² shelf   moldavia
+         14635 km² shelf   wallachia
+         13531 km² shelf   haudenosaunee_confederacy
+         13244 km² shelf   hanover
+         12189 km² shelf   great_plains_nations
+    claims a coast the map does not find   pennsylvania_delaware
+
 Neighbour counts:
    11  tibet
     9  kazakh_middle_horde

@@ -208,7 +208,7 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
             // not marched away from.
             if presence
                 .get(&army.location)
-                .map_or(false, |who| who.iter().any(|f| enemies.contains(f)))
+                .is_some_and(|who| who.iter().any(|f| enemies.contains(f)))
             {
                 return None;
             }
@@ -236,10 +236,10 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
             if !enemies.is_empty() {
                 let threatened = |p: &Province| {
                     p.is_controlled_by(&owner)
-                        && (p.state.occupier.as_ref().map_or(false, |o| enemies.contains(o))
+                        && (p.state.occupier.as_ref().is_some_and(|o| enemies.contains(o))
                             || presence
                                 .get(&p.id)
-                                .map_or(false, |who| who.iter().any(|f| enemies.contains(f))))
+                                .is_some_and(|who| who.iter().any(|f| enemies.contains(f))))
                 };
 
                 // Hold position where there is fighting to be done: enemy land
@@ -248,7 +248,7 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
                     .state
                     .controller
                     .as_ref()
-                    .map_or(false, |c| enemies.contains(c));
+                    .is_some_and(|c| enemies.contains(c));
                 let already_occupying = here.state.occupier.as_ref() == Some(&owner);
                 if (in_enemy_land && !already_occupying) || threatened(here) {
                     return None;
@@ -264,7 +264,7 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
                     graph,
                     DEFENSIVE_REACH,
                 ) {
-                    let arrived = state.provinces.get(&step).map_or(false, |p| threatened(p));
+                    let arrived = state.provinces.get(&step).is_some_and(&threatened);
                     if !arrived {
                         if let Some(step2) = first_step_towards(
                             &step,
@@ -283,7 +283,7 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
                 let step = first_step_towards(
                     &army.location,
                     |p| {
-                        p.state.controller.as_ref().map_or(false, |c| enemies.contains(c))
+                        p.state.controller.as_ref().is_some_and(|c| enemies.contains(c))
                             && p.state.occupier.as_ref() != Some(&owner)
                     },
                     &state.provinces,
@@ -336,7 +336,7 @@ fn move_armies(state: &mut GameState, graph: &ProvinceGraph, result: &mut TickRe
                                     .sea_zones
                                     .get(z)
                                     .and_then(|sz| sz.blockaded_by.as_ref())
-                                    .map_or(true, |blocker| !enemies.contains(blocker))
+                                    .is_none_or(|blocker| !enemies.contains(blocker))
                         })
                     }
                 }
@@ -405,13 +405,13 @@ fn resolve_battles(
         };
         let Some((a, b)) = pair else { continue };
 
-        // The controller's army defends; otherwise the earlier-raised army
-        // (lower index) is treated as the one caught in place.
+        // The controller's army defends. `a` is the lower index and so the
+        // earlier-raised army, which is taken to be the one caught in place —
+        // that covers both the case where `a` is the controller's and the case
+        // where the province belongs to neither of them.
         let controller = state.provinces.get(&pid).and_then(|p| p.state.controller.clone());
         let (att_i, def_i) = if controller.as_ref() == Some(&state.armies[b].owner) {
             (a, b)
-        } else if controller.as_ref() == Some(&state.armies[a].owner) {
-            (b, a)
         } else {
             (b, a)
         };
@@ -540,7 +540,7 @@ fn resolve_occupations(state: &mut GameState, moved: &BTreeSet<u32>, result: &mu
     // Liberation: a controller's army standing unopposed in its own occupied
     // province lifts the occupation.
     let mut liberations: Vec<ProvinceId> = Vec::new();
-    for ((pid, fid), _) in &army_power {
+    for (pid, fid) in army_power.keys() {
         let Some(province) = state.provinces.get(pid) else { continue };
         if province.state.controller.as_ref() != Some(fid) {
             continue;
@@ -548,7 +548,7 @@ fn resolve_occupations(state: &mut GameState, moved: &BTreeSet<u32>, result: &mu
         let Some(occupier) = province.state.occupier.clone() else { continue };
         let occupier_present = presence
             .get(pid)
-            .map_or(false, |who| who.contains(&occupier));
+            .is_some_and(|who| who.contains(&occupier));
         if !occupier_present {
             liberations.push(pid.clone());
         }
@@ -573,7 +573,7 @@ fn resolve_occupations(state: &mut GameState, moved: &BTreeSet<u32>, result: &mu
         }
         // Any hostile army in the province — even one still deploying —
         // prevents occupation.
-        let contested = presence.get(pid).map_or(false, |who| {
+        let contested = presence.get(pid).is_some_and(|who| {
             who.iter().any(|other| other != fid && state.diplomacy.are_at_war(fid, other))
         });
         if contested {

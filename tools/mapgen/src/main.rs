@@ -225,6 +225,14 @@ fn main() -> Result<()> {
         town_stats.overridden,
         town_stats.derived
     );
+    if !town_stats.matched_elsewhere.is_empty() {
+        // The gazetteer knew the name but only somewhere else. Usually a
+        // colonial namesake resolving to its European original.
+        println!(
+            "  {} name(s) found only outside their province, so placed by spread",
+            town_stats.matched_elsewhere.len()
+        );
+    }
     for homeless in &town_stats.homeless {
         println!("  !! nowhere to place {homeless}");
     }
@@ -273,6 +281,10 @@ fn load_features(cache_dir: &Path, grid: Grid) -> Result<features::Features> {
     println!(
         "  {} lakes, {} rivers, {} ranges, {} deserts, {} wetlands",
         stats.lakes, stats.rivers, stats.ranges, stats.deserts, stats.wetlands
+    );
+    println!(
+        "  covering {} lake, {} river and {} mountain pixels",
+        stats.lake_pixels, stats.river_pixels, stats.mountain_pixels
     );
     if stats.lakes == 0 && stats.rivers == 0 && stats.ranges == 0 {
         println!(
@@ -336,6 +348,14 @@ fn build(
     );
     if stats.lake_pixels_cut > 0 {
         println!("  {} pixels cut back to lake", stats.lake_pixels_cut);
+    }
+    if stats.wrapped_polygons > 0 {
+        // Shapes listed from -179 to +179 cross the antimeridian rather than
+        // girdling the planet, and a scanline fill cannot tell the difference.
+        println!(
+            "  {} polygon(s) skipped for spanning the antimeridian",
+            stats.wrapped_polygons
+        );
     }
     println!(
         "  {} units snapped whole to one province, {} divided per pixel, {} unreached",
@@ -519,6 +539,54 @@ Longest {kind} frontiers:").unwrap();
         writeln!(out, "\nHand corrections applied ({}):", applied_overrides.len()).unwrap();
         for line in applied_overrides {
             writeln!(out, "  {line}").unwrap();
+        }
+    }
+
+    // Where the raster and the hand-authored province data disagree about
+    // whether a province reaches the sea.
+    //
+    // The map is usually the one to believe: Yakutia really does have an Arctic
+    // coastline. But `has_coastline` drives ports, sea zones and trade, so
+    // changing it is a decision about the simulation rather than about the map,
+    // and is left to whoever is making it.
+    let claimed: BTreeMap<&str, bool> = facts
+        .iter()
+        .map(|f| (f.id.as_str(), f.has_coastline))
+        .collect();
+    let mut map_only: Vec<(f64, &str)> = Vec::new();
+    let mut data_only: Vec<&str> = Vec::new();
+    for seed in &seeds.list {
+        let shelf = waters
+            .get(&(seed.index as u16 + 1))
+            .map_or(0.0, |w| w.shelf_km2);
+        match claimed.get(seed.id.as_str()) {
+            Some(true) if shelf <= 0.0 => data_only.push(&seed.id),
+            Some(false) if shelf > 0.0 => map_only.push((shelf, &seed.id)),
+            _ => {}
+        }
+    }
+    map_only.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+
+    if !map_only.is_empty() || !data_only.is_empty() {
+        writeln!(
+            out,
+            "\nCoastline disagreements ({} the map finds, {} the data claims):",
+            map_only.len(),
+            data_only.len()
+        )
+        .unwrap();
+        writeln!(
+            out,
+            "  The map finds sea against these but data/provinces/*.toml says\n  \
+             has_coastline = false. Changing that flag moves ports, sea zones and\n  \
+             trade, so it is not done here."
+        )
+        .unwrap();
+        for (shelf, id) in map_only.iter().take(25) {
+            writeln!(out, "    {shelf:>10.0} km² shelf   {id}").unwrap();
+        }
+        for id in &data_only {
+            writeln!(out, "    claims a coast the map does not find   {id}").unwrap();
         }
     }
 

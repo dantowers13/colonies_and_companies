@@ -54,7 +54,7 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) 
         }
 
         if is_capital {
-            resolve_capital_uprising(state, &pid, &controller_id, risk, result);
+            resolve_capital_uprising(state, &pid, &controller_id, result);
         } else {
             resolve_provincial_revolt(state, &pid, &controller_id, risk, result);
         }
@@ -111,7 +111,6 @@ fn resolve_capital_uprising(
     state: &mut GameState,
     pid: &ProvinceId,
     controller_id: &FactionId,
-    risk: f32,
     result: &mut TickResult,
 ) {
     let province_name = state
@@ -141,9 +140,7 @@ fn resolve_capital_uprising(
                 faction.is_bankrupt = false;
                 faction.bankruptcy_ticks = 0;
                 faction.treasury = faction.treasury.max(-100.0); // debt partially wiped
-                result.log(format!(
-                    "    The new regime repudiates the old debts. Creditors left with nothing."
-                ));
+                result.log("    The new regime repudiates the old debts. Creditors left with nothing.".to_string());
             }
 
             (name, old, new)

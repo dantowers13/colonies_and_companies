@@ -1,0 +1,18 @@
+# Normalise line endings.
+#
+# The repository had a mix: 37 files CRLF, the rest LF, with no rule either
+# way. Tooling that rewrites a file then flips its endings turns a two-line
+# change into a whole-file diff, which is how this was noticed.
+#
+# Text is stored LF in the repository and checked out LF everywhere. Rust,
+# Python and TOML are all indifferent to it, and the editors are not what they
+# were in 2005.
+* text=auto eol=lf
+
+# Binary, and must never be touched: the province raster is the authoritative
+# map, and a line-ending pass through it would be a disaster rather than a
+# nuisance.
+*.png   binary
+*.xlsx  binary
+*.docx  binary
+*.bin   binary

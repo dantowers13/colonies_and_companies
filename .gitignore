@@ -1,5 +1,6 @@
 /target/
-Cargo.lock
+# Cargo.lock is committed: this workspace produces binaries, and a locked
+# dependency set is what makes a build reproducible.
 *.pdb
 .env
 *.xlsx
