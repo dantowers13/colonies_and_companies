@@ -4,6 +4,8 @@ A grand strategy game of the long eighteenth century, 1680 to 1820 — a
 spiritual successor to *Empire: Total War* with a great deal more simulation
 underneath it.
 
+![The world in 1680, in 301 provinces](docs/images/world.png)
+
 You govern any nation on Earth. Not only Britain and France, but the Ashanti,
 the Haudenosaunee, the Marathas, the Kalaallit of Greenland, and the buccaneers
 of Tortuga. The same systems model British expansion and Cherokee survival,
@@ -94,6 +96,15 @@ costs to cross, then snapped back onto real administrative boundaries. Borders
 end up on rivers and watersheds because that is where the flood is slowest,
 which is also why real frontiers went there.
 
+![Europe, where the borders follow real administrative lines](docs/images/europe.png)
+
+Europe is where that shows. Those frontiers sit on real county and department
+boundaries — Ireland's four provinces are assembled out of whole counties,
+France's out of departments — because roughly eight units in ten fall clearly
+enough inside one province to be snapped to it entire. Where no such line
+exists, in Siberia and the Sahara and the Australian interior, the borders
+follow ridges and rivers instead, and look visibly smoother for it.
+
 The map measures true. Iceland comes out at 101,769 km² against a real 103,000,
 Ireland's four provinces at 83,386 against 84,421. Frontiers are classified by
 what runs along them — the Chile/Río de la Plata border reads as mountain
@@ -110,6 +121,11 @@ python scripts/fetch_map_data.py         # once: Natural Earth, GeoNames, ETOPO2
 cargo run --release -p mapgen -- build   # rebuild the raster and derive from it
 cargo run --release -p mapgen -- derive  # re-derive after painting a correction
 ```
+
+The two images above are written by the same command, into `docs/images/`. The
+raster itself is 8192×4096 of flat identifier colours and unreadable at a
+glance; these are the same data drawn to be looked at, and they regenerate with
+the map so the picture cannot drift from the thing it is a picture of.
 
 ## Layout
 

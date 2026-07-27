@@ -22,6 +22,7 @@ mod elevation;
 mod features;
 mod hydrology;
 mod geo_util;
+mod preview;
 mod raster;
 mod relief;
 mod seeds;
@@ -236,6 +237,11 @@ fn main() -> Result<()> {
     for homeless in &town_stats.homeless {
         println!("  !! nowhere to place {homeless}");
     }
+
+    // Renders for the documentation. The raster itself is unreadable at a
+    // glance, and a picture of the map that regenerates with it cannot drift.
+    let images = preview::write_all(&raster, Path::new("docs/images"))?;
+    println!("Wrote {images} preview renders to docs/images/");
 
     // Rivers and lakes as routes, not just as marks on the land.
     let rivers = hydrology::rivers(&raster, &features, elevation.as_ref());

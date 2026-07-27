@@ -41,6 +41,7 @@ costs one palette upload, not a mesh rebuild.
 | `rivers.toml` | mapgen | Rivers as routes: their chain of provinces, and how far up a boat gets. |
 | `lakes.toml` | mapgen | Lakes with their shores. |
 | `towns.toml` | mapgen | Where every settlement is, and how the position was arrived at. |
+| `../images/*.png` | mapgen | Readable renders of the map, for the README. Regenerated with it. |
 | `map_report.txt` | mapgen | Diagnostics. Read this after every run. |
 | `cache/` | fetch script | Natural Earth source vectors. Not committed. |
 
