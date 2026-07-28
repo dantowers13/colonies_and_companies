@@ -12,6 +12,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def write_lf(path: Path, text: str) -> None:
+    """Write text with LF line endings on every platform.
+
+    Path.write_text only grew a `newline` argument in Python 3.10; open() has
+    always had one, so route through it to keep working on 3.9.
+    """
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
 def fmt_pop(value: str) -> str:
     try:
         k = int(value)
@@ -83,7 +93,7 @@ def generate_provinces() -> None:
         total += len(provinces)
 
     lines.insert(3, f"**{total} provinces** across {len(files)} continents.")
-    (ROOT / "docs" / "PROVINCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    write_lf(ROOT / "docs" / "PROVINCES.md", "\n".join(lines) + "\n")
     print(f"docs/PROVINCES.md — {total} provinces")
 
 
@@ -164,7 +174,7 @@ def generate_towns() -> None:
         3,
         f"**{total} towns** ({developed} developed, {total - developed} undeveloped).",
     )
-    (ROOT / "docs" / "TOWNS.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    write_lf(ROOT / "docs" / "TOWNS.md", "\n".join(lines) + "\n")
     print(f"docs/TOWNS.md — {total} towns ({developed} developed)")
 
 
@@ -202,7 +212,7 @@ def generate_factions() -> None:
                 n=counts.get(fid, 0),
             )
         )
-    (ROOT / "docs" / "FACTIONS.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    write_lf(ROOT / "docs" / "FACTIONS.md", "\n".join(lines) + "\n")
     print(f"docs/FACTIONS.md — {len(factions)} factions")
 
 
@@ -277,7 +287,7 @@ def generate_units() -> None:
                 fac=", ".join(factions) if factions else "\u2014",
             )
         )
-    (ROOT / "docs" / "UNITS.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    write_lf(ROOT / "docs" / "UNITS.md", "\n".join(lines) + "\n")
     print(f"docs/UNITS.md \u2014 {len(units)} unit + {len(ships)} ship templates")
 
 
