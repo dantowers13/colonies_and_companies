@@ -18,6 +18,8 @@ shader_type canvas_item;
 
 uniform sampler2D palette : filter_nearest, source_color;
 uniform int province_count = 1;
+// Province currently selected (its raster index), or -1 for none.
+uniform int selected_index = -1;
 // Colour drawn where the raster is black (ocean / unassigned).
 uniform vec4 ocean_color : source_color = vec4(0.05, 0.09, 0.16, 1.0);
 
@@ -36,6 +38,10 @@ void fragment() {
 		// idx = index + 1, exact because uint math wraps mod 2^32 and we mask.
 		uint idx = (c * COLOUR_INVERSE) & 0xFFFFFFu;
 		float u = (float(idx) - 0.5) / float(province_count); // (index+0.5)/count
-		COLOR = texture(palette, vec2(u, 0.5));
+		vec4 col = texture(palette, vec2(u, 0.5));
+		if (int(idx) - 1 == selected_index) {
+			col = mix(col, vec4(1.0, 1.0, 1.0, 1.0), 0.35); // lighten the selection
+		}
+		COLOR = col;
 	}
 }

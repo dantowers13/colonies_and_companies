@@ -274,4 +274,66 @@ impl ColoniesSim {
         }
         PackedByteArray::from(bytes.as_slice())
     }
+
+    /// Detail for the province at raster `index` (its alphabetical rank — the
+    /// same index the shader recovers from a pixel and the palette is keyed by),
+    /// as JSON. Returns "null" for an out-of-range index or no campaign. This is
+    /// what a click on the map resolves to.
+    #[func]
+    fn province_json(&self, index: i64) -> GString {
+        let Some(g) = self.game.as_ref() else {
+            return "null".into();
+        };
+        if index < 0 {
+            return "null".into();
+        }
+        let Some(prov) = g.provinces.values().nth(index as usize) else {
+            return "null".into();
+        };
+        let st = &prov.state;
+
+        let controller_name = st
+            .controller
+            .as_ref()
+            .and_then(|fid| g.factions.get(fid))
+            .map(|f| f.name.clone());
+
+        let towns: Vec<serde_json::Value> = prov
+            .towns
+            .iter()
+            .map(|t| {
+                serde_json::json!({
+                    "name": t.name,
+                    "developed": t.is_developed(),
+                    "port": t.is_port,
+                    "port_kind": t.port_kind.map(|k| format!("{k:?}")),
+                    "trade": t.production.as_ref().map(|p| format!("{:?}", p.good)),
+                })
+            })
+            .collect();
+
+        let detail = serde_json::json!({
+            "index": index,
+            "id": prov.id.0,
+            "name": prov.name,
+            "subregion": prov.subregion,
+            "terrain": format!("{:?}", prov.terrain),
+            "climate": format!("{:?}", prov.climate),
+            "controller_id": st.controller.as_ref().map(|f| f.0.clone()),
+            "controller": controller_name,
+            "occupier": st.occupier.as_ref().map(|f| f.0.clone()),
+            "governance": format!("{:?}", st.governance),
+            "population_k": st.population,
+            "development": st.development.0,
+            "loyalty": st.loyalty,
+            "grievance": st.grievance,
+            "enlightenment": st.enlightenment,
+            "has_port": prov.has_port,
+            "fortification": st.fortification_level,
+            "garrison": st.garrison,
+            "faith": format!("{:?}", st.dominant_faith),
+            "towns": towns,
+        });
+        GString::from(detail.to_string().as_str())
+    }
 }
