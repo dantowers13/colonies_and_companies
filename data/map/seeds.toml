@@ -430,6 +430,9 @@ samoa                          = [-13.80,-172.00]
 hawai_i                        = [ 20.50,-156.50]
 aotearoa_new_zealand           = [-41.00, 173.00]
 fiji                           = [-17.80, 178.00]
+new_guinea                     = [ -5.80, 144.20]  # Wahgi Valley, the highland heart
+bismarck_solomons              = [ -4.30, 152.00]  # New Britain (Rabaul)
+new_caledonia_vanuatu          = [-21.50, 165.60]  # Grande Terre, New Caledonia
 
 # ── Additional anchors ────────────────────────────────────────────────────────
 #
@@ -489,3 +492,9 @@ samoa                     = [[-13.92,-171.75], [-13.62,-172.45]]  # Upolu, Savai
 hawai_i                   = [[ 19.60,-155.50], [ 21.31,-157.86], [ 22.05,-159.50]]  # Hawai'i, O'ahu, Kaua'i
 mariana_islands           = [[ 15.19, 145.75]]                  # Saipan
 caroline_marshall_islands = [[  7.42, 151.78], [  6.92, 158.22], [  9.50, 168.00]]  # Chuuk, Pohnpei, Majuro
+# New Guinea is ~2,400 km end to end; anchor along its length so the flood fills it all.
+new_guinea                = [[ -1.20, 132.30], [ -4.00, 138.40], [ -3.20, 142.50], [ -8.00, 140.20], [ -9.45, 147.15], [ -6.70, 147.00], [-10.30, 149.60]]  # Bird's Head, Baliem, Sepik, Merauke/Asmat, Port Moresby, Huon, Milne Bay
+# Each major island of the Bismarcks and Solomons needs its own anchor across open water.
+bismarck_solomons         = [[ -5.60, 150.10], [ -3.30, 152.10], [ -2.10, 147.00], [ -6.20, 155.30], [ -8.10, 157.30], [ -9.55, 160.10], [ -8.90, 161.00], [-10.60, 161.90]]  # W New Britain, New Ireland, Manus, Bougainville, New Georgia, Guadalcanal, Malaita, Makira
+# New Caledonia, the Loyalties, and the Vanuatu chain.
+new_caledonia_vanuatu     = [[-20.30, 164.30], [-21.00, 167.30], [-19.50, 169.30], [-18.80, 169.10], [-16.30, 167.40], [-15.40, 166.90], [-17.70, 168.30]]  # N Grande Terre, Loyalty Is, Tanna, Erromango, Malekula, Espiritu Santo, Efate

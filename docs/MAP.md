@@ -16,7 +16,7 @@ fraction of a degree. None of these can be expressed in a raster. Two provinces
 are neighbours exactly when their pixels touch, and there is no third answer.
 
 **It is directly editable.** Correcting a border is a brush stroke. That matters
-because the automated assignment will never be right about all 301 provinces,
+because the automated assignment will never be right about all 304 provinces,
 and the alternative — hand-editing coordinate lists — is not a thing anyone
 will actually do.
 

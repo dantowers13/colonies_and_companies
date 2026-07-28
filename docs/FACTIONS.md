@@ -2,7 +2,7 @@
 
 Generated from `data/factions.toml` by `scripts/generate_docs.py` — do not edit by hand.
 
-**125 factions.** Provinces = starting count in 1680.
+**128 factions.** Provinces = starting count in 1680.
 Haven micro-states (single province, under 150k people) sit outside
 great-power war and diplomacy and earn a neutral-flag trade premium.
 
@@ -91,6 +91,7 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | oyo | Oyo Empire | Oyo | absolute monarchy | oyo | 1 |
 | palatinate | Electorate of the Palatinate | Palatine | absolute monarchy | palatinate | 1 |
 | papal_states | Papal States | Papal | theocratic state | papal_states | 1 |
+| papua | Papuan Highland & Coastal Peoples | Papuan | indigenous chiefdom | new_guinea | 1 |
 | pawnee | Pawnee Confederacy | Pawnee | tribal confederacy | great_plains_nations | 1 |
 | pirate_republic | Brethren of the Coast | Pirate | pirate haven | tortuga | 1 |
 | poland | Polish-Lithuanian Commonwealth | Polish | absolute monarchy | greater_poland | 6 |
@@ -110,6 +111,8 @@ great-power war and diplomacy and earn a neutral-flag trade premium.
 | saxony | Electorate of Saxony | Saxon | absolute monarchy | saxony | 1 |
 | scotland | Kingdom of Scotland | Scottish | absolute monarchy | lowland_scotland | 2 |
 | segou | Bamana Chiefdoms of Ségou | Bambara | indigenous chiefdom | middle_niger_bambara | 1 |
+| solomon_islanders | Island Melanesian Chiefdoms | Solomon | indigenous chiefdom | bismarck_solomons | 1 |
+| southern_melanesia | Kanak & Ni-Vanuatu Peoples | Kanak | indigenous chiefdom | new_caledonia_vanuatu | 1 |
 | spain | Kingdom of Spain | Spanish | absolute monarchy | duchy_of_milan | 31 |
 | sulu | Sultanate of Sulu | Sulu | absolute monarchy | sulu_mindanao | 1 |
 | susu | Susu Kingdom | Susu | absolute monarchy | futa_jallon_upper_guinea | 1 |

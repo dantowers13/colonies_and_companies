@@ -540,6 +540,21 @@ offshore_depth_m = -131
 shelf_km2 = 31106
 
 [[province]]
+id = "bismarck_solomons"
+area_km2 = 83320
+pixels = 3513
+centroid = [-6.3171, 153.9836]
+bounds = [-11.7993, 146.5356, -1.3843, 162.4878]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 988
+elevation_mean_m = 333
+elevation_max_m = 2026
+elevation_min_m = -651
+ruggedness_m = 350
+highland_share = 0.053
+offshore_depth_m = -2385
+shelf_km2 = 58100
+
+[[province]]
 id = "bohemia"
 area_km2 = 47611
 pixels = 3092
@@ -2589,18 +2604,18 @@ shelf_km2 = 5594
 
 [[province]]
 id = "maluku_spice_islands"
-area_km2 = 487113
-pixels = 20461
-centroid = [-3.8137, 135.9712]
-bounds = [-9.0747, 124.3433, 2.6147, 140.9546]  # min_lat, min_lon, max_lat, max_lon
-edge_pixels = 2093
-elevation_mean_m = 474
-elevation_max_m = 5088
+area_km2 = 76988
+pixels = 3232
+centroid = [-2.6640, 128.8368]
+bounds = [-8.3276, 124.3433, 2.6147, 134.8462]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1017
+elevation_mean_m = 255
+elevation_max_m = 2444
 elevation_min_m = -1029
-ruggedness_m = 745
-highland_share = 0.152
-offshore_depth_m = -1766
-shelf_km2 = 294550
+ruggedness_m = 316
+highland_share = 0.031
+offshore_depth_m = -2150
+shelf_km2 = 88572
 
 [[province]]
 id = "malwa"
@@ -2951,6 +2966,21 @@ offshore_depth_m = -1852
 shelf_km2 = 106038
 
 [[province]]
+id = "new_caledonia_vanuatu"
+area_km2 = 30992
+pixels = 1377
+centroid = [-19.2938, 166.4960]
+bounds = [-22.6538, 163.6743, -13.0737, 169.8706]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 464
+elevation_mean_m = 285
+elevation_max_m = 1528
+elevation_min_m = -361
+ruggedness_m = 266
+highland_share = 0.013
+offshore_depth_m = -2266
+shelf_km2 = 29069
+
+[[province]]
 id = "new_castile_la_mancha"
 area_km2 = 74216
 pixels = 4030
@@ -2992,6 +3022,21 @@ ruggedness_m = 803
 highland_share = 0.187
 offshore_depth_m = -4
 shelf_km2 = 1579
+
+[[province]]
+id = "new_guinea"
+area_km2 = 834276
+pixels = 35129
+centroid = [-5.4447, 140.8505]
+bounds = [-12.1509, 129.6167, -0.0220, 154.2700]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 1910
+elevation_mean_m = 577
+elevation_max_m = 5088
+elevation_min_m = -583
+ruggedness_m = 794
+highland_share = 0.208
+offshore_depth_m = -1280
+shelf_km2 = 390910
 
 [[province]]
 id = "new_york_new_jersey"
@@ -4329,18 +4374,18 @@ shelf_km2 = 97566
 
 [[province]]
 id = "yolngu_western_nations"
-area_km2 = 4965679
-pixels = 227246
-centroid = [-23.1650, 128.9678]
-bounds = [-35.1343, 112.9614, -10.5249, 147.1509]  # min_lat, min_lon, max_lat, max_lon
-edge_pixels = 2158
+area_km2 = 4953537
+pixels = 226727
+centroid = [-23.1922, 128.9323]
+bounds = [-35.1343, 112.9614, -11.0083, 147.1509]  # min_lat, min_lon, max_lat, max_lon
+edge_pixels = 2100
 elevation_mean_m = 324
 elevation_max_m = 1324
 elevation_min_m = -85
-ruggedness_m = 185
+ruggedness_m = 184
 highland_share = 0.001
-offshore_depth_m = -344
-shelf_km2 = 936802
+offshore_depth_m = -359
+shelf_km2 = 879036
 
 [[province]]
 id = "yunnan"

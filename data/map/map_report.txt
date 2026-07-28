@@ -1,13 +1,13 @@
 Province map report
 ===================
 
-Total mapped land: 133061402 km²
-Provinces mapped:  301 of 301
+Total mapped land: 133587723 km²
+Provinces mapped:  304 of 304
 Border pairs:      589
 
 
-No land neighbours (28 — expected for islands, suspect otherwise):
-  aotearoa_new_zealand, balearic_islands, barbados, bermuda, borneo, caroline_marshall_islands, ceylon, corsica, crete, cuba, danish_west_indies, faroe_islands, fiji, greenland, hawai_i, iceland, jamaica, leeward_islands_english, madagascar, makassar_sulawesi, malta, maluku_spice_islands, mariana_islands, martinique_guadeloupe, samoa, sardinia, taiwan, tonga
+No land neighbours (31 — expected for islands, suspect otherwise):
+  aotearoa_new_zealand, balearic_islands, barbados, bermuda, bismarck_solomons, borneo, caroline_marshall_islands, ceylon, corsica, crete, cuba, danish_west_indies, faroe_islands, fiji, greenland, hawai_i, iceland, jamaica, leeward_islands_english, madagascar, makassar_sulawesi, malta, maluku_spice_islands, mariana_islands, martinique_guadeloupe, new_caledonia_vanuatu, new_guinea, samoa, sardinia, taiwan, tonga
 
 Smallest 25 provinces by area:
            101 km²        5 px  bermuda
@@ -38,7 +38,7 @@ Smallest 25 provinces by area:
 
 Largest 15 provinces by area:
        5331053 km²   546316 px  hudson_bay_territory
-       4965679 km²   227246 px  yolngu_western_nations
+       4953537 km²   226727 px  yolngu_western_nations
        3956775 km²   393045 px  eastern_siberia_yakutia
        3552604 km²   297673 px  pacific_northwest_nations
        3535841 km²   356209 px  central_siberia
@@ -58,7 +58,6 @@ Largest 25 seed-to-centroid drifts:
       1070 km  greenland
        981 km  kamchatka_pacific_coast
        941 km  hudson_bay_territory
-       908 km  maluku_spice_islands
        717 km  niger_delta
        696 km  mapuche_araucania
        620 km  ndongo_angola
@@ -79,6 +78,7 @@ Largest 25 seed-to-centroid drifts:
        480 km  hausaland
        466 km  kongo
        454 km  finland
+       454 km  grao_para_amazon
 
 Borders under 60 km (31 — verify each is a frontier and not a strait):
       8.4 km  auvergne | provence
@@ -155,10 +155,11 @@ Longest desert frontiers:
       1083 km  bornu | upper_egypt
       1068 km  tripoli | tunis
 
-Hand corrections applied (3):
+Hand corrections applied (4):
   removed andalusia | morocco — Ceuta and Melilla are Spanish soil on the African shore, held since the 1490s and supplied entirely by sea. The pixels touch Morocco; no army ever marched between them.
   removed andalusia | algiers — As above — the eastern presidios. Spain's border with the Regency of Algiers is a garrison wall, not a frontier.
   removed borneo | philippines — Palawan reaches to within a pixel of Borneo across the Balabac Strait. Sixty kilometres of open water.
+  removed new_guinea | yolngu_western_nations — The Torres Strait — 150 km of sea dotted with islands between New Guinea and Cape York. A real trade route for its islanders, but no army marched it; New Guinea is reached by ship, like Fiji.
 
 Coastline disagreements (48 the map finds, 1 the data claims):
   The map finds sea against these but data/provinces/*.toml says

@@ -28,6 +28,11 @@ a = "borneo"
 b = "philippines"
 why = "Palawan reaches to within a pixel of Borneo across the Balabac Strait. Sixty kilometres of open water."
 
+[[remove]]
+a = "new_guinea"
+b = "yolngu_western_nations"
+why = "The Torres Strait — 150 km of sea dotted with islands between New Guinea and Cape York. A real trade route for its islanders, but no army marched it; New Guinea is reached by ship, like Fiji."
+
 # ── Borders the raster loses ──────────────────────────────────────────────────
 #
 # (none yet — add entries here where a strait was crossed so routinely that the

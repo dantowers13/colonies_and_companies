@@ -1,7 +1,7 @@
 # Province Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**301 provinces** across 5 continents.
+**304 provinces** across 5 continents.
 
 Governance: core = Core territory, crown/charter = colony, trading_post,
 company = Company territory, vassal = Vassal/tributary, frontier = ungoverned.
@@ -319,12 +319,15 @@ Pop is real population; Dev is a 1–5 tier. Controller is the 1680 start owner.
 | san_marino | San Marino | Small States | san_marino | core territory | 5k | 1 |
 | swiss_confederation | Swiss Confederation | Switzerland | switzerland | core territory | 1.2M | 3 |
 
-## Oceania (9 provinces)
+## Oceania (12 provinces)
 
 | ID | Name | Subregion | Controller (1680) | Governance | Pop | Dev |
 |---|---|---|---|---|---|---|
 | eora_eastern_nations | Eora & Eastern Nations | Australasia | aboriginal_eastern | core territory | 300k | 2 |
 | yolngu_western_nations | Yolngu & Western Nations | Australasia | aboriginal_western | core territory | 150k | 1 |
+| bismarck_solomons | Bismarck & Solomon Islands | Melanesia | solomon_islanders | core territory | 240k | 1 |
+| new_caledonia_vanuatu | New Caledonia & Vanuatu | Melanesia | southern_melanesia | core territory | 170k | 1 |
+| new_guinea | New Guinea | Melanesia | papua | core territory | 800k | 2 |
 | caroline_marshall_islands | Caroline & Marshall Islands | Micronesia | micronesia | core territory | 80k | 2 |
 | mariana_islands | Mariana Islands | Micronesia | spain | crown colony | 80k | 1 |
 | aotearoa_new_zealand | Aotearoa / New Zealand | Polynesia | maori | core territory | 120k | 3 |

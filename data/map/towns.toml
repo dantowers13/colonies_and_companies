@@ -5381,15 +5381,15 @@ source = "gazetteer"
 [[towns]]
 province = "maluku_spice_islands"
 name = "Banda Neira"
-lat = -9.0747
-lon = 140.9546
+lat = -6.7456
+lon = 134.6704
 source = "derived"
 
 [[towns]]
 province = "maluku_spice_islands"
 name = "Maluku Fisheries"
-lat = -1.1206
-lon = 136.3403
+lat = -7.9761
+lon = 125.7935
 source = "derived"
 
 [[towns]]
@@ -10200,5 +10200,102 @@ province = "caroline_marshall_islands"
 name = "Kosrae"
 lat = 3.7573
 lon = 154.8853
+source = "derived"
+
+[[towns]]
+province = "new_guinea"
+name = "Hanuabada"
+lat = -0.0220
+lon = 130.7593
+port = true
+source = "derived"
+
+[[towns]]
+province = "new_guinea"
+name = "Wahgi"
+lat = -11.4038
+lon = 154.2700
+source = "derived"
+
+[[towns]]
+province = "new_guinea"
+name = "Onin"
+lat = -8.9868
+lon = 140.8228
+port = true
+source = "derived"
+
+[[towns]]
+province = "new_guinea"
+name = "Sepik"
+lat = -5.4272
+lon = 148.1177
+source = "derived"
+
+[[towns]]
+province = "new_guinea"
+name = "Asmat"
+lat = -1.6919
+lon = 138.3179
+source = "derived"
+
+[[towns]]
+province = "bismarck_solomons"
+name = "Rabaul"
+lat = -4.2055
+lon = 152.1434
+port = true
+source = "gazetteer"
+
+[[towns]]
+province = "bismarck_solomons"
+name = "Roviana"
+lat = -10.8325
+lon = 162.4878
+port = true
+source = "derived"
+
+[[towns]]
+province = "bismarck_solomons"
+name = "Buka"
+lat = -5.4326
+lon = 154.6710
+source = "gazetteer"
+
+[[towns]]
+province = "bismarck_solomons"
+name = "Malaita"
+lat = -2.1313
+lon = 146.5356
+source = "derived"
+
+[[towns]]
+province = "new_caledonia_vanuatu"
+name = "Grande Terre"
+lat = -13.0737
+lon = 166.5308
+port = true
+source = "derived"
+
+[[towns]]
+province = "new_caledonia_vanuatu"
+name = "Efate"
+lat = -22.6099
+lon = 167.5415
+port = true
+source = "derived"
+
+[[towns]]
+province = "new_caledonia_vanuatu"
+name = "Erromango"
+lat = -17.7319
+lon = 168.5522
+source = "derived"
+
+[[towns]]
+province = "new_caledonia_vanuatu"
+name = "Tanna"
+lat = -20.0610
+lon = 163.9819
 source = "derived"
 

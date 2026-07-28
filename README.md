@@ -4,7 +4,7 @@ A grand strategy game of the long eighteenth century, 1680 to 1820 — a
 spiritual successor to *Empire: Total War* with a great deal more simulation
 underneath it.
 
-![The world in 1680, in 301 provinces](docs/images/world.png)
+![The world in 1680, in 304 provinces](docs/images/world.png)
 
 You govern any nation on Earth. Not only Britain and France, but the Ashanti,
 the Haudenosaunee, the Marathas, the Kalaallit of Greenland, and the buccaneers
@@ -81,7 +81,7 @@ religion and the spread of Enlightenment ideas along trade routes and borders.
 
 `data/map/provinces.png` is an 8192×4096 raster in which every pixel is
 coloured by the province owning it, and it is the authoritative statement of
-where the 301 provinces are. Adjacency, area, relief and everything else are
+where the 304 provinces are. Adjacency, area, relief and everything else are
 *measured* off it.
 
 This is the *Empire: Total War* approach, chosen for its reasons. A raster
@@ -91,7 +91,7 @@ border is a brush stroke. And it is the render primitive the Godot client will
 sample, colouring provinces through a palette texture rewritten each tick.
 
 It is built by `tools/mapgen` from Natural Earth's 4,596 administrative units:
-a flood outward from 301 hand-placed seed points, priced by what the ground
+a flood outward from 304 hand-placed seed points, priced by what the ground
 costs to cross, then snapped back onto real administrative boundaries. Borders
 end up on rivers and watersheds because that is where the flood is slowest,
 which is also why real frontiers went there.

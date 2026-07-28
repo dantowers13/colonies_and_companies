@@ -31,21 +31,21 @@ history if ever wanted. Only `fetch_map_data.py` and `generate_docs.py` remain,
 and both are read-only with respect to the world data.
 
 Reference docs (regenerate with `python3 scripts/generate_docs.py`):
-- [docs/PROVINCES.md](docs/PROVINCES.md) — all 301 provinces with 1680 owners, governance, real populations
-- [docs/FACTIONS.md](docs/FACTIONS.md) — all 125 factions with governments and capitals
-- [docs/TOWNS.md](docs/TOWNS.md) — all 1,424 named towns with roles (capital/port/shipyard), trades, and outputs
+- [docs/PROVINCES.md](docs/PROVINCES.md) — all 304 provinces with 1680 owners, governance, real populations
+- [docs/FACTIONS.md](docs/FACTIONS.md) — all 128 factions with governments and capitals
+- [docs/TOWNS.md](docs/TOWNS.md) — all 1,437 named towns with roles (capital/port/shipyard), trades, and outputs
 - [docs/MAP.md](docs/MAP.md) — the province raster, how land is assigned, and how to correct it
 
 ### Implemented (MVP items 1–8, 10)
 
-- **Data loading** — 301 provinces, 125 factions, 30 sea zones, TOML events;
+- **Data loading** — 304 provinces, 128 factions, 30 sea zones, TOML events;
   per-province sea zones corrected from geography, real demonyms for all
   factions
 - **The map (ETW-style province raster)** — `data/map/provinces.png` is an
   8192×4096 equirectangular raster where every pixel is coloured by the
   province owning it, and it is the authoritative statement of where provinces
   are. Built by `tools/mapgen` from Natural Earth's 4,596 admin-1 units:
-  a Dijkstra flood from 301 hand-authored seed points, cheap over land and 12×
+  a Dijkstra flood from 304 hand-authored seed points, cheap over land and 12×
   dearer over sea, then snapped back onto administrative units wherever 75% of
   one fell to a single province — so borders sit on real rivers and watersheds
   rather than geometric bisectors. Adjacency is *measured* off the raster:
@@ -82,8 +82,8 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   (Brenner, Khyber, Cumberland Gap…) — the grid cannot resolve them, reading
   the Brenner at 2,144 m against a true 1,370. A frontier may carry several,
   and they were rarely equivalent
-- **Settlements have fixed positions** — every one of the 1,424 towns carries a
-  [lat, lon] (`Town::position`), derived into `data/map/towns.toml`. 1,017 are
+- **Settlements have fixed positions** — every one of the 1,437 towns carries a
+  [lat, lon] (`Town::position`), derived into `data/map/towns.toml`. 1,019 are
   looked up in Natural Earth + GeoNames `cities500` (235k settlements) and land
   within a kilometre; a match is only accepted if it falls in the right
   province, with ~15 km slack for harbour towns whose true position reads as
@@ -101,7 +101,7 @@ Reference docs (regenerate with `python3 scripts/generate_docs.py`):
   rule yet**: it is all loaded and all inert
 - **Turn loop** — seasonal ticks, deterministic per seed
 - **Towns & population (ETW-style)** — every province holds 4–10 named towns
-  (capital first; 1,424 total), some
+  (capital first; 1,437 total), some
   developed with a working trade, the rest awaiting growth. Coastal provinces
   have one or several port towns (Northern England: Newcastle, Liverpool,
   Hull); a developed port specialises as trading harbour, fishery (feeds its

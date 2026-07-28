@@ -418,3 +418,142 @@ key_triggers = ["Spain claims but barely visits; Germany buys from Spain (1899);
 name = "nuclear testing in Marshalls"
 transformation_type = "colonial_independence"
 key_triggers = ["Spain claims but barely visits; Germany buys from Spain (1899); Japan mandated after WWI; US trusteeship after WWII; nuclear testing at Bikini and Enewetak (1946-1958) — one of the great injustices of"]
+
+[[provinces]]
+id = "new_guinea"
+name = "New Guinea"
+subregion = "Melanesia"
+terrain = "mountains"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific", "indian_ocean_east"]
+controller = "papua"
+governance = "core_territory"
+population = 800
+development = 2
+loyalty = 0.80
+grievance = 0.08
+dominant_faith = "animist"
+
+[[provinces.towns]]
+name = "Hanuabada"
+good = "grain"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Wahgi"
+good = "grain"
+output = 3
+
+[[provinces.towns]]
+name = "Onin"
+good = "spices"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Sepik"
+good = "timber_and_naval_stores"
+output = 2
+
+[[provinces.towns]]
+name = "Asmat"
+
+[[provinces.emerging_nations]]
+name = "Colonial partition of New Guinea (Dutch west, German northeast, British southeast) from the 1880s"
+transformation_type = "colonial_independence"
+key_triggers = ["No European control of the interior during the game period; coastal contact only. The Dutch claim the west, Germany the northeast and Britain the southeast from 1884; the densely-populated highlands stay"]
+
+[[provinces.emerging_nations]]
+name = "Highland societies first contacted in the 1930s"
+transformation_type = "frontier_consolidation"
+key_triggers = ["The great highland valleys — Wahgi, Baliem — hold hundreds of thousands of intensive agriculturalists unknown to the outside world until aerial survey in the 1930s"]
+
+[[provinces]]
+id = "bismarck_solomons"
+name = "Bismarck & Solomon Islands"
+subregion = "Melanesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "solomon_islanders"
+governance = "core_territory"
+population = 240
+development = 1
+loyalty = 0.79
+grievance = 0.10
+dominant_faith = "animist"
+
+[[provinces.towns]]
+name = "Rabaul"
+good = "grain"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Roviana"
+good = "timber_and_naval_stores"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Buka"
+
+[[provinces.towns]]
+name = "Malaita"
+
+[[provinces.emerging_nations]]
+name = "German New Guinea and the British Solomon Islands Protectorate (1880s-1890s)"
+transformation_type = "colonial_independence"
+key_triggers = ["Germany annexes the Bismarck Archipelago and northern Solomons (1884-85); Britain declares a protectorate over the southern Solomons (1893); the blackbirding labour trade to Queensland and Fiji precedes"]
+
+[[provinces]]
+id = "new_caledonia_vanuatu"
+name = "New Caledonia & Vanuatu"
+subregion = "Melanesia"
+terrain = "coast"
+climate = "tropical"
+has_coastline = true
+has_port = true
+sea_zone_access = ["south_pacific"]
+controller = "southern_melanesia"
+governance = "core_territory"
+population = 170
+development = 1
+loyalty = 0.79
+grievance = 0.11
+dominant_faith = "animist"
+
+[[provinces.towns]]
+name = "Grande Terre"
+good = "timber_and_naval_stores"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Efate"
+good = "grain"
+output = 2
+port = true
+
+[[provinces.towns]]
+name = "Erromango"
+good = "porcelain_and_luxury_goods"
+output = 2
+
+[[provinces.towns]]
+name = "Tanna"
+
+[[provinces.emerging_nations]]
+name = "French annexation of New Caledonia (1853)"
+transformation_type = "colonial_independence"
+key_triggers = ["The sandalwood rush (1840s-60s) draws European traders to Vanuatu and the Loyalties; France annexes New Caledonia as a penal colony in 1853; Kanak resistance culminates in the 1878 revolt"]
+
+[[provinces.emerging_nations]]
+name = "Anglo-French Condominium of the New Hebrides (1906)"
+transformation_type = "colonial_independence"
+key_triggers = ["Britain and France jointly govern Vanuatu from 1906 — the 'Pandemonium' condominium — after decades of missionary activity and labour recruitment"]

@@ -1,7 +1,7 @@
 # Town Reference
 
 Generated from `data/provinces/*.toml` by `scripts/generate_docs.py` — do not edit by hand.
-**1424 towns** (699 developed, 725 undeveloped).
+**1437 towns** (708 developed, 729 undeveloped).
 
 ETW-style pre-seeded towns: the first town in each province is its
 capital; developed towns carry a working trade, undeveloped towns wait
@@ -1455,4 +1455,17 @@ for population growth. Ports can be trading harbours, fisheries, or naval shipya
 |  |  | Yap Villages | town | timber and naval stores | 2 |
 |  |  | Palau Villages | town | porcelain and luxury goods | 2 |
 |  |  | Kosrae | town | *undeveloped* | — |
+| New Guinea (`new_guinea`) | 800k | Hanuabada | capital · port | grain | 2 |
+|  |  | Wahgi | town | grain | 3 |
+|  |  | Onin | town · port | spices | 2 |
+|  |  | Sepik | town | timber and naval stores | 2 |
+|  |  | Asmat | town | *undeveloped* | — |
+| Bismarck & Solomon Islands (`bismarck_solomons`) | 240k | Rabaul | capital · port | grain | 2 |
+|  |  | Roviana | town · port | timber and naval stores | 2 |
+|  |  | Buka | town | *undeveloped* | — |
+|  |  | Malaita | town | *undeveloped* | — |
+| New Caledonia & Vanuatu (`new_caledonia_vanuatu`) | 170k | Grande Terre | capital · port | timber and naval stores | 2 |
+|  |  | Efate | town · port | grain | 2 |
+|  |  | Erromango | town | porcelain and luxury goods | 2 |
+|  |  | Tanna | town | *undeveloped* | — |
 

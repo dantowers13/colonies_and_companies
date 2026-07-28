@@ -1998,3 +1998,51 @@ aggression = 0.15
 primary_faith = "animist"
 military_culture = "indigenous_american"
 rivals = []
+
+[[factions]]
+id = "papua"
+name = "Papuan Highland & Coastal Peoples"
+adjective = "Papuan"
+government_type = "indigenous_chiefdom"
+capital = "new_guinea"
+treasury = 620.0
+stability = 0.72
+prestige = 0.45
+manpower = 900
+naval_manpower = 90
+aggression = 0.30
+primary_faith = "animist"
+military_culture = "oceanian"
+rivals = []
+
+[[factions]]
+id = "solomon_islanders"
+name = "Island Melanesian Chiefdoms"
+adjective = "Solomon"
+government_type = "indigenous_chiefdom"
+capital = "bismarck_solomons"
+treasury = 380.0
+stability = 0.70
+prestige = 0.38
+manpower = 400
+naval_manpower = 160
+aggression = 0.32
+primary_faith = "animist"
+military_culture = "oceanian"
+rivals = []
+
+[[factions]]
+id = "southern_melanesia"
+name = "Kanak & Ni-Vanuatu Peoples"
+adjective = "Kanak"
+government_type = "indigenous_chiefdom"
+capital = "new_caledonia_vanuatu"
+treasury = 320.0
+stability = 0.70
+prestige = 0.35
+manpower = 300
+naval_manpower = 120
+aggression = 0.30
+primary_faith = "animist"
+military_culture = "oceanian"
+rivals = []
