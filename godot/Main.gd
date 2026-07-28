@@ -78,11 +78,16 @@ func _build_map() -> void:
 
 func _build_camera() -> void:
 	camera = Camera2D.new()
-	if map_sprite and map_sprite.texture:
-		camera.position = map_sprite.texture.get_size() * 0.5
-	camera.zoom = Vector2(0.12, 0.12) # zoomed out enough to see the 8192-wide map
 	add_child(camera)
 	camera.make_current()
+	if map_sprite and map_sprite.texture:
+		var map_size := Vector2(map_sprite.texture.get_size())
+		camera.position = map_size * 0.5
+		# Fit the whole map to the window, with a little margin, rather than a
+		# fixed zoom that leaves it a small rectangle in a big viewport.
+		var vp := get_viewport_rect().size
+		var fit := minf(vp.x / map_size.x, vp.y / map_size.y)
+		camera.zoom = Vector2(fit, fit) * 0.98
 
 
 func _build_ui() -> void:
