@@ -14,12 +14,14 @@ extends Node2D
 # crosses the boundary.
 const DATA_DIR := "res://../data"
 const PROVINCES_PNG := "res://../data/map/provinces.png"
-const SEED := 42
 
 # Inverse of the map tool's colouring multiply (0x9E3779) mod 2^24. Recovers a
 # province's index from its raster colour, exactly as world_map.gdshader does.
 const COLOUR_INVERSE := 0xB382C9
-const CLICK_SLOP := 6.0 # px of drag below which a release counts as a click
+const CLICK_SLOP := 6.0   # px of drag below which a release counts as a click
+const ZOOM_STEP := 1.15   # per wheel notch
+const MIN_ZOOM := 0.05
+const MAX_ZOOM := 8.0
 
 var sim: ColoniesSim
 var map_sprite: Sprite2D
@@ -41,7 +43,7 @@ func _ready() -> void:
 	add_child(sim)
 
 	var data_abs := ProjectSettings.globalize_path(DATA_DIR)
-	if not sim.new_campaign(data_abs, SEED):
+	if not sim.new_campaign(data_abs, GameConfig.campaign_seed):
 		push_error("Could not start campaign from %s — is data/ present and the library built?" % data_abs)
 		return
 
@@ -89,6 +91,9 @@ func _build_ui() -> void:
 
 	hud = Label.new()
 	hud.position = Vector2(16, 12)
+	# A Control defaults to eating mouse events over its rect — that would
+	# swallow wheel-zoom and clicks wherever the HUD text sits. Let them pass.
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_outline(hud)
 	layer.add_child(hud)
 
@@ -101,6 +106,7 @@ func _build_ui() -> void:
 	info = Label.new()
 	info.custom_minimum_size = Vector2(320, 0)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	info_panel.add_child(info)
 
 
@@ -221,18 +227,33 @@ func _format_province(d: Dictionary) -> String:
 	return "\n".join(lines)
 
 
+## Multiply the zoom, clamped, keeping the point under `anchor_world` fixed on
+## screen (so wheel-zoom homes in on the cursor).
+func _apply_zoom(factor: float, anchor_world: Vector2) -> void:
+	var target := clampf(camera.zoom.x * factor, MIN_ZOOM, MAX_ZOOM)
+	camera.zoom = Vector2(target, target)
+	# get_global_mouse_position() re-reads through the new zoom; keep it put.
+	camera.position += anchor_world - get_global_mouse_position()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
-		if sim.advance_tick():
-			_rebuild_palette()
-			_update_hud()
-			if selected_index >= 0:
-				_show_province(selected_index) # refresh the open panel
+	if event is InputEventKey and event.pressed:
+		match event.keycode:
+			KEY_SPACE:
+				if sim.advance_tick():
+					_rebuild_palette()
+					_update_hud()
+					if selected_index >= 0:
+						_show_province(selected_index) # refresh the open panel
+			KEY_EQUAL, KEY_KP_ADD: # '=' / '+' — zoom toward the cursor
+				_apply_zoom(ZOOM_STEP, get_global_mouse_position())
+			KEY_MINUS, KEY_KP_SUBTRACT:
+				_apply_zoom(1.0 / ZOOM_STEP, get_global_mouse_position())
 	elif event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			camera.zoom *= 1.15
+			_apply_zoom(ZOOM_STEP, get_global_mouse_position())
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			camera.zoom *= 0.87
+			_apply_zoom(1.0 / ZOOM_STEP, get_global_mouse_position())
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				dragging = true

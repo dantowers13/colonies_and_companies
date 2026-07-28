@@ -14,7 +14,9 @@ described in [../docs/MAP.md](../docs/MAP.md) and the Godot section of
    # cargo build -p colonies_godot --release   # for the *.release paths in the .gdextension
    ```
 
-2. Open this `godot/` folder in the Godot 4.2+ editor and press Play.
+2. Open this `godot/` folder in the Godot 4.2+ editor and press Play. The title
+   screen (`title.tscn`) lets you pick a seed and start; it switches to
+   `main.tscn`, which runs the campaign.
 
 `colonies.gdextension` points at `res://../target/{debug,release}/…`, so the
 editor picks the library straight out of the Cargo target dir — rebuild the
@@ -28,8 +30,8 @@ crate and reload the project to pick up changes (`reloadable = true`).
   province's index from its raster colour (a modular inverse of the map tool's
   colouring) and looks the owner up in a palette texture the sim rebuilds each
   tick. Recolouring the world is one small texture upload, not a mesh rebuild.
-- `SPACE` advances one seasonal tick; wheel zooms; drag pans. The HUD reads
-  `world_snapshot_json()`.
+- `SPACE` advances one seasonal tick; wheel or `+`/`-` zooms toward the cursor;
+  drag pans. The HUD reads `world_snapshot_json()`.
 - **Click a province** to inspect it: the picker samples the raster pixel under
   the cursor and recovers the province index with the same modular inverse the
   shader uses, then reads `province_json(index)` for owner, population,
