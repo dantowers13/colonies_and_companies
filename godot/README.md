@@ -30,8 +30,11 @@ crate and reload the project to pick up changes (`reloadable = true`).
   province's index from its raster colour (a modular inverse of the map tool's
   colouring) and looks the owner up in a palette texture the sim rebuilds each
   tick. Recolouring the world is one small texture upload, not a mesh rebuild.
-- `SPACE` advances one seasonal tick; wheel or `+`/`-` zooms toward the cursor;
-  drag pans. The HUD reads `world_snapshot_json()`.
+- **Turn loop**: an Advance button (or `SPACE`) steps one seasonal tick;
+  Auto-run advances continuously at a Slow/Normal/Fast interval; the **event
+  feed** (bottom-left) shows the engine's per-tick narrative `log` and any fired
+  events, returned by `advance_tick()`. Wheel or `+`/`-` zooms toward the
+  cursor; drag pans. The HUD reads `world_snapshot_json()`.
 - **Click a province** to inspect it: the picker samples the raster pixel under
   the cursor and recovers the province index with the same modular inverse the
   shader uses, then reads `province_json(index)` for owner, population,
@@ -47,6 +50,7 @@ module docs in `../godot-bind/src/lib.rs`.
 
 ## Not done yet
 
-The market/wars/forces panels and player actions (the CLI `play` command is the
-contract for all of these). Faction colours are currently hashed from faction
+Playing *as* a faction (perspective), player actions (`develop`, `tariff`,
+`war`…), and the market/wars/forces panels — the CLI `play` command is the
+contract for all of these. Faction colours are currently hashed from faction
 ids — swap `faction_colour` in the binding for authored colours when they exist.

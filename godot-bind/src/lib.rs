@@ -90,21 +90,31 @@ impl ColoniesSim {
         }
     }
 
-    /// Advance one seasonal tick. Returns true if a campaign is loaded and the
-    /// tick advanced.
+    /// Advance one seasonal tick and return the tick's narrative as JSON:
+    /// `{"year":1681,"season":"Summer","events":[...],"log":[...]}`. The `log`
+    /// is the engine's own per-tick story (battles, revolts, foundings…) and
+    /// `events` are the ids of any anchored/conditional events that fired.
+    /// Returns "null" if no campaign is loaded or the tick failed — the caller
+    /// should stop auto-advancing on "null".
     #[func]
-    fn advance_tick(&mut self) -> bool {
-        match self.game.as_mut() {
-            Some(g) => match g.advance_tick() {
-                Ok(_) => true,
-                Err(e) => {
-                    godot_error!("advance_tick failed: {e:#}");
-                    false
-                }
-            },
-            None => {
-                godot_error!("advance_tick called before new_campaign/load");
-                false
+    fn advance_tick(&mut self) -> GString {
+        let Some(g) = self.game.as_mut() else {
+            godot_error!("advance_tick called before new_campaign/load");
+            return "null".into();
+        };
+        match g.advance_tick() {
+            Ok(tr) => {
+                let payload = serde_json::json!({
+                    "year": g.date.year,
+                    "season": format!("{:?}", g.date.season),
+                    "events": tr.events_fired,
+                    "log": tr.log,
+                });
+                GString::from(payload.to_string().as_str())
+            }
+            Err(e) => {
+                godot_error!("advance_tick failed: {e:#}");
+                "null".into()
             }
         }
     }

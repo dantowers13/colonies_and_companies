@@ -6,7 +6,7 @@ An 18th century grand strategy game (1680–1820) — a spiritual successor to E
 
 **Architecture:** Rust simulation engine + Godot 4 frontend via GDExtension. The Rust engine is a library with a clean API that can run headless (CLI/tests) or be called from Godot.
 
-**Current Phase:** Phase 1 — building the simulation kernel in pure Rust. No visuals yet. The goal is a headless simulation that produces plausible alternate histories when run for 280+ turns. See **Current Status** below for what is built.
+**Current Phase:** the simulation kernel is complete and validated (Phase 1), and a Godot 4 frontend is now being built over it (see **Godot integration** below). The kernel goal — a headless simulation that produces plausible alternate histories over 280+ turns — is met; the frontend turns it into a playable map. See **Current Status** below for what is built.
 
 ## Current Status (July 2026)
 
@@ -203,33 +203,45 @@ Scoring was deliberately skipped — these games are played for the story.
   `has_coastline` is false, and the map is usually right — Yakutia has an Arctic
   coast. But that flag drives ports, sea zones and trade, so reconciling it is a
   simulation decision. Listed in `data/map/map_report.txt`
-- **Godot integration** — the raster is the render primitive: one quad, the
-  province-ID texture, and a palette texture rewritten each tick with owner
-  colours. See [docs/MAP.md](docs/MAP.md). The engine is already shaped for
-  this — `GameState` in `src/lib.rs` is a clean headless API and the CLI `play`
-  command is a working view model over it. Plan of work, in order:
+- **Godot integration (in progress).** A Godot 4 frontend now runs over the
+  engine. Layout:
+  - `godot-bind/` — a `cdylib` workspace member, the only place the engine and
+    `godot` (gdext 0.5) meet; the engine crate never gains a `godot` dependency,
+    mirroring the "engine never opens an image" rule. It wraps `GameState` in a
+    `ColoniesSim` node. **Boundary contract (settled):** scalars cross as typed
+    `#[func]`s (`year`, `active_war_count`, `province_count_total`); richer view
+    data crosses as JSON strings parsed with `JSON.parse_string`
+    (`world_snapshot_json`, `province_json`, and `advance_tick`, which returns
+    the tick's `{year, season, events, log}`). `owner_palette` returns the
+    per-province owner colours as bytes for the map shader.
+  - `godot/` — the project. `Main.gd` draws `data/map/provinces.png` on one
+    quad and recolours it by owner entirely on the GPU: `world_map.gdshader`
+    recovers each province's index from its raster colour with the modular
+    inverse of the map tool's colouring, then looks the owner up in a palette
+    texture the node rewrites each tick — recolour = one small upload, not a
+    mesh rebuild. See [docs/MAP.md](docs/MAP.md) and `godot/README.md`.
 
-  1. **Keep the engine Godot-free; add a binding crate.** New workspace member
-     `godot-bind/` (a `cdylib` depending on both `godot` 0.2 / gdext and
-     `colonies_and_companies`). The pure engine crate never gains a `godot`
-     dependency, mirroring the "engine never opens an image" rule. Add it to
-     `[workspace] members`.
-  2. **Wrap `GameState` in a Godot node.** A `#[derive(GodotClass)]` node owning
-     a `GameState`, exposing `new_campaign`, `advance_tick`, `save`/`load`, and
-     the read accessors (`province_count`, `active_war_count`, …) as
-     `#[func]`s. Decide the boundary contract first: direct gdext-derived types
-     vs. a serialization bridge (RON/JSON) — this shapes the whole surface, so
-     settle it before writing the wrapper.
-  3. **The map layer.** A Godot project (`godot/`) with one quad, the
-     province-ID texture (`data/map/provinces.png`), and a small palette texture
-     the node rewrites each tick from owner colours — recolour = one palette
-     upload, not a mesh rebuild. Province pick = read the ID under the cursor.
-  4. **Port the CLI view panels.** HUD, province/town lists, factions, market,
-     wars, army/fleet force lists — the `play` command is the contract; each
-     panel binds to the same accessors it already prints from.
-  5. **Player actions.** Bind the `play` command set (`tariff`, `war`, `peace`,
-     `army`, `fleet`, `settle`, `develop`, diplomacy, standing orders) to UI,
-     routing through the same engine calls the CLI drives.
+  **Built:** the binding + map layer; a title screen (seed select); pan / zoom
+  (cursor-anchored) / fit-to-window; **click-to-inspect** a province (owner,
+  population, governance, faith, towns) with a shader selection highlight; a
+  HUD of the top powers; and the **turn loop** — Advance button, Auto-run with
+  a Slow/Normal/Fast timer, and an **event feed** showing the engine's per-tick
+  `log` and fired events.
+
+  **Roadmap, in order of payoff:**
+  1. **Play as a faction** — pick your nation on the title screen (`GameConfig`
+     already carries the seed across the scene change; add the faction id),
+     camera homes to your capital, HUD frames it as yours. "Every perspective"
+     is a core pillar; right now the player is a spectator.
+  2. **Player actions** — bind the `play` command set (`develop`, `tariff`,
+     `war`, `peace`, `army`, `fleet`, `settle`, diplomacy, standing orders),
+     routing through the same engine calls the CLI drives. `develop` reads
+     naturally off the click-selected province and is the smallest first step;
+     it needs binding methods to list valid actions and execute them.
+  3. **Panels for wars / market / forces** off `world_snapshot_json` /
+     `full_state_json` — the `play` command is the contract for each.
+  4. **Authored faction colours** — replace the id-hashed colours in
+     `godot-bind`'s `faction_colour` so the map reads as a real political map.
 - Sea zones as polygons, partitioned off `data/map/cache/ocean.geojson` by the
   same flood, which would replace the hand-maintained `sea_zone_access` lists
 - Congress system for multi-party peace deals (model exists, unused)
