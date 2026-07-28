@@ -100,18 +100,18 @@ func _update_hud() -> void:
 	if hud == null or sim == null:
 		return
 	var world = JSON.parse_string(sim.world_snapshot_json())
-	if world == null:
+	if world == null or typeof(world) != TYPE_DICTIONARY:
 		hud.text = "no campaign"
 		return
 	var lines := PackedStringArray()
 	lines.append("%s %d   ·   wars: %d   ·   [SPACE] advance" % [
-		world.season, int(world.year), int(world.active_wars)])
+		world["season"], int(world["year"]), int(world["active_wars"])])
 	# Five largest powers by province count.
-	var factions: Array = world.factions
-	factions.sort_custom(func(a, b): return int(a.provinces) > int(b.provinces))
+	var factions: Array = world["factions"]
+	factions.sort_custom(func(a, b): return int(a["provinces"]) > int(b["provinces"]))
 	for i in range(min(5, factions.size())):
-		var f = factions[i]
-		lines.append("  %-22s %2d prov   %8.0f gold" % [f.name, int(f.provinces), float(f.treasury)])
+		var f: Dictionary = factions[i]
+		lines.append("  %-22s %2d prov   %8.0f gold" % [f["name"], int(f["provinces"]), float(f["treasury"])])
 	hud.text = "\n".join(lines)
 
 
