@@ -1,5 +1,5 @@
 [workspace]
-members = ["tools/mapgen"]
+members = ["tools/mapgen", "godot-bind"]
 
 [package]
 name = "colonies_and_companies"

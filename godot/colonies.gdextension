@@ -1,0 +1,21 @@
+; Tells Godot where the Rust GDExtension lives and how to enter it.
+; Build the library first:  cargo build -p colonies_godot   (add --release for release paths)
+; Paths are relative to this project (res://), which sits one level under the
+; repo root, so the workspace target dir is res://../target.
+;
+; NOTE: this is a Godot ConfigFile — comments must start with ';', not '#'.
+; A '#' line makes the parser drop the [configuration] section and Godot then
+; reports a missing "configuration/entry_symbol" key.
+
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.2
+reloadable = true
+
+[libraries]
+macos.debug            = "res://../target/debug/libcolonies_godot.dylib"
+macos.release          = "res://../target/release/libcolonies_godot.dylib"
+linux.debug.x86_64     = "res://../target/debug/libcolonies_godot.so"
+linux.release.x86_64   = "res://../target/release/libcolonies_godot.so"
+windows.debug.x86_64   = "res://../target/debug/colonies_godot.dll"
+windows.release.x86_64 = "res://../target/release/colonies_godot.dll"

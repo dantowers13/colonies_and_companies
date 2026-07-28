@@ -205,7 +205,31 @@ Scoring was deliberately skipped — these games are played for the story.
   simulation decision. Listed in `data/map/map_report.txt`
 - **Godot integration** — the raster is the render primitive: one quad, the
   province-ID texture, and a palette texture rewritten each tick with owner
-  colours. See [docs/MAP.md](docs/MAP.md)
+  colours. See [docs/MAP.md](docs/MAP.md). The engine is already shaped for
+  this — `GameState` in `src/lib.rs` is a clean headless API and the CLI `play`
+  command is a working view model over it. Plan of work, in order:
+
+  1. **Keep the engine Godot-free; add a binding crate.** New workspace member
+     `godot-bind/` (a `cdylib` depending on both `godot` 0.2 / gdext and
+     `colonies_and_companies`). The pure engine crate never gains a `godot`
+     dependency, mirroring the "engine never opens an image" rule. Add it to
+     `[workspace] members`.
+  2. **Wrap `GameState` in a Godot node.** A `#[derive(GodotClass)]` node owning
+     a `GameState`, exposing `new_campaign`, `advance_tick`, `save`/`load`, and
+     the read accessors (`province_count`, `active_war_count`, …) as
+     `#[func]`s. Decide the boundary contract first: direct gdext-derived types
+     vs. a serialization bridge (RON/JSON) — this shapes the whole surface, so
+     settle it before writing the wrapper.
+  3. **The map layer.** A Godot project (`godot/`) with one quad, the
+     province-ID texture (`data/map/provinces.png`), and a small palette texture
+     the node rewrites each tick from owner colours — recolour = one palette
+     upload, not a mesh rebuild. Province pick = read the ID under the cursor.
+  4. **Port the CLI view panels.** HUD, province/town lists, factions, market,
+     wars, army/fleet force lists — the `play` command is the contract; each
+     panel binds to the same accessors it already prints from.
+  5. **Player actions.** Bind the `play` command set (`tariff`, `war`, `peace`,
+     `army`, `fleet`, `settle`, `develop`, diplomacy, standing orders) to UI,
+     routing through the same engine calls the CLI drives.
 - Sea zones as polygons, partitioned off `data/map/cache/ocean.geojson` by the
   same flood, which would replace the hand-maintained `sea_zone_access` lists
 - Congress system for multi-party peace deals (model exists, unused)

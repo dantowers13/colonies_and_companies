@@ -1,0 +1,46 @@
+# Godot map/UI shell
+
+A thin Godot 4 front end over the Rust engine, talking to it through the
+`colonies_godot` GDExtension (`../godot-bind`). This is the start of the UI layer
+described in [../docs/MAP.md](../docs/MAP.md) and the Godot section of
+[../CLAUDE.md](../CLAUDE.md).
+
+## Running it
+
+1. Build the extension library from the repo root:
+
+   ```sh
+   cargo build -p colonies_godot          # debug → target/debug/libcolonies_godot.dylib
+   # cargo build -p colonies_godot --release   # for the *.release paths in the .gdextension
+   ```
+
+2. Open this `godot/` folder in the Godot 4.2+ editor and press Play.
+
+`colonies.gdextension` points at `res://../target/{debug,release}/…`, so the
+editor picks the library straight out of the Cargo target dir — rebuild the
+crate and reload the project to pick up changes (`reloadable = true`).
+
+## What it does
+
+- `ColoniesSim` (the Rust node) starts a 1680 campaign from `../data`, seed 42.
+- The province raster (`../data/map/provinces.png`) is drawn on one sprite and
+  recoloured by owner entirely on the GPU: `world_map.gdshader` recovers each
+  province's index from its raster colour (a modular inverse of the map tool's
+  colouring) and looks the owner up in a palette texture the sim rebuilds each
+  tick. Recolouring the world is one small texture upload, not a mesh rebuild.
+- `SPACE` advances one seasonal tick; wheel zooms; drag pans. The HUD reads
+  `world_snapshot_json()`.
+
+## How the seam works
+
+The engine crate never depends on Godot. `../godot-bind` is the only place the
+two meet: it wraps `GameState` and exposes scalars as typed `#[func]`s and the
+richer view data as JSON strings (parsed with `JSON.parse_string`). See the
+module docs in `../godot-bind/src/lib.rs`.
+
+## Not done yet
+
+Province picking, the market/wars/forces panels, and player actions (the CLI
+`play` command is the contract for all of these). Faction colours are currently
+hashed from faction ids — swap `faction_colour` in the binding for authored
+colours when they exist.

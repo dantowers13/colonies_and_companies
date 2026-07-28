@@ -12,3 +12,6 @@ design/
 # Large, upstream, and reproducible: the committed artefact is data/map/, not this.
 /data/map/cache/
 __pycache__/
+# Godot editor cache/import artefacts — regenerated on open.
+/godot/.godot/
+

@@ -1,0 +1,17 @@
+[package]
+name = "colonies_godot"
+version = "0.1.0"
+edition = "2021"
+description = "Godot (gdext) binding layer over the colonies_and_companies engine"
+license = "MIT"
+
+# A GDExtension is loaded by Godot as a dynamic library. The pure engine crate
+# never gains a `godot` dependency — this crate is the only place the two meet,
+# mirroring the repo rule that the engine never opens an image.
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+colonies_and_companies = { path = ".." }
+godot = "0.5.4"
+serde_json = "1"
