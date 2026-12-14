@@ -19,8 +19,9 @@ that chain is on a timer. The American Revolution happens when colonial
 grievance, Enlightenment penetration and a trigger align — which in most
 campaigns is somewhere near 1776, and in some campaigns is not.
 
-**Status: the simulation kernel is complete and validated. There is no
-graphical client yet.** A 140-year campaign runs headless in about forty
+**Status: the simulation kernel is complete and validated, and a Godot 4
+client is being built over it** (map, province inspector, turn loop and event
+feed so far; see [godot/README.md](godot/README.md)). A 140-year campaign runs headless in about forty
 seconds and produces a plausible 1820: Qing, France, the Mughals, the Ottomans
 and the Habsburgs as great powers, South American republics winning
 independence, coalition wars in the Spanish-Succession mould, and Calcutta
