@@ -15,3 +15,6 @@ __pycache__/
 # Godot editor cache/import artefacts — regenerated on open.
 /godot/.godot/
 
+
+# Claude Code per-machine permissions
+.claude/settings.local.json
