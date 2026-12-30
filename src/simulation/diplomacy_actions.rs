@@ -42,10 +42,10 @@ pub fn propose_alliance(
     if target_faction.rivals.contains(actor) {
         return Err(format!("{} counts you among its rivals; the envoy is turned away.", target_name));
     }
-    if state.diplomacy.allies_of(target).len() >= 4 {
+    if !state.diplomacy.has_room_for_alliance(target) {
         return Err(format!("{} has no more promises to give (four alliances already).", target_name));
     }
-    if state.diplomacy.allies_of(actor).len() >= 4 {
+    if !state.diplomacy.has_room_for_alliance(actor) {
         return Err("Your court has no more promises to give (four alliances already).".into());
     }
 
@@ -206,6 +206,23 @@ mod tests {
         renounce(&england, &portugal, &mut state).expect("renounced");
         assert!(!state.diplomacy.are_allied(&england, &portugal));
         assert!(state.factions[&england].reputation < rep_before);
+    }
+
+    #[test]
+    fn a_full_court_refuses_the_player_from_either_side() {
+        use crate::model::diplomacy::MAX_ALLIANCES;
+        let england = FactionId("england".into());
+        let portugal = FactionId("portugal".into());
+        for full in [&england, &portugal] {
+            let mut state = campaign();
+            for i in 0..MAX_ALLIANCES {
+                let ally = FactionId(format!("ally_{i}"));
+                set_status(&mut state, full, &ally, RelationStatus::Allied, 0);
+            }
+            let refusal = propose_alliance(&england, &portugal, &mut state).expect_err("no room");
+            assert!(refusal.contains("no more promises"), "{refusal}");
+            assert!(!state.diplomacy.are_allied(&england, &portugal));
+        }
     }
 
     #[test]

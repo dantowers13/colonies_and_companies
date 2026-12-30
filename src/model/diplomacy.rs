@@ -105,6 +105,10 @@ pub struct Congress {
     pub started_turn: u32,
 }
 
+/// Alliances are commitments, not collectibles: past this many, a court has no
+/// more promises to give. Binds both signatories, player and AI alike.
+pub const MAX_ALLIANCES: usize = 4;
+
 // ── Full diplomacy state ──────────────────────────────────────────────────────
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -192,6 +196,11 @@ impl DiplomacyState {
             .collect()
     }
 
+    /// True if `f` can still take on another alliance.
+    pub fn has_room_for_alliance(&self, f: &FactionId) -> bool {
+        self.allies_of(f).len() < MAX_ALLIANCES
+    }
+
     pub fn next_treaty_id(&mut self) -> TreatyId {
         let id = TreatyId(self.next_treaty_id);
         self.next_treaty_id += 1;
@@ -202,5 +211,78 @@ impl DiplomacyState {
         let id = WarId(self.next_war_id);
         self.next_war_id += 1;
         id
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn id(s: &str) -> FactionId {
+        FactionId(s.into())
+    }
+
+    fn ally(state: &mut DiplomacyState, a: &str, b: &str) {
+        let key = DiplomacyState::relation_key(&id(a), &id(b));
+        state.relations.entry(key).or_default().status = RelationStatus::Allied;
+    }
+
+    fn war(state: &mut DiplomacyState, attackers: &[&str], defenders: &[&str]) {
+        let war_id = state.next_war_id();
+        state.wars.insert(
+            war_id.clone(),
+            War {
+                id: war_id,
+                name: "test".into(),
+                attackers: attackers.iter().map(|s| id(s)).collect(),
+                defenders: defenders.iter().map(|s| id(s)).collect(),
+                started_turn: 0,
+                casus_belli: CasusBelli::BalanceOfPower,
+                war_score: 0,
+            },
+        );
+    }
+
+    #[test]
+    fn relations_do_not_depend_on_argument_order() {
+        let mut state = DiplomacyState::default();
+        ally(&mut state, "spain", "france");
+        assert!(state.are_allied(&id("france"), &id("spain")));
+        assert!(state.are_allied(&id("spain"), &id("france")));
+        assert_eq!(state.allies_of(&id("france")), vec![id("spain")]);
+        assert_eq!(state.allies_of(&id("spain")), vec![id("france")]);
+    }
+
+    #[test]
+    fn alliance_room_runs_out_at_the_cap() {
+        let mut state = DiplomacyState::default();
+        let france = id("france");
+        for n in 0..MAX_ALLIANCES {
+            assert!(state.has_room_for_alliance(&france), "room after {n} alliances");
+            ally(&mut state, "france", &format!("ally_{n}"));
+        }
+        assert!(!state.has_room_for_alliance(&france));
+        assert!(state.has_room_for_alliance(&id("ally_0")), "the cap is per court");
+    }
+
+    #[test]
+    fn enemies_are_the_other_side_only() {
+        let mut state = DiplomacyState::default();
+        war(&mut state, &["spain"], &["portugal", "mapuche"]);
+        assert!(state.are_at_war(&id("mapuche"), &id("spain")));
+        assert!(!state.are_at_war(&id("portugal"), &id("mapuche")));
+        assert!(state.share_an_enemy(&id("portugal"), &id("mapuche")));
+        assert!(!state.share_an_enemy(&id("portugal"), &id("spain")));
+        assert_eq!(state.enemies_of(&id("spain")).len(), 2);
+    }
+
+    #[test]
+    fn truces_expire_and_never_shorten() {
+        let mut state = DiplomacyState::default();
+        let (a, b) = (id("austria"), id("bavaria"));
+        state.set_truce(&a, &b, 40);
+        state.set_truce(&b, &a, 10);
+        assert!(state.under_truce(&b, &a, 39), "a later, shorter truce must not cut it short");
+        assert!(!state.under_truce(&a, &b, 40));
     }
 }

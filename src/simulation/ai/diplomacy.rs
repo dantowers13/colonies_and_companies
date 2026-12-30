@@ -44,9 +44,10 @@ impl Decision for SeekAlliance {
             return 0.0;
         }
 
-        // Alliances are commitments, not collectibles: past four, the court
-        // has no more promises to give.
-        if ctx.diplomacy.allies_of(ctx.actor_id).len() >= 4 {
+        // Both courts must have a promise left to give.
+        if !ctx.diplomacy.has_room_for_alliance(ctx.actor_id)
+            || !ctx.diplomacy.has_room_for_alliance(&self.partner)
+        {
             return 0.0;
         }
 
@@ -75,6 +76,14 @@ impl Decision for SeekAlliance {
         result: &mut TickResult,
         _rng: &mut SmallRng,
     ) {
+        // Several alliances can be chosen in one tick, all scored against the
+        // same snapshot. Check again: an earlier signature may have used up
+        // the last promise.
+        if !state.diplomacy.has_room_for_alliance(&self.actor)
+            || !state.diplomacy.has_room_for_alliance(&self.partner)
+        {
+            return;
+        }
         let treaty_id = state.diplomacy.next_treaty_id();
         let treaty = Treaty {
             id: treaty_id.clone(),
@@ -213,13 +222,13 @@ impl Decision for ImproveRelations {
     }
 }
 
+/// The peacetime standing an opinion earns. Opinion alone never makes an
+/// alliance or a war: those take a treaty or a declaration.
 fn opinion_to_status(opinion: i32) -> RelationStatus {
     match opinion {
-        60.. => RelationStatus::Allied,
-        20..=59 => RelationStatus::FriendlyNeutral,
+        20.. => RelationStatus::FriendlyNeutral,
         -19..=19 => RelationStatus::Neutral,
-        -59..=-20 => RelationStatus::HostileNeutral,
-        _ => RelationStatus::AtWar,
+        _ => RelationStatus::HostileNeutral,
     }
 }
 
@@ -227,7 +236,7 @@ fn opinion_to_status(opinion: i32) -> RelationStatus {
 mod tests {
     use super::*;
     use crate::data::adjacency::SubregionAdjacency;
-    use crate::model::diplomacy::DiplomacyState;
+    use crate::model::diplomacy::{DiplomacyState, MAX_ALLIANCES};
     use crate::model::faction::{DomesticFactions, GovernmentType};
     use crate::model::province::ProvinceId;
     use crate::model::religion::Faith;
@@ -362,6 +371,76 @@ mod tests {
             has_mapuche_alliance,
             "shared enemy must allow an alliance candidate across any distance"
         );
+    }
+
+    /// A court with `n` allies already on its books.
+    fn with_allies(diplomacy: &mut DiplomacyState, court: &str, n: usize) {
+        for i in 0..n {
+            let ally = format!("{court}_ally_{i}");
+            let key = (FactionId(court.into()), FactionId(ally));
+            diplomacy.relations.entry(key).or_default().status = RelationStatus::Allied;
+        }
+    }
+
+    /// France's appetite for a Spanish alliance against their common rival,
+    /// Austria, given how many allies each already has.
+    fn score_with_existing_allies(french: usize, spanish: usize) -> f32 {
+        let actor_id = FactionId("france".into());
+        let partner_id = FactionId("spain".into());
+        let rival = FactionId("austria".into());
+        let actor = make_faction("france", vec![rival.clone()], 0.7);
+        let mut factions = BTreeMap::new();
+        factions.insert(actor_id.clone(), actor.clone());
+        factions.insert(partner_id.clone(), make_faction("spain", vec![rival], 0.7));
+        let mut diplomacy = DiplomacyState::default();
+        with_allies(&mut diplomacy, "france", french);
+        with_allies(&mut diplomacy, "spain", spanish);
+        let provinces = BTreeMap::new();
+        let adjacency = SubregionAdjacency::default();
+        let ctx = DecisionContext {
+            actor_id: &actor_id, actor: &actor, provinces: &provinces,
+            factions: &factions, diplomacy: &diplomacy, adjacency: &adjacency,
+            armies: &[], fleets: &[], tick: 0, actor_provinces: Vec::new(), actor_war_count: 0,
+        };
+        SeekAlliance { actor: actor_id.clone(), partner: partner_id }.score(&ctx)
+    }
+
+    #[test]
+    fn alliance_cap_binds_both_courts() {
+        assert!(score_with_existing_allies(MAX_ALLIANCES - 1, MAX_ALLIANCES - 1) > 0.0);
+        assert_eq!(score_with_existing_allies(MAX_ALLIANCES, 0), 0.0, "actor is full");
+        assert_eq!(score_with_existing_allies(0, MAX_ALLIANCES), 0.0, "partner is full");
+    }
+
+    #[test]
+    fn alliances_signed_in_one_tick_cannot_overshoot_the_cap() {
+        // Everyone scored France while it still had one promise left.
+        let mut state = GameState::new_campaign(std::path::Path::new("data"), 5).expect("loads");
+        let france = FactionId("france".into());
+        with_allies(&mut state.diplomacy, "france", MAX_ALLIANCES - 1);
+        let mut rng = rand::SeedableRng::seed_from_u64(1);
+        let treaties_before = state.diplomacy.treaties.len();
+        for suitor in ["portugal", "sweden", "venice"] {
+            Box::new(SeekAlliance { actor: FactionId(suitor.into()), partner: france.clone() })
+                .execute(&mut state, &mut TickResult::default(), &mut rng);
+        }
+        assert_eq!(state.diplomacy.allies_of(&france).len(), MAX_ALLIANCES);
+        assert_eq!(state.diplomacy.treaties.len(), treaties_before + 1, "refusals sign nothing");
+    }
+
+    #[test]
+    fn opinion_alone_makes_neither_alliances_nor_wars() {
+        for opinion in -100..=100 {
+            let status = opinion_to_status(opinion);
+            assert!(
+                !matches!(status, RelationStatus::Allied | RelationStatus::AtWar),
+                "opinion {opinion} gave {status:?}"
+            );
+        }
+        assert_eq!(opinion_to_status(20), RelationStatus::FriendlyNeutral);
+        assert_eq!(opinion_to_status(19), RelationStatus::Neutral);
+        assert_eq!(opinion_to_status(-19), RelationStatus::Neutral);
+        assert_eq!(opinion_to_status(-20), RelationStatus::HostileNeutral);
     }
 
     #[test]
