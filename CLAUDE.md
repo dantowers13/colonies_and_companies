@@ -16,8 +16,9 @@ worlds: Qing/France/Mughals/Ottomans/Habsburgs as great powers, South
 American republics winning independence, coalition wars in the
 Spanish-Succession mould, the triangular trade and commodity cycles emerging
 from price-seeking flows, and towns like Calcutta developing on roughly
-their historical schedule. 138 tests pass, including historical-plausibility,
-map and emergence tests.
+their historical schedule. 155 tests pass, including historical-plausibility,
+map and emergence tests, and two full 1680–1820 campaigns
+(`tests/full_campaign.rs`).
 
 See [README.md](README.md) for the project as a newcomer meets it.
 
@@ -247,8 +248,14 @@ Scoring was deliberately skipped — these games are played for the story.
 - Congress system for multi-party peace deals (model exists, unused)
 - Convoy/transport mechanic (Armed Fluyt exists; troop transports abstracted)
 - Coastal bombardment for Bomb Ketches (port-assault mechanic)
-- Tuning: uprising frequency for small non-haven states, coalition sizes
-  (13-member defensive pile-ons occur), glut frequency in the commodity cycle
+- **Revolted land is settled as if it were empty.** A core province that throws
+  off its ruler goes ungoverned, and any solvent state sharing a sea zone may
+  then settle it: Bornu ends up holding Old Castile, and Bavaria Wales. Havens
+  no longer join in, but ordinary minors do
+- **Small colonies grow too slowly.** Growth is capped near 1.2% a year with no
+  immigration, so New England reaches only 110–145k by 1820
+- Tuning: uprising frequency for small non-haven states, glut frequency in the
+  commodity cycle
 
 ## Core Design Pillars
 
