@@ -21,6 +21,10 @@ use std::collections::BTreeMap;
 const FOOD_PER_POP: f32 = 0.35;
 /// Share of food need every region covers outside the grain market.
 const SUBSISTENCE_FOOD: f32 = 0.6;
+/// Fastest a well-fed province can grow, per season (~1.2% a year).
+const MAX_SEASONAL_GROWTH: f32 = 0.003;
+/// No province outgrows this, in thousands.
+const POPULATION_CAP: u32 = 30_000;
 /// Treasury cost for a player/AI to deliberately found a town.
 pub const FOUND_TOWN_COST: f32 = 200.0;
 
@@ -55,6 +59,20 @@ pub fn update_food_security(
     }
 }
 
+// ── Growth ────────────────────────────────────────────────────────────────────
+
+/// One season's growth at `rate`. Population is held in whole thousands, so a
+/// small province earns only a fraction of a unit each season; that fraction
+/// becomes the *chance* of gaining a whole one (`roll` is uniform in [0, 1)).
+/// Growth is then proportional on average at every size — rounding up instead
+/// would grow Andorra by a quarter of itself in a season.
+fn grown_population(population: u32, rate: f32, roll: f32) -> u32 {
+    let gain = population as f32 * rate;
+    let whole = gain.floor();
+    let extra = u32::from(roll < gain - whole);
+    (population + whole as u32 + extra).min(POPULATION_CAP)
+}
+
 // ── Population & towns tick ───────────────────────────────────────────────────
 
 /// How many towns a province's population can work (1–10).
@@ -82,9 +100,8 @@ pub fn tick(state: &mut GameState, result: &mut TickResult, rng: &mut SmallRng) 
 
         if security > 1.05 {
             // Abundance draws settlers and fills cradles: up to ~0.3%/season.
-            let rate = ((security - 1.05) * 0.006).min(0.003);
-            let grown = (p.state.population as f32 * (1.0 + rate)).round() as u32;
-            p.state.population = grown.max(p.state.population + 1).min(30_000); // 30M cap
+            let rate = ((security - 1.05) * 0.006).min(MAX_SEASONAL_GROWTH);
+            p.state.population = grown_population(p.state.population, rate, rng.gen::<f32>());
         } else if security < 0.75 {
             let severity = 0.75 - security;
             p.state.grievance = (p.state.grievance + severity * 0.05).min(1.0);
@@ -342,6 +359,98 @@ pub fn found_town(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rand::SeedableRng;
+
+    /// Grow a population for `seasons` at a fixed rate.
+    fn grow_for(start: u32, rate: f32, seasons: u32, seed: u64) -> u32 {
+        let mut rng = SmallRng::seed_from_u64(seed);
+        (0..seasons).fold(start, |pop, _| grown_population(pop, rate, rng.gen()))
+    }
+
+    #[test]
+    fn fractional_growth_is_a_chance_not_a_guarantee() {
+        // 4k at 0.3% earns 0.012 of a unit: only a low roll delivers it.
+        assert_eq!(grown_population(4, 0.003, 0.5), 4);
+        assert_eq!(grown_population(4, 0.003, 0.001), 5);
+        // 1,500k earns 4.5: four for certain, the fifth on the roll.
+        assert_eq!(grown_population(1_500, 0.003, 0.9), 1_504);
+        assert_eq!(grown_population(1_500, 0.003, 0.1), 1_505);
+    }
+
+    #[test]
+    fn growth_edge_cases() {
+        assert_eq!(grown_population(0, 0.003, 0.0), 0, "nobody begets nobody");
+        assert_eq!(grown_population(500, 0.0, 0.0), 500, "no surplus, no growth");
+        assert_eq!(grown_population(POPULATION_CAP, 0.003, 0.0), POPULATION_CAP);
+        assert_eq!(grown_population(POPULATION_CAP - 1, 0.003, 0.0), POPULATION_CAP);
+    }
+
+    #[test]
+    fn small_and_large_provinces_grow_at_the_same_rate() {
+        // Averaged over many microstates, 140 fat years multiply them by what
+        // they multiply an empire's heartland by.
+        let ideal = 1.003_f64.powi(560);
+        let small: u32 = (0..400).map(|seed| grow_for(4, 0.003, 560, seed)).sum();
+        let small_factor = small as f64 / (400.0 * 4.0);
+        let large_factor = grow_for(2_000, 0.003, 560, 1) as f64 / 2_000.0;
+        assert!((small_factor / ideal - 1.0).abs() < 0.15, "small grew {small_factor:.2}x, ideal {ideal:.2}x");
+        assert!((large_factor / ideal - 1.0).abs() < 0.05, "large grew {large_factor:.2}x, ideal {ideal:.2}x");
+    }
+
+    /// Run only the population tick, with every region's food fixed.
+    fn seasons_at_food_security(security: f32, seasons: u32) -> (GameState, GameState) {
+        let start = GameState::new_campaign(std::path::Path::new("data"), 11).expect("loads");
+        let mut state = GameState::new_campaign(std::path::Path::new("data"), 11).expect("loads");
+        let regions: Vec<String> = state.provinces.values().map(|p| p.subregion.clone()).collect();
+        for region in regions {
+            state.market.regions.entry(region).or_default().food_security = security;
+        }
+        let mut rng = SmallRng::seed_from_u64(11);
+        for _ in 0..seasons {
+            tick(&mut state, &mut TickResult::default(), &mut rng);
+        }
+        (start, state)
+    }
+
+    #[test]
+    fn plenty_grows_balance_holds_and_famine_shrinks() {
+        let total = |s: &GameState| s.provinces.values().map(|p| p.state.population as u64).sum::<u64>();
+
+        let (start, fed) = seasons_at_food_security(2.0, 40);
+        assert!(total(&fed) > total(&start), "plenty must grow the world");
+
+        let (start, level) = seasons_at_food_security(1.0, 40);
+        assert_eq!(total(&level), total(&start), "bare sufficiency neither grows nor starves");
+
+        let (start, starved) = seasons_at_food_security(0.3, 40);
+        assert!(total(&starved) < total(&start), "famine must bite");
+    }
+
+    #[test]
+    fn ungoverned_and_occupied_land_does_not_grow() {
+        let mut state = GameState::new_campaign(std::path::Path::new("data"), 3).expect("loads");
+        let occupied = ProvinceId("holland".into());
+        state.provinces.get_mut(&occupied).unwrap().state.occupier = Some(FactionId("france".into()));
+        for m in state.market.regions.values_mut() {
+            m.food_security = 2.0;
+        }
+        let region = state.provinces[&occupied].subregion.clone();
+        state.market.regions.entry(region).or_default().food_security = 2.0;
+        let before: BTreeMap<_, _> = state
+            .provinces
+            .iter()
+            .filter(|(id, p)| p.state.controller.is_none() || **id == occupied)
+            .map(|(id, p)| (id.clone(), p.state.population))
+            .collect();
+        assert!(before.len() > 1, "1680 has frontier provinces to check");
+        let mut rng = SmallRng::seed_from_u64(3);
+        for _ in 0..20 {
+            tick(&mut state, &mut TickResult::default(), &mut rng);
+        }
+        for (id, population) in before {
+            assert_eq!(state.provinces[&id].state.population, population, "{id} should not grow");
+        }
+    }
 
     #[test]
     fn suitability_keeps_sugar_out_of_siberia() {
