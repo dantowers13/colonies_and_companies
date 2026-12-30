@@ -612,3 +612,141 @@ fn id_of(seeds: &Seeds, raster_value: u16) -> Option<&str> {
         .get(raster_value as usize - 1)
         .map(|s| s.id.as_str())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    fn touching(rows: &[&str]) -> Vec<(u16, u16)> {
+        let raster = draw(rows);
+        derive(&raster, &Features::empty(raster.grid), None).0.into_keys().collect()
+    }
+
+    #[test]
+    fn provinces_are_neighbours_when_their_pixels_share_an_edge() {
+        assert_eq!(touching(&["ab.c", "ab.c", "...."]), [(1, 2), (1, 3)], "c wraps round to a");
+        assert_eq!(touching(&["a...", "b...", "...."]), [(1, 2)]);
+        assert!(touching(&["a.b.", "a.b.", "...."]).is_empty(), "a strait is not a border");
+    }
+
+    #[test]
+    fn corners_are_not_borders() {
+        assert!(touching(&["a...", ".b..", "...."]).is_empty());
+    }
+
+    #[test]
+    fn border_length_is_the_true_ground_length() {
+        let raster = draw(&["ab..", "ab..", "ab.."]);
+        let grid = raster.grid;
+        let (borders, _) = derive(&raster, &Features::empty(grid), None);
+        assert!((borders[&(1, 2)].km - 3.0 * grid.pixel_height_km()).abs() < 1e-6);
+
+        let raster = draw(&["aa..", "bb..", "...."]);
+        let (borders, _) = derive(&raster, &Features::empty(grid), None);
+        assert!((borders[&(1, 2)].km - 2.0 * grid.pixel_width_km(0)).abs() < 1e-6);
+    }
+
+    #[test]
+    fn geometry_counts_area_and_coast() {
+        let raster = draw(&["....", ".aa.", "...."]);
+        let (_, geometry) = derive(&raster, &Features::empty(raster.grid), None);
+        let a = &geometry[&1];
+        assert_eq!(a.pixels, 2);
+        assert!((a.area_km2 - 2.0 * raster.grid.pixel_area_km2(1)).abs() < 1e-6);
+        assert!(a.centroid_lat.abs() < 1e-6 && a.centroid_lon.abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_province_across_the_antimeridian_is_centred_there() {
+        let raster = draw(&["........", "a......a", "........"]);
+        let (_, geometry) = derive(&raster, &Features::empty(raster.grid), None);
+        assert!(geometry[&1].centroid_lon.abs() > 179.0, "not Africa: {}", geometry[&1].centroid_lon);
+    }
+
+    fn border(km: f64, river: f64, mountain: f64, desert: f64) -> Border {
+        Border { km, river_km: river, mountain_km: mountain, desert_km: desert, ..Border::default() }
+    }
+
+    #[test]
+    fn a_frontier_is_what_dominates_it_and_rivers_win_ties() {
+        assert_eq!(border(100.0, 0.0, 0.0, 0.0).crossing(), Crossing::Open);
+        assert_eq!(border(100.0, 25.0, 90.0, 0.0).crossing(), Crossing::River);
+        assert_eq!(border(100.0, 24.0, 35.0, 0.0).crossing(), Crossing::Mountain);
+        assert_eq!(border(100.0, 0.0, 34.0, 50.0).crossing(), Crossing::Desert);
+        assert_eq!(border(0.0, 0.0, 0.0, 0.0).crossing(), Crossing::Open);
+    }
+
+    #[test]
+    fn a_plain_is_passable_everywhere_and_a_range_at_its_pass() {
+        let along = |heights: &[i16]| {
+            let profile = heights.iter().map(|&m| (m, 10.0)).collect();
+            Border { km: heights.len() as f64 * 10.0, profile, ..Border::default() }.traverse()
+        };
+        assert_eq!(along(&[100; 10]).passability, 1.0);
+        assert_eq!(along(&[4500; 10]).passability, 1.0, "high and level is still level");
+        let alps = along(&[1400, 3000, 3100, 3000, 3200, 3000, 3100, 3000, 3000, 3000]);
+        assert_eq!(alps.saddle_m, 1400);
+        assert!((alps.passability - 0.1).abs() < 1e-6);
+        assert_eq!(along(&[]).passability, 1.0, "nothing known, nothing in the way");
+    }
+
+    fn overrides(text: &str) -> Overrides {
+        toml::from_str(text).unwrap()
+    }
+
+    #[test]
+    fn overrides_add_and_remove_borders() {
+        let s = seeds(&[("a", 0.0, 0.0), ("b", 0.0, 0.0), ("c", 0.0, 0.0)]);
+        let mut borders = Borders::from([((1, 2), border(50.0, 0.0, 0.0, 0.0))]);
+        let o = overrides(
+            "[[remove]]\na = 'b'\nb = 'a'\nwhy = 'a strait'\n[[add]]\na = 'c'\nb = 'a'\nkm = 12.0\nwhy = 'a causeway'\n",
+        );
+        assert_eq!(o.apply(&mut borders, &s).unwrap().len(), 2);
+        assert_eq!(borders.keys().collect::<Vec<_>>(), [&(1, 3)]);
+        assert_eq!(borders[&(1, 3)].km, 12.0);
+    }
+
+    #[test]
+    fn overrides_that_no_longer_apply_are_errors() {
+        let s = seeds(&[("a", 0.0, 0.0), ("b", 0.0, 0.0), ("c", 0.0, 0.0)]);
+        for (text, reason) in [
+            ("[[remove]]\na = 'a'\nb = 'c'\nwhy = ''\n", "does not"),
+            ("[[add]]\na = 'a'\nb = 'b'\nwhy = ''\n", "already"),
+            ("[[remove]]\na = 'a'\nb = 'atlantis'\nwhy = ''\n", "unknown province 'atlantis'"),
+        ] {
+            let mut borders = Borders::from([((1, 2), border(50.0, 0.0, 0.0, 0.0))]);
+            let error = overrides(text).apply(&mut borders, &s).unwrap_err().to_string();
+            assert!(error.contains(reason), "{error}");
+        }
+    }
+
+    #[test]
+    fn a_pass_needs_a_frontier_to_sit_on() {
+        let s = seeds(&[("tyrol", 0.0, 0.0), ("venice", 0.0, 0.0), ("wales", 0.0, 0.0)]);
+        let mut borders = Borders::from([((1, 2), border(50.0, 0.0, 0.0, 0.0))]);
+        let pass = |b: &str| Passes {
+            pass: vec![NamedPass { name: "Brenner".into(), a: "tyrol".into(), b: b.into(), metres: 1370 }],
+        };
+        assert_eq!(pass("venice").apply(&mut borders, &s).unwrap(), 1);
+        assert_eq!(borders[&(1, 2)].passes, [("Brenner".to_string(), 1370)]);
+        assert!(pass("wales").apply(&mut borders, &s).is_err());
+    }
+
+    #[test]
+    fn trivial_touches_are_left_out_of_the_written_graph() {
+        let s = seeds(&[("a", 0.0, 0.0), ("b", 0.0, 0.0), ("c", 0.0, 0.0)]);
+        let borders = Borders::from([
+            ((1, 2), border(200.0, 100.0, 0.0, 0.0)),
+            ((2, 3), border(3.0, 0.0, 0.0, 0.0)),
+        ]);
+        let path = temp_file("borders.toml", "");
+        let written = write_adjacency(&path, &borders, &s, 8.0).unwrap();
+        let text = std::fs::read_to_string(&path).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(written, 1);
+        let parsed: toml::Value = toml::from_str(&text).expect("what is written can be read");
+        assert_eq!(parsed["borders"][0]["b"].as_str(), Some("b"));
+        assert_eq!(parsed["borders"][0]["crossing"].as_str(), Some("river"));
+    }
+}

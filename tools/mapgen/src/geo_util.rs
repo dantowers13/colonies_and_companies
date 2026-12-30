@@ -88,3 +88,53 @@ impl Grid {
         self.width as usize * self.height as usize
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn great_circles_match_known_distances() {
+        let km = |a: (f64, f64), b: (f64, f64)| great_circle_km(a.0, a.1, b.0, b.1);
+        let (london, paris, boston) = ((51.5074, -0.1278), (48.8566, 2.3522), (42.3601, -71.0589));
+        assert!((km(london, paris) - 344.0).abs() < 3.0);
+        assert!((km(london, boston) - 5265.0).abs() < 30.0);
+        assert_eq!(km(paris, paris), 0.0);
+        assert!((km(paris, boston) - km(boston, paris)).abs() < 1e-9);
+    }
+
+    #[test]
+    fn the_antimeridian_is_not_a_wall() {
+        assert!(great_circle_km(0.0, 179.5, 0.0, -179.5) < 112.0);
+    }
+
+    #[test]
+    fn unit_vectors_are_unit_length_and_point_the_right_way() {
+        for (lat, lon, expected) in [(0.0, 0.0, [1.0, 0.0, 0.0]), (0.0, 90.0, [0.0, 1.0, 0.0]), (90.0, 0.0, [0.0, 0.0, 1.0])] {
+            let v = unit_vector(lat, lon);
+            for i in 0..3 {
+                assert!((v[i] - expected[i]).abs() < 1e-12);
+            }
+        }
+    }
+
+    #[test]
+    fn coordinates_survive_a_round_trip_through_the_grid() {
+        let grid = Grid::new(8192, 4096);
+        for y in [0, 1, 2047, 2048, 4095] {
+            assert!((grid.row_of(grid.row_lat(y)) - y as f64).abs() < 1e-9);
+        }
+        for x in [0, 1, 4095, 4096, 8191] {
+            assert!((grid.col_of(grid.col_lon(x)) - x as f64).abs() < 1e-9);
+        }
+        assert!(grid.row_lat(0) > 89.9 && grid.row_lat(4095) < -89.9, "north is up");
+    }
+
+    #[test]
+    fn pixels_shrink_towards_the_poles_and_sum_to_the_earth() {
+        let grid = Grid::new(720, 360);
+        assert!(grid.pixel_width_km(180) > 1.9 * grid.pixel_width_km(60));
+        let total: f64 = (0..360).map(|y| grid.pixel_area_km2(y) * 720.0).sum();
+        assert!((total / 510.1e6 - 1.0).abs() < 0.001, "the Earth has 510 million km², got {total}");
+    }
+}

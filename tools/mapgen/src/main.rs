@@ -27,6 +27,8 @@ mod raster;
 mod relief;
 mod seeds;
 mod towns;
+#[cfg(test)]
+mod fixtures;
 
 use anyhow::{bail, Context, Result};
 use assign::AssignParams;

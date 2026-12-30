@@ -543,3 +543,117 @@ pub fn write(path: &Path, towns: &[PlacedTown]) -> Result<()> {
     std::fs::write(path, out).with_context(|| format!("writing {}", path.display()))?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    #[test]
+    fn spellings_meet_in_the_middle() {
+        for (a, b) in [
+            ("Bogotá", "Bogota"),
+            ("Málaga", "malaga"),
+            ("Port-au-Prince", "port au  prince"),
+            ("St. John's", "St Johns"),
+            ("Tromsø", "Tromso"),
+        ] {
+            assert_eq!(normalise(a), normalise(b), "{a} / {b}");
+        }
+        assert_ne!(normalise("York"), normalise("New York"));
+    }
+
+    fn candidate(lon: f64, coastal: bool, desirability: f64) -> Candidate {
+        Candidate { lat: 0.0, lon, coastal, desirability }
+    }
+
+    #[test]
+    fn towns_spread_out_and_ports_seek_the_coast() {
+        let pool = [candidate(0.0, false, 1.0), candidate(1.0, false, 0.9), candidate(9.0, true, 0.8)];
+        assert_eq!(spread(&pool, &[], false), Some((0.0, 0.0)), "the first takes the best ground");
+        assert_eq!(spread(&pool, &[(0.0, 0.0)], false), Some((0.0, 9.0)), "the second goes far away");
+        assert_eq!(spread(&pool, &[], true), Some((0.0, 9.0)));
+        assert_eq!(spread(&pool[..2], &[], true), Some((0.0, 0.0)), "a port with no coast lands inland");
+        assert_eq!(spread(&[], &[], false), None);
+    }
+
+    #[test]
+    fn coastal_pixels_are_those_beside_the_sea() {
+        let raster = draw(&[".....", ".aaa.", ".aaa.", ".aaa.", "....."]);
+        assert!(is_coastal(&raster, raster.grid, 1, 1));
+        assert!(!is_coastal(&raster, raster.grid, 2, 2));
+    }
+
+    #[test]
+    fn a_harbour_just_offshore_still_counts() {
+        let mut rows = vec![String::from("aaaa") + &".".repeat(60)];
+        rows.extend(std::iter::repeat_n(rows[0].clone(), 31));
+        let raster = draw(&rows.iter().map(String::as_str).collect::<Vec<_>>());
+        let grid = raster.grid;
+        let near = |x: u32| province_near(&raster, grid, grid.row_lat(16), grid.col_lon(x), 1);
+        assert!(near(2) && near(6), "three pixels out");
+        assert!(!near(7), "four is another country");
+    }
+
+    /// Two provinces, `a` with three towns, and whatever help the files give.
+    fn placed(name: &str, gazetteer: Option<&str>, overrides: &str) -> Result<(Vec<PlacedTown>, TownStats)> {
+        let raster = draw(&["............", ".aaaa..bbbb.", ".aaaa..bbbb.", "............"]);
+        let town = |name: &str, is_port| crate::seeds::TownFact { name: name.into(), is_port };
+        let facts = [ProvinceFact {
+            id: "a".into(),
+            has_coastline: true,
+            towns: vec![town("Bogotá", false), town("Harbour", true), town("Mine", false)],
+        }];
+        let dir = std::env::temp_dir().join(format!("mapgen-towns-{}-{name}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        if let Some(rows) = gazetteer {
+            std::fs::write(dir.join("cities500.txt"), rows).unwrap();
+        }
+        std::fs::write(dir.join("overrides.toml"), overrides).unwrap();
+        let out = place(
+            &raster,
+            None,
+            &facts,
+            &seeds(&[("a", 0.0, 0.0), ("b", 0.0, 0.0)]),
+            &dir,
+            &dir.join("overrides.toml"),
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
+        out
+    }
+
+    fn geonames(name: &str, lat: f64, lon: f64, population: i64) -> String {
+        format!("1\t{name}\t{name}\t\t{lat}\t{lon}\tP\tPPL\tX\t\t\t\t\t\t{population}\t\t\t\t\n")
+    }
+
+    #[test]
+    fn without_a_gazetteer_every_town_is_still_placed() {
+        let (towns, stats) = placed("none", None, "").unwrap();
+        assert_eq!((towns.len(), stats.derived), (3, 3));
+        let spots: std::collections::BTreeSet<String> =
+            towns.iter().map(|t| format!("{},{}", t.lat, t.lon)).collect();
+        assert_eq!(spots.len(), 3, "and none on top of another");
+    }
+
+    #[test]
+    fn the_gazetteer_is_believed_and_the_larger_namesake_wins() {
+        let rows = geonames("Bogota", 20.0, -100.0, 900) + &geonames("Bogota", 21.0, -99.0, 8_000_000);
+        let (towns, stats) = placed("known", Some(&rows), "").unwrap();
+        assert_eq!(stats.gazetteer, 1);
+        assert_eq!((towns[0].lat, towns[0].lon, towns[0].source), (21.0, -99.0, Source::Gazetteer));
+    }
+
+    #[test]
+    fn a_hand_correction_beats_the_gazetteer() {
+        let rows = geonames("Bogota", 20.0, -100.0, 900);
+        let fix = "[[town]]\nprovince = 'a'\nname = 'Bogotá'\nlat = 1.5\nlon = 2.5\nwhy = 'moved'\n";
+        let (towns, _) = placed("fixed", Some(&rows), fix).unwrap();
+        assert_eq!((towns[0].lat, towns[0].lon, towns[0].source), (1.5, 2.5, Source::Override));
+    }
+
+    #[test]
+    fn a_correction_to_a_town_that_is_gone_is_an_error() {
+        let fix = "[[town]]\nprovince = 'a'\nname = 'Troy'\nlat = 0.0\nlon = 0.0\n";
+        assert!(placed("gone", None, fix).err().unwrap().to_string().contains("Troy"));
+    }
+}

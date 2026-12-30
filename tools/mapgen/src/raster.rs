@@ -202,3 +202,67 @@ pub fn fill_polygon(grid: Grid, polygon: &Polygon<f64>, mut write: impl FnMut(u3
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn every_province_gets_its_own_colour_and_none_is_sea() {
+        let colours: BTreeSet<[u8; 3]> = (0..2000).map(colour_for).collect();
+        assert_eq!(colours.len(), 2000);
+        assert!(!colours.contains(&[0, 0, 0]));
+    }
+
+    fn filled(polygon: &Polygon<f64>) -> Vec<String> {
+        let mut raster = ProvinceRaster::new(Grid::new(12, 6)); // 30° pixels
+        let grid = raster.grid;
+        fill_polygon(grid, polygon, |x, y| raster.cells[grid.index(x, y)] = 1);
+        sketch(&raster)
+    }
+
+    #[test]
+    fn a_rectangle_fills_exactly_the_pixels_it_covers() {
+        assert_eq!(
+            filled(&rectangle(-60.0, 0.0, 60.0, 60.0)),
+            ["............", "....aaaa....", "....aaaa....", "............", "............", "............"]
+        );
+    }
+
+    #[test]
+    fn holes_punch_through() {
+        let outer = rectangle(-90.0, -60.0, 90.0, 60.0).exterior().clone();
+        let hole = rectangle(-30.0, -30.0, 30.0, 30.0).exterior().clone();
+        let rows = filled(&Polygon::new(outer, vec![hole]));
+        assert_eq!(rows[1], "...aaaaaa...");
+        assert_eq!(rows[2], "...aa..aa...");
+    }
+
+    #[test]
+    fn shapes_off_the_edge_or_without_area_are_harmless() {
+        assert!(filled(&rectangle(170.0, 80.0, 400.0, 200.0)).iter().all(|r| r.len() == 12));
+        assert!(filled(&rectangle(0.0, 10.0, 90.0, 10.0)).iter().all(|r| !r.contains('a')));
+    }
+
+    #[test]
+    fn a_painted_map_reads_back_as_it_was() {
+        let raster = draw(&["..aab", ".aabb", "...b."]);
+        let path = temp_file("roundtrip.png", "");
+        raster.save_png(&path).unwrap();
+        let loaded = ProvinceRaster::load_png(&path, &seeds(&[("a", 0.0, 0.0), ("b", 0.0, 0.0)])).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(sketch(&loaded), sketch(&raster));
+    }
+
+    #[test]
+    fn a_stray_colour_is_refused() {
+        let path = temp_file("stray.png", "");
+        draw(&["ab"]).save_png(&path).unwrap();
+        let error = ProvinceRaster::load_png(&path, &seeds(&[("a", 0.0, 0.0)])).err().unwrap().to_string();
+        std::fs::remove_file(&path).unwrap();
+        assert!(error.contains("match no province") && error.contains("anti-aliasing"), "{error}");
+    }
+}
