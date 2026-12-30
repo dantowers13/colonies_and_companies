@@ -254,3 +254,60 @@ impl FinancialReport {
             - self.debt_service
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::*;
+
+    #[test]
+    fn every_good_is_listed_once_and_named() {
+        let goods: std::collections::BTreeSet<_> = TradeGood::all().iter().collect();
+        let names: std::collections::BTreeSet<_> =
+            TradeGood::all().iter().map(|g| g.display_name()).collect();
+        assert_eq!(goods.len(), TradeGood::all().len());
+        assert_eq!(names.len(), TradeGood::all().len());
+    }
+
+    #[test]
+    fn a_new_market_opens_at_base_prices() {
+        let market = world_1680().market;
+        for &good in TradeGood::all() {
+            assert!(market.base_price_of(good) > 0.0, "{good:?} is worth something");
+            assert_eq!(market.price_of(good), market.base_price_of(good), "{good:?}");
+        }
+    }
+
+    #[test]
+    fn a_region_without_its_own_price_uses_the_world_price() {
+        let mut market = world_1680().market;
+        let world = market.price_of(TradeGood::Tea);
+        assert_eq!(market.regional_price("Nowhere", TradeGood::Tea), world);
+        market.regions.entry("Canton".into()).or_default().prices.insert(TradeGood::Tea, 1.5);
+        assert_eq!(market.regional_price("Canton", TradeGood::Tea), 1.5);
+        assert_ne!(market.regional_price("Canton", TradeGood::Silk), 1.5);
+    }
+
+    #[test]
+    fn net_income_counts_every_line_once_with_the_right_sign() {
+        let report = FinancialReport {
+            tax_revenue: 1000.0,
+            customs_revenue: 200.0,
+            trade_profit: 30.0,
+            colonial_remittances: 4.0,
+            military_expenditure: 500.0,
+            naval_expenditure: 60.0,
+            administration_expenditure: 7.0,
+            debt_service: 0.5,
+        };
+        assert_eq!(report.net_income(), 666.5);
+    }
+
+    #[test]
+    fn default_policy_is_a_light_tariff_and_nothing_else() {
+        let policy = TradePolicy::default();
+        assert_eq!(policy.import_tariff, 0.05);
+        assert!(!policy.navigation_act && !policy.manufacturing_ban && !policy.monopoly_charter);
+        assert!(policy.embargoed_factions.is_empty());
+    }
+}

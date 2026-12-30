@@ -296,3 +296,120 @@ fn flood(
 
     owner
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    use crate::raster::ProvinceRaster;
+    use geo::MultiPolygon;
+
+    /// 10° pixels; row 9 is just south of the equator.
+    const GRID: Grid = Grid { width: 36, height: 18 };
+
+    fn land(west: f64, south: f64, east: f64, north: f64) -> geo::Polygon<f64> {
+        rectangle(west, south, east, north)
+    }
+
+    fn assigned(
+        atoms: &[Atom],
+        extra: &[geo::Polygon<f64>],
+        features: &Features,
+        list: &[(&str, f64, f64)],
+        max_cost_km: f64,
+    ) -> (ProvinceRaster, AssignStats) {
+        let params = AssignParams { max_cost_km, ..AssignParams::default() };
+        assign(GRID, atoms, extra, features, &seeds(list), &params)
+    }
+
+    fn at(raster: &ProvinceRaster, lat: f64, lon: f64) -> u16 {
+        raster.cells[GRID.index(GRID.col_of(lon).round() as u32, GRID.row_of(lat).round() as u32)]
+    }
+
+    #[test]
+    fn open_land_is_divided_down_the_middle() {
+        let (map, stats) = assigned(
+            &[],
+            &[land(-60.0, -10.0, 60.0, 10.0)],
+            &Features::empty(GRID),
+            &[("west", 5.0, -55.0), ("east", 5.0, 55.0)],
+            50_000.0,
+        );
+        assert_eq!(sketch(&map)[8], "............aaaaaabbbbbb............");
+        assert_eq!(stats.land_pixels, stats.assigned_pixels);
+    }
+
+    #[test]
+    fn the_sea_is_crossed_but_never_owned() {
+        let islands = [land(-60.0, 0.0, -30.0, 10.0), land(-10.0, 0.0, 10.0, 10.0)];
+        let one = [("a", 5.0, -55.0)];
+        let (map, _) = assigned(&[], &islands, &Features::empty(GRID), &one, 500_000.0);
+        assert_eq!(at(&map, 5.0, -5.0), 1, "the far island is reached");
+        assert_eq!(at(&map, 5.0, -25.0), UNASSIGNED, "the strait stays sea");
+    }
+
+    #[test]
+    fn land_beyond_reach_stays_off_the_map() {
+        let islands = [land(-60.0, 0.0, -30.0, 10.0), land(-10.0, 0.0, 10.0, 10.0)];
+        let (map, _) = assigned(&[], &islands, &Features::empty(GRID), &[("a", 5.0, -55.0)], 4000.0);
+        assert_eq!(at(&map, 5.0, -55.0), 1);
+        assert_eq!(at(&map, 5.0, -5.0), UNASSIGNED);
+    }
+
+    #[test]
+    fn mountains_push_the_border_towards_whoever_must_climb() {
+        let border = |ridge: bool| {
+            let mut features = Features::empty(GRID);
+            if ridge {
+                for lon in [-45.0, -35.0, -25.0] {
+                    let i = GRID.index(GRID.col_of(lon).round() as u32, 8);
+                    features.cells[i] |= features::MOUNTAIN;
+                }
+            }
+            let strip = [land(-60.0, 0.0, 60.0, 10.0)];
+            let (map, _) = assigned(&[], &strip, &features, &[("a", 5.0, -55.0), ("b", 5.0, 55.0)], 90_000.0);
+            sketch(&map)[8].matches('a').count()
+        };
+        assert_eq!(border(false), 6);
+        assert!(border(true) < 6, "the western power is slowed by its own mountains");
+    }
+
+    #[test]
+    fn a_unit_mostly_in_one_province_joins_it_whole() {
+        let unit = |code: &str, west, east| Atom {
+            code: code.into(),
+            name: code.into(),
+            geometry: MultiPolygon::new(vec![land(west, 0.0, east, 10.0)]),
+        };
+        let list = [("a", 5.0, -55.0), ("b", 5.0, 55.0)];
+        let strip = |west_unit_ends: f64| {
+            let atoms = [unit("W", -60.0, west_unit_ends), unit("E", west_unit_ends, 60.0)];
+            let (map, stats) = assigned(&atoms, &[], &Features::empty(GRID), &list, 90_000.0);
+            (sketch(&map)[8].trim_matches('.').to_string(), stats)
+        };
+        let (row, stats) = strip(10.0); // six of seven pixels are nearer to a
+        assert_eq!(row, "aaaaaaabbbbb");
+        assert_eq!(stats.atoms_snapped, 2);
+        let (row, stats) = strip(50.0); // six of eleven: too even to snap
+        assert_eq!(row, "aaaaaabbbbbb");
+        assert_eq!(stats.atoms_per_pixel, 1);
+    }
+
+    #[test]
+    fn lakes_are_cut_out_of_the_land() {
+        let mut features = Features::empty(GRID);
+        let lake = GRID.index(GRID.col_of(5.0).round() as u32, 8);
+        features.cells[lake] |= features::LAKE;
+        let strip = [land(-60.0, 0.0, 60.0, 10.0)];
+        let (map, _) = assigned(&[], &strip, &features, &[("a", 5.0, -55.0)], 90_000.0);
+        assert_eq!(map.cells[lake], UNASSIGNED);
+        assert_eq!(at(&map, 5.0, 55.0), 1, "and the flood goes on past it");
+    }
+
+    #[test]
+    fn shapes_that_wrap_the_world_are_recognised() {
+        assert!(wraps_antimeridian(&rectangle(-179.0, 0.0, 179.0, 10.0)));
+        assert!(!wraps_antimeridian(&rectangle(-60.0, 0.0, 60.0, 10.0)));
+    }
+}

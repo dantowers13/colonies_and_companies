@@ -640,6 +640,7 @@ fn adjust_production_capacity(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::simulation::turn::Season;
 
     #[test]
@@ -679,6 +680,277 @@ mod tests {
         let winter = seasonal_demand_modifier(TradeGood::Furs, Season::Winter);
         let summer = seasonal_demand_modifier(TradeGood::Furs, Season::Summer);
         assert!(winter > 1.0 && summer < 1.0 && winter > summer * 2.0);
+    }
+
+    use crate::model::economy::TradePolicy;
+    use crate::model::province::GovernanceType;
+    use std::collections::BTreeSet;
+
+    /// Production, demand, flows and deliveries for the opening season.
+    struct Opening {
+        state: GameState,
+        production: ProductionMap,
+        flows: Vec<TradeFlow>,
+        delivered: DeliveredMap,
+    }
+
+    fn opening(edit: impl FnOnce(&mut GameState)) -> Opening {
+        let mut state = world_1680();
+        edit(&mut state);
+        let routes = TradeRoutes::build(&state.provinces, &state.sea_zones, &state.adjacency);
+        let production = compute_production(&state, 1.0);
+        let demand = compute_demand(&state.provinces, Season::Spring);
+        let (flows, delivered) = resolve_trade_flows(&state, &production, &demand, &routes);
+        Opening { state, production, flows, delivered }
+    }
+
+    fn tariff(state: &mut GameState, faction: &str, good: TradeGood, rate: f32) {
+        let policy = TradePolicy { import_tariff: rate, ..TradePolicy::default() };
+        state.factions.get_mut(&fid(faction)).unwrap().trade_policies.insert(good, policy);
+    }
+
+    #[test]
+    fn occupied_and_ungoverned_land_exports_nothing() {
+        let jamaica = pid("jamaica");
+        assert!(opening(|_| {}).production.contains_key(&jamaica));
+        let occupied = opening(|s| s.provinces.get_mut(&pid("jamaica")).unwrap().state.occupier = Some(fid("spain")));
+        assert!(!occupied.production.contains_key(&jamaica));
+        let ungoverned = opening(|s| s.provinces.get_mut(&pid("jamaica")).unwrap().state.controller = None);
+        assert!(!ungoverned.production.contains_key(&jamaica));
+    }
+
+    #[test]
+    fn cargo_is_neither_lost_nor_invented() {
+        let o = opening(|_| {});
+        for (origin, goods) in &o.production {
+            for (&good, &made) in goods {
+                let shipped: f32 = o.flows.iter()
+                    .filter(|f| f.origin == origin.0 && f.good == good)
+                    .map(|f| f.volume)
+                    .sum();
+                assert!((shipped - made).abs() < 1e-3 * made.max(1.0), "{origin} {good:?}: {made} made, {shipped} shipped");
+            }
+        }
+        let shipped: f32 = o.flows.iter().map(|f| f.volume).sum();
+        let landed: f32 = o.delivered.values().flat_map(|d| d.values()).sum();
+        assert!((shipped - landed).abs() < 0.01 * shipped);
+    }
+
+    #[test]
+    fn a_cargo_splits_across_at_most_four_markets() {
+        let o = opening(|_| {});
+        let mut markets: BTreeMap<(&str, TradeGood), usize> = BTreeMap::new();
+        for f in &o.flows {
+            *markets.entry((f.origin.as_str(), f.good)).or_default() += 1;
+        }
+        assert!(markets.values().all(|&n| (1..=4).contains(&n)));
+    }
+
+    #[test]
+    fn heavy_tariffs_drive_trade_underground() {
+        let smuggled = |rate| {
+            let o = opening(|s| tariff(s, "england", TradeGood::Sugar, rate));
+            o.flows.iter()
+                .filter(|f| f.origin == "jamaica" && f.good == TradeGood::Sugar)
+                .all(|f| f.is_smuggled)
+        };
+        assert!(!smuggled(0.25));
+        assert!(smuggled(0.26));
+    }
+
+    fn report_for(o: &Opening, faction: &str, havens: &BTreeSet<FactionId>) -> FinancialReport {
+        compute_revenues(&o.state, &o.flows, havens).remove(&fid(faction)).unwrap_or_default()
+    }
+
+    #[test]
+    fn customs_scale_with_the_tariff_until_smuggling_ends_them() {
+        let customs = |rate| {
+            let o = opening(|s| {
+                for &good in TradeGood::all() {
+                    tariff(s, "england", good, rate);
+                }
+            });
+            report_for(&o, "england", &BTreeSet::new()).customs_revenue
+        };
+        assert_eq!(customs(0.0), 0.0);
+        assert!((customs(0.2) / customs(0.1) - 2.0).abs() < 0.01);
+        assert_eq!(customs(0.9), 0.0, "the customs house stands empty");
+    }
+
+    #[test]
+    fn a_neutral_flag_multiplies_trade_profit() {
+        let o = opening(|_| {});
+        let plain = report_for(&o, "monaco", &BTreeSet::new());
+        let haven = report_for(&o, "monaco", &BTreeSet::from([fid("monaco")]));
+        assert!(plain.trade_profit > 0.0);
+        assert!((haven.trade_profit / plain.trade_profit - 2.5).abs() < 0.01);
+        assert_eq!(haven.tax_revenue, plain.tax_revenue);
+    }
+
+    #[test]
+    fn occupied_provinces_pay_the_crown_nothing() {
+        let free = report_for(&opening(|_| {}), "france", &BTreeSet::new());
+        let occupied = opening(|s| {
+            for p in s.provinces.values_mut().filter(|p| p.state.controller == Some(fid("france"))) {
+                p.state.occupier = Some(fid("spain"));
+            }
+        });
+        assert!(free.tax_revenue > 0.0);
+        assert_eq!(report_for(&occupied, "france", &BTreeSet::new()).tax_revenue, 0.0);
+    }
+
+    #[test]
+    fn regiments_and_ships_cost_upkeep() {
+        let o = opening(|s| {
+            s.armies = vec![an_army(1, "france", "ile_de_france", 10, 1.0)];
+            s.fleets = vec![a_fleet(1, "france", "bay_of_biscay", 6, 1.0)];
+        });
+        let france = report_for(&o, "france", &BTreeSet::new());
+        assert_eq!(france.military_expenditure, 15.0);
+        assert_eq!(france.naval_expenditure, 6.0 * crate::simulation::navy::VESSEL_UPKEEP);
+    }
+
+    #[test]
+    fn income_reaches_the_treasury_and_debt_accrues() {
+        let mut state = world_1680();
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        (france.treasury, france.debt) = (100.0, 1000.0);
+        let report = FinancialReport { tax_revenue: 50.0, military_expenditure: 20.0, ..Default::default() };
+        apply_finances(&mut state, &BTreeMap::from([(fid("france"), report)]));
+        let france = &state.factions[&fid("france")];
+        assert_eq!(france.treasury, 130.0);
+        assert!((france.debt - 1012.5).abs() < 0.01, "5% a year, by the season");
+    }
+
+    #[test]
+    fn a_bankrupt_back_in_the_black_is_bankrupt_no_longer() {
+        let mut state = world_1680();
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        (france.is_bankrupt, france.treasury) = (true, -5.0);
+        apply_finances(&mut state, &BTreeMap::new());
+        assert!(state.factions[&fid("france")].is_bankrupt);
+        state.factions.get_mut(&fid("france")).unwrap().treasury = 5.0;
+        apply_finances(&mut state, &BTreeMap::new());
+        assert!(!state.factions[&fid("france")].is_bankrupt);
+    }
+
+    #[test]
+    fn the_opening_market_balances() {
+        let o = opening(|_| {});
+        let mut market = o.state.market.clone();
+        let mut demand = compute_demand(&o.state.provinces, Season::Spring);
+        anchor_demand_scale(&mut market, &demand, &o.production);
+        apply_demand_scale(&mut demand, &market.demand_scale, 0.0);
+        let made: f32 = o.production.values().filter_map(|g| g.get(&TradeGood::Grain)).sum();
+        let wanted: f32 = demand.values().filter_map(|d| d.get(&TradeGood::Grain)).sum();
+        assert!((wanted * (1.0 - SUBSISTENCE_SHARE) / made - 1.0).abs() < 0.01, "{made} made, {wanted} wanted");
+    }
+
+    #[test]
+    fn slave_demand_exists_only_where_there_are_plantations() {
+        let state = world_1680();
+        let demand = compute_demand(&state.provinces, Season::Spring);
+        let wanted = |region: &str| demand[region][&TradeGood::EnslavedPeople];
+        assert!(wanted("Caribbean") > 0.0);
+        assert_eq!(wanted("France"), 0.0);
+        assert_eq!(wanted("China"), 0.0);
+    }
+
+    #[test]
+    fn prices_stay_between_ruin_and_famine_for_a_generation() {
+        let mut state = world_1680();
+        for _ in 0..100 {
+            state.advance_tick().unwrap();
+        }
+        for (region, market) in &state.market.regions {
+            for (&good, &price) in &market.prices {
+                let base = state.market.base_price_of(good);
+                assert!((base * 0.149..=base * 6.01).contains(&price), "{good:?} in {region}: {price} on {base}");
+            }
+        }
+    }
+
+    #[test]
+    fn price_rises_with_scarcity_and_is_capped_both_ways() {
+        let price = |ratio| price_target(10.0, ratio, 0.75);
+        assert!(price(0.5) < price(1.0) && price(1.0) < price(2.0));
+        assert_eq!(price(1.0), 10.0);
+        assert_eq!(price(1e9), price(8.0), "scarcity beyond eightfold adds nothing");
+        assert!(price(0.0) >= 1.5);
+    }
+
+    #[test]
+    fn the_slave_trade_embitters_the_colonies_it_supplies() {
+        let mut state = world_1680();
+        let flow = |good| TradeFlow {
+            good,
+            origin: "kongo".into(),
+            destination: "Caribbean".into(),
+            volume: 100.0,
+            value: 1.0,
+            is_smuggled: false,
+        };
+        let grievance = |s: &GameState, id: &str| s.provinces[&pid(id)].state.grievance;
+        let before = (grievance(&state, "jamaica"), grievance(&state, "tortuga"), grievance(&state, "virginia_maryland"));
+
+        apply_slave_trade_consequences(&mut state, &[flow(TradeGood::Sugar)]);
+        assert_eq!(grievance(&state, "jamaica"), before.0, "sugar alone does not");
+
+        apply_slave_trade_consequences(&mut state, &[flow(TradeGood::EnslavedPeople)]);
+        assert!(grievance(&state, "jamaica") > before.0);
+        assert_eq!(grievance(&state, "tortuga"), before.1, "not a colony");
+        assert_eq!(grievance(&state, "virginia_maryland"), before.2, "not where they were taken");
+    }
+
+    /// Capacity of one province's sugar after 2,000 seasons at a fixed price.
+    fn sugar_capacity_at(price_ratio: f32) -> u8 {
+        let mut state = world_1680();
+        let value = state.market.base_price_of(TradeGood::Sugar) * price_ratio;
+        let flow = TradeFlow {
+            good: TradeGood::Sugar,
+            origin: "jamaica".into(),
+            destination: "France".into(),
+            volume: 1.0,
+            value,
+            is_smuggled: false,
+        };
+        let mut rng = seeded(1);
+        for _ in 0..2000 {
+            adjust_production_capacity(&mut state, std::slice::from_ref(&flow), &mut rng, &mut TickResult::default());
+        }
+        let jamaica = &state.provinces[&pid("jamaica")];
+        assert_eq!(jamaica.state.governance, GovernanceType::CrownColony);
+        let capacity = jamaica.productions().find(|r| r.good == TradeGood::Sugar).unwrap().output.0;
+        capacity
+    }
+
+    #[test]
+    fn booms_plant_and_gluts_abandon_within_limits() {
+        let start = world_1680().provinces[&pid("jamaica")]
+            .productions()
+            .find(|r| r.good == TradeGood::Sugar)
+            .unwrap()
+            .output
+            .0;
+        assert_eq!(sugar_capacity_at(2.0), 5);
+        assert_eq!(sugar_capacity_at(1.0), start, "a fair price changes nothing");
+        assert_eq!(sugar_capacity_at(0.3), 1);
+    }
+
+    #[test]
+    fn havens_grow_content() {
+        let mut state = world_1680();
+        let monaco = &mut state.provinces.get_mut(&pid("monaco")).unwrap().state;
+        (monaco.loyalty, monaco.grievance) = (0.5, 0.5);
+        state.factions.get_mut(&fid("monaco")).unwrap().stability = 0.3;
+        let france = state.factions[&fid("france")].stability;
+        for _ in 0..1000 {
+            apply_haven_prosperity(&mut state, &BTreeSet::from([fid("monaco")]));
+        }
+        let monaco = &state.provinces[&pid("monaco")].state;
+        assert_eq!((monaco.loyalty, monaco.grievance), (0.9, 0.0));
+        assert_eq!(state.factions[&fid("monaco")].stability, 0.75);
+        assert_eq!(state.factions[&fid("france")].stability, france);
     }
 }
 

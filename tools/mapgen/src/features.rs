@@ -344,3 +344,67 @@ fn load_named_lines(
     }
     Ok(out)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn flags_are_independent() {
+        let mut f = Features::empty(Grid::new(4, 2));
+        f.cells[3] = LAKE | DESERT;
+        assert!(f.has(3, LAKE) && f.has(3, DESERT));
+        assert!(!f.has(3, RIVER) && !f.has(0, LAKE));
+    }
+
+    #[test]
+    fn a_river_is_drawn_unbroken() {
+        let grid = Grid::new(36, 18);
+        let mut f = Features::empty(grid);
+        f.burn_line(&LineString::from(vec![(-100.0, 40.0), (60.0, -30.0)]), RIVER);
+        let mut course: Vec<(i64, i64)> = (0..grid.len())
+            .filter(|&i| f.has(i, RIVER))
+            .map(|i| ((i % 36) as i64, (i / 36) as i64))
+            .collect();
+        course.sort();
+        assert!(course.len() >= 16);
+        for pair in course.windows(2) {
+            assert!((pair[1].0 - pair[0].0).abs() <= 1 && (pair[1].1 - pair[0].1).abs() <= 1, "{pair:?}");
+        }
+    }
+
+    #[test]
+    fn a_line_over_the_antimeridian_does_not_cross_the_world() {
+        let mut f = Features::empty(Grid::new(36, 18));
+        f.burn_line(&LineString::from(vec![(175.0, 5.0), (-175.0, 5.0)]), RIVER);
+        assert!(f.cells.iter().all(|&c| c == 0));
+    }
+
+    #[test]
+    fn dams_and_ponds_are_not_eighteenth_century_lakes() {
+        let dir = std::env::temp_dir().join(format!("mapgen-features-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let lake = |name: &str, class: &str, rank: i64, west: i64| {
+            let east = west + 30;
+            format!(
+                r#"{{"type":"Feature","properties":{{"name":"{name}","featurecla":"{class}","scalerank":{rank}}},
+                "geometry":{{"type":"Polygon","coordinates":[[[{west},0],[{east},0],[{east},30],[{west},30],[{west},0]]]}}}}"#
+            )
+        };
+        let all = [
+            lake("Baikal", "Lake", 1, -90),
+            lake("Nasser", "Reservoir", 1, 0),
+            lake("Walden", "Lake", 9, 90),
+        ];
+        std::fs::write(
+            dir.join("lakes.geojson"),
+            format!(r#"{{"type":"FeatureCollection","features":[{}]}}"#, all.join(",")),
+        )
+        .unwrap();
+        let (features, stats) = Features::load(&dir, Grid::new(36, 18)).unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(features.lakes.iter().map(|l| l.name.as_str()).collect::<Vec<_>>(), ["Baikal"]);
+        assert_eq!(stats.lake_pixels, 9);
+        assert_eq!(stats.rivers, 0, "a missing layer is simply absent");
+    }
+}

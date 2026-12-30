@@ -110,3 +110,40 @@ fn string_prop(feature: &geojson::Feature, key: &str) -> Option<String> {
         .as_str()
         .map(str::to_owned)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    fn units(name: &str, excluded: &[&str]) -> Result<Vec<String>> {
+        let unit = |code: &str, country: &str| {
+            format!(
+                r#"{{"type":"Feature","properties":{{"adm1_code":"{code}","adm0_a3":"{country}","name":"{code}"}},
+                "geometry":{{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]]]}}}}"#
+            )
+        };
+        let point = r#"{"type":"Feature","properties":{"adm1_code":"DOT"},"geometry":{"type":"Point","coordinates":[0,0]}}"#;
+        let text = format!(
+            r#"{{"type":"FeatureCollection","features":[{},{},{},{point}]}}"#,
+            unit("FRA-1", "FRA"), unit("FRA-2", "FRA"), unit("ATA-1", "ATA")
+        );
+        let path = temp_file(name, &text);
+        let excluded: Vec<String> = excluded.iter().map(|s| s.to_string()).collect();
+        let atoms = load_admin1(&path, &excluded);
+        std::fs::remove_file(&path).unwrap();
+        Ok(atoms?.into_iter().map(|a| a.code).collect())
+    }
+
+    #[test]
+    fn units_leave_the_map_singly_or_by_country() {
+        assert_eq!(units("all.geojson", &[]).unwrap(), ["FRA-1", "FRA-2", "ATA-1"], "a point is not land");
+        assert_eq!(units("unit.geojson", &["FRA-2"]).unwrap(), ["FRA-1", "ATA-1"]);
+        assert_eq!(units("country.geojson", &["ATA"]).unwrap(), ["FRA-1", "FRA-2"]);
+    }
+
+    #[test]
+    fn a_map_with_nothing_left_on_it_is_an_error() {
+        assert!(units("none.geojson", &["FRA", "ATA"]).is_err());
+    }
+}

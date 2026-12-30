@@ -16,8 +16,9 @@ worlds: Qing/France/Mughals/Ottomans/Habsburgs as great powers, South
 American republics winning independence, coalition wars in the
 Spanish-Succession mould, the triangular trade and commodity cycles emerging
 from price-seeking flows, and towns like Calcutta developing on roughly
-their historical schedule. 138 tests pass, including historical-plausibility,
-map and emergence tests.
+their historical schedule. 479 tests pass, including historical-plausibility,
+map and emergence tests, and two full 1680–1820 campaigns
+(`tests/full_campaign.rs`).
 
 See [README.md](README.md) for the project as a newcomer meets it.
 
@@ -185,6 +186,13 @@ Scoring was deliberately skipped — these games are played for the story.
 
 ### Known follow-ups (post-viability)
 
+- **Ten recorded faults** in `tests/known_issues.rs`, each an ignored test that
+  states the correct behaviour. See them fail with
+  `cargo test --release --test known_issues -- --ignored`; fixing one means
+  deleting its `#[ignore]`. The largest: `data/adjacency.toml` names regions
+  with a hyphen ("India - Deccan") where the provinces use a dash
+  ("India — Deccan"), so those regions have no land borders for trade, war,
+  settlement or diplomacy
 - **Reach should be measured in kilometres, not hops.** `OFFENSIVE_REACH = 5`
   and `DEFENSIVE_REACH = 10` in `src/simulation/military.rs` count province
   steps. With the real map a step across Siberia is a thousand kilometres and a
@@ -247,8 +255,14 @@ Scoring was deliberately skipped — these games are played for the story.
 - Congress system for multi-party peace deals (model exists, unused)
 - Convoy/transport mechanic (Armed Fluyt exists; troop transports abstracted)
 - Coastal bombardment for Bomb Ketches (port-assault mechanic)
-- Tuning: uprising frequency for small non-haven states, coalition sizes
-  (13-member defensive pile-ons occur), glut frequency in the commodity cycle
+- **Revolted land is settled as if it were empty.** A core province that throws
+  off its ruler goes ungoverned, and any solvent state sharing a sea zone may
+  then settle it: Bornu ends up holding Old Castile, and Bavaria Wales. Havens
+  no longer join in, but ordinary minors do
+- **Small colonies grow too slowly.** Growth is capped near 1.2% a year with no
+  immigration, so New England reaches only 110–145k by 1820
+- Tuning: uprising frequency for small non-haven states, glut frequency in the
+  commodity cycle
 
 ## Core Design Pillars
 
@@ -384,7 +398,8 @@ tools/mapgen/         the offline map pipeline. A workspace member, and
 data/                 the world. TOML, hand-edited, the source of truth
   map/                the raster and everything derived from it
 docs/                 generated references, plus the hand-written MAP.md
-tests/                integration tests, including historical plausibility
+tests/                integration tests: history, whole campaigns, the CLI,
+                      loading, and known_issues.rs (ignored, unfixed faults)
 scripts/              fetch_map_data.py, generate_docs.py — both read-only
                       with respect to the world data
 ```

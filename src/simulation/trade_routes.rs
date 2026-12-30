@@ -320,4 +320,42 @@ mod tests {
             TradeRoutes::build(&provinces, &BTreeMap::new(), &SubregionAdjacency::default());
         assert_eq!(routes.distance("A", "X"), UNREACHABLE);
     }
+
+    #[test]
+    fn a_blockade_makes_the_sea_route_dearer_than_the_land() {
+        let mut provinces = BTreeMap::new();
+        provinces.insert(ProvinceId("a".into()), province("a", "A", Some("z")));
+        provinces.insert(ProvinceId("b".into()), province("b", "B", Some("z")));
+        let adjacency = SubregionAdjacency::from_pairs([("A".into(), "B".into())]);
+        let mut zones = BTreeMap::from([(SeaZoneId("z".into()), zone("z", &[]))]);
+        assert_eq!(TradeRoutes::build(&provinces, &zones, &adjacency).distance("A", "B"), 2.0 * PORT_LEG);
+        zones.get_mut(&SeaZoneId("z".into())).unwrap().blockaded_by =
+            Some(crate::model::faction::FactionId("england".into()));
+        assert_eq!(TradeRoutes::build(&provinces, &zones, &adjacency).distance("A", "B"), LAND_LEG);
+    }
+
+    #[test]
+    fn an_unknown_market_cannot_be_reached() {
+        let routes = TradeRoutes::build(&BTreeMap::new(), &BTreeMap::new(), &SubregionAdjacency::default());
+        assert!(routes.regions().is_empty());
+        assert_eq!(routes.distance("France", "Atlantis"), UNREACHABLE);
+    }
+
+    #[test]
+    fn real_distances_are_symmetric_and_never_beaten_by_a_detour() {
+        let state = crate::test_support::world_1680();
+        let routes = TradeRoutes::build(&state.provinces, &state.sea_zones, &state.adjacency);
+        let regions = routes.regions();
+        for a in regions {
+            assert_eq!(routes.distance(a, a), 0.0);
+            for b in regions {
+                let direct = routes.distance(a, b);
+                assert!((direct - routes.distance(b, a)).abs() < 1e-3, "{a} / {b}");
+                for via in regions {
+                    let detour = routes.distance(a, via) + routes.distance(via, b);
+                    assert!(direct <= detour + 1e-3, "{a} to {b} is shorter through {via}");
+                }
+            }
+        }
+    }
 }

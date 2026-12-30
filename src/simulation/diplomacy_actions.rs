@@ -42,10 +42,10 @@ pub fn propose_alliance(
     if target_faction.rivals.contains(actor) {
         return Err(format!("{} counts you among its rivals; the envoy is turned away.", target_name));
     }
-    if state.diplomacy.allies_of(target).len() >= 4 {
+    if !state.diplomacy.has_room_for_alliance(target) {
         return Err(format!("{} has no more promises to give (four alliances already).", target_name));
     }
-    if state.diplomacy.allies_of(actor).len() >= 4 {
+    if !state.diplomacy.has_room_for_alliance(actor) {
         return Err("Your court has no more promises to give (four alliances already).".into());
     }
 
@@ -180,6 +180,7 @@ pub fn renounce(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use std::path::Path;
 
     fn campaign() -> GameState {
@@ -209,6 +210,23 @@ mod tests {
     }
 
     #[test]
+    fn a_full_court_refuses_the_player_from_either_side() {
+        use crate::model::diplomacy::MAX_ALLIANCES;
+        let england = FactionId("england".into());
+        let portugal = FactionId("portugal".into());
+        for full in [&england, &portugal] {
+            let mut state = campaign();
+            for i in 0..MAX_ALLIANCES {
+                let ally = FactionId(format!("ally_{i}"));
+                set_status(&mut state, full, &ally, RelationStatus::Allied, 0);
+            }
+            let refusal = propose_alliance(&england, &portugal, &mut state).expect_err("no room");
+            assert!(refusal.contains("no more promises"), "{refusal}");
+            assert!(!state.diplomacy.are_allied(&england, &portugal));
+        }
+    }
+
+    #[test]
     fn protection_is_for_micro_states_only() {
         let mut state = campaign();
         let france = FactionId("france".into());
@@ -223,5 +241,67 @@ mod tests {
         assert!(msg.contains("accepts"));
         // A second protector is refused.
         assert!(offer_protection(&spain, &monaco, &mut state).is_err());
+    }
+
+    #[test]
+    fn nobody_allies_with_themselves_a_stranger_or_an_enemy() {
+        let mut state = campaign();
+        start_war(&mut state.diplomacy, "england", "portugal");
+        for (target, reason) in [("england", "yourself"), ("narnia", "No such faction"), ("portugal", "at war")] {
+            let refusal = propose_alliance(&fid("england"), &fid(target), &mut state).expect_err(target);
+            assert!(refusal.contains(reason), "{refusal}");
+        }
+    }
+
+    #[test]
+    fn a_rival_turns_the_envoy_away() {
+        let mut state = campaign();
+        state.factions.get_mut(&fid("portugal")).unwrap().rivals = vec![fid("england")];
+        let refusal = propose_alliance(&fid("england"), &fid("portugal"), &mut state).unwrap_err();
+        assert!(refusal.contains("rivals"), "{refusal}");
+    }
+
+    #[test]
+    fn bad_blood_blocks_an_alliance_and_warmth_spans_the_world() {
+        let mut state = campaign();
+        set_status(&mut state, &fid("england"), &fid("portugal"), RelationStatus::HostileNeutral, -50);
+        assert!(propose_alliance(&fid("england"), &fid("portugal"), &mut state).unwrap_err().contains("hostile"));
+        set_status(&mut state, &fid("england"), &fid("qing"), RelationStatus::FriendlyNeutral, 40);
+        assert!(propose_alliance(&fid("england"), &fid("qing"), &mut state).is_ok());
+    }
+
+    #[test]
+    fn a_shared_enemy_makes_allies_of_strangers() {
+        let mut state = campaign();
+        assert!(propose_alliance(&fid("england"), &fid("qing"), &mut state).is_err());
+        start_war(&mut state.diplomacy, "russia", "qing");
+        start_war(&mut state.diplomacy, "england", "russia");
+        assert!(propose_alliance(&fid("england"), &fid("qing"), &mut state).is_ok());
+    }
+
+    #[test]
+    fn the_same_alliance_is_not_signed_twice() {
+        let mut state = campaign();
+        propose_alliance(&fid("england"), &fid("portugal"), &mut state).unwrap();
+        let again = propose_alliance(&fid("portugal"), &fid("england"), &mut state).unwrap_err();
+        assert!(again.contains("already allied"), "{again}");
+        assert_eq!(state.diplomacy.treaties.len(), 1);
+    }
+
+    #[test]
+    fn there_is_nothing_to_renounce_without_a_pact() {
+        let mut state = campaign();
+        let reputation = state.factions[&fid("england")].reputation;
+        assert!(renounce(&fid("england"), &fid("portugal"), &mut state).is_err());
+        assert_eq!(state.factions[&fid("england")].reputation, reputation, "and no shame in asking");
+    }
+
+    #[test]
+    fn a_protector_can_walk_away() {
+        let mut state = campaign();
+        offer_protection(&fid("france"), &fid("monaco"), &mut state).unwrap();
+        renounce(&fid("france"), &fid("monaco"), &mut state).unwrap();
+        assert!(state.diplomacy.treaties.is_empty());
+        assert!(offer_protection(&fid("spain"), &fid("monaco"), &mut state).is_ok(), "free to choose again");
     }
 }

@@ -167,3 +167,37 @@ fn neighbours(grid: crate::geo_util::Grid, x: u32, y: u32) -> impl Iterator<Item
     }
     out.into_iter()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    #[test]
+    fn each_province_is_measured_on_its_own_ground() {
+        let raster = draw(&["aabb", "aabb"]);
+        let relief = province_relief(&raster, &ground(raster.grid, |x, _| if x < 2 { 100 } else { 3000 }));
+        assert_eq!((relief[&1].mean_m, relief[&2].mean_m), (100.0, 3000.0));
+        assert_eq!((relief[&1].highland_share, relief[&2].highland_share), (0.0, 1.0));
+    }
+
+    #[test]
+    fn the_sea_belongs_to_the_nearer_shore() {
+        let raster = draw(&["a......b....", "a......b...."]);
+        let shelf = |depth| coastal_waters(&raster, &ground(raster.grid, move |_, _| depth));
+        let shallow = shelf(-50);
+        assert!(shallow[&1].shelf_km2 > 0.0 && shallow[&2].shelf_km2 > 0.0);
+        let sea: f64 = (0..2).map(|y| raster.grid.pixel_area_km2(y) * 10.0).sum();
+        let claimed = shallow[&1].shelf_km2 + shallow[&2].shelf_km2;
+        assert!((claimed / sea - 1.0).abs() < 1e-9, "all of it, and none of it twice");
+        assert_eq!(shelf(-4000)[&1].shelf_km2, 0.0, "the deep is not shelf");
+        assert_eq!(shelf(-4000)[&1].mean_depth_m, -4000.0);
+    }
+
+    #[test]
+    fn a_landlocked_province_has_no_sea() {
+        let raster = draw(&[".aaa.", ".aba.", ".aaa."]);
+        let waters = coastal_waters(&raster, &ground(raster.grid, |_, _| -50));
+        assert!(waters.contains_key(&1) && !waters.contains_key(&2));
+    }
+}

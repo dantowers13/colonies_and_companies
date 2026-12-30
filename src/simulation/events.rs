@@ -353,3 +353,274 @@ pub fn check_bankruptcy(
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::*;
+
+    use crate::model::military::MilitaryCulture;
+    use crate::model::province::EmergingNation;
+    use TriggerCondition::*;
+
+    type World = (BTreeMap<ProvinceId, Province>, BTreeMap<FactionId, Faction>);
+
+    /// Virginia, half aggrieved and half enlightened, under England.
+    fn little_world() -> World {
+        let mut virginia = a_province("virginia", "america", Some("england"));
+        virginia.state.governance = GovernanceType::CrownColony;
+        virginia.state.grievance = 0.5;
+        virginia.state.enlightenment = 0.5;
+        virginia.state.loyalty = 0.5;
+        virginia.emerging_nations.push(EmergingNation {
+            name: "United States".into(),
+            transformation_type: TransformationType::ColonialIndependence,
+            key_triggers: vec![],
+        });
+        (
+            BTreeMap::from([(virginia.id.clone(), virginia)]),
+            BTreeMap::from([(fid("england"), a_faction("england", "london"))]),
+        )
+    }
+
+    fn holds(trigger: TriggerCondition, tick: u32) -> bool {
+        let (provinces, factions) = little_world();
+        trigger.evaluate(&provinces, &factions, tick)
+    }
+
+    fn grievance_above(threshold: f32) -> TriggerCondition {
+        ProvinceGrievanceAbove { province_id: "virginia".into(), threshold }
+    }
+
+    fn event(id: &str, trigger: TriggerCondition, effects: Vec<EventEffect>) -> EventDef {
+        EventDef {
+            id: id.into(),
+            title: id.into(),
+            description: String::new(),
+            trigger,
+            effects,
+            chance: None,
+            repeatable: false,
+        }
+    }
+
+    /// Evaluate for `ticks` and return the titles fired, in order.
+    fn fire(defs: &[EventDef], world: &mut World, ticks: u32) -> Vec<String> {
+        let (mut ids, mut titles, mut log) = (BTreeSet::new(), Vec::new(), Vec::new());
+        let mut rng = seeded(1);
+        for tick in 0..ticks {
+            evaluate(&mut world.0, &mut world.1, defs, &mut ids, tick, &mut titles, &mut log, &mut rng);
+        }
+        titles
+    }
+
+    #[test]
+    fn province_triggers_compare_strictly_above() {
+        assert!(holds(grievance_above(0.49), 0));
+        assert!(!holds(grievance_above(0.5), 0), "equal is not above");
+        let enlightened = |t| ProvinceEnlightenmentAbove { province_id: "virginia".into(), threshold: t };
+        assert!(holds(enlightened(0.4), 0));
+        assert!(!holds(enlightened(0.6), 0));
+    }
+
+    #[test]
+    fn faction_triggers_compare_strictly_below() {
+        let poor = |t| FactionTreasuryBelow { faction_id: "england".into(), threshold: t };
+        assert!(holds(poor(1000.1), 0) && !holds(poor(1000.0), 0));
+        let shaky = |t| FactionStabilityBelow { faction_id: "england".into(), threshold: t };
+        assert!(holds(shaky(0.8), 0) && !holds(shaky(0.6), 0));
+    }
+
+    #[test]
+    fn a_trigger_on_something_unknown_never_holds() {
+        assert!(!holds(ProvinceGrievanceAbove { province_id: "atlantis".into(), threshold: -1.0 }, 0));
+        assert!(!holds(FactionTreasuryBelow { faction_id: "narnia".into(), threshold: 1e9 }, 0));
+    }
+
+    #[test]
+    fn turn_triggers_include_both_ends() {
+        let window = || TurnRange { min_tick: 10, max_tick: 20 };
+        for (tick, expected) in [(9, false), (10, true), (20, true), (21, false)] {
+            assert_eq!(holds(window(), tick), expected, "tick {tick}");
+        }
+        assert!(holds(TurnAbsolute { tick: 7 }, 7) && !holds(TurnAbsolute { tick: 7 }, 8));
+    }
+
+    #[test]
+    fn compound_triggers_nest() {
+        let (yes, no) = (|| grievance_above(0.1), || grievance_above(0.9));
+        assert!(!holds(And { conditions: vec![yes(), no()] }, 0));
+        assert!(holds(Or { conditions: vec![no(), yes()] }, 0));
+        assert!(holds(And { conditions: vec![yes(), Or { conditions: vec![no(), yes()] }] }, 0));
+    }
+
+    #[test]
+    fn effects_apply_and_shares_stay_between_zero_and_one() {
+        let (mut provinces, mut factions) = little_world();
+        let id = || "virginia".to_string();
+        let england = || "england".to_string();
+        let mut log = Vec::new();
+        apply_effects(
+            &mut provinces,
+            &mut factions,
+            &[
+                EventEffect::ModifyGrievance { province_id: id(), delta: 5.0 },
+                EventEffect::ModifyLoyalty { province_id: id(), delta: -5.0 },
+                EventEffect::ModifyTreasury { faction_id: england(), delta: -1500.0 },
+                EventEffect::ModifyStability { faction_id: england(), delta: 5.0 },
+                EventEffect::LogMessage { message: "Tea in the harbour".into() },
+            ],
+            &mut log,
+        );
+        let virginia = &provinces[&pid("virginia")].state;
+        assert_eq!((virginia.grievance, virginia.loyalty), (1.0, 0.0));
+        let england = &factions[&fid("england")];
+        assert_eq!((england.treasury, england.stability), (-500.0, 1.0), "treasuries may go negative");
+        assert!(log[0].contains("Tea in the harbour"));
+    }
+
+    #[test]
+    fn one_off_events_fire_once_and_repeatable_ones_every_time() {
+        let once = event("once", grievance_above(0.1), vec![]);
+        let mut again = event("again", grievance_above(0.1), vec![]);
+        again.repeatable = true;
+        let fired = fire(&[once, again], &mut little_world(), 5);
+        assert_eq!(fired.iter().filter(|t| *t == "once").count(), 1);
+        assert_eq!(fired.iter().filter(|t| *t == "again").count(), 5);
+    }
+
+    #[test]
+    fn chance_decides_how_often_an_event_fires() {
+        let mut coin = event("coin", grievance_above(0.1), vec![]);
+        coin.repeatable = true;
+        coin.chance = Some(0.5);
+        let heads = fire(std::slice::from_ref(&coin), &mut little_world(), 1000).len();
+        assert!((400..600).contains(&heads), "{heads} in 1000 at even odds");
+        coin.chance = Some(1.0);
+        assert_eq!(fire(&[coin], &mut little_world(), 50).len(), 50);
+    }
+
+    #[test]
+    fn an_event_cannot_set_off_another_in_the_same_tick() {
+        let spark = event(
+            "spark",
+            grievance_above(0.4),
+            vec![EventEffect::ModifyGrievance { province_id: "virginia".into(), delta: 0.4 }],
+        );
+        let blaze = event("blaze", grievance_above(0.8), vec![]);
+        let defs = [spark, blaze];
+        assert_eq!(fire(&defs, &mut little_world(), 1), ["spark"]);
+        assert_eq!(fire(&defs, &mut little_world(), 2), ["spark", "blaze"]);
+    }
+
+    /// Push Virginia past the brink and wait for the break.
+    fn after_independence(mut world: World) -> World {
+        let virginia = world.0.get_mut(&pid("virginia")).unwrap();
+        virginia.state.grievance = 1.0;
+        virginia.state.enlightenment = 1.0;
+        virginia.state.loyalty = 0.0;
+        let mut rng = seeded(1);
+        for _ in 0..500 {
+            check_independence_crises(&mut world.0, &mut world.1, &mut vec![], &mut vec![], &mut rng);
+        }
+        world
+    }
+
+    #[test]
+    fn a_colony_past_the_brink_becomes_its_own_nation() {
+        let mut world = little_world();
+        world.1.get_mut(&fid("england")).unwrap().military_culture = MilitaryCulture::EastAsian;
+        let (provinces, factions) = after_independence(world);
+
+        let virginia = &provinces[&pid("virginia")];
+        assert!(virginia.is_controlled_by(&fid("united_states")));
+        assert_eq!(virginia.state.governance, GovernanceType::CoreTerritory);
+        assert!(virginia.state.loyalty > 0.8 && virginia.state.grievance < 0.2);
+
+        let nation = &factions[&fid("united_states")];
+        assert_eq!(nation.capital, pid("virginia"));
+        assert_eq!(nation.government_type, GovernmentType::Republic, "it is enlightened");
+        assert_eq!(
+            nation.military_culture,
+            MilitaryCulture::EastAsian,
+            "it fights as its former master drilled it"
+        );
+    }
+
+    #[test]
+    fn a_second_colony_joins_the_nation_that_already_exists() {
+        let mut world = little_world();
+        let mut existing = a_faction("united_states", "boston");
+        existing.treasury = 777.0;
+        world.1.insert(existing.id.clone(), existing);
+        let (provinces, factions) = after_independence(world);
+        assert!(provinces[&pid("virginia")].is_controlled_by(&fid("united_states")));
+        let nation = &factions[&fid("united_states")];
+        assert_eq!((nation.treasury, &nation.capital), (777.0, &pid("boston")), "not refounded");
+    }
+
+    #[test]
+    fn contented_colonies_and_home_provinces_do_not_secede() {
+        let (mut provinces, mut factions) = little_world();
+        let mut rng = seeded(1);
+        for _ in 0..500 {
+            check_independence_crises(&mut provinces, &mut factions, &mut vec![], &mut vec![], &mut rng);
+        }
+        assert!(provinces[&pid("virginia")].is_controlled_by(&fid("england")));
+
+        provinces.get_mut(&pid("virginia")).unwrap().state.governance = GovernanceType::CoreTerritory;
+        let (provinces, _) = after_independence((provinces, factions));
+        assert!(provinces[&pid("virginia")].is_controlled_by(&fid("england")));
+    }
+
+    #[test]
+    fn the_kind_of_break_decides_the_government() {
+        use TransformationType::*;
+        for (kind, enlightenment, expected) in [
+            (RepublicanRevolution, 0.0, GovernmentType::Republic),
+            (CompanyBreakaway, 0.0, GovernmentType::MerchantRepublic),
+            (ColonialIndependence, 0.41, GovernmentType::Republic),
+            (ColonialIndependence, 0.40, GovernmentType::ConstitutionalMonarchy),
+            (NationalLiberation, 0.9, GovernmentType::TribalConfederacy),
+            (FrontierConsolidation, 0.9, GovernmentType::TribalConfederacy),
+            (Conquest, 0.9, GovernmentType::AbsoluteMonarchy),
+        ] {
+            assert_eq!(government_for_independence(kind.clone(), enlightenment), expected, "{kind:?}");
+        }
+    }
+
+    fn bankruptcy_after(treasury: f32, ticks: usize) -> (Faction, Vec<String>) {
+        let mut factions = little_world().1;
+        let england = fid("england");
+        factions.get_mut(&england).unwrap().treasury = treasury;
+        let mut log = Vec::new();
+        for _ in 0..ticks {
+            check_bankruptcy(&mut factions, &mut log);
+        }
+        (factions.remove(&england).unwrap(), log)
+    }
+
+    #[test]
+    fn bankruptcy_is_declared_below_minus_500() {
+        let (solvent, log) = bankruptcy_after(-500.0, 1);
+        assert!(!solvent.is_bankrupt && log.is_empty());
+        let (ruined, log) = bankruptcy_after(-501.0, 1);
+        assert!(ruined.is_bankrupt);
+        assert!(ruined.stability < 0.56 && ruined.prestige < 0.31, "the shock is immediate");
+        assert!(log[0].contains("BANKRUPTCY"));
+    }
+
+    #[test]
+    fn bankruptcy_hurts_more_the_longer_it_lasts() {
+        let lost = |from, to| bankruptcy_after(-9000.0, from).0.stability - bankruptcy_after(-9000.0, to).0.stability;
+        assert!(lost(30, 40) > 2.0 * lost(1, 11), "a second decade is worse than the first");
+        let (after_two_years, log) = bankruptcy_after(-9000.0, 8);
+        assert_eq!(after_two_years.bankruptcy_ticks, 8);
+        assert!(log.last().unwrap().contains("Two years without pay"));
+    }
+
+    #[test]
+    fn austerity_slowly_refills_a_bankrupt_treasury() {
+        assert_eq!(bankruptcy_after(-1000.0, 10).0.treasury, -850.0);
+    }
+}

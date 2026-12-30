@@ -200,3 +200,59 @@ fn decide_for(
         decision.execute(state, result, rng);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::*;
+
+    #[test]
+    fn a_context_knows_its_own_lands_and_wars() {
+        let mut state = world_1680();
+        let count = |s: &GameState| DecisionContext::new(&fid("france"), s).unwrap().actor_war_count;
+        assert_eq!(count(&state), 0);
+        start_war(&mut state.diplomacy, "france", "spain");
+        start_war(&mut state.diplomacy, "england", "france");
+        start_war(&mut state.diplomacy, "russia", "ottoman");
+        assert_eq!(count(&state), 2);
+        let france = fid("france");
+        let ctx = DecisionContext::new(&france, &state).unwrap();
+        assert_eq!(ctx.actor_provinces.len(), state.province_count(&fid("france")));
+    }
+
+    #[test]
+    fn the_dead_make_no_decisions() {
+        assert!(DecisionContext::new(&fid("narnia"), &world_1680()).is_none());
+    }
+
+    #[test]
+    fn army_power_is_totalled_by_owner_and_by_enmity() {
+        let mut state = world_1680();
+        start_war(&mut state.diplomacy, "france", "spain");
+        start_war(&mut state.diplomacy, "england", "france");
+        state.armies = vec![
+            an_army(1, "france", "ile_de_france", 3, 1.0),
+            an_army(2, "france", "ile_de_france", 2, 1.0),
+            an_army(3, "spain", "aragon", 4, 1.0),
+            an_army(4, "england", "wales", 6, 1.0),
+            an_army(5, "russia", "muscovy", 50, 1.0),
+        ];
+        let france = fid("france");
+        let ctx = DecisionContext::new(&france, &state).unwrap();
+        assert_eq!(ctx.army_power_of(&fid("france")), 5.0);
+        assert_eq!(ctx.army_count_of(&fid("france")), 2);
+        assert_eq!(ctx.enemy_army_power(), 10.0, "Spain and England, not Russia");
+    }
+
+    #[test]
+    fn a_state_takes_at_most_three_decisions_a_season() {
+        let mut state = world_1680();
+        let mut rng = seeded(1);
+        for id in state.factions.keys().cloned().collect::<Vec<_>>() {
+            let mut result = TickResult::default();
+            decide_for(&id, &mut state, &mut result, &mut rng);
+            let headlines = result.log.iter().filter(|l| l.starts_with("  [") || l.starts_with("  ***")).count();
+            assert!(headlines <= 3, "{id}: {:?}", result.log);
+        }
+    }
+}

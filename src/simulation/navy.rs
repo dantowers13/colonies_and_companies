@@ -453,6 +453,7 @@ fn update_blockades(state: &mut GameState, result: &mut TickResult) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
 
     fn roster() -> Vec<ShipTemplate> {
         crate::data::loader::load_ships(std::path::Path::new("data")).expect("ships.toml loads")
@@ -515,5 +516,172 @@ mod tests {
         assert!(!med_1790.iter().any(|t| t.role == ShipRole::Galley));
         // The xebec sails on.
         assert!(med_1790.iter().any(|t| t.name == "Xebec"));
+    }
+
+    use crate::model::military::FleetOrder;
+
+    fn build(faction: &str, province: &str, gold: f32, crews: u32) -> (usize, GameState) {
+        let mut state = world_1680();
+        let f = state.factions.get_mut(&fid(faction)).unwrap();
+        (f.treasury, f.naval_manpower) = (gold, crews);
+        let built = build_fleet(&fid(faction), &pid(province), &mut state, &mut TickResult::default());
+        (built, state)
+    }
+
+    #[test]
+    fn portsmouth_launches_a_squadron_into_home_waters() {
+        let (built, state) = build("england", "london_southeast_england", 10_000.0, 100_000);
+        assert_eq!(built, 6);
+        let fleet = &state.fleets[0];
+        assert!(state.provinces[&pid("london_southeast_england")].sea_zone_access.contains(&fleet.location));
+        let crew: u32 = fleet.vessels.iter().map(|v| v.crew).sum();
+        let england = &state.factions[&fid("england")];
+        assert_eq!(england.naval_manpower, 100_000 - crew);
+        assert!((5_000.0..10_000.0).contains(&england.treasury));
+    }
+
+    #[test]
+    fn fleets_need_a_yard_of_your_own_money_and_crews() {
+        let yard = "london_southeast_england";
+        for (why, faction, province, gold, crews) in [
+            ("no shipyard", "england", "northern_england", 10_000.0, 100_000),
+            ("not yours", "france", yard, 10_000.0, 100_000),
+            ("no money", "england", yard, 50.0, 100_000),
+            ("no sailors", "england", yard, 10_000.0, 10),
+            ("no such place", "england", "atlantis", 10_000.0, 100_000),
+        ] {
+            let (built, state) = build(faction, province, gold, crews);
+            assert_eq!(built, 0, "{why}");
+            assert!(state.fleets.is_empty(), "{why}");
+            assert_eq!(state.factions[&fid(faction)].treasury, gold, "{why}: nothing spent");
+        }
+    }
+
+    #[test]
+    fn laying_up_the_weakest_fleet_returns_half_its_crews() {
+        let mut state = world_1680();
+        state.fleets = vec![
+            a_fleet(1, "england", "north_sea", 6, 2.0),
+            a_fleet(2, "england", "north_sea", 2, 1.0),
+            a_fleet(3, "france", "north_sea", 1, 1.0),
+        ];
+        let before = state.factions[&fid("england")].naval_manpower;
+        decommission_weakest(&fid("england"), &mut state, &mut TickResult::default());
+        assert_eq!(state.fleets.iter().map(|f| f.id).collect::<Vec<_>>(), [1, 3]);
+        assert_eq!(state.factions[&fid("england")].naval_manpower, before + 200);
+    }
+
+    fn sea_war(fleets: Vec<Fleet>) -> GameState {
+        let mut state = world_1680();
+        start_war(&mut state.diplomacy, "england", "france");
+        state.fleets = fleets;
+        state
+    }
+
+    fn blockader(state: &GameState, zone: &str) -> Option<String> {
+        state.sea_zones[&zid(zone)].blockaded_by.as_ref().map(|f| f.0.clone())
+    }
+
+    #[test]
+    fn a_dominant_fleet_off_enemy_ports_blockades_them() {
+        let mut state = sea_war(vec![a_fleet(1, "england", "english_channel", 6, 2.0)]);
+        let mut result = TickResult::default();
+        update_blockades(&mut state, &mut result);
+        assert_eq!(blockader(&state, "english_channel").as_deref(), Some("england"));
+        assert!(result.log[0].contains("blockades"));
+
+        state.fleets.clear();
+        let mut result = TickResult::default();
+        update_blockades(&mut state, &mut result);
+        assert_eq!(blockader(&state, "english_channel"), None);
+        assert!(result.log[0].contains("lifted"));
+    }
+
+    #[test]
+    fn blockades_need_war_strength_and_an_enemy_port() {
+        let blockades = |fleets: Vec<Fleet>, zone: &str, peace: bool| {
+            let mut state = sea_war(fleets);
+            if peace {
+                state.diplomacy.wars.clear();
+            }
+            update_blockades(&mut state, &mut TickResult::default());
+            blockader(&state, zone).is_some()
+        };
+        let english = |zone: &str, ships| a_fleet(1, "england", zone, ships, 2.0);
+        assert!(!blockades(vec![english("english_channel", 6)], "english_channel", true), "at peace");
+        assert!(!blockades(vec![english("english_channel", 1)], "english_channel", false), "one frigate");
+        assert!(!blockades(vec![english("black_sea", 6)], "black_sea", false), "no French ports there");
+        let contested = vec![english("english_channel", 6), a_fleet(2, "france", "english_channel", 5, 2.0)];
+        assert!(!blockades(contested, "english_channel", false), "the French are still afloat");
+    }
+
+    #[test]
+    fn the_stronger_fleet_wins_and_the_score_shows_it() {
+        let mut state = sea_war(vec![
+            a_fleet(1, "france", "english_channel", 2, 1.0),
+            a_fleet(2, "england", "english_channel", 6, 2.0),
+        ]);
+        let mut result = TickResult::default();
+        resolve_naval_battles(&mut state, &mut result, &mut seeded(1));
+        assert!(result.log[0].contains("england fleet 2 defeats the france fleet 1"), "{:?}", result.log);
+        assert!(state.fleets[0].vessels[0].strength < state.fleets[1].vessels[0].strength);
+        assert!(state.fleets[1].vessels[0].strength < 1.0, "victory is not free");
+        assert!(state.diplomacy.wars.values().next().unwrap().war_score > 0);
+    }
+
+    #[test]
+    fn fleets_at_peace_pass_each_other_by() {
+        let mut state = sea_war(vec![
+            a_fleet(1, "netherlands", "english_channel", 2, 1.0),
+            a_fleet(2, "england", "english_channel", 6, 2.0),
+        ]);
+        let mut result = TickResult::default();
+        resolve_naval_battles(&mut state, &mut result, &mut seeded(1));
+        assert!(result.log.is_empty());
+    }
+
+    #[test]
+    fn a_fleet_sails_where_it_is_sent_and_stays() {
+        let mut fleet = a_fleet(1, "england", "north_sea", 4, 1.0);
+        fleet.order = Some(FleetOrder::MoveTo(zid("caribbean_sea")));
+        let mut state = world_1680();
+        state.fleets = vec![fleet];
+        let mut legs = 0;
+        while state.fleets[0].location != zid("caribbean_sea") {
+            move_fleets(&mut state);
+            legs += 1;
+            assert!(legs < 12, "lost at sea in {}", state.fleets[0].location);
+        }
+        assert!(legs > 1);
+        assert_eq!(state.fleets[0].order, Some(FleetOrder::Hold));
+        move_fleets(&mut state);
+        assert_eq!(state.fleets[0].location, zid("caribbean_sea"));
+    }
+
+    #[test]
+    fn peacetime_fleets_come_home() {
+        let mut state = world_1680();
+        state.fleets = vec![a_fleet(1, "england", "bay_of_bengal", 4, 1.0)];
+        for _ in 0..10 {
+            move_fleets(&mut state);
+        }
+        let home = home_zones_of(&state, &BTreeSet::from([fid("england")]));
+        assert!(home.contains(&state.fleets[0].location));
+    }
+
+    #[test]
+    fn every_coastal_culture_can_plan_a_squadron_in_every_decade() {
+        let ships = roster();
+        let state = world_1680();
+        for p in state.provinces.values().filter(|p| p.has_port) {
+            let Some(owner) = &p.state.controller else { continue };
+            let culture = state.factions[owner].military_culture;
+            for year in (1680..=1820).step_by(10) {
+                let available = available_ships(&ships, culture, year, &owner.0);
+                if culture != MilitaryCulture::SteppeNomad {
+                    assert_eq!(plan_squadron(&available, 6).len(), 6, "{owner} in {year}");
+                }
+            }
+        }
     }
 }

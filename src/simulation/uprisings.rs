@@ -169,3 +169,96 @@ fn resolve_capital_uprising(
         province.state.garrison = 0;  // old garrison dissolved or switched sides
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::*;
+
+    use crate::model::faction::GovernmentType;
+
+    /// Set the mood of one province and calm every other.
+    fn only_restless(province: &str, enlightenment: f32) -> GameState {
+        let mut state = world_1680();
+        for (id, p) in state.provinces.iter_mut() {
+            let restless = id.0 == province;
+            p.state.loyalty = if restless { 0.0 } else { 1.0 };
+            p.state.grievance = if restless { 1.0 } else { 0.0 };
+            p.state.enlightenment = enlightenment;
+            p.state.garrison = 0;
+        }
+        state
+    }
+
+    /// Tick until something fires, or give up after 1,000 seasons.
+    fn until_it_blows(state: &mut GameState) -> TickResult {
+        let mut rng = seeded(3);
+        for _ in 0..1000 {
+            let mut result = TickResult::default();
+            tick(state, &mut result, &mut rng);
+            if !result.events_fired.is_empty() {
+                return result;
+            }
+        }
+        TickResult::default()
+    }
+
+    #[test]
+    fn a_content_world_never_rises() {
+        assert!(until_it_blows(&mut only_restless("", 0.0)).events_fired.is_empty());
+    }
+
+    #[test]
+    fn a_provincial_revolt_throws_off_its_ruler() {
+        let mut state = only_restless("bohemia", 0.0);
+        state.provinces.get_mut(&pid("bohemia")).unwrap().state.garrison = 1;
+        let before = state.factions[&fid("habsburg")].clone();
+        let result = until_it_blows(&mut state);
+
+        assert_eq!(result.events_fired, ["Revolt: Bohemia"]);
+        let bohemia = &state.provinces[&pid("bohemia")].state;
+        assert_eq!(bohemia.controller, None);
+        assert_eq!(bohemia.governance, GovernanceType::Frontier);
+        assert_eq!(bohemia.garrison, 0);
+        assert!(bohemia.grievance < 1.0, "winning lets off steam");
+
+        let after = &state.factions[&fid("habsburg")];
+        assert!(after.stability < before.stability && after.prestige < before.prestige);
+    }
+
+    #[test]
+    fn a_capital_rising_changes_the_government_not_the_map() {
+        let mut state = only_restless("ile_de_france", 0.9);
+        let result = until_it_blows(&mut state);
+        let france = &state.factions[&fid("france")];
+        assert_eq!(result.events_fired, [format!("Revolution: {}", france.name)]);
+        assert_eq!(france.government_type, GovernmentType::ConstitutionalMonarchy);
+        assert!(state.provinces[&pid("ile_de_france")].is_controlled_by(&fid("france")));
+    }
+
+    #[test]
+    fn without_new_ideas_one_king_replaces_another() {
+        let mut state = only_restless("ile_de_france", 0.1);
+        until_it_blows(&mut state);
+        assert_eq!(state.factions[&fid("france")].government_type, GovernmentType::AbsoluteMonarchy);
+    }
+
+    #[test]
+    fn a_new_regime_repudiates_the_old_debts() {
+        let mut state = only_restless("ile_de_france", 0.9);
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        france.is_bankrupt = true;
+        france.bankruptcy_ticks = 40;
+        france.treasury = -5000.0;
+        until_it_blows(&mut state);
+        let france = &state.factions[&fid("france")];
+        assert!(!france.is_bankrupt);
+        assert_eq!((france.bankruptcy_ticks, france.treasury), (0, -100.0));
+    }
+
+    #[test]
+    fn colonies_are_not_this_systems_business() {
+        let mut state = only_restless("jamaica", 0.5);
+        assert!(until_it_blows(&mut state).events_fired.is_empty());
+    }
+}

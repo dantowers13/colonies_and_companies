@@ -58,6 +58,12 @@ impl ElevationGrid {
         Ok(ElevationGrid { width: WIDTH, height: HEIGHT, data })
     }
 
+    #[cfg(test)]
+    pub fn from_cells(width: usize, height: usize, data: Vec<i16>) -> Self {
+        assert_eq!(data.len(), width * height);
+        ElevationGrid { width, height, data }
+    }
+
     pub fn width(&self) -> usize {
         self.width
     }
@@ -160,5 +166,56 @@ impl ReliefAccum {
             ruggedness_m: variance.sqrt(),
             highland_share: self.highland as f64 / n,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    fn relief(samples: &[i16]) -> ProvinceRelief {
+        let mut accum = ReliefAccum::default();
+        samples.iter().for_each(|&m| accum.add(m));
+        accum.finish()
+    }
+
+    #[test]
+    fn relief_is_summarised_correctly() {
+        let r = relief(&[0, 1000, 2000]);
+        assert_eq!((r.mean_m, r.max_m, r.min_m), (1000.0, 2000, 0));
+        assert!((r.ruggedness_m - 816.5).abs() < 0.1);
+        assert!((r.highland_share - 2.0 / 3.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_high_plateau_is_level_and_broken_lowland_is_not() {
+        assert_eq!(relief(&[4500; 50]).ruggedness_m, 0.0);
+        assert!(relief(&[0, 900, 0, 900]).ruggedness_m > 400.0);
+    }
+
+    #[test]
+    fn land_below_the_sea_keeps_its_own_maximum() {
+        let r = relief(&[-20, -5, -40]);
+        assert_eq!((r.max_m, r.min_m), (-5, -40));
+        assert_eq!(relief(&[]).mean_m, 0.0);
+    }
+
+    #[test]
+    fn lookups_wrap_east_and_west_and_stop_at_the_poles() {
+        let grid = ElevationGrid::from_cells(4, 2, vec![1, 2, 3, 4, 5, 6, 7, NODATA]);
+        assert_eq!(grid.at(45.0, -179.0), Some(1));
+        assert_eq!(grid.at(45.0, 181.0), Some(1), "one degree past the antimeridian");
+        assert_eq!(grid.at(90.0, 0.0), Some(3));
+        assert_eq!(grid.at(-90.0, 0.0), Some(7));
+        assert_eq!(grid.at(-45.0, 179.0), None, "no data");
+    }
+
+    #[test]
+    fn a_file_of_the_wrong_size_is_refused() {
+        let path = temp_file("short.bin", "not five million cells");
+        let error = ElevationGrid::load(&path).err().unwrap().to_string();
+        std::fs::remove_file(&path).unwrap();
+        assert!(error.contains("expected 116640000"), "{error}");
     }
 }

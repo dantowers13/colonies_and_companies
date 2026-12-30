@@ -25,8 +25,8 @@ feed so far; see [godot/README.md](godot/README.md)). A 140-year campaign runs h
 seconds and produces a plausible 1820: Qing, France, the Mughals, the Ottomans
 and the Habsburgs as great powers, South American republics winning
 independence, coalition wars in the Spanish-Succession mould, and Calcutta
-growing on roughly its historical schedule. 138 tests pass, including
-historical-plausibility tests that assert those outcomes.
+growing on roughly its historical schedule. 479 tests pass, including
+two full campaigns that check the great powers and the microstates of 1820.
 
 ## Running it
 

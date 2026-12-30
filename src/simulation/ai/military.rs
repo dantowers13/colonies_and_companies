@@ -254,6 +254,7 @@ impl Decision for DecommissionFleet {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::data::adjacency::SubregionAdjacency;
     use crate::model::diplomacy::DiplomacyState;
     use crate::model::faction::{DomesticFactions, GovernmentType};
@@ -348,6 +349,116 @@ mod tests {
         };
         let score = decision.score(&ctx);
         assert!(score >= 0.6, "bankrupt faction should urgently seek peace (score={})", score);
+    }
+
+    /// What the AI of `actor` is willing to do, best first.
+    fn agenda(state: &GameState, actor: &str) -> Vec<(String, f32)> {
+        let actor = fid(actor);
+        let ctx = DecisionContext::new(&actor, state).unwrap();
+        let mut out: Vec<(String, f32)> = candidates(&ctx, &mut seeded(1))
+            .iter()
+            .map(|d| (d.label(), d.score(&ctx)))
+            .filter(|(_, s)| *s > 0.0)
+            .collect();
+        out.sort_by(|a, b| b.1.total_cmp(&a.1));
+        out
+    }
+
+    fn score_of(state: &GameState, actor: &str, label: &str) -> f32 {
+        agenda(state, actor).iter().find(|(l, _)| l.starts_with(label)).map_or(0.0, |(_, s)| *s)
+    }
+
+    fn rich_france() -> GameState {
+        let mut state = world_1680();
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        (france.treasury, france.manpower, france.naval_manpower) = (10_000.0, 100_000, 50_000);
+        state
+    }
+
+    #[test]
+    fn war_makes_raising_an_army_urgent_and_being_outmatched_more_so() {
+        let mut state = rich_france();
+        let peace = score_of(&state, "france", "raises an army");
+        start_war(&mut state.diplomacy, "spain", "france");
+        let war = score_of(&state, "france", "raises an army");
+        state.armies = vec![an_army(1, "spain", "aragon", 5, 1.0)];
+        let outmatched = score_of(&state, "france", "raises an army");
+        assert!(0.0 < peace && peace < war && war < outmatched);
+    }
+
+    #[test]
+    fn armies_muster_at_the_capital_or_wherever_is_left() {
+        let mut state = rich_france();
+        assert!(score_of(&state, "france", "raises an army at ile_de_france") > 0.0);
+        state.provinces.get_mut(&pid("ile_de_france")).unwrap().state.controller = Some(fid("spain"));
+        assert_eq!(score_of(&state, "france", "raises an army at ile_de_france"), 0.0);
+        assert!(score_of(&state, "france", "raises an army") > 0.0);
+    }
+
+    #[test]
+    fn a_peacetime_state_keeps_one_army_and_a_great_one_more_in_war() {
+        let mut state = rich_france();
+        state.armies = vec![an_army(1, "france", "ile_de_france", 5, 1.0)];
+        assert_eq!(score_of(&state, "france", "raises an army"), 0.0);
+        start_war(&mut state.diplomacy, "spain", "france");
+        assert!(score_of(&state, "france", "raises an army") > 0.0);
+    }
+
+    #[test]
+    fn the_army_shrinks_in_peace_never_in_war() {
+        let mut state = rich_france();
+        state.armies = vec![an_army(1, "france", "alsace", 5, 1.0), an_army(2, "france", "alsace", 5, 1.0)];
+        assert!(score_of(&state, "france", "demobilises") > 0.0);
+        start_war(&mut state.diplomacy, "spain", "france");
+        assert_eq!(score_of(&state, "france", "demobilises"), 0.0);
+    }
+
+    #[test]
+    fn a_single_army_is_kept_until_the_money_runs_out() {
+        let mut state = rich_france();
+        state.armies = vec![an_army(1, "france", "alsace", 5, 1.0)];
+        assert_eq!(score_of(&state, "france", "demobilises"), 0.0);
+        state.factions.get_mut(&fid("france")).unwrap().treasury = 100.0;
+        let broke = score_of(&state, "france", "demobilises");
+        state.factions.get_mut(&fid("france")).unwrap().is_bankrupt = true;
+        assert!(0.0 < broke && broke < score_of(&state, "france", "demobilises"));
+    }
+
+    #[test]
+    fn an_unaffordable_navy_is_laid_up_in_peacetime() {
+        let mut state = rich_france();
+        state.fleets = vec![a_fleet(1, "france", "bay_of_biscay", 6, 1.0)];
+        assert_eq!(score_of(&state, "france", "lays up"), 0.0);
+        state.factions.get_mut(&fid("france")).unwrap().treasury = 100.0;
+        assert!(score_of(&state, "france", "lays up") > 0.0);
+        start_war(&mut state.diplomacy, "spain", "france");
+        assert_eq!(score_of(&state, "france", "lays up"), 0.0);
+    }
+
+    #[test]
+    fn fleets_are_laid_down_for_war_or_when_there_are_none() {
+        let mut state = rich_france();
+        let first = score_of(&state, "france", "lays down a fleet");
+        state.fleets = vec![a_fleet(1, "france", "bay_of_biscay", 6, 1.0)];
+        assert!(first > 0.0);
+        assert_eq!(score_of(&state, "france", "lays down a fleet"), 0.0, "one is enough in peace");
+        start_war(&mut state.diplomacy, "england", "france");
+        assert!(score_of(&state, "france", "lays down a fleet") > first);
+        assert_eq!(score_of(&state, "tibet", "lays down a fleet"), 0.0, "Tibet has no shipyard");
+    }
+
+    #[test]
+    fn only_the_losing_side_sues_for_peace() {
+        let mut state = rich_france();
+        let war = start_war(&mut state.diplomacy, "france", "spain");
+        for faction in ["france", "spain"] {
+            state.factions.get_mut(&fid(faction)).unwrap().is_bankrupt = true;
+        }
+        state.diplomacy.wars.get_mut(&war).unwrap().war_score = 70;
+        assert!(score_of(&state, "spain", "sues for peace") > 0.0);
+        assert_eq!(score_of(&state, "france", "sues for peace"), 0.0);
+        state.diplomacy.wars.get_mut(&war).unwrap().war_score = 10;
+        assert_eq!(score_of(&state, "spain", "sues for peace"), 0.0, "not while it is close");
     }
 }
 

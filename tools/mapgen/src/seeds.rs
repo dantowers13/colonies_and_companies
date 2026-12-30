@@ -177,3 +177,56 @@ pub fn load_province_facts(provinces_dir: &Path) -> Result<Vec<ProvinceFact>> {
     }
     Ok(ids)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    fn load(name: &str, text: &str) -> Result<Seeds> {
+        let path = temp_file(name, text);
+        let loaded = Seeds::load(&path);
+        std::fs::remove_file(&path).unwrap();
+        loaded
+    }
+
+    #[test]
+    fn seeds_are_ordered_by_id_whatever_the_file_says() {
+        let s = load("order.toml", "[seeds]\nzealand = [55.0, 12.0]\nalsace = [48.0, 7.5]\n").unwrap();
+        let ids: Vec<_> = s.list.iter().map(|s| (s.index, s.id.as_str())).collect();
+        assert_eq!(ids, [(0, "alsace"), (1, "zealand")]);
+    }
+
+    #[test]
+    fn extra_anchors_follow_the_principal_one() {
+        let s = load("anchors.toml", "[seeds]\nfiji = [-18.0, 178.0]\n[anchors]\nfiji = [[-16.5, 179.3]]\n").unwrap();
+        assert_eq!(s.list[0].anchors, [[-18.0, 178.0], [-16.5, 179.3]]);
+        assert_eq!((s.list[0].lat, s.list[0].lon), (-18.0, 178.0));
+    }
+
+    #[test]
+    fn impossible_coordinates_and_orphan_anchors_are_refused() {
+        let far = load("far.toml", "[seeds]\nmars = [95.0, 0.0]\n").unwrap_err().to_string();
+        assert!(far.contains("mars") && far.contains("out-of-range"), "{far}");
+        let orphan = load("orphan.toml", "[seeds]\na = [0.0, 0.0]\n[anchors]\nb = [[1.0, 1.0]]\n").unwrap_err();
+        assert!(orphan.to_string().contains(": b"), "{orphan}");
+    }
+
+    #[test]
+    fn seeds_and_provinces_must_match_exactly() {
+        let s = seeds(&[("a", 0.0, 0.0), ("b", 0.0, 0.0)]);
+        let check = |ids: &[&str]| s.cross_check(&ids.iter().map(|s| s.to_string()).collect::<Vec<_>>());
+        check(&["b", "a"]).unwrap();
+        let error = check(&["b", "c"]).unwrap_err().to_string();
+        assert!(error.contains("have no seed: c") && error.contains("name no province: a"), "{error}");
+    }
+
+    #[test]
+    fn the_shipped_seeds_match_the_shipped_provinces() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+        let facts = load_province_facts(&root.join("provinces")).unwrap();
+        let ids: Vec<String> = facts.iter().map(|f| f.id.clone()).collect();
+        Seeds::load(&root.join("map/seeds.toml")).unwrap().cross_check(&ids).unwrap();
+        assert!(facts.iter().all(|f| !f.towns.is_empty()));
+    }
+}

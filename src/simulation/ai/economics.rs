@@ -147,6 +147,7 @@ impl Decision for InvestInProvince {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::data::adjacency::SubregionAdjacency;
     use crate::model::diplomacy::DiplomacyState;
     use crate::model::faction::{DomesticFactions, GovernmentType};
@@ -214,6 +215,85 @@ mod tests {
         };
         let decision = RaiseTariffs { actor: fid.clone(), province_count: 1 };
         assert_eq!(decision.score(&ctx), 0.0, "bankrupt faction cannot raise tariffs");
+    }
+
+    use crate::model::economy::{TradeGood, TradePolicy};
+    use crate::model::province::Tier;
+
+    fn france_with(treasury: f32, tariff: f32) -> GameState {
+        let mut state = world_1680();
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        france.treasury = treasury;
+        france.trade_policies.insert(
+            TradeGood::Sugar,
+            TradePolicy { import_tariff: tariff, ..TradePolicy::default() },
+        );
+        state
+    }
+
+    fn score(state: &GameState, label: &str) -> f32 {
+        let france = fid("france");
+        let ctx = DecisionContext::new(&france, state).unwrap();
+        let found = candidates(&ctx);
+        let decision = found.iter().find(|d| d.label().starts_with(label)).unwrap();
+        decision.score(&ctx)
+    }
+
+    fn sugar_tariff_after(decision: fn() -> Box<dyn Decision>, start: f32, times: usize) -> f32 {
+        let mut state = france_with(0.0, start);
+        for _ in 0..times {
+            decision().execute(&mut state, &mut TickResult::default(), &mut seeded(1));
+        }
+        state.factions[&fid("france")].trade_policies[&TradeGood::Sugar].import_tariff
+    }
+
+    #[test]
+    fn tariffs_go_up_when_poor_and_down_when_rich() {
+        let (poor, rich) = (france_with(10.0, 0.1), france_with(100_000.0, 0.1));
+        assert!(score(&poor, "raises") > 0.0 && score(&poor, "lowers") == 0.0);
+        assert!(score(&rich, "raises") == 0.0 && score(&rich, "lowers") > 0.0);
+    }
+
+    #[test]
+    fn tariff_changes_are_gradual_and_bounded() {
+        let raise = || Box::new(RaiseTariffs { actor: fid("france"), province_count: 22 }) as Box<dyn Decision>;
+        let lower = || Box::new(LowerTariffs { actor: fid("france") }) as Box<dyn Decision>;
+        assert!((sugar_tariff_after(raise, 0.10, 1) - 0.12).abs() < 1e-6);
+        assert!((sugar_tariff_after(raise, 0.10, 100) - 0.35).abs() < 1e-6);
+        assert!((sugar_tariff_after(lower, 0.10, 1) - 0.09).abs() < 1e-6);
+        assert!((sugar_tariff_after(lower, 0.10, 100) - 0.05).abs() < 1e-6);
+        assert!((sugar_tariff_after(raise, 0.60, 1) - 0.60).abs() < 1e-6, "a player's higher rate stands");
+    }
+
+    #[test]
+    fn investment_goes_to_the_least_developed_province() {
+        let mut state = france_with(10_000.0, 0.1);
+        state.provinces.get_mut(&pid("auvergne")).unwrap().state.development = Tier::new(1);
+        for p in state.provinces.values_mut().filter(|p| p.id != pid("auvergne")) {
+            p.state.development = Tier::new(4);
+        }
+        Box::new(InvestInProvince { actor: fid("france") }).execute(
+            &mut state,
+            &mut TickResult::default(),
+            &mut seeded(1),
+        );
+        assert_eq!(state.provinces[&pid("auvergne")].state.development, Tier::new(2));
+        assert_eq!(state.factions[&fid("france")].treasury, 9_700.0);
+    }
+
+    #[test]
+    fn investment_needs_money_and_somewhere_to_spend_it() {
+        let mut state = france_with(100_000.0, 0.1);
+        assert!(score(&state, "invests") > 0.0);
+        state.date.advance();
+        assert_eq!(score(&state, "invests"), 0.0, "not every season");
+        let mut state = france_with(100.0, 0.1);
+        assert_eq!(score(&state, "invests"), 0.0);
+        state = france_with(100_000.0, 0.1);
+        for p in state.provinces.values_mut() {
+            p.state.development = Tier::new(3);
+        }
+        assert_eq!(score(&state, "invests"), 0.0);
     }
 }
 

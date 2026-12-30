@@ -199,3 +199,70 @@ fn province_at(raster: &ProvinceRaster, grid: Grid, lat: f64, lon: f64) -> u16 {
     let col = grid.col_of(lon).round().rem_euclid(grid.width as f64) as u32;
     raster.cells[grid.index(col, row as u32)]
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::fixtures::*;
+
+    use crate::features::{NamedLake, NamedRiver, LAKE};
+    use geo::LineString;
+
+    /// `aaaabbbbcccc` across the equator: a in the west, c in the east.
+    fn three_provinces() -> ProvinceRaster {
+        draw(&["............", "............", "aaaabbbbcccc", "aaaabbbbcccc", "............", "............"])
+    }
+
+    fn river(raster: &ProvinceRaster, name: &str, course: &[(f64, f64)]) -> Features {
+        let mut features = Features::empty(raster.grid);
+        features.rivers.push(NamedRiver { name: name.into(), line: LineString::from(course.to_vec()) });
+        features
+    }
+
+    const EASTWARD: [(f64, f64); 4] = [(-150.0, 10.0), (-15.0, 10.0), (15.0, 10.0), (135.0, 10.0)];
+
+    #[test]
+    fn a_river_runs_downhill_whichever_way_it_was_drawn() {
+        let raster = three_provinces();
+        // High in the east: the river, drawn eastward, flows west.
+        let slope = ground(raster.grid, |x, _| x as i16 * 100);
+        let found = rivers(&raster, &river(&raster, "Rhine", &EASTWARD), Some(&slope));
+        assert_eq!(found[0].provinces, [2, 1], "source to mouth");
+        assert_eq!(found[0].mouth, Some(1));
+        assert_eq!(found[0].navigable_provinces, 1, "boats stop at 200 m");
+    }
+
+    #[test]
+    fn streams_and_nameless_waters_are_not_routes() {
+        let raster = three_provinces();
+        let brook = river(&raster, "Brook", &[(0.0, 10.0), (0.5, 10.0)]);
+        assert!(rivers(&raster, &brook, None).is_empty());
+        assert!(rivers(&raster, &river(&raster, "", &EASTWARD), None).is_empty());
+    }
+
+    #[test]
+    fn a_river_split_across_features_is_one_river() {
+        let raster = three_provinces();
+        let mut features = river(&raster, "Danube", &EASTWARD[..2]);
+        features.rivers.extend(river(&raster, "Danube", &EASTWARD[2..]).rivers);
+        assert_eq!(rivers(&raster, &features, None).len(), 1);
+    }
+
+    #[test]
+    fn a_lake_knows_its_shore_and_size() {
+        let raster = draw(&["......", "aa.bbc", "aa.bbc", "......"]);
+        let mut features = Features::empty(raster.grid);
+        features.lakes.push(NamedLake { name: "Superior".into() });
+        for y in [1, 2] {
+            let i = raster.grid.index(2, y);
+            features.cells[i] |= LAKE;
+            features.lake_of[i] = 1;
+        }
+        let found = lakes(&raster, &features, Some(&ground(raster.grid, |_, _| 183)));
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].name.as_str(), found[0].surface_m), ("Superior", 183));
+        assert_eq!(found[0].shore, [1, 2], "c is not on it");
+        let area: f64 = [1, 2].iter().map(|&y| raster.grid.pixel_area_km2(y)).sum();
+        assert!((found[0].area_km2 - area).abs() < 1e-6);
+    }
+}

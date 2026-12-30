@@ -517,6 +517,7 @@ pub fn tick_wars(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::model::faction::{DomesticFactions, GovernmentType as Gov};
     use crate::model::province::{Climate, ProvinceState, Terrain, Tier};
     use crate::model::religion::Faith;
@@ -918,6 +919,206 @@ mod tests {
             provinces[&ProvinceId("cap".into())].is_controlled_by(&FactionId("winner".into())),
             "a capital that is the loser's last province falls — total conquest"
         );
+    }
+
+    type Lands = BTreeMap<ProvinceId, Province>;
+
+    fn lands(list: &[(&str, &str, &str)]) -> Lands {
+        list.iter().map(|&(id, region, owner)| (pid(id), a_province(id, region, Some(owner)))).collect()
+    }
+
+    fn states(list: &[(&str, &str)]) -> BTreeMap<FactionId, Faction> {
+        list.iter().map(|&(id, capital)| (fid(id), a_faction(id, capital))).collect()
+    }
+
+    /// An aggressive neighbour with 2,000g eyeing a 1,000g target, for 4,000
+    /// seasons. `edit` may give it a reason to stay its hand.
+    fn ever_declares(edit: impl FnOnce(&mut BTreeMap<FactionId, Faction>, &mut DiplomacyState, &mut Lands)) -> bool {
+        let mut factions = states(&[("wolf", "den"), ("sheep", "fold")]);
+        factions.get_mut(&fid("wolf")).unwrap().treasury = 2000.0;
+        factions.get_mut(&fid("wolf")).unwrap().aggression = 1.0;
+        let mut diplomacy = DiplomacyState::default();
+        let mut provinces = lands(&[("den", "west", "wolf"), ("fold", "east", "sheep")]);
+        edit(&mut factions, &mut diplomacy, &mut provinces);
+        let adjacency = SubregionAdjacency::from_pairs([("west".into(), "east".into())]);
+        let mut rng = seeded(1);
+        (0..4000).any(|_| {
+            consider_declaring_war(&fid("wolf"), &factions, &diplomacy, &provinces, &adjacency, 10, &mut rng)
+                .is_some()
+        })
+    }
+
+    #[test]
+    fn a_strong_aggressive_neighbour_attacks_sooner_or_later() {
+        assert!(ever_declares(|_, _, _| {}));
+    }
+
+    #[test]
+    fn weakness_at_home_keeps_the_peace() {
+        let wolf = |edit: fn(&mut Faction)| ever_declares(|f, _, _| edit(f.get_mut(&fid("wolf")).unwrap()));
+        assert!(!wolf(|w| w.is_bankrupt = true));
+        assert!(!wolf(|w| w.stability = 0.54));
+        assert!(!wolf(|w| w.treasury = 499.0));
+    }
+
+    #[test]
+    fn treaties_and_truces_keep_the_peace() {
+        let key = (fid("sheep"), fid("wolf"));
+        for status in [RelationStatus::Allied, RelationStatus::Protectorate] {
+            assert!(!ever_declares(|_, d, _| d.relations.entry(key.clone()).or_default().status = status));
+        }
+        assert!(!ever_declares(|_, d, _| d.set_truce(&fid("wolf"), &fid("sheep"), 11)));
+        assert!(ever_declares(|_, d, _| d.set_truce(&fid("wolf"), &fid("sheep"), 10)), "expired");
+    }
+
+    #[test]
+    fn havens_neither_attack_nor_are_attacked() {
+        assert!(!ever_declares(|_, _, p| p.get_mut(&pid("den")).unwrap().state.population = 50));
+        assert!(!ever_declares(|_, _, p| p.get_mut(&pid("fold")).unwrap().state.population = 50));
+    }
+
+    #[test]
+    fn nobody_marches_on_a_land_they_cannot_reach() {
+        assert!(!ever_declares(|_, _, p| p.get_mut(&pid("fold")).unwrap().subregion = "far_side".into()));
+    }
+
+    #[test]
+    fn two_wars_are_enough() {
+        assert!(!ever_declares(|_, d, _| {
+            start_war(d, "wolf", "bear");
+            start_war(d, "fox", "wolf");
+        }));
+    }
+
+    #[test]
+    fn neither_giants_nor_beggars_are_worth_attacking() {
+        let sheep = |gold| ever_declares(|f, _, _| f.get_mut(&fid("sheep")).unwrap().treasury = gold);
+        assert!(!sheep(1900.0), "too strong");
+        assert!(!sheep(150.0), "nothing to take");
+    }
+
+    fn odds(edit: impl FnOnce(&mut Faction, &mut Faction, &mut DiplomacyState)) -> f32 {
+        let (mut a, mut b, mut d) = (a_faction("a", "x"), a_faction("b", "y"), DiplomacyState::default());
+        edit(&mut a, &mut b, &mut d);
+        war_probability(&a, &fid("a"), &b, &fid("b"), &d).0
+    }
+
+    #[test]
+    fn rivalry_faith_and_ill_will_make_war_likelier() {
+        let base = odds(|_, _, _| {});
+        assert!((odds(|a, _, _| a.rivals.push(fid("b"))) / base - 3.0).abs() < 1e-3);
+        assert!((odds(|_, b, _| b.primary_faith = Faith::Sunni) / base - 2.0).abs() < 1e-3);
+        let hatred = odds(|_, _, d| d.relations.entry((fid("a"), fid("b"))).or_default().opinion = -100);
+        assert!((hatred / base - 2.0).abs() < 1e-3);
+        assert_eq!(odds(|a, _, _| a.aggression = 0.0), 0.0, "pacifists never do");
+    }
+
+    #[test]
+    fn declaring_war_ends_good_relations_with_every_defender() {
+        let mut diplomacy = DiplomacyState::default();
+        declare_war(
+            fid("a"),
+            fid("b"),
+            WarMotivation { casus_belli: CasusBelli::ColonialRivalry, reason: "over sugar" },
+            &mut diplomacy,
+            &states(&[("a", "x"), ("b", "y")]),
+            &mut vec![],
+            12,
+        );
+        let war = diplomacy.wars.values().next().unwrap();
+        assert_eq!((war.started_turn, war.war_score), (12, 0));
+        let relation = diplomacy.relation(&fid("a"), &fid("b"));
+        assert_eq!((relation.status, relation.opinion), (RelationStatus::AtWar, -50));
+    }
+
+    #[test]
+    fn a_negotiated_peace_restores_the_map_and_imposes_a_truce() {
+        let mut diplomacy = DiplomacyState::default();
+        let id = start_war(&mut diplomacy, "a", "b");
+        let mut provinces = lands(&[("x", "west", "a"), ("y", "east", "b")]);
+        provinces.get_mut(&pid("y")).unwrap().state.occupier = Some(fid("a"));
+        end_war_status_quo(&id, &mut diplomacy, &mut provinces, 100, &mut vec![]);
+
+        assert!(!diplomacy.are_at_war(&fid("a"), &fid("b")));
+        assert!(diplomacy.under_truce(&fid("a"), &fid("b"), 100 + TRUCE_TICKS - 1));
+        let y = &provinces[&pid("y")].state;
+        assert_eq!((&y.controller, &y.occupier), (&Some(fid("b")), &None));
+    }
+
+    #[test]
+    fn an_even_war_ends_in_exhaustion_with_nothing_gained() {
+        let mut diplomacy = DiplomacyState::default();
+        start_war(&mut diplomacy, "a", "b");
+        let mut provinces = lands(&[("x", "west", "a"), ("x2", "west", "a"), ("y", "east", "b"), ("y2", "east", "b")]);
+        let mut factions = states(&[("a", "x"), ("b", "y")]);
+        let adjacency = SubregionAdjacency::from_pairs([("west".into(), "east".into())]);
+        let mut log = Vec::new();
+        let mut rng = seeded(1);
+        let mut tick = 0;
+        while !diplomacy.wars.is_empty() {
+            tick += 1;
+            tick_wars(&mut diplomacy, &mut factions, &mut provinces, &[], &adjacency, &mut log, &mut rng, tick);
+        }
+        assert_eq!(tick, 60, "fifteen years");
+        assert!(log.last().unwrap().contains("exhaustion peace"));
+        assert_eq!(provinces.values().filter(|p| p.is_controlled_by(&fid("a"))).count(), 2);
+        assert!(factions[&fid("a")].stability < 0.7, "war wears a state down");
+    }
+
+    /// France takes `count` provinces off Spain.
+    fn cede(count: usize, edit: impl FnOnce(&mut Lands)) -> (Lands, BTreeMap<FactionId, Faction>) {
+        let mut provinces = lands(&[
+            ("paris", "west", "france"),
+            ("madrid", "east", "spain"),
+            ("aragon", "east", "spain"),
+            ("flanders", "east", "spain"),
+        ]);
+        provinces.get_mut(&pid("flanders")).unwrap().state.governance = GovernanceType::TradingPost;
+        edit(&mut provinces);
+        let mut factions = states(&[("france", "paris"), ("spain", "madrid")]);
+        let adjacency = SubregionAdjacency::from_pairs([("west".into(), "east".into())]);
+        transfer_provinces(
+            &fid("france"), &fid("spain"), count, &mut provinces, &adjacency, &mut factions, &mut vec![],
+        );
+        (provinces, factions)
+    }
+
+    fn french(provinces: &Lands) -> Vec<&str> {
+        provinces.values().filter(|p| p.is_controlled_by(&fid("france"))).map(|p| p.id.0.as_str()).collect()
+    }
+
+    #[test]
+    fn the_loosest_holdings_are_ceded_first() {
+        assert_eq!(french(&cede(1, |_| {}).0), ["flanders", "paris"]);
+        assert_eq!(french(&cede(2, |_| {}).0), ["aragon", "flanders", "paris"]);
+    }
+
+    #[test]
+    fn what_an_army_holds_it_keeps() {
+        let (provinces, _) = cede(1, |p| p.get_mut(&pid("aragon")).unwrap().state.occupier = Some(fid("france")));
+        assert_eq!(french(&provinces), ["aragon", "paris"]);
+        assert_eq!(provinces[&pid("aragon")].state.occupier, None);
+    }
+
+    #[test]
+    fn conquered_homeland_is_ruled_as_a_restless_colony() {
+        let (provinces, _) = cede(2, |_| {});
+        let aragon = &provinces[&pid("aragon")].state;
+        assert_eq!(aragon.governance, GovernanceType::CrownColony);
+        assert_eq!((aragon.loyalty, aragon.grievance), (0.35, 0.55));
+        assert_eq!(provinces[&pid("flanders")].state.governance, GovernanceType::TradingPost);
+    }
+
+    #[test]
+    fn an_indemnity_moves_gold_and_creates_none() {
+        let (provinces, factions) = cede(1, |p| {
+            for id in ["aragon", "flanders"] {
+                p.get_mut(&pid(id)).unwrap().subregion = "beyond_the_sea".into();
+            }
+        });
+        assert_eq!(french(&provinces), ["paris"]);
+        assert_eq!(factions[&fid("france")].treasury, 1200.0);
+        assert_eq!(factions[&fid("spain")].treasury, 800.0);
     }
 }
 

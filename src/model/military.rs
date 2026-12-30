@@ -297,3 +297,74 @@ pub struct BattleResult {
     pub defender_casualties: f32,
     pub narrative: String,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::*;
+
+    fn template(from: u16, until: u16, factions: &[&str]) -> UnitTemplate {
+        UnitTemplate {
+            id: "guards".into(),
+            name: "Guards".into(),
+            role: UnitType::LineInfantry,
+            cultures: vec![MilitaryCulture::WesternEuropean],
+            from,
+            until,
+            power: 1.0,
+            gold_cost: 10.0,
+            men: 1000,
+            factions: factions.iter().map(|s| s.to_string()).collect(),
+        }
+    }
+
+    #[test]
+    fn units_serve_from_first_year_to_last_inclusive() {
+        let t = template(1700, 1750, &[]);
+        let serves = |year| t.available(MilitaryCulture::WesternEuropean, year, "france");
+        assert!(!serves(1699));
+        assert!(serves(1700) && serves(1750));
+        assert!(!serves(1751));
+    }
+
+    #[test]
+    fn units_are_gated_by_culture_and_faction() {
+        let any = template(1680, 1820, &[]);
+        assert!(!any.available(MilitaryCulture::EastAsian, 1700, "qing"));
+        let french = template(1680, 1820, &["france"]);
+        assert!(french.available(MilitaryCulture::WesternEuropean, 1700, "france"));
+        assert!(!french.available(MilitaryCulture::WesternEuropean, 1700, "spain"));
+    }
+
+    #[test]
+    fn a_regiment_fights_by_strength_and_half_by_morale() {
+        let mut r = an_army(0, "france", "paris", 1, 2.0).regiments.remove(0);
+        assert_eq!(r.effective_power(), 2.0);
+        r.morale = 0.0;
+        assert_eq!(r.effective_power(), 1.0, "broken men still fight at half");
+        r.strength = 0.5;
+        assert_eq!(r.effective_power(), 0.5);
+    }
+
+    #[test]
+    fn a_starving_army_fights_at_half_power() {
+        let mut army = an_army(0, "france", "paris", 4, 1.0);
+        assert_eq!(army.total_power(), 4.0);
+        army.supply_level = 0.0;
+        assert_eq!(army.total_power(), 2.0);
+    }
+
+    #[test]
+    fn an_empty_force_has_no_power() {
+        assert_eq!(an_army(0, "france", "paris", 0, 1.0).total_power(), 0.0);
+        assert_eq!(a_fleet(0, "france", "north_sea", 0, 1.0).total_power(), 0.0);
+    }
+
+    #[test]
+    fn a_damaged_fleet_loses_power_in_proportion() {
+        let mut fleet = a_fleet(0, "england", "north_sea", 4, 2.0);
+        assert_eq!(fleet.total_power(), 8.0);
+        fleet.vessels[0].strength = 0.5;
+        assert_eq!(fleet.total_power(), 7.0);
+    }
+}
