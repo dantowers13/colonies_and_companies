@@ -85,4 +85,23 @@ mod tests {
         let adj = sample();
         assert!(!adj.are_adjacent("France", "Portugal"));
     }
+
+    #[test]
+    fn neighbours_are_indexed_from_both_sides() {
+        let adj = sample();
+        assert_eq!(adj.adjacent_to("Spain"), ["France", "Portugal"]);
+        assert_eq!(adj.adjacent_to("Portugal"), ["Spain"]);
+        assert!(adj.adjacent_to("Atlantis").is_empty());
+    }
+
+    #[test]
+    fn a_border_listed_from_both_sides_is_one_border() {
+        let adj = SubregionAdjacency::from_pairs([
+            ("France".into(), "Spain".into()),
+            ("Spain".into(), "France".into()),
+        ]);
+        assert_eq!(adj.len(), 1);
+        assert!(!adj.is_empty());
+        assert!(SubregionAdjacency::default().is_empty());
+    }
 }

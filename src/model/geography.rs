@@ -259,4 +259,21 @@ mod tests {
             "low broken ground should cost more than a high level plateau"
         );
     }
+
+    #[test]
+    fn a_province_off_the_water_has_no_rivers_or_lakes() {
+        let h = sample();
+        let inland = p("tibet");
+        assert_eq!(h.rivers_through(&inland).count(), 0);
+        assert_eq!(h.lakes_on_shore(&inland).count(), 0);
+        assert!(!h.has_river_access_to_sea(&inland));
+        assert!(!h.linked_by_water(&inland, &p("holland")));
+    }
+
+    #[test]
+    fn movement_cost_runs_from_level_to_a_ceiling() {
+        assert_eq!(Relief::default().movement_cost(), 1.0);
+        let himalaya = Relief { ruggedness_m: 5000, ..Relief::default() };
+        assert_eq!(himalaya.movement_cost(), 2.5);
+    }
 }

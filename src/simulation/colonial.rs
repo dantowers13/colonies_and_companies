@@ -152,3 +152,148 @@ fn compute_loyalty_delta(province: &Province) -> f32 {
 
     delta
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_support::*;
+
+    fn settle(edit: impl FnOnce(&mut GameState)) -> (bool, GameState) {
+        let mut state = world_1680();
+        let johor = state.factions.get_mut(&fid("johor")).unwrap();
+        johor.treasury = 10_000.0;
+        johor.manpower = 1000;
+        johor.stability = 0.7;
+        edit(&mut state);
+        let done = settle_frontier(&fid("johor"), &pid("borneo"), &mut state, &mut TickResult::default());
+        (done, state)
+    }
+
+    #[test]
+    fn settling_is_paid_for_in_gold_and_men() {
+        let (done, state) = settle(|_| {});
+        assert!(done);
+        let johor = &state.factions[&fid("johor")];
+        assert!(johor.treasury < 10_000.0 - SETTLE_BASE_COST);
+        assert_eq!(johor.manpower, 1000 - SETTLE_MANPOWER);
+        assert_eq!(state.provinces[&pid("borneo")].state.garrison, 1);
+    }
+
+    #[test]
+    fn a_refused_settlement_costs_nothing() {
+        for edit in [
+            (|f| f.treasury = 100.0) as fn(&mut crate::model::faction::Faction),
+            |f| f.manpower = SETTLE_MANPOWER - 1,
+            |f| f.stability = 0.39,
+        ] {
+            let mut before = None;
+            let (done, state) = settle(|s| {
+                let johor = s.factions.get_mut(&fid("johor")).unwrap();
+                edit(johor);
+                before = Some((johor.treasury, johor.manpower));
+            });
+            let johor = &state.factions[&fid("johor")];
+            assert!(!done);
+            assert_eq!(before, Some((johor.treasury, johor.manpower)));
+            assert_eq!(state.provinces[&pid("borneo")].state.controller, None);
+        }
+    }
+
+    #[test]
+    fn each_new_province_costs_a_larger_empire_more() {
+        let cost = |extra: usize| {
+            let (done, state) = settle(|s| {
+                for p in s.provinces.values_mut().filter(|p| p.state.controller == Some(fid("qing"))).take(extra) {
+                    p.state.controller = Some(fid("johor"));
+                }
+            });
+            assert!(done);
+            10_000.0 - state.factions[&fid("johor")].treasury
+        };
+        assert!(cost(12) > 1.5 * cost(0), "that is what stops the snowball");
+    }
+
+    #[test]
+    fn land_far_from_home_becomes_a_colony() {
+        let mut state = world_1680();
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        france.treasury = 10_000.0;
+        france.manpower = 1000;
+        assert!(settle_frontier(&fid("france"), &pid("borneo"), &mut state, &mut TickResult::default()));
+        assert_eq!(state.provinces[&pid("borneo")].state.governance, GovernanceType::CrownColony);
+    }
+
+    #[test]
+    fn unknown_factions_and_places_settle_nothing() {
+        let mut state = world_1680();
+        let mut result = TickResult::default();
+        assert!(!settle_frontier(&fid("narnia"), &pid("borneo"), &mut state, &mut result));
+        assert!(!settle_frontier(&fid("france"), &pid("atlantis"), &mut state, &mut result));
+    }
+
+    fn colony(governance: GovernanceType) -> Province {
+        let mut p = a_province("virginia", "america", Some("england"));
+        p.state.governance = governance;
+        p.state.loyalty = 0.5;
+        p
+    }
+
+    #[test]
+    fn company_rule_grates_most_and_vassalage_least() {
+        use GovernanceType::*;
+        let delta = |g| compute_grievance_delta(&colony(g));
+        assert!(delta(CompanyTerritory) > delta(CrownColony));
+        assert!(delta(CrownColony) > delta(CharterColony));
+        assert!(delta(CharterColony) > delta(VassalTributary));
+    }
+
+    #[test]
+    fn enlightenment_and_disloyalty_feed_grievance_and_garrisons_starve_it() {
+        let base = compute_grievance_delta(&colony(GovernanceType::CrownColony));
+        let with = |edit: fn(&mut Province)| {
+            let mut p = colony(GovernanceType::CrownColony);
+            edit(&mut p);
+            compute_grievance_delta(&p)
+        };
+        assert!(with(|p| p.state.enlightenment = 1.0) > base);
+        assert!(with(|p| p.state.loyalty = 0.0) > base);
+        assert!(with(|p| p.state.garrison = 3) < base);
+        assert_eq!(with(|p| p.state.garrison = 3), with(|p| p.state.garrison = 300), "a cap");
+        assert!(with(|p| p.state.garrison = 300) >= 0.0);
+    }
+
+    #[test]
+    fn grievance_erodes_loyalty_and_garrisons_hold_it() {
+        let mut p = colony(GovernanceType::CrownColony);
+        p.state.development = crate::model::province::Tier::new(1);
+        let calm = compute_loyalty_delta(&p);
+        p.state.grievance = 1.0;
+        let aggrieved = compute_loyalty_delta(&p);
+        p.state.garrison = 2;
+        assert!(aggrieved < calm);
+        assert!(compute_loyalty_delta(&p) > aggrieved);
+    }
+
+    #[test]
+    fn the_colonial_tick_leaves_the_homeland_alone() {
+        let mut state = world_1680();
+        let before = state.provinces.clone();
+        tick(&mut state, &mut TickResult::default());
+        let moved = |id: &str| state.provinces[&pid(id)].state.grievance != before[&pid(id)].state.grievance;
+        assert!(moved("jamaica"));
+        assert!(!moved("ile_de_france"));
+    }
+
+    #[test]
+    fn a_colony_on_the_brink_is_reported() {
+        let mut state = world_1680();
+        let mut result = TickResult::default();
+        tick(&mut state, &mut result);
+        assert!(result.log.is_empty(), "1680 is quiet: {:?}", result.log);
+
+        let jamaica = &mut state.provinces.get_mut(&pid("jamaica")).unwrap().state;
+        (jamaica.loyalty, jamaica.grievance, jamaica.enlightenment) = (0.0, 1.0, 1.0);
+        tick(&mut state, &mut result);
+        assert!(result.log.iter().any(|l| l.contains("[CRISIS] Jamaica")), "{:?}", result.log);
+    }
+}

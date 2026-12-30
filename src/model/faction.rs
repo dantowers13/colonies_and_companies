@@ -286,6 +286,7 @@ pub fn haven_states(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::model::province::{
         Climate, GovernanceType, Province, ProvinceId, ProvinceState, Terrain, Tier,
     };
@@ -420,6 +421,76 @@ mod tests {
     fn autocracy_escalates_against_republics() {
         let tension = GovernmentType::AbsoluteMonarchy.ideological_tension(GovernmentType::Republic);
         assert!(tension > 1.0, "autocracy should escalate vs republics");
+    }
+
+    #[test]
+    fn faction_ids_are_clean_slugs() {
+        for (name, slug) in [
+            ("Republic of Haiti", "republic_of_haiti"),
+            ("  Gran   Colombia ", "gran_colombia"),
+            ("Hudson's Bay Company", "hudson_s_bay_company"),
+            ("Duchies of Modena & Parma", "duchies_of_modena_parma"),
+            ("", ""),
+        ] {
+            assert_eq!(FactionId::from_name(name), FactionId(slug.into()));
+        }
+    }
+
+    #[test]
+    fn a_haven_needs_one_province_under_150k() {
+        use crate::model::province::ProvinceId;
+        let havens = |population: u32, provinces: usize| {
+            let map: BTreeMap<ProvinceId, _> = (0..provinces)
+                .map(|i| {
+                    let mut p = a_province(&format!("p{i}"), "r", Some("tiny"));
+                    p.state.population = population;
+                    (p.id.clone(), p)
+                })
+                .collect();
+            haven_states(&map).contains(&fid("tiny"))
+        };
+        assert!(havens(149, 1));
+        assert!(!havens(150, 1), "150k is too many");
+        assert!(!havens(4, 2), "two provinces is an empire");
+    }
+
+    #[test]
+    fn ungoverned_land_is_nobodys_haven() {
+        let mut p = a_province("empty", "r", None);
+        p.state.population = 5;
+        assert!(haven_states(&BTreeMap::from([(p.id.clone(), p)])).is_empty());
+    }
+
+    #[test]
+    fn revolutions_follow_enlightenment() {
+        use GovernmentType::*;
+        for (old, enlightenment, new) in [
+            (Republic, 0.5, Republic),
+            (TheocraticState, 0.6, ConstitutionalMonarchy),
+            (TheocraticState, 0.2, AbsoluteMonarchy),
+            (MilitaryJunta, 0.5, ConstitutionalMonarchy),
+            (MilitaryJunta, 0.2, MilitaryJunta),
+            (MerchantRepublic, 0.6, Republic),
+            (MerchantRepublic, 0.2, AbsoluteMonarchy),
+            (PirateHaven, 1.0, PirateHaven),
+        ] {
+            assert_eq!(old.after_revolution(enlightenment), new, "{old:?} at {enlightenment}");
+        }
+    }
+
+    #[test]
+    fn theocracies_distrust_secular_rule_but_not_each_other() {
+        use GovernmentType::*;
+        assert!(TheocraticState.ideological_tension(Republic) > 1.0);
+        assert_eq!(TheocraticState.ideological_tension(TheocraticState), 1.0);
+    }
+
+    #[test]
+    fn bankrupts_borrow_dearer() {
+        let mut f = a_faction("spain", "madrid");
+        let sound = f.debt_interest_rate();
+        f.is_bankrupt = true;
+        assert!(f.debt_interest_rate() > sound);
     }
 }
 

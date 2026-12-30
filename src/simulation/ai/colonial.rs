@@ -204,6 +204,7 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
 
     /// Leave Catalonia ungoverned and ask who would settle it.
     fn would_settle_catalonia(actor: &str) -> bool {
@@ -225,5 +226,70 @@ mod tests {
     #[test]
     fn ordinary_states_still_settle_frontier() {
         assert!(would_settle_catalonia("spain"));
+    }
+
+    fn restless_jamaica(treasury: f32, garrison: u32) -> GameState {
+        let mut state = world_1680();
+        let jamaica = &mut state.provinces.get_mut(&pid("jamaica")).unwrap().state;
+        (jamaica.loyalty, jamaica.grievance, jamaica.enlightenment, jamaica.garrison) = (0.0, 1.0, 0.5, garrison);
+        state.factions.get_mut(&fid("england")).unwrap().treasury = treasury;
+        state
+    }
+
+    fn english_plans(state: &GameState) -> Vec<String> {
+        let england = fid("england");
+        let ctx = DecisionContext::new(&england, state).unwrap();
+        candidates(&ctx).iter().filter(|d| d.score(&ctx) > 0.0).map(|d| d.label()).collect()
+    }
+
+    #[test]
+    fn a_restless_colony_is_garrisoned_and_bought_off() {
+        let plans = english_plans(&restless_jamaica(1000.0, 0));
+        assert!(plans.contains(&"garrisons colony jamaica".to_string()));
+        assert!(plans.contains(&"appeases colony jamaica".to_string()));
+    }
+
+    #[test]
+    fn a_poor_crown_cannot_buy_peace_and_a_full_garrison_is_enough() {
+        let plans = english_plans(&restless_jamaica(100.0, 3));
+        assert!(!plans.iter().any(|p| p.ends_with("colony jamaica")), "{plans:?}");
+    }
+
+    #[test]
+    fn a_quiet_empire_needs_neither() {
+        let state = world_1680();
+        assert!(!english_plans(&state).iter().any(|p| p.contains("colony")));
+    }
+
+    #[test]
+    fn appeasement_costs_gold_and_calms() {
+        let mut state = restless_jamaica(1000.0, 0);
+        Box::new(AppeaseColony { actor: fid("england"), province_id: pid("jamaica"), risk: 0.8 }).execute(
+            &mut state,
+            &mut TickResult::default(),
+            &mut seeded(1),
+        );
+        let jamaica = &state.provinces[&pid("jamaica")].state;
+        assert!(jamaica.grievance < 1.0 && jamaica.loyalty > 0.0);
+        assert_eq!(state.factions[&fid("england")].treasury, 870.0);
+    }
+
+    #[test]
+    fn unstable_or_poor_states_do_not_expand() {
+        let score = |stability: f32, treasury: f32, war: bool| {
+            let mut state = world_1680();
+            let johor = state.factions.get_mut(&fid("johor")).unwrap();
+            (johor.stability, johor.treasury) = (stability, treasury);
+            if war {
+                start_war(&mut state.diplomacy, "johor", "voc");
+            }
+            let johor = fid("johor");
+            let ctx = DecisionContext::new(&johor, &state).unwrap();
+            SettleFrontier { actor: johor.clone(), province_id: pid("borneo"), population: 2.0 }.score(&ctx)
+        };
+        assert!(score(0.7, 5000.0, false) > 0.0);
+        assert_eq!(score(0.39, 5000.0, false), 0.0);
+        assert_eq!(score(0.7, 499.0, false), 0.0, "it keeps a reserve");
+        assert!(score(0.7, 5000.0, true) < score(0.7, 5000.0, false), "wars come first");
     }
 }

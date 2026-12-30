@@ -1,6 +1,8 @@
 pub mod data;
 pub mod model;
 pub mod simulation;
+#[cfg(test)]
+mod test_support;
 
 pub use model::economy::TradeGood;
 pub use model::faction::{Faction, FactionId, GovernmentType};

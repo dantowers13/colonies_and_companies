@@ -222,6 +222,7 @@ pub struct Province {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::model::religion::Faith;
 
     fn make_province(loyalty: f32, grievance: f32, garrison: u32) -> Province {
@@ -321,6 +322,132 @@ mod tests {
         );
         // suppress the unused-mut warning in test
         low.state.enlightenment = 0.0;
+    }
+
+    #[test]
+    fn tiers_accept_one_to_five() {
+        for v in 1..=5 {
+            assert_eq!(Tier::new(v).as_f32(), v as f32);
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "Tier must be")]
+    fn tier_zero_is_rejected() {
+        Tier::new(0);
+    }
+
+    #[test]
+    #[should_panic(expected = "Tier must be")]
+    fn tier_six_is_rejected() {
+        Tier::new(6);
+    }
+
+    #[test]
+    fn population_index_is_a_bounded_rising_scale() {
+        let index = |thousands| {
+            let mut p = make_province(0.5, 0.5, 0);
+            p.state.population = thousands;
+            p.population_index()
+        };
+        assert_eq!(index(0), 0.5, "floor");
+        assert!((index(100) - 1.0).abs() < 1e-6, "100k is the unit");
+        assert_eq!(index(30_000), 10.0, "ceiling");
+        assert!(index(1_000) < index(2_000) && index(2_000) < 2.0 * index(1_000), "diminishing");
+    }
+
+    #[test]
+    fn only_overseas_rule_is_colonial() {
+        use GovernanceType::*;
+        for (governance, colonial) in [
+            (CrownColony, true),
+            (CharterColony, true),
+            (CompanyTerritory, true),
+            (CoreTerritory, false),
+            (TradingPost, false),
+            (VassalTributary, false),
+            (Frontier, false),
+        ] {
+            let mut p = make_province(0.5, 0.5, 0);
+            p.state.governance = governance;
+            assert_eq!(p.is_colonial(), colonial, "{governance:?}");
+        }
+    }
+
+    #[test]
+    fn vassals_can_rise_but_ungoverned_land_cannot() {
+        let mut p = make_province(0.1, 0.9, 0);
+        p.state.governance = GovernanceType::VassalTributary;
+        assert!(p.uprising_risk(None) > 0.5);
+        p.state.governance = GovernanceType::Frontier;
+        assert_eq!(p.uprising_risk(None), 0.0);
+    }
+
+    #[test]
+    fn independence_needs_disloyalty_whatever_the_grievance() {
+        let mut p = make_province(1.0, 1.0, 0);
+        p.state.enlightenment = 1.0;
+        assert_eq!(p.independence_risk(), 0.0, "perfect loyalty holds");
+        p.state.loyalty = 0.0;
+        assert!((p.independence_risk() - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn grievance_outweighs_enlightenment_in_independence() {
+        let mut aggrieved = make_province(0.2, 0.8, 0);
+        aggrieved.state.enlightenment = 0.0;
+        let mut enlightened = make_province(0.2, 0.0, 0);
+        enlightened.state.enlightenment = 0.8;
+        assert!(aggrieved.independence_risk() > enlightened.independence_risk());
+        assert!(enlightened.independence_risk() > 0.0);
+    }
+
+    #[test]
+    fn tax_follows_development_and_loyalty() {
+        let p = make_province(0.5, 0.0, 0); // development 3
+        assert_eq!(p.base_tax(), 7.5);
+        assert_eq!(make_province(0.0, 0.0, 0).base_tax(), 0.0, "the disloyal do not pay");
+    }
+
+    #[test]
+    fn a_town_is_developed_by_a_trade_or_a_shipyard() {
+        assert!(!a_town("Hamlet", None).is_developed());
+        assert!(a_town("Mill", Some(TradeGood::Textiles)).is_developed());
+        assert!(a_port("Yard", Some(PortKind::Shipyard)).is_developed());
+        assert!(!a_port("Cove", None).is_developed());
+    }
+
+    #[test]
+    fn undeveloped_slots_are_found_in_order_and_by_kind() {
+        let mut p = make_province(0.5, 0.0, 0);
+        p.towns = vec![
+            a_town("Capital", Some(TradeGood::Grain)),
+            a_town("Inland", None),
+            a_port("Harbour", None),
+        ];
+        assert_eq!(p.undeveloped_town_index(), Some(1));
+        assert_eq!(p.undeveloped_port_index(), Some(2));
+        assert_eq!(p.developed_town_count(), 1);
+        assert!(!p.has_active_port());
+
+        p.towns[1] = a_town("Inland", Some(TradeGood::Furs));
+        p.towns[2] = a_port("Harbour", Some(PortKind::Shipyard));
+        assert_eq!(p.undeveloped_town_index(), None);
+        assert_eq!(p.undeveloped_port_index(), None);
+        assert!(p.has_active_port());
+        assert_eq!(p.shipyard_count(), 1);
+    }
+
+    #[test]
+    fn production_comes_from_every_developed_town() {
+        let mut p = make_province(0.5, 0.0, 0);
+        p.towns = vec![
+            a_town("A", Some(TradeGood::Grain)),
+            a_town("B", None),
+            a_town("C", Some(TradeGood::Silk)),
+        ];
+        assert_eq!(p.productions().count(), 2);
+        assert!(p.produces(TradeGood::Silk) && !p.produces(TradeGood::Tea));
     }
 }
 

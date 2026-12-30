@@ -238,4 +238,27 @@ mod tests {
     fn empty_adjacency_reports_itself_empty() {
         assert!(ProvinceAdjacency::default().is_empty());
     }
+
+    #[test]
+    fn equal_frontiers_are_ordered_by_name() {
+        let a = ProvinceAdjacency::from_borders([
+            (p("hub"), p("zeeland"), edge("", 100.0, BorderCrossing::Open, 1.0)),
+            (p("hub"), p("artois"), edge("", 100.0, BorderCrossing::Open, 1.0)),
+        ]);
+        let order: Vec<&str> = a.neighbours(&p("hub")).iter().map(|b| b.to.0.as_str()).collect();
+        assert_eq!(order, ["artois", "zeeland"], "ties must not depend on file order");
+    }
+
+    #[test]
+    fn passes_are_seen_from_both_sides() {
+        let mut border = edge("", 200.0, BorderCrossing::Mountain, 0.2);
+        border.passes.push(Pass { name: "Brenner".into(), metres: 1370 });
+        let a = ProvinceAdjacency::from_borders([(p("tyrol"), p("venice"), border)]);
+        for (from, to) in [("tyrol", "venice"), ("venice", "tyrol")] {
+            let frontier = a.frontier(&p(from), &p(to)).expect("borders");
+            assert_eq!(frontier.to, p(to));
+            assert_eq!(frontier.passes[0].name, "Brenner");
+        }
+        assert_eq!(a.len(), 2);
+    }
 }

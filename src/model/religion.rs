@@ -131,6 +131,30 @@ mod tests {
     fn minority_tension_same_faith_is_zero() {
         assert_eq!(Faith::Catholic.minority_tension(Faith::Catholic), 0.0);
     }
+
+    const FAITHS: [Faith; 14] = [
+        Faith::Catholic, Faith::Protestant, Faith::Anglican, Faith::Calvinist, Faith::Orthodox,
+        Faith::Sunni, Faith::Shia, Faith::Hindu, Faith::Buddhist, Faith::Confucian,
+        Faith::Animist, Faith::Syncretic, Faith::Jewish, Faith::Sikh,
+    ];
+
+    #[test]
+    fn war_tension_is_mutual_and_mildest_among_co_religionists() {
+        for a in FAITHS {
+            for b in FAITHS {
+                assert_eq!(a.war_tension(b), b.war_tension(a), "{a:?} / {b:?}");
+                if a != b {
+                    assert!(a.war_tension(b) > a.war_tension(a), "{a:?} / {b:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn eastern_and_western_christians_are_different_traditions() {
+        assert_ne!(Faith::Orthodox.tradition(), Faith::Catholic.tradition());
+        assert_eq!(Faith::Catholic.war_tension(Faith::Orthodox), 1.2);
+    }
 }
 
 /// Proportion of population following each faith in a province.

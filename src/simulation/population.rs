@@ -359,6 +359,7 @@ pub fn found_town(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use rand::SeedableRng;
 
     /// Grow a population for `seasons` at a fixed rate.
@@ -476,5 +477,88 @@ mod tests {
             Climate::Tropical,
             5
         ));
+    }
+
+    /// Try one development on a French province with money to spare.
+    fn develop(province: &str, plan: TownPlan, edit: impl FnOnce(&mut GameState)) -> (Result<(), String>, GameState) {
+        let mut state = world_1680();
+        state.factions.get_mut(&fid("france")).unwrap().treasury = 1000.0;
+        edit(&mut state);
+        let done = found_town(&fid("france"), &pid(province), plan, &mut state, &mut TickResult::default());
+        (done, state)
+    }
+
+    #[test]
+    fn developing_a_port_as_a_shipyard_costs_gold_and_builds_one() {
+        let yards = |s: &GameState| s.provinces[&pid("brittany")].shipyard_count();
+        let before = yards(&world_1680());
+        let (done, state) = develop("brittany", TownPlan::Shipyard, |_| {});
+        done.unwrap();
+        assert_eq!(yards(&state), before + 1);
+        assert_eq!(state.factions[&fid("france")].treasury, 1000.0 - FOUND_TOWN_COST);
+    }
+
+    #[test]
+    fn every_refusal_says_why_and_costs_nothing() {
+        use TownPlan::*;
+        let sugar = Trade(TradeGood::Sugar);
+        for (province, plan, reason) in [
+            ("atlantis", Fishery, "Unknown province"),
+            ("bavaria", Fishery, "don't control"),
+            ("auvergne", Fishery, "no undeveloped port"),
+            ("brittany", sugar, "cannot support"),
+            ("ile_de_france", Trade(TradeGood::Grain), "already produces"),
+        ] {
+            let (done, state) = develop(province, plan, |_| {});
+            let refusal = done.expect_err(province);
+            assert!(refusal.contains(reason), "{province}: {refusal}");
+            assert_eq!(state.factions[&fid("france")].treasury, 1000.0);
+        }
+        let (done, _) = develop("brittany", Fishery, |s| s.factions.get_mut(&fid("france")).unwrap().treasury = 199.0);
+        assert!(done.unwrap_err().contains("costs 200g"));
+        let (done, _) = develop("brittany", Fishery, |s| s.provinces.get_mut(&pid("brittany")).unwrap().state.population = 1);
+        assert!(done.unwrap_err().contains("lacks the population"));
+    }
+
+    #[test]
+    fn a_hungry_region_builds_fisheries_first() {
+        let plan = |security| {
+            let mut state = world_1680();
+            let region = state.provinces[&pid("brittany")].subregion.clone();
+            state.market.regions.entry(region).or_default().food_security = security;
+            choose_development(&pid("brittany"), &state, &mut seeded(1))
+        };
+        assert_eq!(plan(0.8), Some(TownPlan::Fishery));
+        assert_ne!(plan(1.5), Some(TownPlan::Fishery));
+    }
+
+    #[test]
+    fn food_security_is_deliveries_over_need() {
+        let mut state = world_1680();
+        let security = |state: &mut GameState, grain: f32| {
+            let delivered = BTreeMap::from([("France".to_string(), BTreeMap::from([(TradeGood::Grain, grain)]))]);
+            update_food_security(state, &delivered);
+            state.market.regions["France"].food_security
+        };
+        assert!((security(&mut state, 0.0) - SUBSISTENCE_FOOD).abs() < 1e-6, "gardens and livestock");
+        let (some, more) = (security(&mut state, 5.0), security(&mut state, 10.0));
+        assert!((more - SUBSISTENCE_FOOD - 2.0 * (some - SUBSISTENCE_FOOD)).abs() < 1e-4);
+    }
+
+    #[test]
+    fn populations_read_naturally() {
+        assert_eq!(format_population(5), "5k");
+        assert_eq!(format_population(999), "999k");
+        assert_eq!(format_population(1000), "1.0M");
+        assert_eq!(format_population(13_700), "13.7M");
+    }
+
+    #[test]
+    fn a_province_works_between_one_and_ten_towns() {
+        let mut p = a_province("x", "r", None);
+        p.state.population = 0;
+        assert_eq!(workable_towns(&p), 1);
+        p.state.population = 30_000;
+        assert_eq!(workable_towns(&p), 10);
     }
 }

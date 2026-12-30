@@ -826,6 +826,7 @@ pub fn demobilise_weakest(fid: &FactionId, state: &mut GameState, result: &mut T
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_support::*;
     use crate::data::adjacency::SubregionAdjacency;
     use crate::model::diplomacy::{CasusBelli, DiplomacyState, War, WarId};
     use crate::model::province::{Climate, GovernanceType, ProvinceState, Tier};
@@ -1100,5 +1101,309 @@ mod tests {
         assert!(mountains > plains);
         assert!(fortified > plains);
         assert_eq!(fort_not_theirs, plains, "fort only helps its controller");
+    }
+
+    use crate::model::military::ArmyOrder;
+    use crate::model::sea_zone::SeaZoneId;
+
+    fn march(state: &mut GameState) -> BTreeSet<u32> {
+        let graph = ProvinceGraph::build(&state.provinces, &state.adjacency, &state.province_adjacency);
+        move_armies(state, &graph, &mut TickResult::default())
+    }
+
+    fn battle(state: &mut GameState, seed: u64) -> TickResult {
+        let graph = ProvinceGraph::build(&state.provinces, &state.adjacency, &state.province_adjacency);
+        let mut result = TickResult::default();
+        resolve_battles(state, &graph, &mut result, &mut seeded(seed));
+        result
+    }
+
+    fn occupy(state: &mut GameState) -> TickResult {
+        let mut result = TickResult::default();
+        resolve_occupations(state, &BTreeSet::new(), &mut result);
+        result
+    }
+
+    /// France and Spain at war, with the given armies in the field.
+    fn at_war(armies: Vec<Army>) -> GameState {
+        let mut state = world_1680();
+        start_war(&mut state.diplomacy, "france", "spain");
+        state.armies = armies;
+        state
+    }
+
+    fn occupier(state: &GameState, province: &str) -> Option<String> {
+        state.provinces[&pid(province)].state.occupier.as_ref().map(|f| f.0.clone())
+    }
+
+    #[test]
+    fn manpower_refills_to_a_cap_that_occupation_lowers() {
+        let refilled = |occupied: bool| {
+            let mut state = world_1680();
+            state.factions.get_mut(&fid("france")).unwrap().manpower = 0;
+            if occupied {
+                for p in state.provinces.values_mut().filter(|p| p.is_controlled_by(&fid("france"))).take(10) {
+                    p.state.occupier = Some(fid("spain"));
+                }
+            }
+            for _ in 0..200 {
+                regenerate_manpower(&mut state);
+            }
+            let full = state.factions[&fid("france")].manpower;
+            regenerate_manpower(&mut state);
+            assert_eq!(state.factions[&fid("france")].manpower, full, "it settles");
+            full
+        };
+        assert!(refilled(true) > 0);
+        assert!(refilled(true) < refilled(false));
+    }
+
+    #[test]
+    fn only_seafarers_raise_crews() {
+        let mut state = world_1680();
+        for f in state.factions.values_mut() {
+            f.naval_manpower = 0;
+        }
+        regenerate_manpower(&mut state);
+        assert!(state.factions[&fid("england")].naval_manpower > 0);
+        assert_eq!(state.factions[&fid("tibet")].naval_manpower, 0);
+    }
+
+    #[test]
+    fn raising_an_army_spends_at_most_half_the_treasury() {
+        let mut state = world_1680();
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        (france.treasury, france.manpower) = (500.0, 100_000);
+        let raised = raise_army(&fid("france"), pid("ile_de_france"), &mut state, &mut TickResult::default());
+        let france = &state.factions[&fid("france")];
+        let men: u32 = state.armies[0].regiments.iter().map(|r| r.men).sum();
+        assert!((2..=10).contains(&raised));
+        assert!(france.treasury >= 250.0 && france.treasury < 500.0);
+        assert_eq!(france.manpower, 100_000 - men);
+    }
+
+    #[test]
+    fn no_money_or_no_men_means_no_army() {
+        for (gold, men) in [(10.0, 100_000), (10_000.0, 100)] {
+            let mut state = world_1680();
+            let france = state.factions.get_mut(&fid("france")).unwrap();
+            (france.treasury, france.manpower) = (gold, men);
+            assert_eq!(raise_army(&fid("france"), pid("ile_de_france"), &mut state, &mut TickResult::default()), 0);
+            assert!(state.armies.is_empty());
+            assert_eq!(state.factions[&fid("france")].treasury, gold, "nothing was spent");
+        }
+    }
+
+    #[test]
+    fn army_ids_are_never_reused_while_in_service() {
+        let mut state = world_1680();
+        state.armies = vec![an_army(7, "spain", "aragon", 2, 1.0)];
+        let france = state.factions.get_mut(&fid("france")).unwrap();
+        (france.treasury, france.manpower) = (10_000.0, 100_000);
+        raise_army(&fid("france"), pid("ile_de_france"), &mut state, &mut TickResult::default());
+        raise_army(&fid("france"), pid("ile_de_france"), &mut state, &mut TickResult::default());
+        let ids: BTreeSet<u32> = state.armies.iter().map(|a| a.id).collect();
+        assert_eq!(ids.len(), 3);
+    }
+
+    #[test]
+    fn demobilising_sends_half_the_weakest_army_home() {
+        let mut state = world_1680();
+        state.armies = vec![
+            an_army(1, "france", "ile_de_france", 8, 1.0),
+            an_army(2, "france", "ile_de_france", 2, 1.0),
+            an_army(3, "spain", "aragon", 1, 1.0),
+        ];
+        let before = state.factions[&fid("france")].manpower;
+        demobilise_weakest(&fid("france"), &mut state, &mut TickResult::default());
+        assert_eq!(state.armies.iter().map(|a| a.id).collect::<Vec<_>>(), [1, 3]);
+        assert_eq!(state.factions[&fid("france")].manpower, before + 1000);
+    }
+
+    #[test]
+    fn an_army_told_to_hold_holds() {
+        let mut army = an_army(1, "france", "roussillon", 4, 1.0);
+        army.order = Some(ArmyOrder::Hold);
+        let mut state = at_war(vec![army]);
+        assert!(march(&mut state).is_empty());
+    }
+
+    #[test]
+    fn an_ordered_march_ends_in_holding_the_place() {
+        let mut army = an_army(1, "france", "ile_de_france", 4, 1.0);
+        army.order = Some(ArmyOrder::MoveTo(pid("provence")));
+        let mut state = world_1680();
+        state.armies = vec![army];
+        let mut steps = 0;
+        while !march(&mut state).is_empty() {
+            steps += 1;
+            assert!(steps < 20, "it never arrived");
+        }
+        assert!(steps > 1, "Paris is not next to Marseille");
+        assert_eq!(state.armies[0].location, pid("provence"));
+        assert_eq!(state.armies[0].order, Some(ArmyOrder::Hold));
+    }
+
+    #[test]
+    fn an_enemy_in_the_province_pins_an_army() {
+        let mut army = an_army(1, "france", "catalonia", 4, 1.0);
+        army.order = Some(ArmyOrder::MoveTo(pid("ile_de_france")));
+        let mut state = at_war(vec![army, an_army(2, "spain", "catalonia", 4, 1.0)]);
+        assert!(march(&mut state).is_empty(), "both must fight");
+    }
+
+    #[test]
+    fn at_peace_stranded_armies_walk_home() {
+        let mut state = world_1680();
+        state.armies = vec![an_army(1, "france", "aragon", 4, 1.0)];
+        for _ in 0..10 {
+            march(&mut state);
+        }
+        assert!(state.provinces[&state.armies[0].location].is_controlled_by(&fid("france")));
+    }
+
+    #[test]
+    fn at_war_an_army_makes_for_the_enemy() {
+        let mut state = at_war(vec![an_army(1, "france", "roussillon", 4, 1.0)]);
+        march(&mut state);
+        assert!(state.provinces[&state.armies[0].location].is_controlled_by(&fid("spain")));
+    }
+
+    #[test]
+    fn a_hostile_fleet_bars_the_crossing() {
+        let crossing = |blockader: Option<&str>| {
+            let mut army = an_army(1, "france", "saint_domingue", 4, 1.0);
+            army.order = Some(ArmyOrder::MoveTo(pid("jamaica")));
+            let mut state = world_1680();
+            start_war(&mut state.diplomacy, "france", "england");
+            state.armies = vec![army];
+            let shared: Vec<SeaZoneId> = state.provinces[&pid("jamaica")].sea_zone_access.clone();
+            for z in shared {
+                state.sea_zones.get_mut(&z).unwrap().blockaded_by = blockader.map(fid);
+            }
+            !march(&mut state).is_empty()
+        };
+        assert!(crossing(None));
+        assert!(crossing(Some("netherlands")), "a neutral's blockade is not against France");
+        assert!(!crossing(Some("england")));
+    }
+
+    #[test]
+    fn a_battle_costs_both_sides_and_moves_the_war() {
+        let mut state = at_war(vec![
+            an_army(1, "spain", "roussillon", 2, 1.0),
+            an_army(2, "france", "roussillon", 10, 1.0),
+        ]);
+        let result = battle(&mut state, 1);
+        assert!(result.log[0].contains("[BATTLE]"));
+        assert!(state.armies.iter().all(|a| a.regiments.iter().all(|r| r.strength < 1.0)));
+        assert!(state.diplomacy.wars.values().next().unwrap().war_score > 0, "France is winning its war");
+        assert!(
+            state.provinces[&state.armies[0].location].is_controlled_by(&fid("spain")),
+            "the beaten army falls back to its own country"
+        );
+        assert!(state.armies[0].regiments[0].morale < 1.0);
+        assert_eq!(state.armies[1].location, pid("roussillon"));
+    }
+
+    #[test]
+    fn armies_at_peace_share_a_province_without_fighting() {
+        let mut state = world_1680();
+        state.armies = vec![
+            an_army(1, "spain", "catalonia", 2, 1.0),
+            an_army(2, "france", "catalonia", 10, 1.0),
+        ];
+        assert!(battle(&mut state, 1).log.is_empty());
+    }
+
+    #[test]
+    fn an_undefended_province_is_stormed() {
+        let mut state = at_war(vec![an_army(1, "france", "catalonia", 10, 1.0)]);
+        let p = &mut state.provinces.get_mut(&pid("catalonia")).unwrap().state;
+        (p.garrison, p.fortification_level) = (3, 0);
+        let result = occupy(&mut state);
+        assert_eq!(occupier(&state, "catalonia").as_deref(), Some("france"));
+        assert!(state.provinces[&pid("catalonia")].is_controlled_by(&fid("spain")), "not yet ceded");
+        assert!(result.log[0].contains("[OCCUPATION]"));
+    }
+
+    #[test]
+    fn a_fortress_must_be_starved_out() {
+        let mut state = at_war(vec![an_army(1, "france", "catalonia", 2, 1.0)]);
+        let p = &mut state.provinces.get_mut(&pid("catalonia")).unwrap().state;
+        (p.garrison, p.fortification_level) = (20, 0);
+        assert!(occupy(&mut state).log[0].contains("[SIEGE]"));
+        assert!(state.armies[0].is_besieging);
+        assert_eq!(occupier(&state, "catalonia"), None);
+        let mut seasons = 1;
+        while occupier(&state, "catalonia").is_none() {
+            occupy(&mut state);
+            seasons += 1;
+            assert!(seasons < 60, "it never fell");
+        }
+        assert!(seasons > 3);
+    }
+
+    #[test]
+    fn an_army_cannot_storm_the_season_it_arrives() {
+        let mut state = at_war(vec![an_army(1, "france", "catalonia", 10, 1.0)]);
+        resolve_occupations(&mut state, &BTreeSet::from([1]), &mut TickResult::default());
+        assert_eq!(occupier(&state, "catalonia"), None);
+    }
+
+    #[test]
+    fn a_defending_army_prevents_occupation() {
+        let mut state = at_war(vec![
+            an_army(1, "france", "catalonia", 10, 1.0),
+            an_army(2, "spain", "catalonia", 1, 1.0),
+        ]);
+        occupy(&mut state);
+        assert_eq!(occupier(&state, "catalonia"), None);
+    }
+
+    #[test]
+    fn neutrals_do_not_occupy() {
+        let mut state = at_war(vec![an_army(1, "england", "catalonia", 10, 1.0)]);
+        occupy(&mut state);
+        assert_eq!(occupier(&state, "catalonia"), None);
+    }
+
+    #[test]
+    fn relief_lifts_an_occupation_unless_the_occupier_stands_there() {
+        let relieved = |armies| {
+            let mut state = at_war(armies);
+            state.provinces.get_mut(&pid("catalonia")).unwrap().state.occupier = Some(fid("france"));
+            occupy(&mut state);
+            occupier(&state, "catalonia").is_none()
+        };
+        let spanish = || an_army(1, "spain", "catalonia", 4, 1.0);
+        assert!(relieved(vec![spanish()]));
+        assert!(!relieved(vec![spanish(), an_army(2, "france", "catalonia", 1, 1.0)]));
+        assert!(!relieved(vec![]));
+    }
+
+    #[test]
+    fn war_scores_never_leave_the_scale() {
+        let mut diplomacy = one_war("red", "blue");
+        for _ in 0..20 {
+            adjust_war_score(&fid("red"), &fid("blue"), 30, &mut diplomacy);
+        }
+        assert_eq!(diplomacy.wars[&WarId(0)].war_score, 100);
+        for _ in 0..20 {
+            adjust_war_score(&fid("blue"), &fid("red"), 30, &mut diplomacy);
+        }
+        assert_eq!(diplomacy.wars[&WarId(0)].war_score, -100);
+    }
+
+    #[test]
+    fn every_culture_can_field_an_army_in_every_decade() {
+        let templates = load_roster();
+        let state = world_1680();
+        for faction in state.factions.values() {
+            for year in (1680..=1820).step_by(10) {
+                let roster = available_templates(&templates, faction.military_culture, year, &faction.id.0);
+                assert_eq!(plan_composition(&roster, 10).len(), 10, "{} in {year}", faction.name);
+            }
+        }
     }
 }
