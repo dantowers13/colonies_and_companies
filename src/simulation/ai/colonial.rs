@@ -141,11 +141,16 @@ impl Decision for SettleFrontier {
 pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
     let mut out: Vec<Box<dyn Decision>> = Vec::new();
 
+    // Haven micro-states sell neutrality, and annexing a neighbour's lost
+    // province would end it. They stay the size they are.
+    let actor_is_haven =
+        crate::model::faction::haven_states(ctx.provinces).contains(ctx.actor_id);
+
     // Frontier settlement: ungoverned provinces in reach (same subregion,
     // land-adjacent subregion, or shared sea zone with a held port).
     let mut settle_targets = 0;
     for province in ctx.provinces.values() {
-        if province.state.controller.is_some() || settle_targets >= 3 {
+        if actor_is_haven || province.state.controller.is_some() || settle_targets >= 3 {
             continue;
         }
         let in_reach = ctx.actor_provinces.iter().any(|own| {
@@ -194,4 +199,31 @@ pub fn candidates(ctx: &DecisionContext) -> Vec<Box<dyn Decision>> {
     }
 
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Leave Catalonia ungoverned and ask who would settle it.
+    fn would_settle_catalonia(actor: &str) -> bool {
+        let mut state = GameState::new_campaign(std::path::Path::new("data"), 5).expect("loads");
+        let catalonia = ProvinceId("catalonia".into());
+        state.provinces.get_mut(&catalonia).expect("exists").state.controller = None;
+        let actor = FactionId(actor.into());
+        state.factions.get_mut(&actor).expect("exists").treasury = 50_000.0;
+        let ctx = DecisionContext::new(&actor, &state).expect("alive");
+        let label = format!("settles frontier province {catalonia}");
+        candidates(&ctx).iter().any(|d| d.label() == label)
+    }
+
+    #[test]
+    fn havens_do_not_settle_frontier_however_rich() {
+        assert!(!would_settle_catalonia("andorra"));
+    }
+
+    #[test]
+    fn ordinary_states_still_settle_frontier() {
+        assert!(would_settle_catalonia("spain"));
+    }
 }
